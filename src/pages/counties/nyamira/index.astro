@@ -40,7 +40,7 @@ const centres = towns.places.filter((p) => p.kind === 'centre').sort((a, b) => a
       <p><strong>Towns:</strong> {townList.map((t, i) => <>{i > 0 && ', '}<a href={`/ward/${t.ward}/`}>{t.name}</a> ({wardName[t.ward]} ward)</>)}.</p>
       <p><strong>Centres and markets:</strong> {centres.map((t, i) => <>{i > 0 && ', '}<a href={`/ward/${t.ward}/`}>{t.name}</a></>)}.</p>
       <p class="source"><EvidenceLabel kind="unverified" /> Source: {towns.source}. Not yet checked on the ground.</p>
-      <p><a href="/map/">Open the county map</a></p>
+      <p><a href="/map/">Open the Nyamira County map</a></p>
     </section>
 
     <section class="stack" aria-labelledby="gov">

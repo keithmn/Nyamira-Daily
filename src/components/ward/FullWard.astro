@@ -75,7 +75,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
           <a class="tile is-statement" href="#projects"><b>{b2526 != null ? amountLabel(b2526) : 'Not found'}</b><span>ward projects budgeted, 2025/26</span><span class="label official">Official claim</span></a>
           <a class="tile tile-text" href={`/administration/#ward-${w.slug}`}><b>{mca ? mca.name : 'Not confirmed'}</b><span>MCA for {w.name}</span></a>
         </div>
-        <p class="source">Sources: MCA from IEBC 2022 results and later by-elections; ward budget from the county's Programme Based Budget 2025/26 (Table 18); services from the Gusii Daily list, mostly not yet checked on site.</p>
+        <p class="source">Sources: MCA from IEBC 2022 results and later by-elections; ward budget from Nyamira County's Programme Based Budget 2025/26 (Table 18); services from the Gusii Daily list, mostly not yet checked on site.</p>
         <div class="page-tools">
           <a class="btn" href={wa} rel="noopener">Share this receipt on WhatsApp</a>
           <button class="btn quiet" type="button" data-set-ward={w.slug}>Make {w.name} my ward</button>
@@ -101,7 +101,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
         <li><span class="gd-label"><b>05</b>Water</span><strong class="gd-six-num">{byCat.Water?.length ?? 0}</strong><p>Water points on our list for {w.name}.</p></li>
         <li class="is-statement"><span class="gd-label"><b>06</b>Budget 2025/26</span><strong class="gd-six-num">{b2526 != null ? amountLabel(b2526) : 'Not found'}</strong><p>Ward projects in the county's Programme Based Budget 2025/26 (Table 18).</p></li>
       </ol>
-      <p class="source gd-six-src">Counts 01 to 05: the Gusii Daily list of public places, mostly unverified. 06: official claim, from the county budget.</p>
+      <p class="source gd-six-src">Counts 01 to 05: the Gusii Daily list of public places, mostly unverified. 06: official claim, from the Nyamira County budget.</p>
     </section>
 
     <div class="sw" lang="sw">
@@ -150,7 +150,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
               </tbody>
             </table>
           </div>
-          <p class="small"><a href="/map/#roads">All roads in Nyamira</a></p>
+          <p class="small"><a href="/map/#roads">All roads in Nyamira County</a></p>
         </details>
       )}
     </section>
@@ -161,7 +161,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
     {auditHere.length > 0 && (
     <Toggle id="audit" title={`What the Auditor-General said about ${w.name}`} meta={'Audit findings, not court rulings'}>
       <section class="stack">
-        <p class="muted small">From the Auditor-General's reports on the county. These are the auditor's findings, not court rulings. <a href="/money/#audit">All audit findings</a></p>
+        <p class="muted small">From the Auditor-General's reports on Nyamira County. These are the auditor's findings, not court rulings. <a href="/money/#audit">All audit findings</a></p>
         <ul class="alist">{auditHere.map((f) => <li><AuditFinding f={f} /></li>)}</ul>
       </section>
     </Toggle>
@@ -169,7 +169,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
 
     <Toggle id="projects" title={`County projects in ${w.name}`} meta={'Budget lines, contracts and reported progress'}>
     <section class="stack">
-      <p class="muted small">What the county's plans and budgets list for this ward. "Budgeted" is planned money; "Contract sum" is what was signed; "Spent" is what was reported paid. A budget line is not proof that work was done. Read from the county's own documents; we have not visited these sites yet.</p>
+      <p class="muted small">What Nyamira County's plans and budgets list for this ward. "Budgeted" is planned money; "Contract sum" is what was signed; "Spent" is what was reported paid. A budget line is not proof that work was done. Read from the county's own documents; we have not visited these sites yet.</p>
       {flags.map((x) => (
         <div class="ask on-ink">
           <span class="eyebrow">Question to ask</span>
@@ -246,7 +246,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
       {roads && <div class="row"><span>Road maintenance contracts, 2023/24</span><span>{amountLabel(roads.amount)}</span></div>}
       <div class="row"><span>Whole county spent, {last.fy}</span><span>{bn(last.spent)}</span></div>
       <div class="row"><span>Development budget used</span><span>{last.devAbs}%</span></div>
-      <p class="small muted">Sources: MCA from IEBC 2022 results and later by-elections. Ward budget from the county's Programme Based Budget 2025/26 (Table 18); road contracts from the Annual Development Plan 2025/26. Services from the Gusii Daily list, mostly not yet checked on site. County spending from the Controller of Budget.</p>
+      <p class="small muted">Sources: MCA from IEBC 2022 results and later by-elections. Ward budget from Nyamira County's Programme Based Budget 2025/26 (Table 18); road contracts from the Annual Development Plan 2025/26. Services from the Gusii Daily list, mostly not yet checked on site. County spending from the Controller of Budget.</p>
     </section>
     </Toggle>
   </div>

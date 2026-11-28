@@ -2,8 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 ---
-<Base title="Submission helper" description="Write a structured submission for a budget hearing, a county plan or a petition to the Assembly. Nothing you type here is sent anywhere.">
-  <PageHead eyebrow="Take Part · Have Your Say" title="Submission helper" lead="Write a structured submission for a budget hearing, a county plan or a petition to the Assembly. Nothing you type here is sent anywhere." crumbs={[{ href: '/about/', label: 'About' }]} />
+<Base title="Submission helper" description="Write a structured submission for a budget hearing, a county plan or a petition to your county assembly. Nothing you type here is sent anywhere.">
+  <PageHead eyebrow="Take Part · Have Your Say" title="Submission helper" lead="Write a structured submission for a budget hearing, a county plan or a petition to your county assembly. Nothing you type here is sent anywhere." crumbs={[{ href: '/about/', label: 'About' }]} />
 
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Chombo cha kuandika maoni yako kwa mkutano wa bajeti, mpango wa maendeleo au ombi kwa Bunge la Kaunti. Unachokiandika hakitumwi popote — kinabaki kwenye simu yako hadi unakopya au kushiriki wewe mwenyewe.</p></div>
@@ -29,7 +29,7 @@ import PageHead from '../../../components/PageHead.astro';
           <select id="sub-type" style="padding:10px;border:1.5px solid var(--nd-charcoal);border-radius:6px;font:inherit;background:var(--paper)">
             <option value="budget">Budget submission</option>
             <option value="plan">Development plan comment</option>
-            <option value="petition">Assembly petition</option>
+            <option value="petition">County Assembly petition</option>
           </select>
         </label>
         <label style="display:flex;flex-direction:column;gap:4px">

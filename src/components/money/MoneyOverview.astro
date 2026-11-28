@@ -33,7 +33,7 @@ const cards = [
 ---
 <div class="stack-lg" style="margin-top:24px">
   <StageStrip />
-  <p class="small muted">Who decides: the County Assembly approves the budget, and the Governor's executive spends it. <a href="/administration/">Who holds each seat</a>. Farm money: <a href="/money/farming/">tea bonuses and farm spending</a>.</p>
+  <p class="small muted">Who decides: the Nyamira County Assembly approves the budget, and the Nyamira County Governor's executive spends it. <a href="/administration/">Who holds each seat</a>. Farm money: <a href="/money/farming/">tea bonuses and farm spending</a>.</p>
 
   <section class="two-figures" aria-label={`Budget and spending, ${FY}`}>
     <div class="figure">
@@ -45,14 +45,14 @@ const cards = [
     <div class="figure is-statement">
       <span class="eyebrow">Spent by 30 June 2026</span>
       <span class="num">{ksh(t.county.spent.value)}</span>
-      <p class="say">spent, <strong>{pct(t.county.share.value)}</strong> of the budget, says the county's own year-end report. The Controller of Budget reports <strong>{ksh(t.cob.spent.value * 1e6)}</strong> ({Math.round(cobPct)}%).</p>
+      <p class="say">spent, <strong>{pct(t.county.share.value)}</strong> of the budget, says Nyamira County's own year-end report. The Controller of Budget reports <strong>{ksh(t.cob.spent.value * 1e6)}</strong> ({Math.round(cobPct)}%).</p>
       <p class="source"><EvidenceLabel kind={t.county.spent.label} /> Sources: <a href={t.county.spent.doc.url} rel="noopener">county Q4 report</a>, {t.county.spent.page}; <a href={t.cob.spent.doc.url} rel="noopener">Controller of Budget</a>, {t.cob.spent.page}.</p>
     </div>
   </section>
   <BudgetBars />
   <section class="gd-pair" aria-label="Two spending totals for one year">
     <div class="gd-panel is-ink">
-      <span class="gd-panel-k">The county's own report</span>
+      <span class="gd-panel-k">Nyamira County's own report</span>
       <b class="gd-panel-v">{ksh(t.county.spent.value)}</b>
       <span class="gd-panel-s">{pct(t.county.share.value)} of the budget spent by 30 June 2026</span>
       <span class="gd-panel-src">Q4 Budget Implementation Report, {t.county.spent.page}</span>
@@ -64,7 +64,7 @@ const cards = [
       <span class="gd-panel-src">Controller of Budget report, {t.cob.spent.page}</span>
     </div>
   </section>
-  <SwatchStack kicker="Budget 2025/26" title="Where each KSh 100 goes" lead="The county's 2025/26 budget, shared out as if it were KSh 100." rows={swatchRows} source={`Programme Based Budget 2025/26, Table 8 (printed estimates)`} sourceHref={sectors.source.url} />
+  <SwatchStack kicker="Budget 2025/26" title="Where each KSh 100 goes" lead="Nyamira County's 2025/26 budget, shared out as if it were KSh 100." rows={swatchRows} source={`Programme Based Budget 2025/26, Table 8 (printed estimates)`} sourceHref={sectors.source.url} />
   <p class="callout"><span><strong>Two totals for one year.</strong> The county and the Controller of Budget give different spending totals, and we show both. Why do they differ by {ksh(t.county.spent.value - t.cob.spent.value * 1e6)}? That is a question for the county.</span></p>
 
   <section aria-labelledby="money-pages">

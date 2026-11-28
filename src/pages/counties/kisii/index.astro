@@ -23,7 +23,7 @@ const groups = register.constituencies
   .map((c) => ({ ...c, wards: register.wards.filter((w) => w.county === 'kisii' && w.constituency === c.name) }));
 const anchor = (s) => s.toLowerCase().split(' ').join('-');
 ---
-<Base title="About Kisii County" description="Kisii County in figures: its 45 wards and 9 constituencies, registered voters, population, and the county's budget and spending, each with its source.">
+<Base title="About Kisii County" description="Kisii County in figures: its 45 wards and 9 constituencies, registered voters, population, and Kisii County's budget and spending, each with its source.">
   <PageHead title="About Kisii County" lead={`${kisii.countyName} in figures: its wards, its voters, its people and its money, with a source for each.`} />
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Kaunti ya Kisii ina wodi 45 katika majimbo 9, na wapiga kura {num(reg.registeredVoters2022)} waliosajiliwa mwaka 2022. Hapa unapata idadi ya watu, bajeti na matumizi ya kaunti, na orodha ya wodi zote, kila takwimu na chanzo chake.</p></div>
@@ -40,11 +40,11 @@ const anchor = (s) => s.toLowerCase().split(' ').join('-');
     </section>
 
     <section class="stack" aria-labelledby="money">
-      <h2 id="money">The county's money, {money.fy}</h2>
+      <h2 id="money">Kisii County's money, {money.fy}</h2>
       <div class="tiles">
         <div class="tile"><b>{ksh(money.spent)}</b><span>spent, of a {ksh(money.budget)} budget ({spentPct}%)</span></div>
         <div class="tile"><b>{money.devAbsorptionPct}%</b><span>of the development budget (roads, buildings, water) was spent</span></div>
-        <div class="tile"><b>{ksh(money.osrActual)}</b><span>raised by the county itself (own-source revenue)</span></div>
+        <div class="tile"><b>{ksh(money.osrActual)}</b><span>raised by Kisii County itself (own-source revenue)</span></div>
       </div>
       <p class="small muted">The budget is the second supplementary budget. The report's own-revenue rate of {money.osrPerformancePct}% compares all revenue, including hospital fees, with a target that leaves hospital fees out; on ordinary revenue alone the county collected {money.osrComparablePct}% of its target ({money.pages.osrComparablePct}).</p>
       <p class="source"><EvidenceLabel kind="official" /> Source: <a href={cob.url} rel="noopener">{cob.title}</a>, {money.pages.budget} and {money.pages.osrActual}.</p>
@@ -74,7 +74,7 @@ const anchor = (s) => s.toLowerCase().split(' ').join('-');
 
     <section class="stack" aria-labelledby="wards">
       <h2 id="wards">The {reg.wards} wards</h2>
-      <p>Each ward elects one Member of the County Assembly. Every ward has a page with its voters, its map and its listed public services. Ward budgets, projects and MCAs for Kisii are not yet on Gusii Daily; the list below is the official IEBC register.</p>
+      <p>Each ward elects one Member of the Kisii County Assembly. Every ward has a page with its voters, its map and its listed public services. Ward budgets, projects and MCAs for Kisii are not yet on Gusii Daily; the list below is the official IEBC register.</p>
       {groups.map((g) => (
         <details id={anchor(g.name)}>
           <summary>{g.name} Constituency · {g.wards.length} wards · {num(g.registeredVoters2022)} voters</summary>

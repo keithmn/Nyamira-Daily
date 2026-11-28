@@ -33,7 +33,7 @@ const withWard = A.findings.filter((f) => f.ward);
         <tr><td>{fy}</td>{entities.map((e) => { const o = opinionOf(e, fy); return <td>{o ? <span class={`op op-${o.opinion.toLowerCase()}`}>{o.opinion}</span> : <span class="small muted">{fy === "2013/14" && e === "County Assembly" ? "No separate opinion" : "Report not found"}</span>}</td>; })}</tr>
       ))}</tbody>
     </table></div>
-    <p class="small muted">2013/14 covers the whole county government for its first 16 months; the County Assembly had no separate opinion that year. Reports for 2014/15 and 2015/16 could not be found on the Auditor-General's or Parliament's websites.</p>
+    <p class="small muted">2013/14 covers the whole county government for its first 16 months; the Nyamira County Assembly had no separate opinion that year. Reports for 2014/15 and 2015/16 could not be found on the Auditor-General's or Parliament's websites.</p>
   </section>
 
   {withWard.length > 0 && (

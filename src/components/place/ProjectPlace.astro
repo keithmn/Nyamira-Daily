@@ -24,7 +24,7 @@ const qs = questions.filter((q) => q.ward === first.ward && list.some((p) => p.n
 const linked = forProject(id);
 const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first.name;
 ---
-<Base title={title} description={`A county project in ${w ? w.name + ' ward' : 'Nyamira County'}: what the county's documents say, with sources.`}>
+<Base title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
   <PageHead eyebrow={`County project · ${w ? w.name + ' ward' : 'County-wide'} · ${id}`} title={title} crumbs={w ? [{ href: '/ward/', label: 'Wards' }, { href: `/ward/${w.slug}/#projects`, label: w.name }] : [{ href: '/money/#projects', label: 'Projects' }]} />
   <PlaceSummary place={place} />
   <div class="stack-lg" style="margin-top:8px">
@@ -45,7 +45,7 @@ const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first
           </li>
         );
       })}</ul>
-      <p class="source"><span class="label official">Official claim</span> From the county's own plans and budgets and the Controller of Budget. A budget line is planned money, not proof that work was done.</p>
+      <p class="source"><span class="label official">Official claim</span> From Nyamira County's own plans and budgets and the Controller of Budget. A budget line is planned money, not proof that work was done.</p>
       {qs.map((q) => <div class="ask on-ink"><span class="eyebrow">Question to ask</span><p><strong>{q.title}:</strong> {q.text}</p></div>)}
     </section>
 
