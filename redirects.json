@@ -6,6 +6,8 @@
   "/community/knowledge/": "/community/archive/",
   "/community/nyamira-since-2013/": "/community/",
   "/community/people-and-places/": "/community/",
+  "/community/progress/": "/community/language/progress/",
+  "/community/language/dataset-progress/": "/community/language/progress/",
   "/constituency/borabu/": "/ward/#borabu",
   "/constituency/kitutu-masaba/": "/ward/#kitutu-masaba",
   "/constituency/north-mugirango/": "/ward/#north-mugirango",

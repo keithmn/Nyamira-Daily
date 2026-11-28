@@ -28,6 +28,7 @@ export const sections = [
   { href: '/community/', label: 'Gusii', icon: 'community', overview: 'Gusii language & culture', groups: ['Language', 'Heritage'],
     desc: 'The Ekegusii language database, Abagusii cultural knowledge and community heritage — recorded with consent.', pages: [
     { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'An open Ekegusii text and speech dataset', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
+    { href: '/community/language/progress/', label: 'Progress', group: 'Language', icon: 'chart', desc: 'Built in public: what has been recorded so far' },
     { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
     { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
   ] },

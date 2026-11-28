@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "updated": "2026-11-28",
+  "hours": { "recorded": 0.0, "reviewed": 0.0, "released": 0.0 },
+  "speakers": 0,
+  "consents_active": 0,
+  "wards_reached": 0,
+  "text_items_reviewed": 0,
+  "balance": {
+    "dialect": { "rogoro": 0, "maate": 0, "other": 0, "unknown": 0 },
+    "gender": { "female": 0, "male": 0, "other": 0, "unknown": 0 }
+  },
+  "scores": [],
+  "milestones": [
+    { "label": "First 10 reviewed hours", "target_hours": 10, "done": false, "date": null }
+  ],
+  "practice_mode": true
+}
