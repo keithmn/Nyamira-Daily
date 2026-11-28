@@ -1,0 +1,13 @@
+{
+  "note": "Menu labels in Ekegusii (decision #137). The Ekegusii switch stays hidden until every label is filled in and checked by a fluent speaker, whose initials go in reviewed_by. Never machine-translate or guess these.",
+  "reviewed_by": "",
+  "guz": {
+    "Home": "",
+    "Gusii": "",
+    "Places": "",
+    "Money": "",
+    "Stories": "",
+    "About": "",
+    "Contribute": ""
+  }
+}

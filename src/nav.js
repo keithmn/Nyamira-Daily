@@ -31,7 +31,7 @@ export const sections = [
     { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
     { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
   ] },
-  { href: '/map/', label: 'Places', icon: 'map', overview: 'The county map', groups: ['Find a place', 'By sector', 'The counties', 'Safety'],
+  { href: '/map/', label: 'Places', icon: 'map', overview: 'The county map', groups: ['Find a place', 'By sector', 'Offices and leaders', 'The counties', 'Safety'],
     desc: 'Every ward and every public place: what is there, and how it is doing.', pages: [
     { href: '/ward/', label: 'Wards', icon: 'ward', group: 'Find a place', desc: `All ${wardCount} wards`, also: ['/place/'], pages: subCounties.map((s) => ({
       href: `/ward/#${anchorFor(s)}`, label: s,
@@ -41,9 +41,10 @@ export const sections = [
     { href: '/map/health/', label: topic('health').title, icon: 'health', group: 'By sector', desc: 'Clinics, mothers and children' },
     { href: '/map/education/', label: topic('education').title, icon: 'education', group: 'By sector', desc: 'Schools and learners' },
     { href: '/money/farming/', label: topic('farming').title, icon: 'farming', group: 'By sector', desc: 'Tea bonuses and farm spending' },
+    // Administration follows the map down to wards (owner, decision #137), so it sits in Places, not About.
+    { href: '/administration/', label: 'Who holds each office', icon: 'people', group: 'Offices and leaders', desc: 'Each seat and its holder, with sources' },
+    { href: '/administration/duties/', label: 'How the county is governed', icon: 'government', group: 'Offices and leaders', desc: 'What the county must do, and how' },
     { href: '/about/nyamira/', label: 'Nyamira County', group: 'The counties', icon: 'map', desc: 'Facts, figures and places to know', pages: [
-      { href: '/administration/duties/', label: 'How it is governed', icon: 'government', desc: 'What the county must do, and how' },
-      { href: '/administration/', label: 'Who holds each seat', icon: 'people', desc: 'Each county seat and its holder, with sources' },
       { href: '/about/glossary/', label: 'Glossary', icon: 'learn', desc: 'Terms explained' },
     ] },
     { href: '/about/kisii/', label: 'Kisii County', group: 'The counties', icon: 'map', desc: 'Its 45 wards, voters and money' },
@@ -111,3 +112,23 @@ export function sectionFor(path) {
   return sections.find((s) => s.pages.some((p) => p.href === path || (p.also ?? []).some((h) => path.startsWith(h))))
     ?? sections.find((s) => path.startsWith(s.href) || (s.also ?? []).some((h) => path.startsWith(h)) || s.pages.some((p) => stateFor(p, path)));
 }
+
+// Contribute (decision #137): the one action in the header. Gusii Daily is built in public with the community,
+// so every way to add to it sits behind one button. Voice recording joins this list only once the consent and
+// data-protection process is complete (voice is biometric data under Kenya's Data Protection Act).
+export const contribute = [
+  { href: '/community/share/', label: 'Share what you know', icon: 'community', desc: 'A word, a proverb, a story, a song, or an elder we should record' },
+  { href: '/report/', label: 'Report a place', icon: 'map', desc: 'A clinic, school, water point, market or road, and how it is doing' },
+  { href: '/about/contact/', label: 'Send a tip or a correction', icon: 'question', desc: 'Something we should look into, or something we got wrong' },
+  { href: '/about/careers/', label: 'Volunteer or work with us', icon: 'people', desc: 'Ward correspondents, transcribers and culture volunteers' },
+  { href: '/about/partners/', label: 'Partner with us', icon: 'data', desc: 'Universities, schools, organisations and researchers' },
+];
+
+// The phone tab bar (decision #137): the four places people go most, and Contribute. Everything else is in the menu.
+export const tabs = [
+  { href: '/', label: 'Home', icon: 'today' },
+  { href: '/community/', label: 'Gusii', icon: 'community' },
+  { href: '/map/', label: 'Places', icon: 'map' },
+  { href: '/money/', label: 'Money', icon: 'money' },
+  { href: '/contribute/', label: 'Contribute', icon: 'takepart', action: true },
+];

@@ -35,6 +35,12 @@ $1 County: multi-county schema, phase 3)
 - **Checks:** `npm test` 345 pass; build 872 pages; Playwright at 390×844 and 1280×900 on `/about/kisii/` and `/ward/`: no sideways scroll, no errors, ward names show on phone cards.
 - **Next for Kisii (phase 4):** confirm the three ward spellings that differ from the boundary data against the 2012 wards order; Kisii facilities from KMHFL; county leaders and MCAs from IEBC gazette notices; Kisii ward boundaries in `geo.json` and a two-county map; a `county` field on facilities, contracts and money so Kisii records can sit beside Nyamira's; then Kisii ward pages. FY2025/26 CoB figures for Kisii are in `data-src/national/cob-county-2025-26/` but their check status is not recorded; confirm before using.
 
+## Navigation v2 (28 Nov 2026, branch feat/nav-v2)
+
+- Decision #137: calm section labels with a Seed Brown dot for the current section; one Contribute button and a new `/contribute/` page; a language switch (EN, SW summaries, and Ekegusii once `src/data/nav-labels.json` is filled and checked); a phone tab bar; Administration moved into Places as "Offices and leaders"; `docs/BRAND_BRIEF.md` rewritten for the Gusii Daily kit.
+- Checked: the build, `npm test`, the menu at 1280 and 390 px in light and dark with no sideways scroll or script errors, and the language switch in a browser.
+- Waiting for the owner: the seven Ekegusii menu labels, checked by a fluent speaker.
+
 ## Changes on 27 Nov 2026 (rebrand to Gusii Daily, phases 1 and 2)
 
 - **Rebrand (phase 1):** "Nyamira Daily" is now "Gusii Daily" across code, docs, tests and Kobo form titles; `nyamiradaily.org` is now `gusiidaily.org`; `package.json` name is `gusii-daily`. "Nyamira" stays wherever it means the county. Reason: the language and cultural work covers the Abagusii across Nyamira and Kisii counties.

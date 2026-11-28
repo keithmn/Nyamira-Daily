@@ -3636,3 +3636,50 @@ html body .sim-fixed { border-style: solid !important; border-color: var(--line)
 
 .fg-theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; flex: none; }
 .fg-theme-btn:focus-visible { outline: 3px solid var(--nd-green); outline-offset: 2px; }
+
+/* ===== Navigation v2 (decision #137) =====
+   Calm, plain section labels in Inter Medium (not capitals). The section you are in carries a Seed Brown dot: the kit
+   allows brown for "the dot before section labels" and markers only, never text or buttons (#133). One filled button,
+   Contribute, in Signal Green with dark text. A language switch. On phones, a bottom tab bar like an app. */
+.fg-nav-link { font-family: var(--font); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.fg-nav-link:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--nd-green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.fg-nav-link[aria-current] { color: var(--ink); font-weight: 600; }
+.fg-nav-link[aria-current]::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 7px; height: 7px; margin-left: -3.5px;
+  border-radius: 50%; background: var(--nd-brown); box-shadow: none; transform: none;
+}
+.fg-contribute { font-family: var(--font); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.fg-contribute[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+.fg-lang { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; flex: none; }
+.fg-lang button {
+  min-width: 36px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
+}
+.fg-lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.fg-lang button:focus-visible { outline: 3px solid var(--nd-green); outline-offset: 1px; }
+
+/* Phone tab bar: shown where the desktop sections are hidden (same 1080px break as the header) */
+.fg-tabbar { display: none; }
+@media (max-width: 1080px) {
+  .fg-tabbar {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding: 4px max(4px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
+  }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .fg-tab {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px;
+    color: var(--muted); text-decoration: none; font-family: var(--font); font-size: 11.5px; font-weight: 500; border-radius: 12px;
+  }
+  .fg-tab[aria-current] { color: var(--ink); font-weight: 600; }
+  .fg-tab[aria-current]::before {
+    content: ""; position: absolute; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--nd-brown);
+  }
+  .fg-tab.is-action { color: var(--nd-charcoal); }
+  .fg-tab.is-action .ico { background: var(--nd-green); border-radius: 999px; padding: 3px 12px; color: var(--nd-charcoal); }
+  .fg-tab:focus-visible { outline: 3px solid var(--nd-green); outline-offset: -3px; }
+  .fg-lang button { min-width: 32px; padding: 0 6px; }
+}
+@media (max-width: 380px) { .fg-lang { display: none; } }
+@media print { .fg-tabbar { display: none; } body { padding-bottom: 0; } }

@@ -16,6 +16,7 @@ export async function GET() {
   const add = (t, u, k = '', g = 'Page') => items.push({ t, u, k, g });
   const pages = [
     ['Home', '/'], ['Map of Nyamira', '/map/', 'map wards facilities'], ['Wards', '/ward/'],
+    ['Contribute', '/contribute/', 'contribute share volunteer teach word story report correction partner'],
     ['Report a place', '/report/', 'report water point borehole dispensary streetlight road bridge market broken'], ['Clinic check', '/report/clinic/', 'health centre dispensary medicines waiting'],
     ['Budget calendar', '/money/2025-26/#key-dates', 'cidp adp budget estimates dates hearing'],
     ['Fees you pay', '/money/revenue/#fees', 'finance act business permit market cess parking boda boda matatu slaughter building approval land rates liquor'],

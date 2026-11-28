@@ -1,13 +1,18 @@
 ---
 // Field-guide topbar inspired by civictech.guide, using Gusii Daily's exact brand tokens & five sections.
-import { sections as navSections, sectionFor, stateFor, groupsOf } from '../nav.js';
+import { sections as navSections, sectionFor, stateFor, groupsOf, tabs } from '../nav.js';
 import { planned } from '../config.js';
 import Icon from './Icon.astro';
+import navLabels from '../data/nav-labels.json';
 
 interface Props { path: string }
 const { path } = Astro.props;
 const active = sectionFor(path);
 const sections = navSections.filter((s) => s.href && !planned.has(s.href));
+// The Ekegusii switch appears only when every label is filled in and a fluent speaker has checked them (decision #137).
+const guz = navLabels.guz as Record<string, string>;
+const guzReady = Boolean(navLabels.reviewed_by) && Object.values(guz).every((v) => v && v.trim());
+const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href) || (active?.href === href));
 ---
 <header class="fg-header">
   <div class="fg-hdr-inner">
@@ -32,6 +37,7 @@ const sections = navSections.filter((s) => s.href && !planned.has(s.href));
               class="fg-nav-link"
               href={s.href}
               aria-current={active === s ? (path === s.href ? 'page' : 'true') : undefined}
+              data-l={s.label}
             >{s.label}</a>
           </li>
         ))}
@@ -39,10 +45,15 @@ const sections = navSections.filter((s) => s.href && !planned.has(s.href));
     </nav>
 
     <div class="fg-hdr-cta">
+      <div class="fg-lang" role="group" aria-label="Language" data-guz={guzReady ? JSON.stringify(guz) : undefined} hidden>
+        <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+        {guzReady && <button type="button" data-lang="guz" aria-pressed="false" title="Ekegusii">EKG</button>}
+        <button type="button" data-lang="sw" aria-pressed="false" title="Show the Kiswahili summary on this page" hidden>SW</button>
+      </div>
       <button class="fg-theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch between light and dark">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a class="fg-cta-btn" href="/report/">Report a place</a>
+      <a class="fg-cta-btn fg-contribute" href="/contribute/" aria-current={path.startsWith('/contribute/') ? 'page' : undefined} data-l="Contribute">Contribute</a>
       <a class="fg-mob-icon" href="/search/" aria-label="Search">
         <Icon name="search" size={20} />
       </a>
@@ -103,14 +114,67 @@ const sections = navSections.filter((s) => s.href && !planned.has(s.href));
         );
       })}
       <div class="fg-drawer-foot">
-        <a class="fg-cta-btn" href="/report/">Report a place</a>
+        <a class="fg-cta-btn" href="/contribute/">Contribute</a>
         <a class="fg-outline-btn" href="/about/data/">Open data</a>
       </div>
     </div>
   </div>
 </div>
 
+<nav class="fg-tabbar" aria-label="Main">
+  {tabs.map((t) => (
+    <a class:list={['fg-tab', { 'is-action': t.action }]} href={t.href} aria-current={tabActive(t.href) ? 'page' : undefined}>
+      <Icon name={t.icon} size={22} />
+      <span data-l={t.label}>{t.label}</span>
+    </a>
+  ))}
+</nav>
+
 <script is:inline>
+// Language switch (decision #137). EN is the default. SW shows the page's Kiswahili summary (the same choice as
+// "Soma kwa Kiswahili", stored as nd-sw). EKG swaps the menu labels to Ekegusii; it exists only once the labels are
+// checked by a fluent speaker (src/data/nav-labels.json). The reader's choice is kept in their browser only.
+// Runs after the page has loaded: the header comes before <main>, and SW appears only if <main> has a summary.
+document.addEventListener('DOMContentLoaded', function () {
+  var group = document.querySelector('.fg-lang');
+  if (!group) return;
+  var r = document.documentElement;
+  var guz = null;
+  try { guz = group.dataset.guz ? JSON.parse(group.dataset.guz) : null; } catch (e) { guz = null; }
+  var sw = group.querySelector('[data-lang="sw"]');
+  if (sw && document.querySelector('main .sw')) sw.hidden = false;
+  // Show the switch only when there is a real choice: Ekegusii labels exist, or this page has a Kiswahili summary.
+  if (!guz && (!sw || sw.hidden)) return;
+  group.hidden = false;
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function labels(on) {
+    document.querySelectorAll('[data-l]').forEach(function (el) {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = on && guz && guz[el.dataset.l] ? guz[el.dataset.l] : el.dataset.en;
+    });
+    r.setAttribute('data-menu-lang', on ? 'guz' : 'en');
+  }
+  function show() {
+    var ekg = guz && read('nd-lang') === 'guz', swOn = r.classList.contains('sw-on');
+    group.querySelectorAll('button').forEach(function (b) {
+      var l = b.dataset.lang;
+      b.setAttribute('aria-pressed', String(l === 'guz' ? !!ekg : l === 'sw' ? swOn : !ekg && !swOn));
+    });
+    labels(!!ekg);
+  }
+  group.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    var l = b.dataset.lang;
+    if (l === 'en') { store('nd-lang', 'en'); r.classList.remove('sw-on'); store('nd-sw', '0'); }
+    if (l === 'guz') store('nd-lang', read('nd-lang') === 'guz' ? 'en' : 'guz');
+    if (l === 'sw') { r.classList.toggle('sw-on'); store('nd-sw', r.classList.contains('sw-on') ? '1' : '0'); }
+    show();
+  });
+  show();
+});
+
 (function () {
   var sheet = document.getElementById('site-menu');
   var openBtn = document.querySelector('[data-menu-open]');
