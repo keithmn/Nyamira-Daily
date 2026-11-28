@@ -1,66 +1,84 @@
-# Gusii Daily: project brief
+# Gusii Daily: project brief and vision
 
-Read this first. It explains what Gusii Daily is, who it is for, and what we are trying to achieve. The other docs in this folder cover the rules, the data and the decisions behind the code. Rewritten for the refocus of 16 Nov 2026 (`docs/refocus/PLAN.md`, decisions #110 to #118).
+Read this first. It says what Gusii Daily is, who it is for, how its knowledge is organised and where it is going. The rules, data and decisions behind the code are in the other docs in this folder. Rewritten 28 Nov 2026 for the Gusii Daily mandate (decisions #132, #139, #140); the Nyamira Daily brief it replaces is in Git history.
 
 ## In one sentence
 
-Gusii Daily is a local data journalism tool for Nyamira County, Kenya: it maps every facility and the condition it is in, and it follows the money, with a source behind every fact.
+Gusii Daily is the Abagusii community's living record of language, land and public life, built in public with the community.
 
-## The two goals
+## What "Gusii Daily" means
 
-1. **The map.** Every facility in every ward: what it is, its condition, whether it is open, and what services it gives. Each one is a place with its own page (`/place/<id>/`), and its state changes over time as we visit and residents report.
-2. **The money.** What the county receives and spends, and how money moves through the county's economy, public and private. Public offices appear where the budget does: who approved it, who spent it.
+- **Gusii:** the Abagusii people, their language Ekegusii, and their homeland across **Kisii and Nyamira counties**, with speakers in Nairobi and the diaspora.
+- **Daily:** forever. An everyday, enduring keeper of the community's knowledge. It is not a news brand.
 
-Everything else is non-partisan community building.
+## The vision
 
-## How it works
+1. **Keep the community's knowledge.** Digitise the Ekegusii language and Abagusii culture: words, proverbs, names, clans and their histories, seeds, trees and medicinal knowledge, with the consent of the people who hold it.
+2. **Build the Gusii AI with that knowledge, in public.** An AI that can speak, translate and caption Ekegusii properly, trained only on data its speakers agreed to give. The language and culture data is strictly controlled: no free data, access only by licence (the `gusii-ai` repository holds that code; this website never holds voice or restricted data).
+3. **Keep the civic record.** Every public place and its condition, ward by ward; county budgets and spending; assembly sessions and public participation; how the local economy works. Every figure with a source and an evidence label.
+4. **Be a model others can repeat** for other Kenyan and African languages.
 
-- **YouTube comes first.** The team makes videos: a visit to a dispensary, a new budget, a return visit to see what changed. The site holds the figures behind each video (`/watch/<id>/`), and each place page lists the videos made there. There is no big launch: the site grows one video and one visit at a time.
-- **One field trip, two outputs.** The visit that is filmed is also the check that updates the place, through the KoboToolbox forms (`fieldwork/README.md`).
-- **Two kinds of data.** Static records are what the documents say and are never written over; a new edition is added beside the old one. Living records are dated events (a status seen on a visit, a new budget stage); the current state is the latest reviewed event. See `docs/DATA.md`.
+YouTube is the biggest channel: episodes built on the datasets (the meaning of a word, a clan's story, a ward's budget), in English or Ekegusii with clear captions. Every episode should also produce consented, aligned speech and text.
+
+## How knowledge is organised: two hierarchies
+
+Everything on the site belongs to one of two trees. Full detail, including how each level is collected and shown: `HIERARCHY.md`.
+
+```
+PEOPLE: Gusii comes first                     LAND AND GOVERNANCE: Places and Money
+Abagusii                                      Gusii homeland
+ └─ Clans                                      └─ Counties: Kisii, Nyamira
+     └─ Sub-clans                                  └─ Constituencies
+         └─ Villages and families                      └─ Wards
+             (traits, totems, tales, names,                └─ Places: clinics, schools, roads, markets
+              history: Knowledge Council review)    Money: county → department → programme → ward → project
+```
+
+**Villages are where the two trees meet:** a village belongs to a sub-clan's story and also sits in a ward. That link is shown only with care and consent (land and clan history can be sensitive).
 
 ## Who it is for
 
-- **Residents of the county's 20 wards.** Most read on low-cost Android phones, often on expensive or slow data. Many read English as a second language; Kiswahili and Ekegusii are widely spoken.
-- **Our viewers on YouTube and WhatsApp**, who follow a video to its figures.
-- **Journalists, researchers, civil society groups and county officials** who want citable figures and downloadable data.
+- **The Abagusii** of Kisii and Nyamira, in Nairobi and the diaspora: mostly young, on low-cost Android phones and expensive data, sharing on WhatsApp. Many speak Ekegusii and Kiswahili at home.
+- **Our viewers on YouTube and WhatsApp**, who follow an episode to its sources.
+- **Partners:** universities, schools, researchers, journalists, civil society, funders and language-technology companies.
 
 ## What it is not
 
 - **Not a news site.** No breaking news or hot takes.
-- **Not partisan.** It does not support or oppose any party, candidate or official, and it does not profile politicians. The Administration page lists who holds each seat, for information only.
-- **Not an accusation engine.** Projects that raise questions are shown as questions to ask, never as proof of wrongdoing (`EDITORIAL_RULES.md`).
+- **Not partisan.** It does not support or oppose any party, candidate or official, and it does not profile politicians. Administration pages list who holds each seat, for information only.
+- **Not the county government**, and it must never look official.
+- **Not an accusation engine.** Projects that raise questions are shown as questions to ask (`EDITORIAL_RULES.md`).
+- **Not one county.** Kisii and Nyamira are shown the same way; where one county's data has not been collected yet, the page says so.
 
 ## Rules that hold everything up
 
 - Every figure has a source, a date and an evidence label (verified, audit, official, unverified). Corrections are made openly.
-- The two-layer rule: every page leads with one number, one plain sentence and one evidence label; the detail sits one tap deeper.
-- County money, national money and household income are different measures and are never added together.
-- Signal Green and charcoal are the only colours (decision #111).
+- One number, one plain sentence and one label first; the detail one tap deeper.
+- County money, national money and household income are never added together; Kisii and Nyamira figures are never added or compared without the same source and year.
+- Culture and language: consent before recording; withdrawal respected; clan, medicinal and seed knowledge go through the Knowledge Council; no Ekegusii is ever machine-translated or guessed.
+- The look: the v5 brand (`BRAND_BRIEF.md`).
 
 ## Structure of the site
 
-Five sections (`src/nav.js`):
-
 | Section | What it answers |
 |---|---|
-| Map | What is in each ward, what condition it is in, and what services it gives: the county map, ward pages, places, roads, health, education, Report a place |
-| Money | What the county receives and spends: the budget by department and programme, spending to date, revenue, history, the Nyamira economy, farming, contracts, the budget calendar, fees |
-| Watch | Our videos, explainers and the number of the week, each with the figures and sources behind it |
-| Administration | Who holds each seat now, and what the county must do under the Constitution |
-| About | Who runs us, how we work, right of reply, open data, the glossary, terms, privacy |
+| **Gusii** | The people: the Ekegusii language database, the Abagusii, clans and sub-clans, the culture archive, heritage, and the progress of the Gusii AI |
+| **Places** | The land: the counties, their constituencies and wards, every public place and its condition, who holds each office, alerts |
+| **Money** | County budgets and spending, revenue, contracts, the economy and farming, per county and down to the ward |
+| **Stories** | Videos, explainers, fact checks and the number of the week, each with its sources |
+| **About** | Who we are, how we work, contact, open data, rules and privacy, the brand |
+| **Contribute** | Every way to add to Gusii Daily |
 
 ## Who runs it
 
-Gusii Daily is built and published by Underdogs Rising Group Limited, which supplies the developers and data journalists. It is editorially independent and non-partisan, and the company has committed to spin it out into its own non-profit (a company limited by guarantee, then a registered PBO). Until then, never describe it as a non-profit, NGO, charity or PBO. Details: `/who-runs-us/` and `DECISIONS.md` #73. One name covers the site, the channel and every show: Gusii Daily.
+Gusii Daily is a product of **Underdawgs Rising Group**, a media tech company (alongside its national budget explainer and The Sportscast), which supplies the developers and data journalists. It is a for-profit venture, editorially independent and non-partisan; a public-benefit spin-off remains possible if it is ever needed. Never describe Gusii Daily as a non-profit, NGO, charity or PBO. (The registered company spelling, "Underdawgs" or "Underdogs Rising Group Limited", is still to be confirmed by the owner; decision #73's earlier spin-out commitment is superseded by the owner's 28 Nov 2026 mandate and needs the owner's confirmation before public pages change.)
 
 ## Languages
 
-English is the written backbone. Key pages carry a short Kiswahili summary ("Muhtasari kwa Kiswahili"). Videos use the speaker's language with subtitles. Digitising Ekegusii and recording Gusii culture now live in the Community section (decision #122), under its consent and review rules; they may move to their own home if they grow.
+English is the written backbone. Key pages carry a short Kiswahili summary. Ekegusii labels appear only after a fluent speaker has checked them. Videos use the speaker's language with captions.
 
 ## How to work on it
 
 - Setup and commands: `../README.md`. Rules for assistants and developers: `../AGENTS.md`.
-- Before publishing any fact: `EDITORIAL_RULES.md`.
-- Where each dataset comes from and how to refresh it: `DATA.md`. Field forms, the sheet and the sync: `../fieldwork/README.md`.
-- Why things are built the way they are: `DECISIONS.md`. What to do next: `ROADMAP.md`.
+- Where we are and what is next: `STATUS.md` (updated at the end of every piece of work) and `ROADMAP.md`. Why things are built the way they are: `DECISIONS.md`.
+- The two hierarchies: `HIERARCHY.md`. The brand: `BRAND_BRIEF.md`. Editorial rules: `EDITORIAL_RULES.md`. Data sources: `DATA.md`. Field forms: `../fieldwork/README.md`.
