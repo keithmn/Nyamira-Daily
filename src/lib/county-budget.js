@@ -105,7 +105,7 @@ export function departments() {
 // Questions, not accusations (decision #14): each restates printed numbers and asks what happened.
 export function questionsFor(d) {
   const out = [];
-  const where = `the county's fourth-quarter report for ${FY}, ${d.spending.source.page}`;
+  const where = `Nyamira County's fourth-quarter report for ${FY}, ${d.spending.source.page}`;
   const s = d.spending;
   if (s.development.budget && s.development.share < QUESTION_BELOW) out.push({ text: `By 30 June 2026 the ${d.name} department had spent ${s.development.share.toFixed(1)}% of its development budget: KSh ${(s.development.spent / 1e6).toFixed(1)} million of KSh ${(s.development.budget / 1e6).toFixed(1)} million. Which planned works were not paid for, and what happens to them now?`, source: where });
   if (s.recurrent.budget && s.recurrent.share < QUESTION_BELOW) out.push({ text: `The ${d.name} department spent ${s.recurrent.share.toFixed(1)}% of its recurrent budget (staff pay and running costs) by 30 June 2026. Why was the rest not used?`, source: where });

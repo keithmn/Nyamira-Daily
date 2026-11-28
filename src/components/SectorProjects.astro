@@ -11,7 +11,7 @@ const ids = [...all.entries()].filter(([, l]) => l[0].ward && l.some((p) => re.t
 const byWard = wards.map((w) => ({ w, list: ids.filter(([, l]) => l[0].ward === w.slug).map(([id, l]) => ({ id, name: l[0].name, latest: l[0] })) })).filter((g) => g.list.length);
 ---
 <div class="stack">
-  <p class="small muted">{ids.length} projects in the county's plans and budgets. {note} A budget line is planned money, not proof that work was done.</p>
+  <p class="small muted">{ids.length} projects in Nyamira County's plans and budgets. {note} A budget line is planned money, not proof that work was done.</p>
   {byWard.map((g) => (
     <div class="stack" style="gap:4px">
       <h4><a href={`/ward/${g.w.slug}/#projects`}>{g.w.name}</a></h4>

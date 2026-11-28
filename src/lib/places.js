@@ -22,7 +22,7 @@ const privately = (owner) => /private|company|christian|catholic|episcopal|churc
 
 export function responsibleFor(place) {
   if (place.kind === 'road') return county(5, 'County roads');
-  if (place.kind === 'project') return { who: 'Nyamira County Government', why: 'The county planned or paid for this work, as its own documents show.' };
+  if (place.kind === 'project') return { who: 'Nyamira County Government', why: 'Nyamira County planned or paid for this work, as its own documents show.' };
   const f = place.facility;
   if (privately(f.owner)) return { who: f.owner, why: 'The listing names a private or faith-based owner.' };
   switch (f.category) {

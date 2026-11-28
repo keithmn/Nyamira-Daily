@@ -26,7 +26,7 @@ const sinceWhen = (vals) => {
 };
 const spendShare = Math.round(pct(last));
 const spendSince = sinceWhen(ys.map(pct));
-const leadTitle = `In ${last.fy} the county spent ${spendShare}% of its budget` + (spendSince === 'start' ? `, the lowest share since our records begin in ${labels[0]}` : spendSince ? `, the lowest share since ${spendSince}` : '');
+const leadTitle = `In ${last.fy} Nyamira County spent ${spendShare}% of its budget` + (spendSince === 'start' ? `, the lowest share since our records begin in ${labels[0]}` : spendSince ? `, the lowest share since ${spendSince}` : '');
 const devSince = sinceWhen(ys.map((y) => y.devAbs));
 const devTitle = `Only ${last.devAbs}% of the development budget was used in ${last.fy}` + (devSince === 'start' ? `, the lowest since ${labels[0]}` : devSince ? `, the lowest since ${devSince}` : '');
 const devLowIdx = devSince && devSince !== 'start' ? [labels.indexOf(devSince)] : [];
@@ -53,12 +53,12 @@ const date = new Date(money.updated).toLocaleDateString('en-GB', { day: 'numeric
     <div class="figure lead-fig">
       <span class="eyebrow">Last full year · {last.fy}</span>
       <span class="num is-lead">{bn(last.spent)}</span>
-      <p class="say">spent by the county, out of its final approved/revised budget of <strong>{bn(last.budget)}</strong>. The difference was <strong class="hot">{bn(last.budget - last.spent)}</strong>; this is not a measure of cash releases or proof that all budgeted funds were available to spend.</p>
+      <p class="say">spent by Nyamira County, out of its final approved/revised budget of <strong>{bn(last.budget)}</strong>. The difference was <strong class="hot">{bn(last.budget - last.spent)}</strong>; this is not a measure of cash releases or proof that all budgeted funds were available to spend.</p>
       <Illustration id="money" tone="harvest" />
       <p class="source"><EvidenceLabel kind="official" /> Source: Controller of Budget, FY{last.fy} report</p>
     </div>
     <ChartFrame title={leadTitle} sub={`Final approved/revised budget and actual spending, KSh billion, ${labels[0]} to ${last.fy}`}
-      evidence="official" source="Controller of Budget, County Budget Implementation Review Reports" note="The shaded gap is budget minus spending. It is not a measure of the cash the county received."
+      evidence="official" source="Controller of Budget, County Budget Implementation Review Reports" note="The shaded gap is budget minus spending. It is not a measure of the cash Nyamira County received."
       table={tLead} csvName="nyamira-budget-and-spending">
       <LineChart label={`Budget and spending, ${labels[0]} to ${last.fy}, KSh billion`} labels={labels} format={fmtBn} gap={gapLabel} series={sLead} />
     </ChartFrame>
@@ -89,12 +89,12 @@ const date = new Date(money.updated).toLocaleDateString('en-GB', { day: 'numeric
   </section>
 
   <ChartFrame title={devTitle} sub={`Share of the development budget (roads, buildings, water) spent each year, %, ${labels[0]} to ${last.fy}`}
-    evidence="official" source="Controller of Budget, County Budget Implementation Review Reports" note={`Most county money goes on salaries and running costs. Development spending in ${last.fy}: ${bn(last.dev)}.`}
+    evidence="official" source="Controller of Budget, County Budget Implementation Review Reports" note={`Most of Nyamira County's money goes on salaries and running costs. Development spending in ${last.fy}: ${bn(last.dev)}.`}
     table={tDev} csvName="nyamira-development-budget-used">
     <ColumnChart label={`Share of the development budget used each year, ${labels[0]} to ${last.fy}`} labels={labels} values={devVals} max={100} format={fmtPct} tone="gap" also={devLowIdx} />
   </ChartFrame>
 
-  <p class="callout"><span><strong>What did the Auditor-General find?</strong> See the audit opinion on the county's accounts for every year, and the findings behind it: <a href="/money/#audit">What the Auditor-General found</a>.</span></p>
+  <p class="callout"><span><strong>What did the Auditor-General find?</strong> See the audit opinion on Nyamira County's accounts for every year, and the findings behind it: <a href="/money/#audit">What the Auditor-General found</a>.</span></p>
 
   <div class="sw" lang="sw">
     <span class="eyebrow">Muhtasari kwa Kiswahili</span>
@@ -113,7 +113,7 @@ const date = new Date(money.updated).toLocaleDateString('en-GB', { day: 'numeric
       table={tPend} csvName="nyamira-pending-bills">
       <ColumnChart label="Pending bills reported at year end, KSh million" labels={labels} values={pendVals} tone="gap" />
     </ChartFrame>
-    <ChartFrame title="Money the county raised itself, against its own target" sub="Own-source revenue target and amount collected, KSh million, by financial year"
+    <ChartFrame title="Money Nyamira County raised itself, against its own target" sub="Own-source revenue target and amount collected, KSh million, by financial year"
       evidence="official" source="Controller of Budget, County Budget Implementation Review Reports" note="From FY2022/23 this includes hospital fees, so later years are not directly comparable with earlier ones."
       table={tOsr} csvName="nyamira-own-source-revenue">
       <LineChart label="Own-source revenue target and collected, KSh million" labels={labels}

@@ -50,7 +50,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
     <div class="card">
       <span class="eyebrow">Projects that raise questions</span>
       <span class="big">{watch.length}</span>
-      <span>projects where the county's own documents show repeat budgeting or stalled work. These are questions to ask, not findings of wrongdoing.</span>
+      <span>projects where Nyamira County's own documents show repeat budgeting or stalled work. These are questions to ask, not findings of wrongdoing.</span>
       <a href="#watch">See the list</a>
     </div>
   </section>
@@ -62,7 +62,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
 
   <section class="stack">
     <h2>Every ward, side by side</h2>
-    <p class="muted">Budget lines are what the county planned to spend in each ward. Road contracts are what it signed for routine road maintenance in FY2023/24. Neither shows what was finished.</p>
+    <p class="muted">Budget lines are what Nyamira County planned to spend in each ward. Road contracts are what it signed for routine road maintenance in FY2023/24. Neither shows what was finished.</p>
     <HBars title="Ward project budgets, FY2025/26" rows={rows.map((r) => ({ label: r.w.name, ward: r.w.slug, value: r.b, display: amountLabel(r.b), href: `/ward/${r.w.slug}/#projects`, note: [r.zero ? `${r.zero} reported as KSh 0` : null, r.amountUnavailable ? `${r.amountUnavailable} amount not reported` : null].filter(Boolean).join('; ') || undefined }))} />
     <p class="source"><EvidenceLabel kind="official" /> Source: Programme Based Budget 2025/26, Table 18. Your ward is outlined once you choose it.</p>
     <div class="figure">
@@ -91,7 +91,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
 
   <section class="stack" id="watch">
     <h2>Questions to ask</h2>
-    <p class="muted">Each item comes from the county's own plans and budgets, or the Controller of Budget. A project budgeted again can have good reasons, such as a new phase. We have not yet visited these sites.</p>
+    <p class="muted">Each item comes from Nyamira County's own plans and budgets, or the Controller of Budget. A project budgeted again can have good reasons, such as a new phase. We have not yet visited these sites.</p>
     <div class="grid">
       {watch.map((x) => (
         <div class="card">
@@ -108,7 +108,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
   <details>
     <summary>Where these figures come from</summary>
     <ul class="small">{Object.values(sources).map((s) => <li><a href={s.url} rel="noopener">{s.title}</a> ({s.date})</li>)}</ul>
-    <p class="small">Three roads appear under different wards in the Controller of Budget's report and the county's plan; we use the county's ward coding. Some roads listed as "awaiting payment" in the plan were later reported paid in full.</p>
+    <p class="small">Three roads appear under different wards in the Controller of Budget's report and Nyamira County's plan; we use its ward coding. Some roads listed as "awaiting payment" in the plan were later reported paid in full.</p>
   </details>
   <p class="small muted">KSh 0 means the source reports zero. “Amount not reported” means the source does not provide an amount; unavailable amounts are not treated as zero in totals or charts.</p>
   <p class="updated">Last updated 22 Oct 2026. <a href="/files/projects-v2.csv" download>Download all 404 project records (CSV, version 2)</a>.</p>

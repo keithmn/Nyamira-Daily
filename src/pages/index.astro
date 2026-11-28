@@ -5,6 +5,7 @@ import { wardCount, departmentCount } from '../lib/counts.js';
 import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
 import HomeFigures from '../components/HomeFigures.astro';
+import CountyScope from '../components/CountyScope.astro';
 import EvidenceLabel from '../components/EvidenceLabel.astro';
 import Icon from '../components/Icon.astro';
 import { getNumbers } from '../lib/numbers.js';
@@ -76,10 +77,10 @@ const dirCounty = [
   { href: '/ward/', label: `All ${wardCount} wards & receipts` },
   { href: '/map/health/', label: `Health (${healthCount}) · Education (${schoolCount})` },
   { href: '/map/#roads', label: `Roads tracker (${roads.length})` },
-  { href: '/money/', label: `County money (${last.fy})`, bold: true },
+  { href: '/money/', label: `Nyamira County money (${last.fy})`, bold: true },
   { href: '/money/2025-26/', label: `Budget (${bn(last.budget)}) · Spent (${bn(last.spent)})` },
   { href: '/money/contracts/', label: `Contracts & NG-CDF (${contracts.length.toLocaleString('en-GB')})` },
-  { href: '/money/economy/', label: 'The county economy' },
+  { href: '/money/economy/', label: 'The Nyamira economy' },
 ];
 const dirStories = [
   { href: '/watch/', label: 'Stories & video explainers', bold: true },
@@ -110,7 +111,7 @@ const wardRows = wards.map((w) => ({
   c: forWard(w.slug).length,
 }));
 ---
-<Base title="Today" description="Gusii Daily: the Ekegusii language and cultural database, plus county data for every ward, budget and contract — all with sources." tools={false}>
+<Base title="Today" description="Gusii Daily: the Ekegusii language and cultural database for Kisii and Nyamira counties, plus Nyamira County budget, ward and contract data, all with sources." tools={false}>
   <Fragment slot="hero">
    <div class="home-ink">
     {nowItems.length > 0 && (
@@ -128,7 +129,8 @@ const wardRows = wards.map((w) => ({
       <div class="wrap">
         <header class="ink-head">
           <span class="seed-kicker"><span class="seed" aria-hidden="true"></span>The year in figures</span>
-          <h2 id="fig-h">County money, <span class="ink-hl">2025/26</span></h2>
+          <h2 id="fig-h">Nyamira County money, <span class="ink-hl">2025/26</span></h2>
+          <CountyScope covered={['Nyamira']} missing={['Kisii']} what="budget" />
         </header>
         <HomeFigures />
       </div>
@@ -166,7 +168,7 @@ const wardRows = wards.map((w) => ({
         <div class="fg-dir-col is-places">
           <div class="fg-dir-top">
             <span class="fg-dir-pre">The</span>
-            <h3><a href="/map/">County Data</a></h3>
+            <h3><a href="/map/">Nyamira County data</a></h3>
             <p>Wards, facilities, roads, budgets, contracts and elected seats — every figure with its source.</p>
           </div>
           <ul class="fg-pill-stack">
@@ -270,7 +272,7 @@ const wardRows = wards.map((w) => ({
       <div class="fg-peek-grid">
         <a class="fg-peek-card" href="/money/">
           <div class="fg-peek-art is-dark">
-            <span class="fg-art-tag">County Budget · FY{last.fy}</span>
+            <span class="fg-art-tag">Nyamira County budget · FY{last.fy}</span>
             <b class="fg-art-big">{bn(last.spent)}</b>
             <div class="fg-art-bar" aria-hidden="true">
               <i class="is-fill" style={`width:${spentPct}%`}></i>
@@ -279,8 +281,8 @@ const wardRows = wards.map((w) => ({
             <span class="fg-art-sub">{spentPct}% spent of {bn(last.budget)} · {gapPct}% gap</span>
           </div>
           <div class="fg-peek-body">
-            <h3>County spending in {last.fy}</h3>
-            <p>Controller of Budget year-end report ({bn(last.spent)}). The county's own Q4 report prints KSh 7.11B — both shown with sources.</p>
+            <h3>Nyamira County spending in {last.fy}</h3>
+            <p>Controller of Budget year-end report ({bn(last.spent)}). Nyamira County's own Q4 report prints KSh 7.11B — both shown with sources.</p>
             <span class="fg-peek-meta"><EvidenceLabel kind="official" /></span>
           </div>
         </a>
@@ -310,7 +312,7 @@ const wardRows = wards.map((w) => ({
           <div class="fg-peek-art is-green">
             <span class="fg-art-tag">Kept strictly separate</span>
             <div class="fg-art-split">
-              <div><b>{countyContracts}</b><span>County &amp; Assembly</span></div>
+              <div><b>{countyContracts}</b><span>Nyamira County &amp; Assembly</span></div>
               <div><b>{totalNatContracts.toLocaleString('en-GB')}</b><span>NG-CDF &amp; National</span></div>
             </div>
             <span class="fg-art-sub">{ngcdfContracts.toLocaleString('en-GB')} NG-CDF · {natRoadContracts} national roads</span>
@@ -433,7 +435,7 @@ const wardRows = wards.map((w) => ({
           <div class="gd-step-body">
             <div class="gd-step-top"><span class="gd-pill">Every quarter</span><span class="gd-pill is-soft">PFM Act s.166(4)</span></div>
             <a href="/money/track/">Quarterly spending reports</a>
-            <p>County Treasury and Controller of Budget publish what each of the {departmentCount} departments spent.</p>
+            <p>Nyamira County Treasury and Controller of Budget publish what each of the {departmentCount} departments spent.</p>
           </div>
         </li>
       </ol>

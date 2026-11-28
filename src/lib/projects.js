@@ -46,7 +46,7 @@ for (const p of projects) {
   zero.push({
     ward: p.ward,
     title: p.name.replace('Road routine maintenance: ', 'Road maintenance: '),
-    text: `${amountStatus(p.amount) === 'unavailable' ? 'Amount not reported' : `${fmtM(p.amount)} set aside`} in FY${p.fy}. The county's own report lists it as "${st}".`,
+    text: `${amountStatus(p.amount) === 'unavailable' ? 'Amount not reported' : `${fmtM(p.amount)} set aside`} in FY${p.fy}. Nyamira County's own report lists it as "${st}".`,
     src: [{ id: p.sourceId, page: p.page }],
   });
 }

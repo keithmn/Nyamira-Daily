@@ -1,11 +1,6 @@
 ---
-// Short note saying which counties a page covers and which are not yet collected.
-interface Props {
-  covered: string[];
-  missing?: string[];
-  what?: string;
-}
+// One short line saying which counties a page covers (decision #140). Kisii and Nyamira are listed alphabetically by the caller.
+interface Props { covered: string[]; missing?: string[]; what?: string }
 const { covered, missing = [], what } = Astro.props;
-const list = (a: string[]) => a.join(' and ');
 ---
-<p class="small muted county-scope">Covers {list(covered)} County.{missing.length > 0 && ` ${list(missing)} County's ${what ?? 'data'} is not yet collected.`}</p>
+<p class="small muted county-scope">Covers {covered.join(' and ')} County.{missing.length > 0 && ` ${missing.join(' and ')} County's ${what ?? 'data'} is not yet collected.`}</p>

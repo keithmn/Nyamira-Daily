@@ -6,8 +6,8 @@ const moneyBills = A.bills.filter((b) => isMoney(b.name));
 const moneyActs = A.acts.filter((a) => isMoney(a.name)).sort((a, b) => b.year - a.year);
 import steps from '../../data/budget-steps.js';
 ---
-<h2 id="key-dates">The county budget calendar</h2>
-<p class="lead">The county's budget follows the same legal timetable every year. Each step is a chance for residents to have a say.</p>
+<h2 id="key-dates">The Nyamira County budget calendar</h2>
+<p class="lead">Nyamira County's budget follows the same legal timetable every year. Each step is a chance for residents to have a say.</p>
   <div class="table-box" style="margin-top:16px">
     <table>
       <thead><tr><th>When</th><th>Document</th><th>What it is</th></tr></thead>
@@ -16,8 +16,8 @@ import steps from '../../data/budget-steps.js';
   </div>
   <p class="small muted" style="margin-top:12px">Source: Public Finance Management Act, 2012. The financial year runs from 1 July to 30 June.</p>
   <section class="stack" style="margin-top:32px" aria-labelledby="assembly">
-    <h3 id="assembly">What the County Assembly decided on money</h3>
-    <p class="small muted">Bills and county laws on budgets, taxes, fees and funds, from the Assembly's records and Kenya Law. Checked {A.checked}.</p>
+    <h3 id="assembly">What the Nyamira County Assembly decided on money</h3>
+    <p class="small muted">Bills and county laws on budgets, taxes, fees and funds, from the County Assembly's records and Kenya Law. Checked {A.checked}.</p>
     {moneyBills.length > 0 && <><h4>Bills</h4><ul class="rows">{moneyBills.map((b) => <li><a class="row-link" href={b.url} rel="noopener"><span><span class="t">{b.name}</span><span class="d">{b.stage} · {b.summary}</span></span><span class="go" aria-hidden="true">→</span></a></li>)}</ul></>}
     <details><summary>County laws on money ({moneyActs.length})</summary><ul class="small">{moneyActs.map((a) => <li><a href={a.url} rel="noopener">{a.name}</a>: {a.summary}</li>)}</ul></details>
   </section>
