@@ -3718,7 +3718,7 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 
 /* Errors: an icon and a thicker Ink edge, never colour alone; the browser's own message names the problem.
    (The forms' validation and submission logic is unchanged: these rules only style what is already there.) */
-.builder :is(input, select, textarea):user-invalid, form.card :is(input, select, textarea):user-invalid {
+.builder :is(input:not([type="date"]):not([type="checkbox"]):not([type="radio"]), select, textarea):user-invalid, form.card :is(input:not([type="date"]):not([type="checkbox"]):not([type="radio"]), select, textarea):user-invalid {
   border: 2px solid var(--gd-ink);
   background: var(--gd-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") no-repeat right 12px center / 20px;
   padding-right: 40px;
@@ -3746,3 +3746,26 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 .fg-ft-mark img { width: 176px; height: auto; margin: 10px 0; }
 .sheet-head img { height: 32px; width: auto; margin: 8px 8px 8px 0; }
 .gd-cover-strip img { height: 34px; width: auto; margin: 8px 8px 8px 0; }
+
+/* Seed Brown surfaces (owner, 28 Nov 2026): pure white was too loud on cream, so every white surface
+   (cards, panels, menus, the header search) takes a light tint of Seed Brown instead, and fields a fainter one.
+   Tints of the secondary colour, not new hues: Seed Brown #B07B47 at 10% and 4% over white. Print stays white. */
+:root {
+  --gd-seed-10: #F7F2ED;   /* Seed Brown 10% over white: cards and surfaces */
+  --gd-seed-04: #FCFAF8;   /* Seed Brown 4% over white: form fields */
+  --nd-white: var(--gd-seed-10);
+  --gd-white: var(--gd-seed-10);
+}
+input.field, .builder input:not([type="checkbox"]):not([type="radio"]), .builder select, .builder select.field, .builder textarea,
+form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, form.card textarea, .tk-f input, .tk-f select,
+.fg-hdr-search input { background-color: var(--gd-seed-04); }
+@media print { :root { --nd-white: #FFFFFF; --gd-white: #FFFFFF; } }
+
+/* Brand page (v5): captioned logo tiles, the black logo on green, and the 3D icon as its own hero on Ink */
+.gd-logo-grid figure { gap: 12px; }
+.gd-logo-grid figcaption { font-family: var(--gd-label-font); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gd-ink); text-align: center; }
+.gd-logo-grid .is-ink figcaption { color: var(--nd-white); }
+.gd-logo-grid .is-green { background: var(--gd-green); border-color: var(--gd-green); }
+.gd-3d-hero { margin: 0; display: grid; place-items: center; background: var(--gd-ink); border-radius: var(--gd-radius-card); padding: clamp(24px, 5vw, 56px); }
+.gd-3d-hero img { width: min(100%, 420px); height: auto; }
+.builder input[type="date"]:user-invalid, form.card input[type="date"]:user-invalid { border: 2px solid var(--gd-ink); }

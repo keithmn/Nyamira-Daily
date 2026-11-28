@@ -1,5 +1,5 @@
 ---
-// The Gusii Daily brand, built from the site's own components (brand guide v3, 2026-11-27). Every figure on this page
+// The Gusii Daily brand (v5 kit, decision #139), built from the site's own components. Every figure on this page
 // is live from the same data as the rest of the site; nothing here is a placeholder.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
@@ -10,11 +10,16 @@ import { ksh } from '../../lib/fmt.js';
 
 const t = track();
 const palette = [
-  { name: 'Ink', value: '#111111', note: 'Covers, panels and source strips' },
-  { name: 'Signal Green', value: '#1FD07A', note: 'Statement blocks: the one loud accent' },
-  { name: 'Seed Brown', value: '#B07B47', note: 'Buttons on green, seeds, step 3, second chart series. Never text' },
+  { name: 'Signal Green · primary', value: '#1FD07A', note: 'The icon, statement blocks, the one loud accent per view' },
+  { name: 'Seed Brown · secondary', value: '#B07B47', note: 'The seed, buttons, dots before kickers, the second chart series. Never text' },
+  { name: 'Ink', value: '#111111', note: 'All text, covers, panels and source strips' },
   { name: 'Deep cream', value: '#E3D7C5', note: 'Stages for printed sheets and photos' },
-  { name: 'White', value: '#FFFFFF', note: 'Cards and reading surfaces only' },
+  { name: 'Seed tint', value: '#F7F2ED', note: 'Cards and reading surfaces: Seed Brown at 10% over white, calmer than pure white on cream' },
+  { name: 'Green Deep', value: '#0E8F50', note: 'Focus rings, large figures, icons and underlines only: too faint for small text' },
+];
+const kit = [
+  { href: '/brand/kit/GusiiDaily_Brand_Kit_v5.zip', label: 'Brand kit v5', note: 'Logos, icons, the 3D icon, social and video templates, palette and fonts (ZIP, 15 MB)' },
+  { href: '/brand/kit/Gusii-Daily-Brand-Guide-v5.pdf', label: 'Brand guide v5', note: 'How to use the logo, colour and type (PDF, 4.9 MB)' },
 ];
 const pipeline = [
   { tag: 'Collect', title: 'Phone in the field', note: 'Records are captured in the KoboCollect app, offline if needed, and sync when there is signal.' },
@@ -33,26 +38,26 @@ const six = [
 ];
 ---
 <Base title="Brand" description="The Gusii Daily brand: logo, colour roles, type, and how we present data.">
-  <PageHead cover="ink" eyebrow="About · Brand guide v3" title="The Gusii Daily brand" lead="One logo, six colours with one job each, three typefaces, and a small set of ways to present data. Everything on this page is built from the site's own parts." crumbs={[{ href: '/about/', label: 'About' }, { href: '/about/brand/', label: 'Brand' }]} />
+  <PageHead cover="ink" eyebrow="About · Brand guide v5" title="The Gusii Daily brand" lead="One logo, a primary and a secondary colour with their neutrals, two typefaces and a label face, and a small set of ways to present data. Everything on this page is built from the site's own parts." crumbs={[{ href: '/about/', label: 'About' }, { href: '/about/brand/', label: 'Brand' }]} />
 
   <div class="stack-lg gd-brand-page">
     <section class="gd-split" aria-labelledby="b-logo">
-      <header><span class="fg-kicker">01 · Logo</span><h2 id="b-logo">Logo and icon</h2><p>Use the files as they are. Never recolour, stretch, outline or retype the logo. Keep clear space the height of the “g” all round.</p></header>
+      <header><span class="fg-kicker">01 · Logo</span><h2 id="b-logo">Logo and icon</h2><p>The icon is a green circle with a lowercase g cut out of it; the brown seed sits just above the g, like the dot on an i. In the wordmark the letters “ai” are smaller, raised and underlined. Use the files as they are: never retype, recolour, stretch or outline the logo, and keep clear space of a quarter of the icon height all round.</p></header>
       <div class="gd-logo-grid">
-        <figure class="is-cream"><img src="/brand/Gusii-Daily_horizontal_full-colour.svg" alt="Gusii Daily logo on cream" /></figure>
-        <figure class="is-white"><img src="/brand/Gusii-Daily_horizontal_full-colour.svg" alt="Gusii Daily logo on white" /></figure>
-        <figure class="is-ink"><img src="/brand/Gusii-Daily_horizontal_full-colour.svg" alt="Gusii Daily logo on Ink" /></figure>
-        <figure class="is-stage"><img src="/brand/Gusii-Daily_symbol_full-colour.svg" alt="Gusii Daily icon" /></figure>
+        <figure class="is-cream"><img src="/brand/v5/gusii-daily_logo-horizontal_colour.svg" alt="Gusii Daily logo, full colour, on cream" /><figcaption>Full colour · cream and light surfaces</figcaption></figure>
+        <figure class="is-ink"><img src="/brand/v5/gusii-daily_logo-horizontal_colour-reverse.svg" alt="Gusii Daily logo, reverse, on Ink" /><figcaption>Reverse · Ink</figcaption></figure>
+        <figure class="is-green"><img src="/brand/v5/gusii-daily_logo-horizontal_black.svg" alt="Gusii Daily logo, black, on Signal Green" /><figcaption>Black · Signal Green</figcaption></figure>
+        <figure class="is-white"><img src="/brand/v5/gusii-daily_icon_colour.svg" alt="Gusii Daily icon" /><figcaption>The icon · favicons, avatars, small spaces</figcaption></figure>
       </div>
     </section>
 
-    <SwatchStack kicker="02 · Colour" title="Colour roles" lead="Cream #F4F0EA is the base of every page. On it, each colour has one job, used in this order of impact." rows={palette} source="Gusii Daily brand guide v3" />
+    <SwatchStack kicker="02 · Colour" title="Colour roles" lead="Cream #F4F0EA is the base of every page. Green leads and brown supports: a view never has more brown than green." rows={palette} source="Gusii Daily brand guide v5" />
 
     <section class="gd-split" aria-labelledby="b-type">
-      <header><span class="fg-kicker">03 · Type</span><h2 id="b-type">Three voices</h2><p>Each typeface has one role. Together they make a clear order that is easy to read.</p></header>
+      <header><span class="fg-kicker">03 · Type</span><h2 id="b-type">Type roles</h2><p>Poppins is the primary typeface: most of what people read. Inter is the secondary, used sparingly. Labels are Space Grotesk.</p></header>
       <div class="gd-type">
-        <div class="gd-type-row"><span class="gd-label">Titles &amp; big figures</span><b class="gd-t-poppins">Poppins SemiBold</b><span class="gd-t-sample gd-t-poppins">KSh 8.65B</span></div>
-        <div class="gd-type-row"><span class="gd-label">Body &amp; interface</span><b class="gd-t-inter">Inter Medium &amp; Bold</b><span class="gd-t-sample gd-t-inter">Every figure has a source a reader can check.</span></div>
+        <div class="gd-type-row"><span class="gd-label">Primary · titles, figures, buttons, navigation</span><b class="gd-t-poppins">Poppins SemiBold &amp; Medium</b><span class="gd-t-sample gd-t-poppins">KSh 8.65B</span></div>
+        <div class="gd-type-row"><span class="gd-label">Secondary · long reading text, small print</span><b class="gd-t-inter">Inter Medium &amp; Bold</b><span class="gd-t-sample gd-t-inter">Every figure has a source a reader can check.</span></div>
         <div class="gd-type-row"><span class="gd-label">Labels &amp; kickers</span><b class="gd-t-sg">Space Grotesk Bold</b><span class="gd-t-sample gd-t-sg">SPENT BY 30 JUNE 2026</span></div>
       </div>
     </section>
@@ -107,6 +112,19 @@ const six = [
         <li class="is-dont"><b>Don't</b><span>Put brown text on green or Ink.</span><em>Brown is for seeds.</em></li>
         <li class="is-dont"><b>Don't</b><span>Use hard offset shadows or dashed boxes.</span><em>Stay soft and calm.</em></li>
         <li class="is-dont"><b>Don't</b><span>Retype, recolour or stretch the logo.</span><em>Use the files.</em></li>
+        <li class="is-dont"><b>Don't</b><span>Move the seed back into the g, or set the “ai” in Poppins.</span><em>The wordmark is artwork.</em></li>
+      </ul>
+    </section>
+
+    <section class="gd-split" aria-labelledby="b-3d">
+      <header><span class="fg-kicker">09 · 3D icon</span><h2 id="b-3d">The 3D icon</h2><p>For covers, video intros, event screens and merchandise. Use it large, on Ink or cream, and never as a favicon, next to body text or beside the flat logo.</p></header>
+      <figure class="gd-3d-hero"><img src="/brand/v5/gusii-daily_icon-3d_transparent_1024.png" alt="The Gusii Daily icon in 3D" width="1024" height="1024" loading="lazy" /></figure>
+    </section>
+
+    <section class="gd-split" aria-labelledby="b-kit">
+      <header><span class="fg-kicker">10 · Download</span><h2 id="b-kit">The brand kit</h2><p>Everything designers, partners and the press need, in one place.</p></header>
+      <ul class="rows">
+        {kit.map((k) => <li><a class="row-link" href={k.href} download><span style="flex:1"><span class="t">{k.label}</span><span class="d">{k.note}</span></span><span class="go" aria-hidden="true">↓</span></a></li>)}
       </ul>
     </section>
   </div>
