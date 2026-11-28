@@ -32,7 +32,7 @@ export const sections = [
     { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
     { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
   ] },
-  { href: '/map/', label: 'Places', icon: 'map', overview: 'The county map', groups: ['Find a place', 'By sector', 'Offices and leaders', 'The counties', 'Safety'],
+  { href: '/map/', label: 'Places', icon: 'map', overview: 'The map of both counties', groups: ['Find a place', 'By sector', 'Offices and leaders', 'The counties', 'Safety'],
     desc: 'Every ward and every public place: what is there, and how it is doing.', pages: [
     { href: '/ward/', label: 'Wards', icon: 'ward', group: 'Find a place', desc: `All ${wardCount} wards`, also: ['/place/'], pages: subCounties.map((s) => ({
       href: `/ward/#${anchorFor(s)}`, label: s,

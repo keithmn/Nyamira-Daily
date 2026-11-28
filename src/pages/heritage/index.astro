@@ -4,16 +4,16 @@ import PageHead from '../../components/PageHead.astro';
 import { heritageItems } from '../../lib/stories.js';
 const items = await heritageItems();
 ---
-<Base title="Heritage" description="Heritage places, traditions and knowledge of Nyamira and the Abagusii, from named sources.">
+<Base title="Heritage" description="Heritage places, traditions and knowledge of the Abagusii in Kisii and Nyamira counties, from named sources.">
   <PageHead eyebrow="Stories · Heritage" title="Heritage" lead="Places, traditions and knowledge worth preserving — each entry names its source and contributor." crumbs={[{ href: '/watch/', label: 'Stories' }]} />
-  <!-- Kiswahili: needs native-speaker review -->
+  <!-- Kiswahili: needs native-speaker review (county wording) -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Sehemu na mila za urithi wa Nyamira na Abagusii — kila moja inataja chanzo chake na mchangiaji. Tunakusanya maarifa ya wazee, nyimbo, methali na sehemu takatifu.</p></div>
 
   <div class="stack-lg">
     <section class="fg-sheet">
       <div class="fg-sec-head" style="margin-bottom:18px">
         <span class="fg-kicker">SOURCED HERITAGE</span>
-        <h2>Places and traditions that <em>define Nyamira</em></h2>
+        <h2>Places and traditions that <em>define the Abagusii</em></h2>
       </div>
       {items.length > 0 ? (
         <div class="fg-data-grid">

@@ -48,7 +48,7 @@ export function roadQuestions({ road, records, findings = [], docOf, findingDoc,
     const when = fyLabel(primary.fy);
     if (primary.kind === 'budgeted') {
       questions.push({ docs, siteVisit: false,
-        text: `${money(primary.amount)} was budgeted for this in ${when}. Ask the county's Roads department whether work has started, and who is doing it.` });
+        text: `${money(primary.amount)} was budgeted for this in ${when}. Ask Nyamira County's Roads department whether work has started, and who is doing it.` });
     } else if (/terminated/i.test(shown || '')) {
       questions.push({ docs, siteVisit: false,
         text: `The contract for ${when} (${money(primary.amount)}) is reported as "${shown}". Ask who holds the contract now, and what was paid under the first one.` });
@@ -78,13 +78,13 @@ export function roadQuestions({ road, records, findings = [], docOf, findingDoc,
       ? { docs: [...completedIn.docs, seen], siteVisit: false,
         text: `Reported complete in the ${completedIn.when} records, but a reviewed report from ${condition.observedOn} grades it ${grade}. Ask whether the contractor must repair defects, or when the county will repair it.` }
       : { docs: [seen], siteVisit: false,
-        text: `A reviewed report from ${condition.observedOn} grades it ${grade}. Ask the county's Roads department when it will be repaired, and from which budget.` });
+        text: `A reviewed report from ${condition.observedOn} grades it ${grade}. Ask Nyamira County's Roads department when it will be repaired, and from which budget.` });
   }
 
   for (const finding of findings) {
     const amount = finding.amountKsh ? ` The finding concerns ${amountLabel(finding.amountKsh)}.` : '';
     questions.push({ docs: [findingDoc(finding)], siteVisit: false,
-      text: `The Auditor-General reported "${finding.title}" for FY${finding.fy}.${amount} Ask the county whether it has acted on this finding.` });
+      text: `The Auditor-General reported "${finding.title}" for FY${finding.fy}.${amount} Ask Nyamira County whether it has acted on this finding.` });
   }
 
   // Money in more than one year is raised only for records an editor confirmed are the same road;

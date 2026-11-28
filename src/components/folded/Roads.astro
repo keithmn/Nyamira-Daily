@@ -16,11 +16,11 @@ const excluded = Object.keys(identities.notRoads).length;
 const reported = [...detailById.values()].filter((d) => d.condition).length;
 ---
 <h2 id="roads">Roads</h2>
-<p class="lead">Roads and bridges named in the county's own records and in Auditor-General reports: the money, who paid, and what to ask.</p>
+<p class="lead">Roads and bridges named in Nyamira County's own records and in Auditor-General reports: the money, who paid, and what to ask.</p>
   <div class="stack-lg" style="margin-top:16px">
     <section class="card stack">
       <span class="figure"><span class="num">{roads.length}</span></span>
-      <p class="say">roads and road structures are named in the county's road-works records (FY2023/24 to FY2025/26) and in Auditor-General findings. {siteVisits} of them have a question that needs a site visit.</p>
+      <p class="say">roads and road structures are named in Nyamira County's road-works records (FY2023/24 to FY2025/26) and in Auditor-General findings. {siteVisits} of them have a question that needs a site visit.</p>
       <p class="source"><EvidenceLabel kind="official" /> County budgets, development plans and Controller of Budget reports; Auditor-General reports</p>
       <p class="muted small">{reported === 0 ? 'Condition is unknown for every road: no dated, editor-reviewed condition report is recorded yet.' : `${reported} of ${roads.length} roads have a dated, editor-reviewed condition report; the rest are unknown.`} Road class and the responsible road authority are not yet confirmed from the official classification.</p>
     </section>

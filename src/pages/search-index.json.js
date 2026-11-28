@@ -15,7 +15,7 @@ export async function GET() {
   const items = [];
   const add = (t, u, k = '', g = 'Page') => items.push({ t, u, k, g });
   const pages = [
-    ['Home', '/'], ['Map of Nyamira', '/map/', 'map wards facilities'], ['Wards', '/ward/'],
+    ['Home', '/'], ['Map of the Gusii counties', '/map/', 'map wards facilities'], ['Wards', '/ward/'],
     ['Contribute', '/contribute/', 'contribute share volunteer teach word story report correction partner'],
     ['Report a place', '/report/', 'report water point borehole dispensary streetlight road bridge market broken'], ['Clinic check', '/report/clinic/', 'health centre dispensary medicines waiting'],
     ['Budget calendar', '/money/2025-26/#key-dates', 'cidp adp budget estimates dates hearing'],
@@ -28,7 +28,7 @@ export async function GET() {
     ['Alerts', '/alerts/', 'emergency disruption notice incident flood fire road closure outage'],
     ['Fact check', '/fact-check/', 'claims true false misleading verified'],
     ["What's working", '/whats-working/', 'stories evidence water road school health working'],
-    ["Nyamira's people", '/people/', 'people profiles teachers farmers community consent'],
+    ['People of the Gusii counties', '/people/', 'people profiles teachers farmers community consent'],
     ['Heritage', '/heritage/', 'places traditions soapstone culture Tabaka'],
   ];
   for (const [t, u, k] of pages) if (!planned.has(u)) add(t, u, k);
@@ -37,7 +37,7 @@ export async function GET() {
   // The county budget pages (decision #105): each department and programme can be found by name
   add(`Nyamira's budget ${FY}`, yearPath(), 'budget estimates ksh 100 staff pay wage bill development equitable share', 'Money');
   add(`The ${departmentCount} departments, ${FY}`, `${yearPath()}departments/`, 'departments votes ministries staff pay change', 'Money');
-  add('What the county spent this year', '/money/track/', 'spending absorption quarter report questions to ask unspent', 'Money');
+  add('What Nyamira County spent this year', '/money/track/', 'spending absorption quarter report questions to ask unspent', 'Money');
   add('Where the money comes from', '/money/revenue/', 'revenue equitable share allocated received own source revenue fees grants', 'Money');
   add("Nyamira's money since 2013", '/money/history/', 'history budget spending development pending bills since 2013', 'Money');
   for (const d of departments()) {
