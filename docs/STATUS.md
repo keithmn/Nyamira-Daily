@@ -9,6 +9,12 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 - **Checks:** `npm test` 372 pass; build 921 pages; `/counties/`, `/counties/kisii/` and the footer at 375 and 1440 px: no sideways scroll.
 - **Next (phase 2+):** constituency pages and the people side (clans, sub-clans, villages).
 
+## Hierarchy phases 1 and 2 (28 Nov 2026, branch feat/hierarchy, decision #140)
+
+- **Phase 1:** lean footer (one row of links); the Counties hub `/counties/` with Kisii and Nyamira under it (old `/about/nyamira/` and `/about/kisii/` redirect); `docs/PROJECT_BRIEF.md` rewritten as the vision brief; `docs/HIERARCHY.md` (people: Abagusii, clans, sub-clans, villages; land: homeland, counties, constituencies, wards, places).
+- **Phase 2:** county wording sweep across about 45 files: pages name the county they cover; `src/components/CountyScope.astro` adds one line where only one county has data ("Covers Nyamira County. Kisii County's budget is not yet collected."); counties listed alphabetically. No figures, URLs or logic changed. Kiswahili summaries whose English changed are marked for native-speaker review.
+- **Next:** phase 3 (the land chain in data and breadcrumbs), phase 4 (the clans framework, council-gated, empty until elders supply content).
+
 ## Brand v5 (28 Nov 2026, branch feat/brand-v5, decision #139)
 
 - **Applied:** the v5 logo, favicons, app icons, manifest and share image; v5 tokens (`src/styles/brand-tokens.css`, imported before `global.css`); a v5 layer at the end of `global.css` (type roles, Seed Brown pill buttons, forms, focus, logo clear space) and the Seed Brown surface tints; `/about/brand/` with the kit downloads; ward share images rebuilt.
