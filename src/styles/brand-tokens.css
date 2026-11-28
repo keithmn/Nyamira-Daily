@@ -1,0 +1,14 @@
+/* Gusii Daily design tokens v5 (2026-11-28) */
+:root {
+  --gd-cream: #F4F0EA; --gd-cream-deep: #E3D7C5; --gd-white: #FFFFFF; --gd-ink: #111111;
+  --gd-green: #1FD07A;  /* primary colour */
+  --gd-brown: #B07B47;  /* secondary colour */
+  --gd-green-deep: #0E8F50;
+  --gd-primary: var(--gd-green); --gd-secondary: var(--gd-brown);
+  --gd-title-font: "Poppins", sans-serif;   /* PRIMARY typeface: SemiBold 600 titles, figures, headings, buttons */
+  --gd-body-font: "Inter", sans-serif;      /* SECONDARY typeface, used sparingly: long reading text, small print */
+  --gd-label-font: "Space Grotesk", sans-serif; /* Bold 700, uppercase: labels and kickers */
+  --gd-radius-card: 16px; --gd-radius-pill: 999px;
+  --gd-shadow-1: 0 1px 2px rgb(17 17 17 / 0.06), 0 10px 28px -12px rgb(17 17 17 / 0.16);
+  --gd-shadow-2: 0 1px 2px rgb(17 17 17 / 0.06), 0 18px 40px -14px rgb(17 17 17 / 0.24);
+}

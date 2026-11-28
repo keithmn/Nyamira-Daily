@@ -1,4 +1,5 @@
 ---
+import '../styles/brand-tokens.css';
 import '../styles/global.css';
 import { toneFor, sectionFor } from '../nav.js';
 import { analytics } from '../config.js';
@@ -27,7 +28,7 @@ const pageTitle = title === 'Today' ? 'Gusii Daily' : `${title} · Gusii Daily`;
 
 const shareTitle = title === 'Today' ? 'Gusii Daily' : title;
 const pageUrl = new URL(path, Astro.site).toString();
-const shareImage = new URL(image ?? '/brand/og-default.png', Astro.site).toString();
+const shareImage = new URL(image ?? '/og-default.png', Astro.site).toString();
 
 // Structured data: BreadcrumbList from URL segments, WebSite with SearchAction on home
 const crumbs = [{ name: 'Gusii Daily', url: new URL('/', Astro.site).toString() }];
@@ -69,9 +70,10 @@ const websiteLd = isHome ? JSON.stringify({
   <script is:inline>
     document.documentElement.classList.add('js');
   </script>
-  <link rel="icon" href="/brand/Gusii-Daily_favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/brand/Gusii-Daily_favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/Gusii-Daily_apple-touch-icon-180px.png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#111111" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gusii Daily" />

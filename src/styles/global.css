@@ -3633,3 +3633,116 @@ html body .sim-fixed { border-style: solid !important; border-color: var(--line)
 }
 @media (max-width: 380px) { .fg-lang { display: none; } }
 @media print { .fg-tabbar { display: none; } body { padding-bottom: 0; } }
+
+/* =====================================================================================================
+   Brand v5 (decision #139, 28 Nov 2026). Values from the v5 kit (src/styles/brand-tokens.css, imported
+   before this file). Same colours as v4 with clearer roles:
+   - Signal Green is the primary colour; Seed Brown the secondary (buttons, seed dots; never text).
+   - Ink #111111 for text and dark panels; Cream page; White cards (16px radius, soft shadow).
+   - Green Deep #0E8F50 only where 3:1 is enough (focus rings, large figures, icons, underlines): it is
+     4.2:1 on white and 3.6:1 on cream, below the 4.5:1 that normal text needs (owner, 28 Nov 2026).
+   - Poppins (primary) for headings, figures, buttons, navigation and form labels; Inter (secondary) for
+     long reading text and small print; Space Grotesk Bold uppercase for kickers and small labels.
+   ===================================================================================================== */
+@font-face {
+  font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/brand/fonts/Poppins-Medium-Latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --gd-cream: #F4F0EA; --gd-cream-deep: #E3D7C5; --gd-ink: #111111;
+  --nd-charcoal: var(--gd-ink);   /* text and dark panels are Ink in v5 */
+  --ch-900: var(--gd-ink);
+  --nd-green-deep: var(--gd-green-deep);
+  --nd-brown: var(--gd-brown);
+  --nd-paper: var(--gd-cream);
+  --focus: var(--gd-green-deep);
+  --control-line: rgb(17 17 17 / 0.55);   /* 1px Ink at 55%: about 4:1 on white, above the 3:1 for field edges */
+  --shadow-1: var(--gd-shadow-1); --shadow-2: var(--gd-shadow-2);
+  --title-font: var(--gd-title-font);
+}
+
+/* Type roles */
+h1, h2, h3, h4, h5, h6, .fg-h1, .fg-h2, .big, .num, .figure .value, .fig-value, legend, caption, figcaption,
+.fg-nav-link, .fg-tab, .fg-contribute, .sheet-panel nav a, button, .btn, .fg-cta-btn, .fg-outline-btn {
+  font-family: var(--gd-title-font);
+}
+h1, h2, .fg-h1, .fg-h2 { font-weight: 600; letter-spacing: -0.02em; }
+.fg-nav-link, .fg-tab { font-weight: 500; }
+.fg-nav-link[aria-current], .fg-tab[aria-current] { font-weight: 600; }
+:is(.fg-kicker, .eyebrow) { font-family: var(--gd-label-font); }
+
+/* Links: Ink, underlined; on hover only the underline turns Green Deep (the text stays Ink, for contrast) */
+main a:not([class]):hover, .fg-footer a:not([class]):hover { text-decoration-color: var(--gd-green-deep); text-decoration-thickness: 2px; }
+.fg-footer a:not([class]):hover { text-decoration-color: var(--gd-green); }
+
+/* Focus: a 2px Green Deep ring with a 2px offset, everywhere (Signal Green on Ink panels) */
+:focus-visible { outline: 2px solid var(--gd-green-deep) !important; outline-offset: 2px !important; }
+.fg-footer :focus-visible, .fg-page-hero.is-ink :focus-visible, .gd-cover-strip :focus-visible { outline-color: var(--gd-green) !important; }
+
+/* Buttons: primary is a Seed Brown pill with Ink text; secondary is an Ink outline pill. At least 44px tall. */
+.fg-cta-btn, .btn, button.btn, main .btn, .fg-contribute {
+  background: var(--gd-brown); color: var(--gd-ink); border: 1.5px solid var(--gd-brown);
+  border-radius: var(--gd-radius-pill); font-family: var(--gd-title-font); font-weight: 600;
+  min-height: 44px; box-shadow: none; text-transform: none; letter-spacing: 0;
+}
+:is(.fg-cta-btn, .btn, button.btn, main .btn, .fg-contribute):hover {
+  background: var(--gd-ink); color: var(--gd-white); border-color: var(--gd-ink); transform: none; box-shadow: none;
+}
+.fg-outline-btn, .btn.quiet, main .btn.quiet {
+  background: transparent; color: var(--gd-ink); border: 1.5px solid var(--gd-ink);
+  border-radius: var(--gd-radius-pill); font-family: var(--gd-title-font); font-weight: 600; min-height: 44px; box-shadow: none;
+}
+:is(.fg-outline-btn, .btn.quiet, main .btn.quiet):hover { background: var(--gd-ink); color: var(--gd-white); border-color: var(--gd-ink); }
+.fg-footer :is(.fg-outline-btn, .btn.quiet), .fg-page-hero.is-ink .fg-outline-btn { color: var(--gd-white); border-color: var(--gd-white); }
+:is(.btn, button.btn, .fg-cta-btn)[disabled] { opacity: 0.6; cursor: progress; }
+.fg-tab.is-action .ico { background: var(--gd-brown); color: var(--gd-ink); }
+
+/* Forms: a white card on cream, visible Poppins Medium labels, Ink fields with a 1px Ink-55% edge */
+form.builder, .builder form, form.card {
+  background: var(--gd-white); border-radius: var(--gd-radius-card); box-shadow: var(--gd-shadow-1);
+  padding: clamp(18px, 3vw, 32px); border: 0;
+}
+.builder label, form.card label { font-family: var(--gd-title-font); font-weight: 500; color: var(--gd-ink); }
+.builder label .hint, form .hint, .builder label.check span { font-family: var(--gd-body-font); font-weight: 500; }
+.builder label .hint, form .hint { color: var(--muted); }
+input.field, .builder input:not([type="checkbox"]):not([type="radio"]), .builder select, .builder select.field, .builder textarea,
+form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, form.card textarea, .tk-f input, .tk-f select {
+  border: 1px solid var(--control-line); border-radius: 10px; background-color: var(--gd-white); color: var(--gd-ink);
+  font-family: var(--gd-body-font); min-height: 44px;
+}
+:is(input, select, textarea):focus-visible { border-color: var(--gd-ink); }
+.builder fieldset.choice label { border: 1px solid var(--control-line); font-family: var(--gd-title-font); font-weight: 500; }
+.builder fieldset.choice label:has(input:checked) { background: var(--gd-green); border-color: var(--gd-green); color: var(--gd-ink); font-weight: 600; }
+.builder :is(input[type="checkbox"], input[type="radio"]), .builder fieldset.choice input { accent-color: var(--gd-ink); }
+
+/* Errors: an icon and a thicker Ink edge, never colour alone; the browser's own message names the problem.
+   (The forms' validation and submission logic is unchanged: these rules only style what is already there.) */
+.builder :is(input, select, textarea):user-invalid, form.card :is(input, select, textarea):user-invalid {
+  border: 2px solid var(--gd-ink);
+  background: var(--gd-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") no-repeat right 12px center / 20px;
+  padding-right: 40px;
+}
+/* Status lines ("Sending…", "Sent", or why it failed): a clear panel with an icon once there is a message */
+.builder [role="status"]:not(:empty), form.card [role="status"]:not(:empty) {
+  display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 0; padding: 12px 14px; border-radius: 12px;
+  background: var(--gd-cream); color: var(--gd-ink); font-weight: 600; border-left: 4px solid var(--gd-ink);
+}
+.builder [role="status"]:not(:empty)::before, form.card [role="status"]:not(:empty)::before {
+  content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E") no-repeat center / 20px;
+}
+/* A success statement, for any form that marks one: Signal Green panel, Ink text */
+.form-success, [data-state="success"] { background: var(--gd-green) !important; color: var(--gd-ink) !important; border-left-color: var(--gd-ink) !important; }
+
+/* Cards: white, 16px radius, soft shadow */
+.card, main .tile, .fg-ticket, .money-cards a { border-radius: var(--gd-radius-card); }
+
+/* The logo: a quarter of the icon height of clear space around it */
+.fg-logo { padding: 9px 9px 9px 0; min-height: 0; }
+.fg-logo img { height: 36px; width: auto; }
+.fg-logo picture { display: block; line-height: 0; }
+@media (min-width: 960px) { .fg-logo img { height: 40px; } .fg-logo { padding: 10px 10px 10px 0; } }
+.fg-ft-mark img { width: 176px; height: auto; margin: 10px 0; }
+.sheet-head img { height: 32px; width: auto; margin: 8px 8px 8px 0; }
+.gd-cover-strip img { height: 34px; width: auto; margin: 8px 8px 8px 0; }

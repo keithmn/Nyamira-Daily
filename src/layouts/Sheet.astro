@@ -1,5 +1,6 @@
 ---
 // Bare page for printing (ward sheets) and embedding (iframes): no header, menu or footer.
+import '../styles/brand-tokens.css';
 import '../styles/global.css';
 interface Props { title: string; kind: 'sheet' | 'embed'; description?: string }
 const { title, kind, description = 'Gusii Daily' } = Astro.props;
@@ -12,8 +13,8 @@ const { title, kind, description = 'Gusii Daily' } = Astro.props;
   <title>{title} · Gusii Daily</title>
   <meta name="description" content={description} />
   {kind === 'embed' && <meta name="robots" content="noindex" />}
-  <link rel="icon" href="/brand/Gusii-Daily_favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/brand/Gusii-Daily_favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body class={`bare ${kind}`}>
   <slot />

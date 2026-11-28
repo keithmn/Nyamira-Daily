@@ -16,7 +16,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url));
 const wards = JSON.parse(read('src/data/wards.json'));
 const projects = JSON.parse(read('src/data/wardspend.json')).projects;
 const font = (f) => `data:font/woff2;base64,${read(`public/brand/fonts/${f}`).toString('base64')}`;
-const logo = `data:image/svg+xml;base64,${read('public/brand/Gusii-Daily_horizontal_full-colour.svg').toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${read('public/brand/v5/gusii-daily_logo-horizontal_colour.svg').toString('base64')}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export function headline(slug) {
