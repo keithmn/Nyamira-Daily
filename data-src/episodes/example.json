@@ -1,0 +1,26 @@
+{
+  "_note": "EXAMPLE only: shows the metadata format for scripts/publish/episode-pack.mjs. Not a real episode; do not publish. Copy to data-src/episodes/<id>.json for a real one.",
+  "id": "v-example",
+  "title": "Example: a visit to Chepngombe Health Centre",
+  "summary": "Example summary in plain words: what we went to see, and what the county's documents say about it.",
+  "published_on": "2026-12-01",
+  "youtube_id": null,
+  "duration": "6:30",
+  "places": ["nym-f0006"],
+  "wards": [],
+  "money": ["2025-26", "track"],
+  "chapters": [
+    { "at": "0:00", "title": "Why we went" },
+    { "at": "0:45", "title": "What the budget says" },
+    { "at": "3:10", "title": "What we found" },
+    { "at": "5:40", "title": "Questions to ask" }
+  ],
+  "sources": [
+    { "title": "Example source: the county's approved budget", "url": "https://example.org/budget.pdf", "date": "2025-06-30", "evidence": "official" }
+  ],
+  "tags": ["Nyamira", "health"],
+  "credits": [{ "role": "Field team", "name": "Gusii Daily" }],
+  "consent": "Everyone who speaks or is shown agreed to appear. Faces and number plates of people who did not agree are blurred.",
+  "speakers_consented": ["Narrator"],
+  "captions": { "en": "example.en.srt", "guz": "example.guz.vtt" }
+}
