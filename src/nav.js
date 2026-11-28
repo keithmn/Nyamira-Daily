@@ -44,7 +44,7 @@ export const sections = [
     { href: '/money/farming/', label: topic('farming').title, icon: 'farming', group: 'By sector', desc: 'Tea bonuses and farm spending' },
     // Administration follows the map down to wards (owner, decision #137), so it sits in Places, not About.
     { href: '/administration/', label: 'Who holds each office', icon: 'people', group: 'Offices and leaders', desc: 'Each seat and its holder, with sources' },
-    { href: '/administration/duties/', label: 'How the county is governed', icon: 'government', group: 'Offices and leaders', desc: 'What the county must do, and how' },
+    { href: '/administration/duties/', label: 'How Nyamira County is governed', icon: 'government', group: 'Offices and leaders', desc: 'What the county must do, and how' },
     { href: '/counties/', label: 'Counties', group: 'The counties', icon: 'map', desc: 'Kisii and Nyamira, county by county' },
     { href: '/counties/kisii/', label: 'Kisii County', group: 'The counties', icon: 'map', desc: 'Its 45 wards, voters and money' },
     { href: '/counties/nyamira/', label: 'Nyamira County', group: 'The counties', icon: 'map', desc: 'Facts, figures and places to know', pages: [
