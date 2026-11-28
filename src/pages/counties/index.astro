@@ -1,0 +1,45 @@
+---
+// Counties hub (decision #140): where the land and governance side of the Gusii record starts.
+// Constituency and ward counts are computed from the IEBC ward register; nothing is typed in here.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EvidenceLabel from '../../components/EvidenceLabel.astro';
+import register from '../../data/ward-register.json';
+import { counties } from '../../county.js';
+import { num } from '../../lib/fmt.js';
+
+const iebc = register.source;
+const rows = [...counties]
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((c) => ({
+    ...c,
+    constituencyCount: register.constituencies.filter((k) => k.county === c.slug).length,
+    wardCount: register.wards.filter((w) => w.county === c.slug).length,
+    wardsHref: c.slug === 'nyamira' ? '/ward/' : '/counties/kisii/#wards',
+  }));
+---
+<Base title="Counties" description="The Abagusii live across two counties, Kisii and Nyamira. Each county's constituencies and wards, from the IEBC register, with links to its page and its wards.">
+  <PageHead title="Counties" lead="The Abagusii live across two counties, Kisii and Nyamira. This is where the land and governance side of Gusii Daily starts: county, then constituency, ward and place." />
+  <!-- Kiswahili: needs native-speaker review -->
+  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Abagusii wanaishi katika kaunti mbili, Kisii na Nyamira. Hapa unaona kila kaunti, majimbo na wodi zake kulingana na rejista ya IEBC, na viungo vya ukurasa wa kaunti na wodi zake.</p></div>
+
+  <div class="stack-lg" style="margin-top:16px">
+    <section class="stack" aria-labelledby="list">
+      <h2 id="list">The two counties</h2>
+      <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+        {rows.map((c) => (
+          <li>
+            <h3 id={c.slug}>{c.countyName}</h3>
+            <div class="tiles">
+              <div class="tile"><b>{num(c.constituencyCount)}</b><span>constituencies</span></div>
+              <div class="tile"><b>{num(c.wardCount)}</b><span>wards</span></div>
+            </div>
+            <p><a href={`/counties/${c.slug}/`}>{c.countyName} in figures</a> · <a href={c.wardsHref}>Its wards</a></p>
+          </li>
+        ))}
+      </ul>
+      <p class="source"><EvidenceLabel kind="official" /> Source: <a href={iebc.url} rel="noopener">IEBC, {iebc.title}</a>. Counts are from the ward register in this site's open data.</p>
+    </section>
+    <p class="callout"><span>Kisii has its wards in the register but few civic records so far. We do not add Kisii figures to Nyamira's, and we do not compare the two unless both use the same source and year.</span></p>
+  </div>
+</Base>

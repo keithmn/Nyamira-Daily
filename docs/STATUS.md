@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Lean footer and the Counties hub (28 Nov 2026, branch feat/hierarchy-footer, decision #140)
+
+- **Footer:** logo, one line, one row of eight links (Gusii, Places, Money, Counties, About, Contact, Open data, Rules and privacy), social accounts and the legal line. The multi-column directory and the footer search box are gone.
+- **Counties hub:** `/counties/` lists Kisii and Nyamira with constituency and ward counts computed from `ward-register.json` (IEBC, official), Kiswahili summary marked for review. The county pages moved to `/counties/nyamira/` and `/counties/kisii/`; the old `/about/...` addresses redirect. Places menu: Counties, Kisii County, Nyamira County. Added to search; the sitemap is automatic.
+- **Checks:** `npm test` 372 pass; build 921 pages; `/counties/`, `/counties/kisii/` and the footer at 375 and 1440 px: no sideways scroll.
+- **Next (phase 2+):** constituency pages and the people side (clans, sub-clans, villages).
+
 ## Brand v5 (28 Nov 2026, branch feat/brand-v5, decision #139)
 
 - **Applied:** the v5 logo, favicons, app icons, manifest and share image; v5 tokens (`src/styles/brand-tokens.css`, imported before `global.css`); a v5 layer at the end of `global.css` (type roles, Seed Brown pill buttons, forms, focus, logo clear space) and the Seed Brown surface tints; `/about/brand/` with the kit downloads; ward share images rebuilt.

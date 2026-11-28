@@ -2698,119 +2698,20 @@ input.field, .builder input, .builder select, .builder select.field, .builder te
   border-top: 1.5px solid var(--ch-900);
   padding-block: 44px 48px;
 }
-.fg-ft-wrap { display: flex; flex-direction: column; }
-
-.fg-ft-top {
-  display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto;
-  gap: 24px 36px;
-  align-items: center;
-  padding-bottom: 34px;
-  border-bottom: 1px dashed var(--ch-900);
-}
-@media (max-width: 920px) {
-  .fg-ft-top { grid-template-columns: minmax(0, 1fr); }
-}
-.fg-ft-headline {
-  font-family: var(--title-font);
-  font-size: clamp(22px, 2.4vw, 28px);
-  line-height: 1.18;
-  color: var(--ink);
-}
-.fg-ft-capsule {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 6px 5px 20px;
-  background: var(--nd-white);
-  border: 1.5px solid var(--ch-900);
-  border-radius: 999px;
-  box-shadow: var(--fg-shadow-md);
-  max-width: 520px;
-  width: 100%;
-  justify-self: center;
-}
-.fg-ft-capsule input {
-  flex: 1;
-  min-width: 0;
-  min-height: 40px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 14.5px;
-  color: var(--ink);
-  outline: none;
-}
-.fg-ft-capsule button {
-  min-height: 40px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--ch-900);
-  color: var(--nd-white);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.fg-ft-capsule button:hover { background: var(--nd-green-deep); }
-
-.fg-ft-socials {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 44px);
-  gap: 8px 12px;
-}
+.fg-ft-wrap { display: flex; flex-direction: column; gap: 18px; }
+.fg-ft-mark { display: flex; flex-direction: column; gap: 6px; }
+.fg-ft-mark img { width: 176px; height: auto; display: block; }
+.fg-ft-mark p { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
+.fg-ft-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.fg-ft-links li { max-width: none; }
+.fg-ft-links a { display: inline-block; padding: 10px 0; font-size: 14px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.fg-ft-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fg-ft-socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .fg-ft-socials li { max-width: none; }
-.fg-ft-socials a, .fg-ft-socials span {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  text-decoration: none;
-}
-.fg-ft-socials a:hover { background: var(--nd-white); box-shadow: var(--shadow-2); }
+.fg-ft-socials a, .fg-ft-socials span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); text-decoration: none; }
+.fg-ft-socials a:hover { background: #2E2E2C; }
 .fg-ft-socials .is-soon { opacity: 0.65; }
-
-.fg-ft-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
-  gap: 28px 28px;
-  padding-block: 38px;
-  border-bottom: 1px dashed var(--ch-900);
-}
-@media (max-width: 980px) { .fg-ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 540px) { .fg-ft-cols { grid-template-columns: minmax(0, 1fr); } }
-
-.fg-ft-mark { display: flex; flex-direction: column; gap: 14px; }
-.fg-ft-mark img { width: 156px; height: auto; display: block; }
-.fg-ft-mark p { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 30ch; }
-
-.fg-ft-h {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
-.fg-ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.fg-ft-col li { max-width: none; }
-.fg-ft-col a {
-  font-size: 14px;
-  color: var(--ink);
-  text-decoration: none;
-  line-height: 1.4;
-}
-.fg-ft-col a:hover { color: var(--fg-accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fg-ft-legal { font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: none; padding-top: 14px; border-top: 1px solid #2E2E2C; }
 
 /* ── Live instant search dropdown in Field Guide header ──────────────── */
 .fg-hdr-search-wrap {
@@ -3430,8 +3331,8 @@ main .tile { background: var(--nd-white); border-top-width: 1px; }
 /* Footer: Ink, like the guide's cover and source strips */
 .fg-footer { background: var(--gd-ink); color: var(--nd-white); border-top: 6px solid var(--nd-green); --ink: #FFFFFF; --ink-2: #D2D2CE; --muted: #B5B5B0; --line: #2E2E2C; }
 .fg-footer :is(a, h2, h3, p, li, span, .fg-ft-h, .fg-ft-headline) { color: inherit; }
-.fg-footer .fg-ft-col a { color: #D2D2CE; }
-.fg-footer .fg-ft-col a:hover { color: var(--nd-green); }
+.fg-footer .fg-ft-links a { color: #D2D2CE; }
+.fg-footer .fg-ft-links a:hover { color: var(--nd-green); }
 
 /* Swatch stack: data breakdown in the "Colour roles" style */
 .gd-swatch-sec { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 20px 48px; align-items: start; }
@@ -3571,7 +3472,6 @@ html body .fg-page-hero.is-statement nav.fg-crumbs, html body .fg-page-hero.is-s
 .gd-brand-figs .fig-statement { grid-column: 1 / -1; }
 
 /* Clean-up pass: the last Field Guide leftovers (dashed boxes, mint panels) in the v4 language */
-.fg-footer .fg-ft-top, .fg-footer .fg-ft-cols { border-bottom-style: solid; border-color: #2E2E2C; }
 main p.callout { background: var(--nd-white); border: 1px solid var(--gd-card-line); border-left: 4px solid var(--gd-ink); border-radius: 10px; }
 main details.toggle, main li.fg-ticket, .money-cards a { border-style: solid !important; border-color: var(--gd-card-line) !important; border-width: 1px !important; background: var(--nd-white); }
 .money-cards a { border-radius: 16px; box-shadow: var(--shadow-1); }
@@ -3743,7 +3643,6 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 .fg-logo img { height: 36px; width: auto; }
 .fg-logo picture { display: block; line-height: 0; }
 @media (min-width: 960px) { .fg-logo img { height: 40px; } .fg-logo { padding: 10px 10px 10px 0; } }
-.fg-ft-mark img { width: 176px; height: auto; margin: 10px 0; }
 .sheet-head img { height: 32px; width: auto; margin: 8px 8px 8px 0; }
 .gd-cover-strip img { height: 34px; width: auto; margin: 8px 8px 8px 0; }
 

@@ -6,7 +6,7 @@ Working document for the Gusii Daily navigation. It records where every sector a
 
 1. **Top menu (five items):** Gusii, Places, Money, Stories, About. Gusii (language, knowledge and heritage) leads, because it is the dataset the language model will be built from.
 2. **Places is the spine.** Every facility, road, ward and (later) town, landmark or market is a place with an ID, a ward and a county. Language and knowledge entries link to the same place IDs, so the civic data and the cultural data share one reference.
-3. **Counties are a switch, not a section.** Every county-scoped page (Places, Money, Wards, Health, Education, Farming, the county pages) carries a Nyamira / Kisii switch. The switch filters; it does not create a parallel set of pages. The reference pages `/about/nyamira/` and `/about/kisii/` stay under About.
+3. **Counties are a switch, not a section.** Every county-scoped page (Places, Money, Wards, Health, Education, Farming, the county pages) carries a Nyamira / Kisii switch. The switch filters; it does not create a parallel set of pages. The reference pages `/counties/nyamira/` and `/counties/kisii/` (moved from About, decision #140) sit under the Counties hub.
 4. **Money stays its own section.** Budgets, spending and contracts describe money, which links to wards and places rather than being one.
 5. **Sectors are lenses over Places,** not separate sections.
 

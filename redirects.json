@@ -1,4 +1,6 @@
 {
+  "/about/kisii/": "/counties/kisii/",
+  "/about/nyamira/": "/counties/nyamira/",
   "/adopt/": "/report/",
   "/alerts/": "/map/",
   "/ask/": "/report/",
@@ -84,7 +86,7 @@
   "/have-your-say/": "/money/2025-26/#key-dates",
   "/heritage/": "/ward/",
   "/impact/": "/about/",
-  "/learn/": "/about/nyamira/",
+  "/learn/": "/counties/nyamira/",
   "/learn/how-it-works/": "/administration/duties/",
   "/learn/taking-part/": "/report/",
   "/news/": "/watch/",
