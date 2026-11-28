@@ -94,36 +94,8 @@
   --measure: 36em; /* about 70 characters of Inter per line */
 }
 
-/* One theme (decision #110): light pages with charcoal bands. There is no dark mode. */
+/* One theme (decision #139, owner 28 Nov 2026): light pages only. Dark mode and its toggle (#135) are removed. */
 :root { color-scheme: light; }
-/* Dark theme (decision #135, which revisits #111): the kit's dark tokens. Follows the phone unless the reader
-   chooses a theme with the header or menu toggle, which sets data-theme on <html>. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-  --bg: #111111; --surface: #1E1E1C;
-  --nd-charcoal: #FFFFFF; --nd-white: #111111; --nd-paper: #1E1E1C; --ch-900: #1E1E1C;
-  --ch-700: #3A3A37; --ch-600: #B3B3AD; --ch-500: #8A8A85; --ch-300: #B3B3AD; --ch-200: #3A3A37; --ch-100: #262624;
-  --nd-green-deep: #1FD07A; --nd-green-soft: rgb(31 208 122 / 0.14);
-  --brand-ink: #111111; --ink: #FFFFFF; --ink-2: #DCDCD7; --muted: #B3B3AD; --line: #3A3A37; --control-line: #8A8A85;
-  --gd-cream: #111111; --gd-cream-deep: #1E1E1C; --gd-ink: #111111; --gd-ink-2: #DCDCD7; --gd-ink-line: #3A3A37;
-  --gd-card-line: #3A3A37; --gd-stage: #1E1E1C; --gd-on-ink: #111111; --gd-on-ink-2: #3A3A37;
-  --fg-mint-footer: #1E1E1C; --line: #3A3A37;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.6); --shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -14px rgb(0 0 0 / 0.7);
-  --focus: #FFFFFF; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111111; --surface: #1E1E1C;
-  --nd-charcoal: #FFFFFF; --nd-white: #111111; --nd-paper: #1E1E1C; --ch-900: #1E1E1C;
-  --ch-700: #3A3A37; --ch-600: #B3B3AD; --ch-500: #8A8A85; --ch-300: #B3B3AD; --ch-200: #3A3A37; --ch-100: #262624;
-  --nd-green-deep: #1FD07A; --nd-green-soft: rgb(31 208 122 / 0.14);
-  --brand-ink: #111111; --ink: #FFFFFF; --ink-2: #DCDCD7; --muted: #B3B3AD; --line: #3A3A37; --control-line: #8A8A85;
-  --gd-cream: #111111; --gd-cream-deep: #1E1E1C; --gd-ink: #111111; --gd-ink-2: #DCDCD7; --gd-ink-line: #3A3A37;
-  --gd-card-line: #3A3A37; --gd-stage: #1E1E1C; --gd-on-ink: #111111; --gd-on-ink-2: #3A3A37;
-  --fg-mint-footer: #1E1E1C; --line: #3A3A37;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.6); --shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -14px rgb(0 0 0 / 0.7);
-  --focus: #FFFFFF; color-scheme: dark;
-}
 /* Logos come in pairs: full-colour (.for-light) and reverse (.for-dark). With one theme only the full-colour
    one shows; charcoal panels use the reverse files directly. */
 
@@ -3614,28 +3586,6 @@ html body .fg-ticket { border: 1px solid var(--gd-card-line) !important; backgro
 html body .fg-ticket-stub { background: var(--gd-cream-deep) !important; border-color: var(--gd-card-line) !important; border-style: solid !important; }
 html body main .tile:not(.is-statement), html body main section.figure:not(.is-statement) { background: var(--nd-white) !important; }
 html body .sim-fixed { border-style: solid !important; border-color: var(--line) !important; }
-
-/* Dark theme: ink bands keep a dark surface with white text (decision #135) */
-:root:not([data-theme="light"]) .fg-footer,
-:root:not([data-theme="light"]) .fg-page-hero.is-ink,
-:root:not([data-theme="light"]) .gd-panel.is-ink,
-:root:not([data-theme="light"]) .fg-block-card.is-charcoal,
-:root:not([data-theme="light"]) .fg-peek-art.is-dark,
-:root:not([data-theme="light"]) .now-strip,
-:root:not([data-theme="light"]) .fg-map-frame,
-:root:not([data-theme="light"]) .home-ink .fg-map-frame,
-:root[data-theme="dark"] .fg-footer,
-:root[data-theme="dark"] .fg-page-hero.is-ink,
-:root[data-theme="dark"] .gd-panel.is-ink,
-:root[data-theme="dark"] .fg-block-card.is-charcoal,
-:root[data-theme="dark"] .fg-peek-art.is-dark,
-:root[data-theme="dark"] .now-strip,
-:root[data-theme="dark"] .fg-map-frame,
-:root[data-theme="dark"] .home-ink .fg-map-frame { background: #1E1E1C; color: #FFFFFF; }
-:root:not([data-theme="light"]) .home-ink, :root[data-theme="dark"] .home-ink { --gd-ink-2: #DCDCD7; --gd-ink-line: #3A3A37; --gd-on-ink-2: #3A3A37; }
-
-.fg-theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; flex: none; }
-.fg-theme-btn:focus-visible { outline: 3px solid var(--nd-green); outline-offset: 2px; }
 
 /* ===== Navigation v2 (decision #137) =====
    Calm, plain section labels in Inter Medium (not capitals). The section you are in carries a Seed Brown dot: the kit
