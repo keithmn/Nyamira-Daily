@@ -1,94 +1,46 @@
 ---
-import { wardCount } from '../lib/counts.js';
-// Field-guide soft-mint footer with dashed charcoal dividers, inline search capsule, directory columns & CC BY 4.0 row.
+// Lean footer (decision #140): logo, one line, one row of links, social accounts, legal line.
 import Icon from './Icon.astro';
 import { social } from '../config.js';
-import { site } from '../county.js';
+import { site, publisher } from '../county.js';
 
 const names = { whatsapp: 'WhatsApp Channel', youtube: 'YouTube', facebook: 'Facebook', x: 'X', instagram: 'Instagram', tiktok: 'TikTok' };
 const order = ['youtube', 'tiktok', 'instagram', 'whatsapp', 'x', 'facebook'];
 const icons = order.filter((k) => k in social).map((k) => ({ id: k, label: names[k], href: /^https:\/\//.test(social[k]) ? social[k] : null }));
 const year = new Date().getFullYear();
-const columns = [
-  {
-    title: 'About',
-    links: [
-      { href: '/about/', label: 'About Gusii Daily' },
-      { href: '/about/nyamira/', label: 'About Nyamira County' },
-      { href: '/about/kisii/', label: 'About Kisii County' },
-      { href: '/about/rules/', label: 'Guiding rules & labels' },
-      { href: '/about/contact/', label: 'Tell us / contact' },
-      { href: '/about/data/', label: 'Open data & API' },
-    ],
-  },
-  {
-    title: 'Places',
-    links: [
-      { href: '/map/', label: 'County facility map' },
-      { href: '/ward/', label: `All ${wardCount} wards` },
-      { href: '/map/health/', label: 'Health facilities' },
-      { href: '/map/education/', label: 'Schools & education' },
-      { href: '/report/', label: 'Report a place' },
-    ],
-  },
-  {
-    title: 'Money',
-    links: [
-      { href: '/money/', label: 'Money overview' },
-      { href: '/money/2025-26/', label: 'Budget 2025/26' },
-      { href: '/money/track/', label: 'What was spent' },
-      { href: '/money/contracts/', label: 'Contracts & NG-CDF' },
-      { href: '/money/economy/', label: 'Economy & farming' },
-    ],
-  },
-  {
-    title: 'Gusii & Stories',
-    links: [
-      { href: '/community/', label: 'Gusii knowledge base' },
-      { href: '/community/language/', label: 'Ekegusii language dataset' },
-      { href: '/watch/', label: 'Videos & explainers' },
-    ],
-  },
+const links = [
+  { href: '/community/', label: 'Gusii' },
+  { href: '/map/', label: 'Places' },
+  { href: '/money/', label: 'Money' },
+  { href: '/counties/', label: 'Counties' },
+  { href: '/about/', label: 'About' },
+  { href: '/about/contact/', label: 'Contact' },
+  { href: '/about/data/', label: 'Open data' },
+  { href: '/about/rules/', label: 'Rules and privacy' },
 ];
 ---
 <footer class="fg-footer">
   <div class="wrap fg-ft-wrap">
-    <!-- Top action row: title + offset-shadow pill search + social icon grid -->
-    <div class="fg-ft-top">
-      <p class="fg-ft-headline">Search the Gusii knowledge base &amp; county records</p>
-      <form class="fg-ft-capsule" action="/search/" method="get" role="search">
-        <label class="vh" for="fg-ft-q">Search every page on Gusii Daily</label>
-        <input id="fg-ft-q" type="search" name="q" placeholder="Type a ward, school, clinic, department or law..." />
-        <button type="submit">Search <span aria-hidden="true">→</span></button>
-      </form>
-      <ul class="fg-ft-socials" aria-label={`${site.name} on social media`}>
-        {icons.map((s) => (
-          <li>
-            {s.href
-              ? <a href={s.href} aria-label={s.label}><Icon name={s.id} size={20} /></a>
-              : <span class="is-soon" aria-hidden="true" title={`${s.label}: coming soon`}><Icon name={s.id} size={20} /></span>}
-          </li>
-        ))}
+    <div class="fg-ft-mark">
+      <a href="/" aria-label="Gusii Daily home">
+        <img src="/brand/v5/gusii-daily_logo-horizontal_colour-reverse.svg" alt="Gusii Daily" width="176" height="40" />
+      </a>
+      <p>The Gusii language and cultural database, and a public record of the county: every word recorded with consent, every figure sourced.</p>
+    </div>
+    <nav class="fg-ft-links" aria-label="Footer">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
-    </div>
-
-    <!-- Middle directory columns -->
-    <div class="fg-ft-cols">
-      <div class="fg-ft-mark">
-        <a href="/" aria-label="Gusii Daily home">
-          <img src="/brand/v5/gusii-daily_logo-horizontal_colour-reverse.svg" alt="Gusii Daily" width="176" height="40" />
-        </a>
-        <p>The Gusii language and cultural database, and a living public record of the county — every word recorded with consent, every figure sourced, written in plain language.</p>
-      </div>
-      {columns.map((c) => (
-        <nav class="fg-ft-col" aria-label={c.title}>
-          <span class="fg-ft-h">{c.title}</span>
-          <ul>
-            {c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-          </ul>
-        </nav>
+    </nav>
+    <ul class="fg-ft-socials" aria-label={`${site.name} on social media`}>
+      {icons.map((s) => (
+        <li>
+          {s.href
+            ? <a href={s.href} aria-label={s.label}><Icon name={s.id} size={20} /></a>
+            : <span class="is-soon" aria-hidden="true" title={`${s.label}: coming soon`}><Icon name={s.id} size={20} /></span>}
+        </li>
       ))}
-    </div>
-
+    </ul>
+    <p class="fg-ft-legal">&copy; {year} {site.name}, published by {publisher.legalName}. Data under CC BY 4.0.</p>
   </div>
 </footer>
