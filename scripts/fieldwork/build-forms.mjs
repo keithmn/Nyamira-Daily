@@ -1,7 +1,7 @@
 // Builds the KoboToolbox forms (XLSForm .xlsx) from the CSV sources in fieldwork/kobo/<form>/ (decision #115).
 // The ward, place, road and market lists are added from the site's own data, so a form always offers today's places.
 // No dependencies: a small XLSX writer (uncompressed ZIP) is included below.
-// Usage: node scripts/fieldwork/build-forms.mjs [version]   (version defaults to today, YYYYMMDD01)
+// Usage: node scripts/fieldwork/build-forms.mjs [version] [--only <form>]   (version defaults to today, YYYYMMDD01)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,10 @@ import wards from '../../src/data/wards.json' with { type: 'json' };
 import { places } from '../../src/lib/places.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const version = process.argv[2] ?? new Date().toISOString().slice(0, 10).split('-').join('') + '01';
+const cli = process.argv.slice(2);
+const onlyAt = cli.indexOf('--only');
+const only = onlyAt >= 0 ? cli[onlyAt + 1] : null;
+const version = cli.find((a, i) => !a.startsWith("--") && (onlyAt < 0 || i !== onlyAt + 1)) ?? new Date().toISOString().slice(0, 10).split('-').join('') + '01';
 
 export function parseCsv(text) {
   const rows = []; let row = []; let cell = ''; let q = false;
@@ -37,11 +40,16 @@ const generated = {
   'market-prices': [...wardRows, ...list('market', places.filter((p) => p.type === 'Market'), 'Not on the list')],
   'knowledge-survey': [...wardRows],
   'speech-recording': [...wardRows],
+  // Written words, proverbs and stories (decision #138, docs/TEXT_SHARING.md). Gusii-wide, so no Nyamira ward list;
+  // the form asks nothing about where the person lives. English labels only for now: TODO(guz-reviewer) add
+  // label::Ekegusii (guz) and TODO(sw-reviewer) label::Kiswahili (sw) columns once a fluent speaker has written them.
+  'text-share': [],
 };
 const titles = {
   'place-visit': 'Gusii Daily: place visit', 'road-check': 'Gusii Daily: road check',
   'market-prices': 'Gusii Daily: market prices', 'knowledge-survey': 'Gusii Daily: knowledge survey',
   'speech-recording': 'Gusii Daily: Ekegusii speech recording',
+  'text-share': 'Gusii Daily: share a word, proverb or story',
 };
 
 // --- minimal XLSX writer -------------------------------------------------------------------------
@@ -79,7 +87,7 @@ function xlsx(sheets) {
 // --- build ---------------------------------------------------------------------------------------
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  for (const form of Object.keys(generated)) {
+  for (const form of Object.keys(generated).filter((f) => !only || f === only)) {
     const dir = path.join(root, 'fieldwork', 'kobo', form);
     const survey = parseCsv(fs.readFileSync(path.join(dir, 'survey.csv'), 'utf8'));
     const choices = parseCsv(fs.readFileSync(path.join(dir, 'choices.csv'), 'utf8'));

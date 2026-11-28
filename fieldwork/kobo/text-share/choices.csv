@@ -1,0 +1,14 @@
+list_name,name,label
+kind,word,A word
+kind,proverb,A proverb
+kind,name,"A name (of a person, place or thing) and its meaning"
+kind,story,A story
+kind,song,A song
+kind,saying,A saying or greeting
+kind,other,Something else
+sensitivity,public,"Yes, anyone"
+sensitivity,restricted,"Only some people (a family, a group)"
+sensitivity,council,It belongs to the elders or a council: ask them first
+sensitivity,unsure,I am not sure
+yesno,yes,Yes
+yesno,no,No

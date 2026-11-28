@@ -19,6 +19,8 @@ Built from the CSV sources in `fieldwork/kobo/<form>/` by `npm run fieldwork:for
 | Road check | `kobo/road-check.xlsx` | Ward, road (or a new one), location, condition (good to impassable), what can pass, drains, works, photo, video ID |
 | Market prices | `kobo/market-prices.xlsx` | Ward, market, then a repeat of item, unit, quantity, price and seller type |
 
+**Text sharing (decision #138).** A fourth language form, `kobo/text-share.xlsx` ("share a word, proverb or story"), feeds the gusii-ai text intake rather than the site: see `docs/TEXT_SHARING.md`. Build it alone with `npm run fieldwork:forms -- --only text-share`.
+
 **Privacy.** Every form ends with a box the recorder must tick: no names, faces or phone numbers. The notes field is for the reviewer and is never published. The sync copies only the fields listed in `scripts/living/sync.mjs`; photos and notes stay in Kobo.
 
 **Who recorded it.** "Gusii Daily field team" becomes a `visit` with the label Verified; "A resident" becomes a `resident-report` with the label Unverified.
