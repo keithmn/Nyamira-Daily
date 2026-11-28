@@ -22,3 +22,8 @@ data-src/national/pdfs/
 data-src/county/*/pdfs/
 data-src/county/*/text/
 dist-training/
+
+# Drafts generated for editors (decision #138): the assembly digest and YouTube publishing packs. Regenerate them
+# with scripts/assembly/watch.mjs --digest-only and scripts/publish/episode-pack.mjs; they are not kept in Git.
+drafts/assembly/*.md
+drafts/episodes/*/

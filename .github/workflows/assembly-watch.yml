@@ -1,0 +1,35 @@
+name: County assembly watch
+
+# Checks the Kisii and Nyamira county assembly websites once a day for new documents (decision #138,
+# scripts/assembly/watch.mjs). It never pushes, commits or opens anything: it uploads the updated
+# src/data/living/assembly.json and the weekly digest draft as a downloadable artefact. An editor downloads it,
+# checks the diff and commits it by hand. Permissions are read-only on purpose; keep them that way.
+
+on:
+  schedule:
+    - cron: '30 4 * * *' # 07:30 in Nairobi
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No npm install needed: the watcher uses only Node's standard library and the repo's own files.
+      - name: Check the assembly websites
+        run: node scripts/assembly/watch.mjs --delay 5 --max-pages 50
+      - name: Upload the result for an editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: assembly-watch-${{ github.run_id }}
+          path: |
+            src/data/living/assembly.json
+            drafts/assembly/
+          retention-days: 14
