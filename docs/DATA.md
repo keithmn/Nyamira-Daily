@@ -57,6 +57,8 @@ Dated events that change over time (decisions #114, #115). Written only by `npm 
 | `videos.json` | Published videos: ID, title, YouTube ID, date, places, links to the pages with their figures | The sync refuses unknown places and links off the site |
 | `prices.json` | Market prices from the market form: market, item, unit, quantity, price, seller type, date | Shown on `/money/economy/` |
 | `new-places.json` | Places a recorder said were not on the list, for a person to add to the registry | Not shown on the site |
+| `assembly.json` | Documents on the Kisii and Nyamira county assembly websites (order papers, Hansard, bills, public participation, committee reports): title, type, county, link, the date in the title, the upload date the site shows, first and last seen; public participation alerts; the last run's page checks. Written by `node scripts/assembly/watch.mjs` (daily GitHub artefact, decision #138), not by the sync. Links only, nothing downloaded | `validateAssembly` in `src/lib/assembly.js`, in `npm test` and before every write |
+| `progress.json` | The Ekegusii database's public progress feed (aggregates only; people counts under 3 are "fewer than 3"). Written by the gusii-ai tools (format 2 of the build brief); a sample with `practice_mode: true` and zeros until recording starts | `validateProgress` in `src/lib/progress.js`, at every build; shown on `/community/language/progress/` |
 
 The site's own report forms still write `facility-observations.json` and `road-conditions.json` (decision #49); the sync turns their reviewed records into events.
 
