@@ -9,6 +9,7 @@ import { places, currentState } from '../../lib/places.js';
 import { roads } from '../../lib/roads.js';
 import wards from '../../data/wards.js';
 import register from '../../data/ward-register.json';
+import CountyScope from '../../components/CountyScope.astro';
 
 const facilities = places.filter((p) => p.kind === 'facility');
 const checked = facilities.filter((p) => currentState(p).lastChecked).length;
@@ -19,7 +20,7 @@ const sectorPills = [
   { href: '/money/farming/', label: `Farming & markets (${facilities.filter((f) => f.type === 'Market').length})` },
 ];
 ---
-<Base title="Places in Nyamira County" description="Find any ward, school, clinic, market or road in Nyamira. Tap the map to see what is there and what condition it is in.">
+<Base title="Places in Nyamira County" description="Find any ward, school, clinic, market or road in Nyamira County. Tap the map to see what is there and what condition it is in.">
   <PageHead
     cover="statement"
     figure={{ value: String(facilities.length), source: `Gusii Daily list of public places in Nyamira; ${checked} checked on site so far` }}
@@ -27,6 +28,7 @@ const sectorPills = [
     title="Explore places, wards & roads across the Gusii counties"
     lead="Tap any ward or switch to facilities and ward money to inspect schools, clinics, water points, markets and roads — with source and verification status on every listing."
   />
+  <CountyScope covered={['Nyamira']} missing={['Kisii']} what="places" />
 
   <div class="stack-lg">
     <ul class="fg-kpi-strip" aria-label="Places summary">

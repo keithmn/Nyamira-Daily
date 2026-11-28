@@ -30,7 +30,7 @@ const m = (v) => ksh(v * 1e6);
     <section class="figure">
       <span class="eyebrow">Spent by 30 June 2026</span>
       <span class="num is-lead">{pct(c.share.value)}</span>
-      <p class="say">of the {ksh(c.budget.value)} budget was spent: <strong>{ksh(c.spent.value)}</strong>, says the county. <strong class="hot">{ksh(c.budget.value - c.spent.value)}</strong> was not spent.</p>
+      <p class="say">of the {ksh(c.budget.value)} budget was spent: <strong>{ksh(c.spent.value)}</strong>, says Nyamira County. <strong class="hot">{ksh(c.budget.value - c.spent.value)}</strong> was not spent.</p>
       <p class="source"><EvidenceLabel kind={c.spent.label} /> Source: <a href={q4.url} rel="noopener">{shortTitle(q4)}</a>, {c.spent.page}</p>
     </section>
     <section class="figure">
@@ -45,7 +45,7 @@ const m = (v) => ksh(v * 1e6);
     <h2 id="two-h">Two totals for one year</h2>
     <div class="table-box">
       <table>
-        <thead><tr><th></th><th class="num">The county's report</th><th class="num">Controller of Budget</th></tr></thead>
+        <thead><tr><th></th><th class="num">Nyamira County's report</th><th class="num">Controller of Budget</th></tr></thead>
         <tbody>
           <tr><td>Spent</td><td class="num">{full(c.spent.value)}</td><td class="num">{m(cob.spent.value)}</td></tr>
           <tr><td>Development spent</td><td class="num">{full(c.devSpent.value)}</td><td class="num">{m(cob.devSpent.value)}</td></tr>
@@ -53,7 +53,7 @@ const m = (v) => ksh(v * 1e6);
         </tbody>
       </table>
     </div>
-    <p class="small">The Controller of Budget reports <strong>{ksh(c.spent.value - cob.spent.value * 1e6)}</strong> less spending than the county does. Both are official figures. Why do they differ? That is a question for the county.</p>
+    <p class="small">The Controller of Budget reports <strong>{ksh(c.spent.value - cob.spent.value * 1e6)}</strong> less spending than Nyamira County does. Both are official figures. Why do they differ? That is a question for the county.</p>
     <p class="source small"><EvidenceLabel kind="official" /> <a href={q4.url} rel="noopener">{shortTitle(q4)}</a>, {c.spent.page}; <a href={cob.spent.doc.url} rel="noopener">{shortTitle(cob.spent.doc)}</a>, {cob.spent.page}.</p>
   </section>
 
@@ -72,5 +72,6 @@ const m = (v) => ksh(v * 1e6);
   </ul>
 
   <!-- Kiswahili: needs native-speaker review -->
+  <!-- Kiswahili: needs native-speaker review (county wording) -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Kaunti ya Nyamira ilitumia kiasi gani cha bajeti yake hadi tarehe 30 Juni — idara kwa idara, ikilinganisha bajeti na matumizi halisi kutoka ripoti za Mdhibiti wa Bajeti.</p></div>
 </MoneyShell>

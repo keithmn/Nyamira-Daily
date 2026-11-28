@@ -33,7 +33,7 @@ const rows = [
       <ShareBars label="Mother and child health in Nyamira, KDHS 2022" rows={rows.map((r) => ({ label: r.label, icon: r.icon, value: r.item.value, display: `${r.item.value}%` }))} />
     </ChartFrame>
     <div class="stack">
-      <h3 class="mini">What the county's own plan says</h3>
+      <h3 class="mini">What Nyamira County's own plan says</h3>
       <ul>{county.map((i) => <li><strong>{i.value}%</strong> {i.indicator.replace(' (county-reported)', '').replace(' (county-reported, end of CIDP 2018-22 period)', '')}. <span class="small muted">{i.note}</span></li>)}</ul>
       <p class="source"><EvidenceLabel kind="official" /> {srcs['NYAMIRA-CIDP-2023-27']?.title}. No year or data source is given for these figures, so they cannot be compared with the survey.</p>
     </div>
@@ -56,7 +56,7 @@ const rows = [
       <li><strong>Maternal mortality rates</strong> for Nyamira. The KDHS publishes this at national level only; county-level figures need KHIS access or a special study.</li>
       <li><strong>Disease burden by ward.</strong> No ward-level breakdown of malaria, respiratory infections or other conditions is published.</li>
       <li><strong>Nutrition indicators</strong> (stunting, wasting, underweight) at county level. The KDHS publishes these at national and regional level; Nyamira-specific figures are not available from the latest survey.</li>
-      <li><strong>Mental health services.</strong> No published data on counsellors, psychiatric nurses or mental health facility capacity in the county.</li>
+      <li><strong>Mental health services.</strong> No published data on counsellors, psychiatric nurses or mental health facility capacity in Nyamira County.</li>
     </ul>
     <p class="small">Know a source for one of these? <a href="/about/rules/#corrections">Tell us</a>.</p>
   </section>

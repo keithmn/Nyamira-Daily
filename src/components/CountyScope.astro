@@ -1,0 +1,11 @@
+---
+// Short note saying which counties a page covers and which are not yet collected.
+interface Props {
+  covered: string[];
+  missing?: string[];
+  what?: string;
+}
+const { covered, missing = [], what } = Astro.props;
+const list = (a: string[]) => a.join(' and ');
+---
+<p class="small muted county-scope">Covers {list(covered)} County.{missing.length > 0 && ` ${list(missing)} County's ${what ?? 'data'} is not yet collected.`}</p>

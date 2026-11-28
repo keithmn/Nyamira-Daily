@@ -32,12 +32,12 @@ const tDept = { columns: ['Vote', 'Department', 'Total (KSh)', 'Recurrent (KSh)'
 const cy = countyYears();
 const grow = ((cy.at(-1).total - cy[0].total) / cy[0].total) * 100;
 const tYears = { columns: ['Financial year', 'Recurrent (KSh)', 'Development (KSh)', 'Total (KSh)'], rows: cy.map((r) => [r.fy, r.recurrent, r.development, r.total]) };
-const cyNote = ['Each year is the budget as printed in that year\'s Programme Based Budget, before any changes the Assembly or supplementary budgets made.', ...cy.filter((r) => r.note).map((r) => `In ${r.fy}, ${r.note.charAt(0).toLowerCase()}${r.note.slice(1)}`)].join(' ');
+const cyNote = ['Each year is the budget as printed in that year\'s Programme Based Budget, before any changes the Nyamira County Assembly or supplementary budgets made.', ...cy.filter((r) => r.note).map((r) => `In ${r.fy}, ${r.note.charAt(0).toLowerCase()}${r.note.slice(1)}`)].join(' ');
 const staff = y.out.find((p) => p.key === 'staff');
 const dev = y.out.find((p) => p.key === 'development');
 import KeyDates from '../../../components/folded/KeyDates.astro';
 ---
-<MoneyShell title={`Nyamira's budget ${FY}`} lead={`What the county planned to spend in ${FY}, on what, and who pays for it.`} crumbs={[{ href: `/money/${FY_PATH}/`, label: `Budget ${FY}` }]}>
+<MoneyShell title={`Nyamira's budget ${FY}`} lead={`What Nyamira County planned to spend in ${FY}, on what, and who pays for it.`} crumbs={[{ href: `/money/${FY_PATH}/`, label: `Budget ${FY}` }]}>
   <section class="figure">
     <span class="eyebrow">Budget · {FY} · printed estimates</span>
     <span class="num is-lead">{ksh(y.total.value)}</span>
@@ -67,7 +67,7 @@ import KeyDates from '../../../components/folded/KeyDates.astro';
   <details>
     <summary>Read these figures with care</summary>
     <ul>
-      <li>These are the printed estimates, the budget the county proposed. The county has not published the approved budget for {FY}, so we cannot confirm the Assembly passed it unchanged. The Controller of Budget's total for the year, {ksh(y.total.value)}, is the same.</li>
+      <li>These are the printed estimates, the budget Nyamira County proposed. The county has not published the approved budget for {FY}, so we cannot confirm the Nyamira County Assembly passed it unchanged. The Controller of Budget's total for the year, {ksh(y.total.value)}, is the same.</li>
       <li>Staff pay and other running costs add up to KSh 1 more than the printed recurrent total, because Medical Services' parts are rounded up by a shilling in the budget itself.</li>
       <li>The budget has a few printed errors, such as one department total misprinted in Table 9. Where its tables disagree, we use the figure its other tables and its own arithmetic confirm.</li>
     </ul>

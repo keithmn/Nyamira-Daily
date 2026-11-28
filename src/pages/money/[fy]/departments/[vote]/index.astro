@@ -61,7 +61,7 @@ const trendNote = [
     <section class="figure">
       <span class="eyebrow">Budget · {FY}</span>
       <span class="num is-lead">{ksh(d.total)}</span>
-      <p class="say">for {d.name}: <strong>{d.shareOfCounty.toFixed(1)}%</strong> of the county's budget ({full(d.total)}).{change && <> That is <strong>{change.pct >= 0 ? `${change.pct.toFixed(1)}% more` : `${Math.abs(change.pct).toFixed(1)}% less`}</strong> than the {ksh(change.before)} printed for {change.fy}.</>}</p>
+      <p class="say">for {d.name}: <strong>{d.shareOfCounty.toFixed(1)}%</strong> of Nyamira County's budget ({full(d.total)}).{change && <> That is <strong>{change.pct >= 0 ? `${change.pct.toFixed(1)}% more` : `${Math.abs(change.pct).toFixed(1)}% less`}</strong> than the {ksh(change.before)} printed for {change.fy}.</>}</p>
       <p class="source"><EvidenceLabel kind={d.figure.label} /> Source: <a href={pbb.url} rel="noopener">{shortTitle(pbb)}</a>, {d.figure.page}. Printed estimates.</p>
     </section>
     {s.total.share != null && (
@@ -69,7 +69,7 @@ const trendNote = [
         <span class="eyebrow">Spent by 30 June 2026</span>
         <span class="num">{pct(s.total.share)}</span>
         <p class="say">of the budget was spent: <strong>{ksh(s.total.spent)}</strong>.{notSpent > 0 && <> <strong class="hot">{ksh(notSpent)}</strong> was not spent.</>}</p>
-        <p class="source"><EvidenceLabel kind="official" /> Source: <a href={q4.url} rel="noopener">{shortTitle(q4)}</a>, {s.source.page}. The county's own report.</p>
+        <p class="source"><EvidenceLabel kind="official" /> Source: <a href={q4.url} rel="noopener">{shortTitle(q4)}</a>, {s.source.page}. Nyamira County's own report.</p>
       </section>
     )}
   </div>
@@ -90,7 +90,7 @@ const trendNote = [
 
   <Questions questions={questions} />
 
-  <ChartFrame title={trendTitle} sub={`${d.name}'s budget in each year's printed estimates, ${unit}, ${years[0].fy} to ${FY}`} evidence="official" source={`The county's Programme Based Budgets, ${years[0].fy} to ${FY}: department recurrent and development tables`} note={trendNote} table={tYears} csvName={`nyamira-${d.vote}-budgets`}>
+  <ChartFrame title={trendTitle} sub={`${d.name}'s budget in each year's printed estimates, ${unit}, ${years[0].fy} to ${FY}`} evidence="official" source={`Nyamira County's Programme Based Budgets, ${years[0].fy} to ${FY}: department recurrent and development tables`} note={trendNote} table={tYears} csvName={`nyamira-${d.vote}-budgets`}>
     <ColumnChart label={`${d.name}: budget each year, ${unit}`} labels={years.map((y) => y.fy)} values={scaled} format={(v) => (inBn ? v.toFixed(2) : v.toLocaleString('en-KE'))} />
   </ChartFrame>
 

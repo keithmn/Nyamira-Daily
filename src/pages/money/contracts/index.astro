@@ -15,7 +15,7 @@ const byG = groupOrder.map((g) => {
 const county = byG.filter((x) => !x.info.who.startsWith('National'));
 const national = byG.filter((x) => x.info.who.startsWith('National'));
 ---
-<Base title="Contracts and NG-CDF in Nyamira" description="1,628 contracts and allocations in Nyamira: the county's own, national roads, and NG-CDF, each with its source and page.">
+<Base title="Contracts and NG-CDF in Nyamira" description="1,628 contracts and allocations in Nyamira: Nyamira County's own, national roads, and NG-CDF, each with its source and page.">
   <PageHead
     eyebrow="Public Books · Procurement & Allocations"
     title="Contracts, national roads & NG-CDF in Nyamira"
@@ -61,7 +61,7 @@ const national = byG.filter((x) => x.info.who.startsWith('National'));
     {[['County money', county], ['National money spent in Nyamira', national]].map(([title, list]) => (
       <section class="fg-dashed-sheet stack">
         <h2>{title}</h2>
-        {title !== 'County money' && <p class="small muted">National agencies' contracts and NG-CDF allocations in Nyamira. This is national money: it is never added to the county's figures.</p>}
+        {title !== 'County money' && <p class="small muted">National agencies' contracts and NG-CDF allocations in Nyamira. This is national money: it is never added to Nyamira County's figures.</p>}
         {list.map(({ g, info, list: items, t }) => (
           <details>
             <summary>{info.label}: {t.count.toLocaleString('en-GB')} {t.count === 1 ? 'record' : 'records'}{t.withAmount ? `, ${ksh(t.value)} in ${t.withAmount.toLocaleString('en-GB')} priced ${t.withAmount === 1 ? 'row' : 'rows'}` : ''}</summary>
@@ -74,10 +74,11 @@ const national = byG.filter((x) => x.info.who.startsWith('National'));
       </section>
     ))}
 
-    <p class="source"><EvidenceLabel kind="official" /> From the Public Procurement Information Portal, the county's own reports, KeRRA, KURA, KeNHA and the NG-CDF Board. Each result names its source and page.</p>
+    <p class="source"><EvidenceLabel kind="official" /> From the Public Procurement Information Portal, Nyamira County's own reports, KeRRA, KURA, KeNHA and the NG-CDF Board. Each result names its source and page.</p>
     <p class="small muted">Updated when new contracts are published on PPIP, new NG-CDF allocations appear on the CDF Board website, or KeRRA/KURA/KeNHA publish new awards. Last checked: October 2026.</p>
 
     <!-- Kiswahili: needs native-speaker review -->
+    <!-- Kiswahili: needs native-speaker review (county wording) -->
     <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Mikataba yote ya kaunti na ya kitaifa iliyotolewa Nyamira — tenda za kaunti, miradi ya NG-CDF, na barabara za kitaifa — kila moja ikionyesha chanzo chake, kiasi na mwaka wa fedha.</p></div>
   </div>
 

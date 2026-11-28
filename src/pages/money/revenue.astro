@@ -24,10 +24,10 @@ const sOsr = [{ name: 'Target', tone: 'context', values: ys.map((y) => y.osrTarg
 // The title states the finding, worked out from the figures so it stays true when data changes (decision #69).
 const known = ys.filter((y) => y.osr != null && y.osrTarget != null);
 const short = known.filter((y) => y.osr < y.osrTarget).length;
-const osrTitle = short === known.length ? `The county collected less than its own target in every year from ${known[0].fy} to ${known.at(-1).fy}` : `The county collected less than its own target in ${short} of ${known.length} years`;
+const osrTitle = short === known.length ? `Nyamira County collected less than its own target in every year from ${known[0].fy} to ${known.at(-1).fy}` : `Nyamira County collected less than its own target in ${short} of ${known.length} years`;
 const both = ys.filter((y) => y.eqAllocated != null && y.eqReceived != null);
 const lessYears = both.filter((y) => y.eqReceived < y.eqAllocated - 0.005);
-const eqTitle = lessYears.length ? `The county received less than its allocation in ${lessYears.length} of ${both.length} years, most recently ${lessYears.at(-1).fy}` : `The county received its full allocation in every year shown`;
+const eqTitle = lessYears.length ? `Nyamira County received less than its allocation in ${lessYears.length} of ${both.length} years, most recently ${lessYears.at(-1).fy}` : `Nyamira County received its full allocation in every year shown`;
 const sEq = [
   // Short end labels: the chart is drawn small on phones, and the latest values are in the table and the figure above.
   { name: 'Allocated', tone: 'context', values: ys.map((y) => (y.eqAllocated != null ? y.eqAllocated / 1000 : null)), end: 'Allocated' },
@@ -36,12 +36,12 @@ const sEq = [
 const tEq = { columns: ['Financial year', 'Allocated (KSh M)', 'Received (KSh M)'], rows: ys.map((y) => [y.fy, y.eqAllocated ?? '', y.eqReceived ?? '']) };
 const tOsr = { columns: ['Financial year', 'Target (KSh M)', 'Collected (KSh M)'], rows: ys.map((y) => [y.fy, y.osrTarget, y.osr]) };
 const questions = [
-  { text: `By 30 June 2026 the county had received KSh ${grA.value.toFixed(2)} million of the KSh ${grT.value.toFixed(2)} million in grants it budgeted for ${last.fy}. Which grants did not arrive, and what happens to the work they were meant to pay for?`, source: `the Controller of Budget's report for ${last.fy}, ${grA.page}` },
-  { text: `The county collected KSh ${osrA.value.toFixed(2)} million of its KSh ${osrT.value.toFixed(2)} million own-revenue target in ${last.fy}. Which fees and charges fell short?`, source: `the Controller of Budget's report for ${last.fy}, ${osrA.page}` },
+  { text: `By 30 June 2026 Nyamira County had received KSh ${grA.value.toFixed(2)} million of the KSh ${grT.value.toFixed(2)} million in grants it budgeted for ${last.fy}. Which grants did not arrive, and what happens to the work they were meant to pay for?`, source: `the Controller of Budget's report for ${last.fy}, ${grA.page}` },
+  { text: `Nyamira County collected KSh ${osrA.value.toFixed(2)} million of its KSh ${osrT.value.toFixed(2)} million own-revenue target in ${last.fy}. Which fees and charges fell short?`, source: `the Controller of Budget's report for ${last.fy}, ${osrA.page}` },
 ];
 import Fees from '../../components/folded/Fees.astro';
 ---
-<MoneyShell title="Where Nyamira's money comes from" lead="Most of the county's money is its share of the taxes raised nationally. The rest is fees and charges it collects, grants, and money left over from earlier years." crumbs={[{ href: '/money/revenue/', label: 'Where the money comes from' }]}>
+<MoneyShell title="Where Nyamira's money comes from" lead="Most of Nyamira County's money is its share of the taxes raised nationally. The rest is fees and charges it collects, grants, and money left over from earlier years." crumbs={[{ href: '/money/revenue/', label: 'Where the money comes from' }]}>
   <div class="two-figures">
     <section class="figure">
       <span class="eyebrow">Equitable share · {last.fy}</span>
@@ -102,5 +102,6 @@ import Fees from '../../components/folded/Fees.astro';
   <section class="stack" style="margin-top:40px"><Fees /></section>
 
   <!-- Kiswahili: needs native-speaker review -->
+  <!-- Kiswahili: needs native-speaker review (county wording) -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Kaunti ya Nyamira inapata pesa kutoka wapi — mgao sawa kutoka serikali kuu, mapato ya ndani na ruzuku. Grafu zinaonyesha mwenendo wa kila mwaka tangu 2013.</p></div>
 </MoneyShell>
