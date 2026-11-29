@@ -4,22 +4,22 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 const links = [
-  ['/', 'Home — the full field guide'],
-  ['/counties/map/', 'Places & county facility map'],
+  ['/', 'Home: today on Gusii Daily'],
+  ['/counties/map/', 'Map: counties, wards and services'],
   ['/counties/wards/', `All ${wardCount} wards`],
-  ['/counties/nyamira/money/', 'Money — budgets, spending & audit'],
-  ['/gusii/', 'Community, Abagusii & Ekegusii'],
-  ['/stories/videos/', 'Stories & plain-language explainers'],
+  ['/counties/nyamira/money/', 'Public money: budgets, spending and audit'],
+  ['/gusii/', 'Gusii: Abagusii, Ekegusii and culture'],
+  ['/stories/videos/', 'Stories: plain-language explainers'],
 ];
 ---
 <Base title="Page not found" tools={false}>
-  <PageHead eyebrow="404 · Not in the Directory" title="Page not found" lead="That page may have moved or the address may be mistyped. Search the field guide below or jump straight to a section." />
+  <PageHead eyebrow="404 · Page not found" title="Page not found" lead="That page may have moved or the address may be mistyped. Search below or go straight to a section." />
   <section class="fg-sheet">
     <form class="fg-kb-form" action="/search/" method="get" role="search" style="margin-bottom:22px">
       <label class="vh" for="q404">Search Gusii Daily</label>
       <Icon name="search" size={18} />
       <input id="q404" type="search" name="q" placeholder="Search a ward, clinic, school, budget or law..." />
-      <button type="submit" class="fg-cta-btn">Search guide</button>
+      <button type="submit" class="fg-cta-btn">Search</button>
     </form>
     <div class="fg-search-grid">
       {links.map(([href, label]) => (

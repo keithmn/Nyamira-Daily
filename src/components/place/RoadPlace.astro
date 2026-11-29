@@ -47,7 +47,7 @@ const fromAudit = road.projectIds.length === 0;
       ) : (
         <>
           <p class="say">Named in {detail.findings.length} Auditor-General finding{detail.findings.length === 1 ? '' : 's'}. No county budget or progress record for it is in our data since FY2023/24.</p>
-          <p class="source"><EvidenceLabel kind="audit" /> Auditor-General reports on the County Executive</p>
+          <p class="source"><EvidenceLabel kind="audit" /> Auditor-General reports on the Nyamira County Executive</p>
         </>
       )}
       {detail.condition ? (
@@ -79,7 +79,7 @@ const fromAudit = road.projectIds.length === 0;
       )}
       <p>Each county department is led by a County Executive Committee Member. The office holder for roads is not yet listed on our <a href="/counties/government/offices/">Administration</a> page.</p>
       {detail.contractors.length > 0 && <p>Contractor{detail.contractors.length === 1 ? '' : 's'} named in Nyamira County's documents: {detail.contractors.join('; ')}.</p>}
-      <p class="muted small">Road class and road authority: <strong>not yet confirmed</strong>. The documents name who paid for the works, not who the road belongs to: the county, or a national body (Kenya Rural Roads Authority, Kenya Urban Roads Authority or Kenya National Highways Authority).</p>
+      <p class="muted small">Road class and road authority: <strong>not yet confirmed</strong>. The documents name who paid for the works, not who the road belongs to: Nyamira County, or a national body (Kenya Rural Roads Authority, Kenya Urban Roads Authority or Kenya National Highways Authority).</p>
     </section>
 
     <RoadConditionForm roadId={road.id} roadName={road.name} />

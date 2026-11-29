@@ -36,7 +36,7 @@ const wagePct = sectors.wageBill.sharePct;
 const fy = sectors.fy;
 ---
 <Base title="Budget simulator" description="Move money between sectors and see the trade-offs. Based on the real Nyamira County budget. Kisii County's budget is not yet collected.">
-  <PageHead eyebrow="Take Part · Tools" title="Budget simulator" lead={`Move money between sectors and see the trade-offs. The wage bill is fixed — you can only change how the development budget (${ksh(totalDev)}) is split.`} crumbs={[{ href: '/counties/nyamira/money/', label: 'Money' }]} />
+  <PageHead eyebrow="Public money" title="Budget simulator" lead={`Move money between sectors and see the trade-offs. The wage bill is fixed — you can only change how the development budget (${ksh(totalDev)}) is split.`} crumbs={[{ href: '/counties/nyamira/money/', label: 'Money' }]} />
 
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Sogeza pesa kati ya sekta na uone athari. Mshahara umewekwa — unaweza kubadilisha jinsi bajeti ya maendeleo inavyogawanywa. Kulingana na bajeti halisi ya Kaunti ya Nyamira.</p></div>
@@ -101,7 +101,7 @@ const fy = sectors.fy;
         <h2 id="sim-about">What you can and cannot change</h2>
       </div>
       <p>Nyamira County's total budget for {fy} is <strong>{ksh(totalBudget)}</strong>. Of that, <strong>{ksh(wageBill)}</strong> ({wagePct}%) goes to staff pay. That is fixed by employment contracts and cannot be moved in a single year.</p>
-      <p>The remaining money is split between running costs (operations, maintenance, grants) and <strong>development</strong> — the new things the county builds. This simulator lets you redistribute the development budget of <strong>{ksh(totalDev)}</strong> across eight sectors.</p>
+      <p>The remaining money is split between running costs (operations, maintenance, grants) and <strong>development</strong> — the new things Nyamira County builds. This simulator lets you redistribute the development budget of <strong>{ksh(totalDev)}</strong> across eight sectors.</p>
       <p>Every choice has a trade-off. More for roads means less for health or schools. This tool does not show running costs, which also differ by sector.</p>
       <div class="fg-cta-row">
         <a class="fg-outline-btn" href="/counties/nyamira/money/2025-26/">See the full budget breakdown</a>

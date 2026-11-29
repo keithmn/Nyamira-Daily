@@ -26,11 +26,11 @@ import wards from '../data/wards.js';
 const t = topics.find((x) => x.slug === Astro.props.slug);
 const by = budgetYear();
 const moneyFigure = { value: ksh(by.total.value), source: `${shortTitle(by.total.doc)}, ${by.total.page}`, sourceHref: by.total.doc.url };
-const hub = ['health', 'education'].includes(t.slug) ? { href: '/counties/map/', label: 'Places' } : t.slug === 'open-data' ? { href: '/about/', label: 'About' } : { href: '/counties/nyamira/money/', label: 'Money' };
+const hub = ['health', 'education'].includes(t.slug) ? { href: '/counties/map/', label: 'Map' } : t.slug === 'open-data' ? { href: '/about/', label: 'About' } : { href: '/counties/nyamira/money/', label: 'Public money' };
 ---
 <Base title={t.title}>
   <div class={`sec-${t.tone}`}>
-    <PageHead cover={t.slug === 'money' ? 'statement' : 'ink'} figure={t.slug === 'money' ? moneyFigure : undefined} eyebrow={t.slug === 'money' ? `Money · Budget ${by.fy}` : hub.label} title={t.title} lead={t.question} tone={t.tone} crumbs={t.slug === 'money' ? [hub] : [hub, { href: topicPath[t.slug], label: t.title }]} />
+    <PageHead cover={t.slug === 'money' ? 'statement' : 'ink'} figure={t.slug === 'money' ? moneyFigure : undefined} eyebrow={t.slug === 'money' ? `Public money · Budget ${by.fy}` : hub.label} title={t.title} lead={t.question} tone={t.tone} crumbs={t.slug === 'money' ? [hub] : [hub, { href: topicPath[t.slug], label: t.title }]} />
 
     {t.slug === 'money' && (
       <>

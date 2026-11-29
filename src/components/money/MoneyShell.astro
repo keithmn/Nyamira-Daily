@@ -11,7 +11,7 @@ const trail = [{ href: '/counties/nyamira/money/', label: 'Money' }, ...crumbs];
 ---
 <Base title={title} description={description ?? lead}>
   <div class="sec-harvest">
-    <PageHead eyebrow="Money" title={heading} lead={lead} tone="harvest" crumbs={trail} />
+    <PageHead eyebrow="Public money" title={heading} lead={lead} tone="harvest" crumbs={trail} />
     <div class="stack-lg" style="margin-top:24px">
       <CountyScope covered={['Nyamira']} missing={['Kisii']} what="budget detail" />
       <slot />

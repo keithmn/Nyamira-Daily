@@ -2,6 +2,7 @@
 import { nyamiraWardCount, nyamiraConstituencyCount } from '../../lib/counts.js';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import { menuCrumbs } from '../../nav.js';
 const terms = [
   ['Absorption rate', 'The share of the money budgeted that was actually spent.'],
   ['ADP', 'Annual Development Plan. A one-year plan the county publishes each year saying which projects it will carry out that financial year, and how much each will cost.'],
@@ -36,7 +37,7 @@ const terms = [
 ];
 ---
 <Base title="Civic glossary: county government terms explained">
-  <PageHead eyebrow="Counties" title="Glossary" lead="Plain meanings of words you will meet on this site." crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: '/about/glossary/', label: 'Glossary' }]} />
+  <PageHead eyebrow="About · Trust" title="Glossary" lead="Plain meanings of words you will meet on this site." crumbs={menuCrumbs('/about/glossary/')} />
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Maneno 30 ya bajeti na serikali ya kaunti yaliyoelezwa kwa lugha nyepesi — kama vile bajeti ya maendeleo, mgao sawa, PBB, NG-CDF na madeni yanayosubiri.</p></div>
 

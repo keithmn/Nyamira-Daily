@@ -67,13 +67,13 @@ const qs = r.questions.slice(0, 3);
       <section>
         <h2>Questions to ask</h2>
         <ol class="a4-qs">{qs.map((q) => <li><strong>{q.title}:</strong> {q.text}</li>)}</ol>
-        <p class="a4-note">Questions, not accusations. Ask at your ward's budget forum, or write to the county (see "Ask Nyamira" on the website).</p>
+        <p class="a4-note">Questions, not accusations. Ask at your ward's budget forum, or write to Nyamira County Government (see "Ask your county" on the website).</p>
       </section>
     )}
 
     <footer class="a4-foot">
-      <p><strong>Sources:</strong> MCA from IEBC 2022 results and later by-elections; ward budget from the County Programme Based Budget 2025/26 (Table 18); road contracts from the County Annual Development Plan 2025/26; services from the Gusii Daily list (mostly not yet checked on site); county spending from the Controller of Budget.</p>
-      <p>Figures checked {date(r.updated)}. Printed from {r.url}. Gusii Daily is non-partisan and editorially independent, and not affiliated with the County Government of Nyamira or any political party. You may quote these figures with credit and a link; reusing the data files needs a licence (see Data and licences on the website).</p>
+      <p><strong>Sources:</strong> MCA from IEBC 2022 results and later by-elections; ward budget from the Nyamira County Programme Based Budget 2025/26 (Table 18); road contracts from the Nyamira County Annual Development Plan 2025/26; services from the Gusii Daily list (mostly not yet checked on site); county spending from the Controller of Budget.</p>
+      <p>Figures checked {date(r.updated)}. Printed from {r.url}. Gusii Daily is non-partisan and editorially independent, and not affiliated with Nyamira County Government or any political party. You may quote these figures with credit and a link; reusing the data files needs a licence (see Data and licences on the website).</p>
     </footer>
   </article>
 </Sheet>

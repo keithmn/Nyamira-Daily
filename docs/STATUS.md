@@ -2,6 +2,28 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Copy rewrite of existing pages (29 Nov 2026, branch feat/r4-copy, decision #149)
+
+Build item 7. Pages now follow the brief's copy style sheet (section 8), the vocabulary file and positioning short form A ("Gusii Daily keeps the Gusii language and story, with the community"). Copy-check baseline lowered from **76 to 4**; the 4 left are not copy (the evidence-label value `official` in a content file and a code expression, and the internal topic key `open-data`, which stays because it feeds an address). Wording fixes: bare "the county" named, "directory", "field guide", "knowledge base", "open dataset" and loose "database" gone. Kickers now name the domain (Language, People and culture, Services and places, Government, Public money, Environment and climate, Contribute, About, Stories). Hand-written crumbs that said "Places", "Money" or "Community" now use `menuCrumbs()` or the menu's names. Kiswahili text was not changed. Not touched (other engineer): `src/nav.js`, `src/lib/domains.js`, Counties landing, `counties/environment/**`, `counties/government/**`.
+
+| Before | After |
+|---|---|
+| Home headline "Recording the Gusii language, heritage & public record." | "Gusii Daily keeps the Gusii language and story, with the community." |
+| "Explore the Gusii knowledge base and every public record we hold" | "Explore Gusii language and culture and the public record of two counties" |
+| Search: "Search the directory", eyebrow "Field Guide Index", button "Search guide" | "Search Gusii Daily", eyebrow "Search", button "Search" |
+| About title "The Gusii language and cultural database, plus civic data for every ward" | "Gusii Daily keeps the Gusii language and story, with the community" |
+| Gusii landing "The Gusii knowledge base" | "Gusii" |
+| "The open Ekegusii language dataset" | "Ekegusii language", "the Ekegusii database, built in public" |
+| "Share openly" step | "Share by licence" (terms marked draft) |
+| Kickers "Places", "Money", "Take Part", "Community · Language" | "Services and places", "Public money", "Government", "Language" |
+| Crumbs "Places", "Community" | menu names ("Counties", "Gusii") via `menuCrumbs()` |
+| "Jump into a sector or ward directory" | "Jump to a sector or ward" |
+| "the county" / "write to the county" | "Nyamira County" / "write to Nyamira County Government" |
+| Map title "Explore places, wards & roads across the Gusii counties" | "Map" with a lead that names Nyamira County |
+| "Ask Nyamira" (Take Part · Right to Information) | "Ask your county" (Government) |
+| Footer: "The Gusii language and cultural database, and a public record of..." | Positioning line A, then "Every word is recorded with consent. Every figure has its source." |
+| Default meta description "facts about Kisii and Nyamira counties..." | Positioning line A with the two counties and "with sources" |
+
 ## Map hero M0 and M1 (29 Nov 2026, branch feat/r3-map, decision #147)
 
 - **M0:** ward boundaries confirmed CC BY 4.0 from the geoBoundaries metadata (KEN ADM3, upstream Omare and Omare 2017); the neighbouring-county file is listed as public domain, not CC BY (DATA.md corrected). One attribution source: `src/lib/map-layers.js`, used by every map. Contrast of the green ramp computed in `src/lib/map-layers.test.js`; table in `docs/MAP_HERO.md`.

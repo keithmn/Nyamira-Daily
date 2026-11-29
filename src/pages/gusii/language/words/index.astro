@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../../nav.js';
 import CommunityRules from '../../../../components/CommunityRules.astro';
 import { languageItems, wordItems, categoryLabel } from '../../../../lib/language.js';
 import { date } from '../../../../lib/fmt.js';
@@ -9,12 +10,12 @@ const all = wordItems(await languageItems());
 const categories = [...new Set(all.map((e) => e.data.category))].sort();
 const byCategory = categories.map((cat) => ({ cat, label: categoryLabel[cat], items: all.filter((e) => e.data.category === cat) }));
 ---
-<Base title="Ekegusii word list" description="A browsable list of Ekegusii words and phrases with translations, pronunciation and usage.">
+<Base title="Words" description="A browsable list of Ekegusii words and phrases with translations, pronunciation and usage.">
   <PageHead
-    eyebrow="Community · Language"
-    title="Ekegusii word list"
-    lead="Words, phrases, greetings and proverbs — each checked by a native speaker."
-    crumbs={[{ href: '/gusii/', label: 'Community' }, { href: '/gusii/language/', label: 'Ekegusii language' }, { href: '/gusii/language/words/', label: 'Words' }]}
+    eyebrow="Language"
+    title="Words"
+    lead="Ekegusii words, phrases, greetings and proverbs. Each is checked by a native speaker."
+    crumbs={menuCrumbs('/gusii/language/words/')}
   />
 
   <div class="stack-lg">

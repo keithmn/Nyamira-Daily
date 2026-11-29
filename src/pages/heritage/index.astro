@@ -4,16 +4,16 @@ import PageHead from '../../components/PageHead.astro';
 import { heritageItems } from '../../lib/stories.js';
 const items = await heritageItems();
 ---
-<Base title="Heritage" description="Heritage places, traditions and knowledge of the Abagusii in Kisii and Nyamira counties, from named sources.">
-  <PageHead eyebrow="Stories · Heritage" title="Heritage" lead="Places, traditions and knowledge worth preserving — each entry names its source and contributor." crumbs={[{ href: '/stories/videos/', label: 'Stories' }]} />
+<Base title="History and culture" description="Places and traditions of the Abagusii in Kisii and Nyamira counties, from named sources.">
+  <PageHead eyebrow="People and culture" title="History and culture" lead="Places and traditions of the Abagusii in Kisii and Nyamira counties. Each entry names its source and who gave it." crumbs={[{ href: '/gusii/', label: 'Gusii' }]} />
   <!-- Kiswahili: needs native-speaker review (county wording) -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Sehemu na mila za urithi wa Nyamira na Abagusii — kila moja inataja chanzo chake na mchangiaji. Tunakusanya maarifa ya wazee, nyimbo, methali na sehemu takatifu.</p></div>
 
   <div class="stack-lg">
     <section class="fg-sheet">
       <div class="fg-sec-head" style="margin-bottom:18px">
-        <span class="fg-kicker">SOURCED HERITAGE</span>
-        <h2>Places and traditions that <em>define the Abagusii</em></h2>
+        <span class="fg-kicker">History and culture</span>
+        <h2>Places and traditions <em>of the Abagusii</em></h2>
       </div>
       {items.length > 0 ? (
         <div class="fg-data-grid">
@@ -30,10 +30,10 @@ const items = await heritageItems();
           ))}
         </div>
       ) : (
-        <p class="callout"><span><strong>No heritage entries published yet.</strong> We are documenting places, traditions and cultural knowledge — the soapstone of Tabaka, the dances, the sacred sites — each from a named source.</span></p>
+        <p class="callout"><span><strong>No entries published yet.</strong> We are documenting places, traditions and cultural knowledge — the soapstone of Tabaka, the dances, the sacred sites — each from a named source.</span></p>
       )}
       <div class="fg-cta-row" style="margin-top:16px">
-        <a class="fg-cta-btn" href="/about/contribute/share/">Share a heritage story or place</a>
+        <a class="fg-cta-btn" href="/about/contribute/share/">Share a story or place</a>
         <a class="fg-outline-btn" href="/gusii/abagusii/">The Abagusii</a>
       </div>
     </section>

@@ -51,12 +51,12 @@ import KeyDates from '../../../../../components/folded/KeyDates.astro';
     <ChartFrame title={`Of each KSh 100, ${per100(staff.share)} pays staff`} sub={`Where Nyamira's ${FY} budget goes, by kind of spending`} evidence="official" source={`${src}, Tables 12 to 19`} note={`${staff.note} The budget's own wage-bill share is ${y.wageShare.value}% (${y.wageShare.page}).`} table={tOut} csvName={`nyamira-budget-${FY_PATH}-by-kind`}>
       <ShareBars rows={outRows} label={`Where each KSh 100 of the ${FY} budget goes`} />
     </ChartFrame>
-    <ChartFrame title={`Of each KSh 100, ${per100(y.into[0].share)} comes from the national government`} sub={`Where the money for Nyamira's ${FY} budget comes from`} evidence="official" source={`${src}, Table 3 and p.13`} note="The equitable share is the county's part of the money raised nationally, set by the County Allocation of Revenue Act. Grants come with conditions on how they are spent." table={tIn} csvName={`nyamira-budget-${FY_PATH}-sources`}>
+    <ChartFrame title={`Of each KSh 100, ${per100(y.into[0].share)} comes from the national government`} sub={`Where the money for Nyamira's ${FY} budget comes from`} evidence="official" source={`${src}, Table 3 and p.13`} note="The equitable share is Nyamira County's part of the money raised nationally, set by the County Allocation of Revenue Act. Grants come with conditions on how they are spent." table={tIn} csvName={`nyamira-budget-${FY_PATH}-sources`}>
       <ShareBars rows={inRows} label={`Where each KSh 100 of the ${FY} budget comes from`} />
     </ChartFrame>
   </div>
 
-  <ChartFrame title={`The printed budget ${grow >= 0 ? 'grew' : 'fell'} ${Math.abs(Math.round(grow))}% in ${cy.length - 1} years, from ${ksh(cy[0].total)} in ${cy[0].fy} to ${ksh(cy.at(-1).total)}`} sub={`Nyamira's budget as printed each year, KSh billion, ${cy[0].fy} to ${FY}`} evidence="official" source={`The county's Programme Based Budgets, ${cy[0].fy} to ${FY}`} note={cyNote} table={tYears} csvName="nyamira-budget-by-year">
+  <ChartFrame title={`The printed budget ${grow >= 0 ? 'grew' : 'fell'} ${Math.abs(Math.round(grow))}% in ${cy.length - 1} years, from ${ksh(cy[0].total)} in ${cy[0].fy} to ${ksh(cy.at(-1).total)}`} sub={`Nyamira's budget as printed each year, KSh billion, ${cy[0].fy} to ${FY}`} evidence="official" source={`Nyamira County Programme Based Budgets, ${cy[0].fy} to ${FY}`} note={cyNote} table={tYears} csvName="nyamira-budget-by-year">
     <ColumnChart label={`Nyamira's printed budget each year, KSh billion`} labels={cy.map((r) => r.fy)} values={cy.map((r) => Math.round(r.total / 1e7) / 100)} format={(v) => v.toFixed(2)} />
   </ChartFrame>
 
@@ -67,7 +67,7 @@ import KeyDates from '../../../../../components/folded/KeyDates.astro';
   <details>
     <summary>Read these figures with care</summary>
     <ul>
-      <li>These are the printed estimates, the budget Nyamira County proposed. The county has not published the approved budget for {FY}, so we cannot confirm the Nyamira County Assembly passed it unchanged. The Controller of Budget's total for the year, {ksh(y.total.value)}, is the same.</li>
+      <li>These are the printed estimates, the budget Nyamira County proposed. Nyamira County has not published the approved budget for {FY}, so we cannot confirm the Nyamira County Assembly passed it unchanged. The Controller of Budget's total for the year, {ksh(y.total.value)}, is the same.</li>
       <li>Staff pay and other running costs add up to KSh 1 more than the printed recurrent total, because Medical Services' parts are rounded up by a shilling in the budget itself.</li>
       <li>The budget has a few printed errors, such as one department total misprinted in Table 9. Where its tables disagree, we use the figure its other tables and its own arithmetic confirm.</li>
     </ul>

@@ -24,7 +24,7 @@ We used one source for every year: the Controller of Budget's annual County Gove
 
 ## Limits
 
-- The figures are what the Controller of Budget reports. We have not audited them. The county's own budget review paper gives a different total for 2024/25 (KSh 7.41 billion spent, against the Controller of Budget's KSh 5.65 billion); we show both.
+- The figures are what the Controller of Budget reports. We have not audited them. Nyamira County's own budget review paper gives a different total for 2024/25 (KSh 7.41 billion spent, against the Controller of Budget's KSh 5.65 billion); we show both.
 - Rounding in the reports means development and recurrent spending add up to KSh 13 million more than the total.
 - Pending bills change between reports for the same date, so we do not total them.
 

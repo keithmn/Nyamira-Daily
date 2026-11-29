@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../nav.js';
 import CommunityRules from '../../../components/CommunityRules.astro';
 import { languageItems, wordItems, grammarItems, categoryLabel } from '../../../lib/language.js';
 import langMeta from '../../../data/language-meta.json' with { type: 'json' };
@@ -15,21 +16,21 @@ const steps = [
   ['Step 1', 'Collect', 'Volunteers record stories, proverbs, songs and everyday speech from speakers who agree to take part.'],
   ['Step 2', 'Write & check', 'Native speakers of Ekegusii transcribe, translate and cross-check every recording.'],
   ['Step 3', 'Record consent', 'Each entry records its source, reviewer and permissions — with a separate yes required for AI training.'],
-  ['Step 4', 'Share openly', 'Published for the community, schools and researchers once reviewed (licence being finalised).'],
+  ['Step 4', 'Share by licence', 'Shared with the community, schools and researchers once reviewed. Licence terms are a draft.'],
 ];
 ---
-<Base title="Ekegusii language" description="An open record of spoken and written Ekegusii, built with speakers' consent, so tools and phones can understand our language.">
+<Base title="Ekegusii language" description="The Ekegusii database, built in public: spoken and written Ekegusii, recorded with the speaker's consent.">
   <PageHead
-    eyebrow="Community · Language & Open AI"
-    title="The open Ekegusii language dataset"
-    lead="Phones and computers barely understand Ekegusii because so little of it has been openly documented. We are building a speaker-consented text and speech record together."
-    crumbs={[{ href: '/gusii/', label: 'Community' }, { href: '/gusii/language/', label: 'Ekegusii language' }]}
+    eyebrow="Language"
+    title="Ekegusii language"
+    lead="Phones and computers barely understand Ekegusii because so little of it is written down. We are building the Ekegusii database in public, with the community, from speakers who agreed."
+    crumbs={menuCrumbs('/gusii/language/')}
   />
 
   <div class="stack-lg">
     <section class="fg-sheet">
       <div class="fg-sec-head is-compact">
-        <span class="fg-kicker">Dataset Progress</span>
+        <span class="fg-kicker">Progress</span>
         <h2>The Ekegusii record <span class="fg-hl">so far</span></h2>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; padding:8px 0 16px">

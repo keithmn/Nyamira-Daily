@@ -10,8 +10,8 @@ const requests = asks.requests.map((r) => ({
   overdue: (r.status === 'sent' || r.status === 'no reply') && r.dueOn < today,
 }));
 ---
-<Base title="Ask Nyamira" description="You have the right to any information held by the county government. Here is how to ask.">
-  <PageHead eyebrow="Take Part · Right to Information" title="Ask Nyamira" lead="You have the right to any information held by the county government. Here is how to ask." />
+<Base title="Ask your county" description="You have the right to any information held by Nyamira County Government. Here is how to ask.">
+  <PageHead eyebrow="Government" title="Ask your county" lead="You have the right to any information held by Nyamira County Government. Here is how to ask." />
 
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Una haki ya kupata taarifa yoyote inayoshikiliwa na serikali ya kaunti (Katiba, Ibara 35). Ukurasa huu unaeleza jinsi ya kuomba, na una chombo cha kuandika barua ya ombi ambayo huhifadhiwa kwenye simu yako peke yake.</p></div>
@@ -21,12 +21,12 @@ const requests = asks.requests.map((r) => ({
     <section class="fg-sheet">
       <div class="fg-sec-head" style="margin-bottom:16px">
         <span class="fg-kicker">YOUR RIGHT</span>
-        <h2>The law says the county government must answer you</h2>
+        <h2>The law says county government must answer you</h2>
       </div>
       <p><strong>Article 35 of the Constitution</strong> gives every citizen the right to information held by the State. The <strong>Access to Information Act, 2016</strong> sets out how to exercise it.</p>
       <table class="cards">
         <tbody>
-          <tr><td data-label="Step 1">Write a letter to the County Information Access Officer at Nyamira County Government. State what information you want and why (optional).</td></tr>
+          <tr><td data-label="Step 1">Write a letter to the Information Access Officer at Nyamira County Government. State what information you want and why (optional).</td></tr>
           <tr><td data-label="Step 2">Keep a copy. Deliver in person and get a receipt, or send by registered post or email.</td></tr>
           <tr><td data-label="Step 3">The officer has <strong>21 days</strong> to respond (Access to Information Act, Section 9). They may extend by 10 days with a written explanation.</td></tr>
           <tr><td data-label="Step 4">If refused or ignored, you may complain to the <strong>Commission on Administrative Justice</strong> (the Ombudsman), or apply to the High Court.</td></tr>
@@ -35,7 +35,7 @@ const requests = asks.requests.map((r) => ({
       <details style="margin-top:12px">
         <summary>What you can ask for</summary>
         <ul>
-          <li>Any document, record or data held by the county government or its agencies</li>
+          <li>Any document, record or data held by Nyamira County Government or its agencies</li>
           <li>Budget documents, contracts, procurement records, audit reports</li>
           <li>Minutes of public meetings, project status reports, inspection records</li>
           <li>Staff establishments, payroll summaries (not personal data of individuals)</li>
@@ -112,7 +112,7 @@ const requests = asks.requests.map((r) => ({
           </table>
         </div>
       ) : (
-        <p class="callout"><span><strong>No requests tracked yet.</strong> When we file our first information request, it will appear here with its status and the county's response.</span></p>
+        <p class="callout"><span><strong>No requests tracked yet.</strong> When we file our first information request, it will appear here with its status and Nyamira County's response.</span></p>
       )}
     </section>
 
