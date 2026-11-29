@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Environment and climate, National government, Elections (29 Nov 2026, branch feat/r4-env, decision #150)
+
+- **Built:** `/counties/environment/` (map hero hatched "Not yet collected", official forecast link, two sourced statements, three not-yet-collected measures), `/counties/environment/alerts/` (moved from `/alerts/`; redirects updated incl. the RSS file), `/counties/government/national/`, `/counties/government/elections/`. In nav, registry, search and the Counties landing (six group tiles). Kiswahili summaries are marked for native-speaker review.
+- **Map:** three environment layers registered in `src/lib/map-layers.js`; `MapHero` and `heroModel` support a layer whose `missing_state.all` is true (every ward hatched, text alternative says no measure is published).
+- **Not done:** Rainfall and forecast and Landslides and floods pages (planned); no real rainfall, river or hazard data (none sourced). The Nation and People Daily landslide reports were blocked (403), so they are not cited. Election dates rest on press reports of the gazette notice; read the gazette itself before launch. Alerts still read "Nyamira" in `AlertBanner` data helpers; `/alerts/` links in `OpenData.astro` still work through the redirect.
+
 ## Map hero M0 and M1 (29 Nov 2026, branch feat/r3-map, decision #147)
 
 - **M0:** ward boundaries confirmed CC BY 4.0 from the geoBoundaries metadata (KEN ADM3, upstream Omare and Omare 2017); the neighbouring-county file is listed as public domain, not CC BY (DATA.md corrected). One attribution source: `src/lib/map-layers.js`, used by every map. Contrast of the green ramp computed in `src/lib/map-layers.test.js`; table in `docs/MAP_HERO.md`.

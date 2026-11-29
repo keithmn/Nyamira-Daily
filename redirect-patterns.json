@@ -15,6 +15,7 @@
     { "kind": "legacy", "from": "/constitution/article/[n]/", "to": "/counties/government/how-governed/" },
     { "kind": "legacy", "from": "/tracker/c/[id]/", "to": "/counties/nyamira/money/contracts/?q=[id]" },
     { "kind": "legacy", "from": "/tracker/contractor/[slug]/", "to": "/counties/nyamira/money/contracts/" },
+    { "kind": "file", "from": "/alerts/rss.xml", "to": "/counties/environment/alerts/rss.xml" },
     { "kind": "file", "from": "/explainers/rss.xml", "to": "/stories/explainers/rss.xml" },
     { "kind": "file", "from": "/number-of-the-week/rss.xml", "to": "/stories/number-of-the-week/rss.xml" }
   ]

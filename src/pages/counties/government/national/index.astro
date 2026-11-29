@@ -1,0 +1,72 @@
+---
+// National government in the Gusii counties (decision #150; brief 5.2). A separate page keeps it apart from the
+// county governments: chiefs, police, courts and national funds are national, not county. No names or figures are
+// typed here: counts come from the KNBS units file, the NG-CDF text from ngcdf.json, titles from the Constitution file.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { num } from '../../../../lib/fmt.js';
+import C from '../../../../data/constitution.json';
+import N from '../../../../data/ngcdf.json';
+import S from '../../../../data/sublocations.json';
+
+const units = { subCounties: S.subCountyTotals.length, divisions: S.divisionTotals.length, locations: S.locationTotals.length, subLocations: S.rows.length };
+const art = (n) => C.chapter11.articles.find((a) => a.n === n);
+const legal = N.about.find((a) => a.sourceId === 'media-kenyans-coa');
+const src = (id) => N.sources.find((s) => s.id === id);
+const act = src('ngcdf-act');
+const about = src('ngcdf-about');
+const coa = src('media-kenyans-coa');
+---
+<Base title="National government" description="What the national government does in Kisii and Nyamira counties: chiefs and assistant chiefs, the police, the courts and national funds such as NG-CDF. National, not county.">
+  <PageHead eyebrow="Government" title="National government" lead="Some of the government you meet locally is national, not county. This page says which, so you know whom to ask." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/government/national/')]} />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <p class="callout"><span><strong>National, not county.</strong> Kenya has two levels of government, national and county. Chiefs, the police, the courts and NG-CDF belong to the national level. County governments, with their governors and county assemblies, are described on <a href="/counties/government/how-governed/">How the counties are governed</a>.</span></p>
+
+    <!-- Kiswahili: needs native-speaker review -->
+    <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Baadhi ya serikali unayokutana nayo mtaani ni ya kitaifa, si ya kaunti: machifu na manaibu wao, polisi, mahakama na hazina za kitaifa kama NG-CDF. Ukurasa huu unaeleza ni nini cha kitaifa.</p></div>
+
+    <section class="stack" aria-labelledby="two">
+      <h2 id="two">Two levels of government</h2>
+      <p>Chapter Eleven of the Constitution sets up county governments. Article {art(186).n}, &ldquo;{art(186).title}&rdquo;, and Article {art(189).n}, &ldquo;{art(189).title}&rdquo;, deal with how the two levels divide work and cooperate. The Fourth Schedule lists each level&rsquo;s functions; Part 2 lists what county governments do. If a service is not on it, it is usually the national government&rsquo;s job, for example primary and secondary schools and national roads.</p>
+      <p class="small"><EvidenceLabel kind="official" /> Source: <a href={C.officialUrl} rel="noopener">the Constitution of Kenya, 2010</a> (Kenya Law). Article titles from the Constitution as held in this site&rsquo;s data.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="chiefs">
+      <h2 id="chiefs">Chiefs and assistant chiefs</h2>
+      <p>Chiefs and assistant chiefs are national government officers who serve under the national administration, not county staff. The Ministry of Interior says the chief&rsquo;s office draws its authority from the Chiefs&rsquo; Act read with the National Government Co-ordination Act, 2013. The administrative units they work in are a different map from the counties&rsquo; wards: see the note on units below.</p>
+      <h3>The administrative units of Nyamira County, 2019 census</h3>
+      <div class="tiles">
+        <div class="tile"><b>{num(units.subCounties)}</b><span>administrative sub-counties</span></div>
+        <div class="tile"><b>{num(units.divisions)}</b><span>divisions</span></div>
+        <div class="tile"><b>{num(units.locations)}</b><span>locations</span></div>
+        <div class="tile"><b>{num(units.subLocations)}</b><span>sub-locations</span></div>
+      </div>
+      <p class="small"><EvidenceLabel kind="official" /> Source: <a href={S.source.url} rel="noopener">{S.source.title}</a>, checked {S.checked}. These are national administrative units; they do not match the 20 county assembly wards. <strong>Kisii County: not yet collected.</strong> We have not yet read the matching table for Kisii.</p>
+      <p class="small muted">We do not list the names of chiefs or assistant chiefs: no public register of them is held here. The Act: <a href="https://new.kenyalaw.org/akn/ke/act/2013/1/eng@2024-05-17" rel="noopener">National Government Co-ordination Act on Kenya Law</a>.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="police">
+      <h2 id="police">Police and courts</h2>
+      <p>The police are the National Police Service, set up by Article 243 of the Constitution. A county government does not run or fund it. The courts belong to the Judiciary, which is independent: it is neither part of the national executive nor of a county government. Both are national.</p>
+      <p class="small"><EvidenceLabel kind="official" /> Source: <a href={C.officialUrl} rel="noopener">the Constitution of Kenya, 2010</a>, Articles 159 to 160 (courts and the independence of the Judiciary) and Article 243 (the National Police Service).</p>
+    </section>
+
+    <section class="stack" aria-labelledby="funds">
+      <h2 id="funds">National funds: NG-CDF</h2>
+      <p>The National Government Constituencies Development Fund pays for community projects in each constituency, such as classrooms and bursaries. It is <strong>national money</strong>, not county money, and its projects must fall within the national government&rsquo;s functions. We show it on the economy and money pages labelled national and keep it apart from county budgets.</p>
+      <ul class="small">
+        {['ngcdf-act', 'ngcdf-about'].map((id) => N.about.find((a) => a.sourceId === id)).filter(Boolean).map((a) => <li>{a.text}</li>)}
+      </ul>
+      <p class="small"><EvidenceLabel kind="official" /> Sources: <a href={act.url} rel="noopener">{act.title}</a>; <a href={about.url} rel="noopener">{about.publisher}, About Us</a>. Figures for Nyamira&rsquo;s four constituencies are on <a href="/counties/nyamira/economy/">the Nyamira economy page</a>. Kisii County: not yet collected.</p>
+      <p class="small"><EvidenceLabel kind="unverified" /> {legal.text} Source: <a href={coa.url} rel="noopener">{coa.title}</a>.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="people">
+      <h2 id="people">National seats held locally</h2>
+      <p>Members of Parliament, the Senator and the Woman Representative are national office holders elected from the counties. They are listed, with their source, on <a href="/counties/government/offices/">Who holds each office</a>.</p>
+    </section>
+  </div>
+</Base>

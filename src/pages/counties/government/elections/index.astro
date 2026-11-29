@@ -1,0 +1,89 @@
+---
+// Elections (decision #150; brief 5.2, owner decision O17): information only and non-partisan. IEBC facts, how wards,
+// constituencies and counties relate to the seats, how to check registration, and registered voters per ward (2022,
+// from the IEBC register as held in ward-register.json). No party, turnout, forecast or performance claim about any
+// named person (docs/EDITORIAL_RULES.md, section 17). Election dates come from press reports of IEBC's gazette notice.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import ElectionNotice from '../../../../components/ElectionNotice.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { num } from '../../../../lib/fmt.js';
+import register from '../../../../data/ward-register.json';
+
+const src = register.source;
+const byCounty = ['kisii', 'nyamira'].map((slug) => {
+  const c = register.counties[slug];
+  return {
+    slug, ...c,
+    constituencies: register.constituencies.filter((k) => k.county === slug),
+    wards: register.wards.filter((w) => w.county === slug).sort((a, b) => a.constituency.localeCompare(b.constituency) || a.name.localeCompare(b.name)),
+  };
+});
+---
+<Base title="Elections" description="Information only: the 2027 general election dates from the IEBC, how wards, constituencies and counties relate to the seats, how to check your registration, and registered voters per ward in 2022.">
+  <PageHead eyebrow="Government" title="Elections" lead="Information only. The dates the IEBC has set, how the seats relate to your ward, constituency and county, and how to check that you are registered." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/government/elections/')]} />
+  <ElectionNotice />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <p class="callout"><span><strong>Non-partisan.</strong> This page gives facts from the Independent Electoral and Boundaries Commission (IEBC) and the Constitution. It names no party and no candidate, and it makes no forecast and no claim about how any office holder has performed.</span></p>
+
+    <!-- Kiswahili: needs native-speaker review -->
+    <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Ukurasa huu ni wa taarifa tu, bila upande wowote. Unaonyesha tarehe za Uchaguzi Mkuu wa 2027 kulingana na IEBC, jinsi wodi, majimbo na kaunti zinavyohusiana na nafasi za uongozi, jinsi ya kuangalia usajili wako, na idadi ya wapigakura waliosajiliwa kwa kila wodi mwaka 2022.</p></div>
+
+    <section class="stack" aria-labelledby="dates">
+      <h2 id="dates">The 2027 general election</h2>
+      <div class="tiles">
+        <div class="tile"><b>Tuesday 10 August 2027</b><span>General Election day</span></div>
+        <div class="tile"><b>29 May to 7 August 2027</b><span>Campaign period: not before 29 May, ending 48 hours before polling day</span></div>
+      </div>
+      <p>The IEBC chairperson, Erastus Ethekon, said: &ldquo;The General Election is scheduled for Tuesday, 10th August 2027.&rdquo; Campaigning starts only when the Commission registers a candidate, and not before 29 May 2027.</p>
+      <p class="small"><EvidenceLabel kind="official" /> As reported, from the IEBC&rsquo;s notice in the Kenya Gazette (Gazette Notice No. 13497, 20 August 2026, as the press reports it): <a href="https://citizen.digital/article/iebc-gazettes-2027-election-period-unveils-key-timelines-for-aspirants-and-campaigns-n388705" rel="noopener">Citizen Digital</a>; <a href="https://capitalfm.africa/iebc-officially-publishes-notice-for-2027-general-election/" rel="noopener">Capital FM</a>. We have not read the gazette text itself. Reports agree on both dates, but the IEBC&rsquo;s own notice governs: check <a href="https://www.iebc.or.ke/" rel="noopener">iebc.or.ke</a> before relying on a date. Checked 29 Nov 2026.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="seats">
+      <h2 id="seats">Wards, constituencies, counties and the seats</h2>
+      <p>The same voters elect different seats at different levels:</p>
+      <ul>
+        <li><strong>Ward:</strong> one MCA (member of a county assembly) for each ward.</li>
+        <li><strong>Constituency:</strong> one Member of the National Assembly (MP) for each constituency.</li>
+        <li><strong>County:</strong> a governor (with a deputy), a Senator and a Woman Representative for each county.</li>
+        <li><strong>Whole country:</strong> the President.</li>
+      </ul>
+      <p>The Gusii counties have {register.wards.length} wards in {register.constituencies.length} constituencies: {byCounty[0].name} has {byCounty[0].wards.length} wards in {byCounty[0].constituencies.length} constituencies, and {byCounty[1].name} has {byCounty[1].wards.length} wards in {byCounty[1].constituencies.length}. Who holds each seat now is on <a href="/counties/government/offices/">Who holds each office</a>.</p>
+      <p class="small"><EvidenceLabel kind="official" /> Source: the Constitution of Kenya, 2010, and <a href={src.url} rel="noopener">IEBC, {src.title}</a> for the wards and constituencies.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="register">
+      <h2 id="register">How many people are registered here</h2>
+      <p>Registered voters for the 2022 General Election: {byCounty[0].name} {num(byCounty[0].registeredVoters2022)}, {byCounty[1].name} {num(byCounty[1].registeredVoters2022)}. These are 2022 figures. They are not turnout and say nothing about how anyone voted.</p>
+      {byCounty.map((c) => (
+        <details>
+          <summary><h3 style="display:inline">{c.name} County: {num(c.registeredVoters2022)} registered voters, 2022</h3></summary>
+          <div class="table-box"><table class="cards">
+            <thead><tr><th>Ward</th><th>Constituency</th><th>Registered voters, 2022</th></tr></thead>
+            <tbody>
+              {c.wards.map((w) => (
+                <tr><td><a href={`/counties/wards/${w.slug}/`}>{w.name}</a></td><td data-label="Constituency">{w.constituency}</td><td data-label="Registered voters, 2022">{num(w.registeredVoters2022)}</td></tr>
+              ))}
+            </tbody>
+          </table></div>
+          <p class="small">Constituencies, 2022: {c.constituencies.map((k) => `${k.name} ${num(k.registeredVoters2022)}`).join('; ')}.</p>
+        </details>
+      ))}
+      <p class="small"><EvidenceLabel kind="official" /> Source: <a href={src.url} rel="noopener">{src.publisher}, {src.title}</a>. 2022 figures, as held in this site&rsquo;s ward register. {src.note}</p>
+    </section>
+
+    <section class="stack" aria-labelledby="check">
+      <h2 id="check">Check that you are registered</h2>
+      <p>Only the IEBC can confirm your registration. It has offered an online check and a text-message check; its website gives the current method and the registration dates.</p>
+      <p><a class="fg-cta-btn" href="https://verify.iebc.or.ke/" rel="noopener">Check on the IEBC portal</a> <a class="fg-outline-btn" href="https://www.iebc.or.ke/" rel="noopener">IEBC website</a></p>
+      <p class="small">Gusii Daily does not hold or look up anyone&rsquo;s registration.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="rules">
+      <h2 id="rules">How we handle elections</h2>
+      <p>We report facts from official records and name office holders only as holders of a seat. From 29 May to 7 August 2027 we publish no new claim about how a named office holder has performed, unless it is labelled as a finding of an audit. Read <a href="/about/rules/">how we work</a>.</p>
+    </section>
+  </div>
+</Base>

@@ -8,6 +8,7 @@ import register from '../../data/ward-register.json';
 import { counties } from '../../county.js';
 import { num } from '../../lib/fmt.js';
 import MapHero from '../../components/map/MapHero.astro';
+import { sections } from '../../nav.js';
 
 const iebc = register.source;
 const rows = [...counties]
@@ -18,6 +19,21 @@ const rows = [...counties]
     wardCount: register.wards.filter((w) => w.county === c.slug).length,
     wardsHref: c.slug === 'nyamira' ? '/counties/wards/' : '/counties/kisii/#wards',
   }));
+
+// One tile per group of the Counties menu (brief 6.3), in plain words. A tile opens the group's first built page.
+const plain = {
+  'The counties': 'Kisii County, Nyamira County and their wards',
+  'Services and places': 'The map, health, schools and what is working',
+  'Government': 'Who holds each office, how the counties are governed, national government and elections',
+  'Public money': 'The county budget, spending, revenue and contracts',
+  'Economy': 'The economy and farming',
+  'Environment and climate': 'Rain, rivers, landslides, floods and alerts',
+};
+const counties_ = sections.find((s) => s.id === 'counties');
+const tiles = counties_.groups.map((g) => {
+  const pages = counties_.pages.filter((p) => p.group === g);
+  return { name: g, desc: plain[g] ?? '', href: pages[0].href, n: pages.length };
+});
 ---
 <Base title="Counties" description="The Abagusii live across two counties, Kisii and Nyamira. Each county's constituencies and wards, from the IEBC register, with links to its page and its wards.">
   <PageHead title="Counties" lead="The Abagusii live across two counties, Kisii and Nyamira. This is where the land and governance side of Gusii Daily starts: county, then constituency, ward and place." />
@@ -26,6 +42,17 @@ const rows = [...counties]
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Abagusii wanaishi katika kaunti mbili, Kisii na Nyamira. Hapa unaona kila kaunti, majimbo na wodi zake kulingana na rejista ya IEBC, na viungo vya ukurasa wa kaunti na wodi zake.</p></div>
 
   <div class="stack-lg" style="margin-top:16px">
+    <section class="stack" aria-labelledby="groups">
+      <h2 id="groups">Find your way</h2>
+      <ul class="cards-list" style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+        {tiles.map((t) => (
+          <li class="card">
+            <h3><a href={t.href}>{t.name}</a></h3>
+            <p class="small">{t.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section class="stack" aria-labelledby="list">
       <h2 id="list">The two counties</h2>
       <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">

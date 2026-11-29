@@ -1,11 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import EvidenceLabel from '../../components/EvidenceLabel.astro';
-import Sources from '../../components/Sources.astro';
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import Sources from '../../../../components/Sources.astro';
 import { render } from 'astro:content';
-import { alertItems, levelLabel, levelIcon } from '../../lib/alerts.js';
-import { date } from '../../lib/fmt.js';
+import { alertItems, levelLabel, levelIcon } from '../../../../lib/alerts.js';
+import { date } from '../../../../lib/fmt.js';
 
 export async function getStaticPaths() {
   return (await alertItems()).map((e) => ({ params: { id: e.id }, props: { e } }));
@@ -13,13 +13,13 @@ export async function getStaticPaths() {
 const { e } = Astro.props;
 const d = e.data;
 const { Content } = await render(e);
-const url = new URL('/alerts/' + e.id + '/', Astro.site).toString();
+const url = new URL('/counties/environment/alerts/' + e.id + '/', Astro.site).toString();
 const wa = 'https://wa.me/?text=' + encodeURIComponent(d.title + '\n' + d.summary + '\n' + url);
 const now = new Date();
 const stale = d.status === 'active' && (now - d.updatedAt) > 72 * 60 * 60 * 1000;
 ---
 <Base title={d.title} description={d.summary}>
-  <PageHead eyebrow={`${levelIcon[d.level]} ${levelLabel[d.level]} · ${d.type}`} title={d.title} lead={d.summary} crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: '/alerts/', label: 'Alerts' }]} />
+  <PageHead eyebrow={`${levelIcon[d.level]} ${levelLabel[d.level]} · ${d.type}`} title={d.title} lead={d.summary} crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: '/counties/environment/alerts/', label: 'Alerts' }]} />
   <div class="stack-lg">
     <section class="fg-sheet stack">
       {stale && (
@@ -69,7 +69,7 @@ const stale = d.status === 'active' && (now - d.updatedAt) > 72 * 60 * 60 * 1000
 
     <div class="fg-cta-row">
       <a class="fg-cta-btn" href={wa} rel="noopener">Share on WhatsApp</a>
-      <a class="fg-outline-btn" href="/alerts/">← All alerts</a>
+      <a class="fg-outline-btn" href="/counties/environment/alerts/">← All alerts</a>
     </div>
   </div>
 </Base>

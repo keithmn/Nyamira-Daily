@@ -105,6 +105,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     label = `${r.name} Ward, ${r.constituency} Constituency, ${countyName[r.county]}`;
   }
   const zoomed = extent === 'ward' || extent === 'point';
+  const gap = Boolean(L.missing_state?.all); // an environment layer with no published measure: every ward is hatched
   const decimals = zoomed ? 1 : 0;
 
   // View box: the focus area padded, then widened or heightened so the map is never a thin strip on a phone.
@@ -191,8 +192,10 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     if (marker) alt += ` A marker shows ${marker.label}.`;
   }
 
+  if (gap) alt += ` ${L.title}: no measure is published yet, so every ward is hatched as not yet collected. No value is shown or implied.`;
+
   return {
-    extent, layer: L, label, view, decimals,
+    extent, layer: L, gap, label, view, decimals,
     focus: focus.map((s) => ward_(s, extent === 'ward' || extent === 'point' ? 'this' : 'focus')),
     context: context.map((s) => {
       const c = { ...ward_(s, 'context'), adjacent: adjacent.includes(s) };

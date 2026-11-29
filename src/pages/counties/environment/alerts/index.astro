@@ -1,0 +1,80 @@
+---
+// Environment alerts (decision #150; brief 6.4 problem 7, owner decision O3): environment hazards only (flood,
+// landslide, storm, weather advisory and the like). Service disruptions (a closed road, a water outage, a clinic
+// shut) belong on the place page. Shape carries the level; red is for a real emergency only (decision #25).
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import MapHero from '../../../../components/map/MapHero.astro';
+import { alertItems, activeAlerts, monitoringAlerts, resolvedAlerts, levelLabel, levelIcon } from '../../../../lib/alerts.js';
+import { date } from '../../../../lib/fmt.js';
+import { menuCrumbs } from '../../../../nav.js';
+
+const all = await alertItems();
+const active = activeAlerts(all);
+const monitoring = monitoringAlerts(all);
+const resolved = resolvedAlerts(all);
+const current = [...active, ...monitoring];
+// Hero: the named ward when exactly one ward is named, else both counties' outlines.
+const named = [...new Set(current.flatMap((e) => e.data.wards))];
+const hero = named.length === 1 ? { extent: 'ward', ward: named[0] } : { extent: 'gusii' };
+const groups = [
+  { id: 'active', title: 'Active', list: active, open: true },
+  { id: 'monitoring', title: 'Monitoring', list: monitoring, open: true },
+  { id: 'resolved', title: 'Resolved', list: resolved, open: false },
+].filter((g) => g.list.length);
+---
+<Base title="Environment alerts" description="Confirmed flood, landslide and storm alerts for Kisii and Nyamira counties, each with its source and evidence label.">
+  <PageHead eyebrow="Environment and climate" title="Alerts" lead="Confirmed environment hazards in Kisii and Nyamira counties: floods, landslides and storms. Each alert shows its source and evidence label." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/environment/alerts/')]} />
+  <div class="stack-lg" style="margin-top:16px">
+    <MapHero {...hero} id="alerts-map" layer="ward-outline" />
+    {all.length > 0 ? (
+      <>
+        {groups.map((g) => (
+          <section class="stack" aria-labelledby={`h-${g.id}`}>
+            <details open={g.open}>
+              <summary><h2 id={`h-${g.id}`} style="display:inline">{g.title} ({g.list.length})</h2></summary>
+              <ul class="rows">
+                {g.list.map((e) => (
+                  <li><a class="row-link" href={`/counties/environment/alerts/${e.id}/`}>
+                    <span>
+                      <span class="eyebrow">{levelIcon[e.data.level]} {levelLabel[e.data.level]} · {e.data.type}</span>
+                      <span class="t">{e.data.title}</span>
+                      <span class="d">{e.data.summary}</span>
+                      <span class="d">
+                        <EvidenceLabel kind={e.data.evidenceLabel} />
+                        {e.data.wards.length > 0 && <> · {e.data.wards.join(', ')}</>}
+                        {' '}· {g.id === 'resolved' && e.data.resolvedAt ? `Resolved ${date(e.data.resolvedAt.toISOString())}` : `Updated ${date(e.data.updatedAt.toISOString())}`}
+                      </span>
+                    </span>
+                    <span class="go" aria-hidden="true">→</span>
+                  </a></li>
+                ))}
+              </ul>
+            </details>
+          </section>
+        ))}
+      </>
+    ) : (
+      <section class="stack" aria-labelledby="none">
+        <h2 id="none">No active alerts</h2>
+        <p class="callout"><span>No flood, landslide or storm alert is active for Kisii or Nyamira county. This page shows an alert only after it is confirmed by an official source.</span></p>
+      </section>
+    )}
+
+    <section class="stack" aria-labelledby="how">
+      <h2 id="how">How alerts will be issued</h2>
+      <ul>
+        <li>An alert is published only when an official source confirms the hazard, such as the Kenya Meteorological Department, your county disaster office or the Kenya Red Cross. Each alert names its source and carries an evidence label.</li>
+        <li>A named duty editor checks every alert, and every update, before it is published. An alert not updated for 72 hours says so.</li>
+        <li>Each alert shows its level by shape: a triangle for an emergency, a square for a disruption, a circle for a notice. Red is used only for a real emergency.</li>
+        <li>A road closed by a landslide, a water outage or a closed clinic is a service disruption. It is shown on the page of the place it affects, not here.</li>
+        <li>For an emergency, call the national emergency number 999 or 112 or your county disaster office first. Gusii Daily does not replace them.</li>
+      </ul>
+      <p class="small">For official forecasts see <a href="/counties/environment/">Environment and climate</a>. <a href="/counties/environment/alerts/rss.xml">RSS feed</a> of active alerts.</p>
+    </section>
+
+    <!-- Kiswahili: needs native-speaker review -->
+    <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Hapa tunaonyesha tahadhari za mazingira zilizothibitishwa katika kaunti za Kisii na Nyamira: mafuriko, maporomoko ya ardhi na dhoruba. Kila tahadhari ina chanzo chake.</p></div>
+  </div>
+</Base>

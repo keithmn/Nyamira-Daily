@@ -1,4 +1,4 @@
-import { alertItems, activeAlerts, monitoringAlerts, levelLabel } from '../../lib/alerts.js';
+import { alertItems, activeAlerts, monitoringAlerts, levelLabel } from '../../../../lib/alerts.js';
 
 export async function GET({ site }) {
   const all = await alertItems();
@@ -9,8 +9,8 @@ export async function GET({ site }) {
     return `    <item>
       <title>${esc(d.title)}</title>
       <description>${esc(d.summary)} [${levelLabel[d.level]}${d.wards.length ? ' — ' + d.wards.join(', ') : ''}]</description>
-      <link>${base}/alerts/${e.id}/</link>
-      <guid isPermaLink="true">${base}/alerts/${e.id}/</guid>
+      <link>${base}/counties/environment/alerts/${e.id}/</link>
+      <guid isPermaLink="true">${base}/counties/environment/alerts/${e.id}/</guid>
       <pubDate>${d.startedAt.toUTCString()}</pubDate>
       <category>${levelLabel[d.level]}</category>
     </item>`;
@@ -20,10 +20,10 @@ export async function GET({ site }) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Gusii Daily Alerts</title>
-    <link>${base}/alerts/</link>
-    <description>Confirmed incidents and public notices affecting Nyamira County.</description>
+    <link>${base}/counties/environment/alerts/</link>
+    <description>Confirmed environment hazards and public notices affecting Kisii and Nyamira counties.</description>
     <language>en</language>
-    <atom:link href="${base}/alerts/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${base}/counties/environment/alerts/rss.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

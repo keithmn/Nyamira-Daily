@@ -25,7 +25,10 @@ export async function GET() {
     ['Administration: who holds each seat', '/counties/government/offices/', 'governor deputy speaker mca senator mp woman representative'], ['What the county must do', '/counties/government/how-governed/', 'fourth schedule functions constitution devolution responsible'],
     ['About', '/about/'], ['Contact us', '/about/contact/', 'tips concerns'], ['Careers and volunteering', '/about/careers/', 'jobs correspondents'], ['Partner with us', '/about/partners/', 'data licence research sponsorship'], ['Counties', '/counties/', 'Kisii Nyamira constituencies wards Gusii homeland'], ['Kisii County', '/counties/kisii/', 'population voters wards budget'], ['Nyamira County', '/counties/nyamira/', 'population facts'], ['Community', '/gusii/', 'Abagusii Gusii culture Ekegusii language archive'], ['How we work', '/about/rules/', 'evidence labels corrections'],
     ['Corrections', '/about/corrections/', 'wrong figure mistake fix report correction log'], ['Right of reply', '/about/rules/#right-of-reply'], ['Glossary', '/about/glossary/'], ['Terms and reuse', '/about/rules/#terms'], ['Privacy', '/about/rules/#privacy'],
-    ['Alerts', '/alerts/', 'emergency disruption notice incident flood fire road closure outage'],
+    ['Environment and climate', '/counties/environment/', 'rain rainfall rivers landslide flood forecast weather climate kenya met meteorological'],
+    ['Environment alerts', '/counties/environment/alerts/', 'alert flood landslide storm weather advisory emergency notice'],
+    ['National government', '/counties/government/national/', 'chief assistant chief police court ng-cdf national not county administration'],
+    ['Elections', '/counties/government/elections/', 'iebc 2027 election date campaign period registered voters register vote ward constituency'],
     ['Fact check', '/fact-check/', 'claims true false misleading verified'],
     ["What's working", '/whats-working/', 'stories evidence water road school health working'],
     ['People of the Gusii counties', '/people/', 'people profiles teachers farmers community consent'],
@@ -68,7 +71,7 @@ export async function GET() {
   if (live('/heritage/')) for (const e of await entries('heritage')) add(e.data.title, `/heritage/#${e.id}`, `${e.data.place ?? ''} ${e.data.ward ?? ''}`.trim(), 'Heritage');
   // Alerts (Expansion 1.8)
   const { alertItems } = await import('../lib/alerts.js');
-  if (live('/alerts/')) for (const e of await alertItems()) add(e.data.title, `/alerts/${e.id}/`, `${e.data.summary} ${e.data.wards.join(' ')}`, `Alert · ${e.data.level}`);
+  if (live('/counties/environment/alerts/')) for (const e of await alertItems()) add(e.data.title, `/counties/environment/alerts/${e.id}/`, `${e.data.summary} ${e.data.wards.join(' ')}`, `Alert · ${e.data.level}`);
   // Ekegusii language entries (decision #129): each word or phrase is searchable by its Ekegusii term and English translation
   const { languageItems } = await import('../lib/language.js');
   for (const e of await languageItems()) add(`${e.data.term} — ${e.data.translationEn}`, `/gusii/language/words/#cat-${e.data.category}`, `${e.data.translationSw ?? ''} ${e.data.usageExample ?? ''} ${e.data.category}`.trim(), 'Ekegusii');

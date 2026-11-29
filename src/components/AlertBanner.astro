@@ -15,12 +15,12 @@ const show = [...emerg, ...disrupt];
 {show.length > 0 && (
   <div class="alert-banner" role="alert" aria-live="polite">
     {show.length === 1 ? (
-      <a href={`/alerts/${show[0].id}/`} class="alert-banner-link" data-alert-id={show[0].id}>
+      <a href={`/counties/environment/alerts/${show[0].id}/`} class="alert-banner-link" data-alert-id={show[0].id}>
         <span class="alert-banner-icon" aria-hidden="true">&#x25B2;</span>
         <span><strong>{show[0].data.title}</strong> — {show[0].data.summary}</span>
       </a>
     ) : (
-      <a href="/alerts/" class="alert-banner-link">
+      <a href="/counties/environment/alerts/" class="alert-banner-link">
         <span class="alert-banner-icon" aria-hidden="true">&#x25B2;</span>
         <span><strong>{show[0].data.title}</strong> +{show.length - 1} more</span>
       </a>

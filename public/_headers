@@ -15,7 +15,7 @@
   Cross-Origin-Resource-Policy: cross-origin
 
 # RSS and XML feeds: same cross-origin access.
-/alerts/rss.xml
+/counties/environment/alerts/rss.xml
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
