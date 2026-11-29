@@ -119,7 +119,7 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
 <script is:inline>
 // The EN / EKG / SW language switch was removed (owner, 29 Nov 2026) until the Ekegusii translator exists.
-// Pages keep their own "Soma kwa Kiswahili" summary button; nav-labels.json waits for fluent-speaker review.
+// Pages carry their own Kiswahili summaries, now hidden until a native speaker reviews them; nav-labels.json waits for fluent-speaker review.
 (function () {
   var sheet = document.getElementById('site-menu');
   var openBtn = document.querySelector('[data-menu-open]');

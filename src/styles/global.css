@@ -1289,12 +1289,10 @@ main .glance { gap: var(--sp-4); }
 .ill .il-tank { fill: var(--nd-green-soft); stroke: var(--il-line); stroke-width: 3; }
 
 /* Kiswahili summaries: hidden behind one language switch when JavaScript runs (decision #69) */
-.sw-switch { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px;
   border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
-.sw-switch[aria-pressed="true"] { background: var(--sec-ink, var(--ink)); color: var(--sec, var(--bg)); }
-html.sw-js:not(.sw-on) main .sw { display: none; }
+/* Kiswahili summaries stay in the pages, hidden, until a native speaker reviews them and the language choice returns (owner, 29 Nov 2026) */
+main .sw { display: none !important; }
 .row-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.page-head .sw-switch { margin-top: 4px; }
 /* Ward pages (decision #69): four figures and the map first; the rest in toggles */
 .ward-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ward-figs .tile-text b { font-family: var(--font); font-weight: 700; font-size: var(--fs-l); line-height: 1.2; }

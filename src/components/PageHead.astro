@@ -5,7 +5,7 @@ interface Props {
   title: string;
   lead?: string;
   crumbs?: { href: string | null; label: string }[];
-  swSwitch?: boolean;
+  swSwitch?: boolean; // ignored: the Kiswahili button was removed (owner, 29 Nov 2026)
   // 'ink' for section landing pages (Money, Places, About...), 'cream' (default) for everything else.
   cover?: 'ink' | 'cream' | 'statement';
   // For cover="statement": the page's headline figure, shown huge in Ink on green, with an Ink source strip.
@@ -45,11 +45,6 @@ const trail = crumbs.length > 1 ? crumbs.slice(0, -1) : [];
     {cover === 'statement' && figure && <p class="gd-cover-num">{figure.value}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead fg-lead">{lead}</p>}
-    {swSwitch && (
-      <div class="fg-hero-actions">
-        <button type="button" class="fg-outline-btn sw-switch" data-sw-switch aria-pressed="false" hidden>Soma kwa Kiswahili</button>
-      </div>
-    )}
    </div>
     {photo && (
       <figure class="gd-photo">
