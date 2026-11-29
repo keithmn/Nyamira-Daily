@@ -91,6 +91,7 @@ export const pagePrefixes = {
   // Gusii section
   '/gusii': 'people-culture', // landing; the section covers domains 1 to 3
   '/gusii/language': 'language',
+  '/gusii/nature': 'land-nature',
   '/gusii/abagusii': 'people-culture',
   '/gusii/archive': 'people-culture',
   '/gusii/clans': 'people-culture',
@@ -155,13 +156,14 @@ export const nav = [
     { label: 'Language', domain: 'language', pages: [
       { label: 'Ekegusii language', path: '/gusii/language/' }, { label: 'Words', path: '/gusii/language/words/' },
       { label: 'Grammar', path: '/gusii/language/grammar/' }, { label: 'Progress', path: '/gusii/language/progress/' },
-      { label: 'Learn Ekegusii', planned: true }] },
+      { label: 'Learn Ekegusii', path: '/gusii/language/learn/' }] },
     { label: 'People and culture', domain: 'people-culture', pages: [
       { label: 'The Abagusii', path: '/gusii/abagusii/' }, { label: 'Clans', path: '/gusii/clans/' },
       { label: 'History', path: '/gusii/history/' }, { label: 'Culture archive', path: '/gusii/archive/' }] },
     { label: 'Land and nature', domain: 'land-nature', pages: [
-      { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },
-      { label: 'Seeds and crops', planned: true }, { label: 'Animals', planned: true }] },
+      { label: 'Overview', path: '/gusii/nature/' }, { label: 'Plants and trees', path: '/gusii/nature/plants-and-trees/' },
+      { label: 'Seeds and farming', path: '/gusii/nature/seeds-and-farming/' }, { label: 'Animals', path: '/gusii/nature/animals/' },
+      { label: 'Practices', path: '/gusii/nature/practices/' }] },
   ] },
   { id: 'counties', label: 'Counties', landing: '/counties/', groups: [
     { label: 'The counties', domain: 'governance', pages: [

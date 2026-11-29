@@ -59,7 +59,7 @@ const byCategory = categories.map((cat) => ({ cat, label: categoryLabel[cat], it
                     {e.data.nounClass && <span class="d">Class: {e.data.nounClass}</span>}
                     {e.data.tonePattern && <span class="d">Tone: {e.data.tonePattern}</span>}
                     {e.data.audio && <audio controls preload="none" src={e.data.audio}></audio>}
-                    <span class="small muted">Reviewed by {e.data.reviewedBy} · {e.data.credit}</span>
+                    <span class="small muted">Reviewed by {e.data.reviewedBy}. Approved by {e.data.approvedBy}. {e.data.credit}. Licensed use.</span>
                   </div></li>
                 ))}
               </ul>
@@ -69,7 +69,7 @@ const byCategory = categories.map((cat) => ({ cat, label: categoryLabel[cat], it
       </>
     ) : (
       <section class="fg-sheet">
-        <p class="callout"><strong>No words published yet.</strong> The first entries are being collected and reviewed. Each word will show its translation, pronunciation, usage example, source and reviewer.</p>
+        <p class="callout"><strong>No approved entries yet.</strong> The first entries are being collected and reviewed. Each word will show its translation, pronunciation, usage example, source and reviewer, and appears only after a fluent speaker and a linguist approve it. <a href="/gusii/language/learn/">Learn Ekegusii</a> explains the steps.</p>
         <p>Know Ekegusii? <a href="/about/contribute/share/">Help us build this record</a>.</p>
       </section>
     )}

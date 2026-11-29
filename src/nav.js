@@ -19,15 +19,18 @@ export const navTree = [
       { href: '/gusii/language/words/', label: 'Words' },
       { href: '/gusii/language/grammar/', label: 'Grammar' },
       { href: '/gusii/language/progress/', label: 'Progress', icon: 'chart' },
-      { label: 'Learn Ekegusii', planned: true }] },
+      { href: '/gusii/language/learn/', label: 'Learn Ekegusii', icon: 'learn' }] },
     { label: 'People and culture', domain: 'people-culture', pages: [
       { href: '/gusii/abagusii/', label: 'The Abagusii', icon: 'people' },
       { href: '/gusii/clans/', label: 'Clans', icon: 'people' },
       { href: '/gusii/history/', label: 'History', icon: 'stories' },
       { href: '/gusii/archive/', label: 'Culture archive', icon: 'stories' }] },
     { label: 'Land and nature', domain: 'land-nature', pages: [
-      { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },
-      { label: 'Seeds and crops', planned: true }, { label: 'Animals', planned: true }] },
+      { href: '/gusii/nature/', label: 'Overview', icon: 'community' },
+      { href: '/gusii/nature/plants-and-trees/', label: 'Plants and trees' },
+      { href: '/gusii/nature/seeds-and-farming/', label: 'Seeds and farming' },
+      { href: '/gusii/nature/animals/', label: 'Animals' },
+      { href: '/gusii/nature/practices/', label: 'Practices' }] },
   ] },
   { id: 'counties', href: '/counties/', label: 'Counties', icon: 'map', overview: 'Kisii and Nyamira counties',
     desc: 'Services, government, public money, the economy and the environment, county by county.', groups: [

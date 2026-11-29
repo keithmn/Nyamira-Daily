@@ -106,8 +106,14 @@ const language = defineCollection({ loader: md('language'), schema: z.object({
   consentRecord: z.string().min(1),
   withdrawn: z.boolean().default(false),
   reviewedBy: z.string().min(1), reviewedOn: z.coerce.date(),
+  // Status flow (docs/LANGUAGE_ENTRIES.md): submitted, reviewed (fluent speaker), approved (linguist), published.
+  // An entry shows on the site only when it is `published` and a linguist is named in `approvedBy`.
+  status: z.enum(['submitted', 'reviewed', 'approved', 'published']).default('submitted'),
+  approvedBy: z.string().optional(), approvedOn: z.coerce.date().optional(),
+  orthography: z.string().optional(), // the spelling reference the entry follows (docs/LANGUAGE_ENTRIES.md)
   sources: z.array(source).min(1), ...publication,
-}).refine((d) => d.consentPublish, { message: 'A language entry cannot be published without consentPublish: true' }) });
+}).refine((d) => d.consentPublish, { message: 'A language entry cannot be published without consentPublish: true' })
+  .refine((d) => d.status !== 'published' || !!d.approvedBy?.trim(), { message: 'A published language entry needs approvedBy (the linguist)' }) });
 
 // ---------------------------------------------------------------------------
 // Abagusii Cultural Knowledge Base (docs/KNOWLEDGE_BASE.md)
@@ -136,6 +142,19 @@ const knowledgeConsent = {
 const consentRefine = (d: { consentPublish: boolean }) => d.consentPublish;
 const consentMsg = { message: 'Cannot be published without consentPublish: true' };
 
+// Land and nature (domain 3, docs/NATURE_ENTRIES.md): Council-gated. An entry shows only when councilStatus is
+// 'approved' with an approvedRef, consent is recorded and benefit-sharing is settled (src/lib/nature.js).
+// Medicinal uses and preparations need their own medicinalApprovedRef. There is no coordinate or location field,
+// by design: plants and seeds are never mapped.
+const natureGate = {
+  councilStatus: z.enum(['none', 'pending', 'approved']).default('none'),
+  approvedRef: z.string().optional(),
+  benefitSharing: z.object({ status: z.enum(['none', 'agreed', 'not-applicable']).default('none'), ref: z.string().optional() }).default({ status: 'none' }),
+  medicinalApprovedRef: z.string().optional(),
+};
+const natureRefine = (d: { councilStatus: string; approvedRef?: string }) => d.councilStatus !== 'approved' || !!d.approvedRef?.trim();
+const natureMsg = { message: 'councilStatus approved needs approvedRef' };
+
 // 2.1 Ethnobotany — plants and trees with Ekegusii names, scientific names, and traditional uses
 const plants = defineCollection({ loader: md('plants'), schema: z.object({
   nameGuz: z.string(), nameEn: z.string(), nameSw: z.string().optional(),
@@ -151,8 +170,8 @@ const plants = defineCollection({ loader: md('plants'), schema: z.object({
   conservation: z.enum(['common', 'declining', 'rare', 'locally-extinct', 'unknown']).default('unknown'),
   threats: z.array(z.string()).default([]),
   botanistVerified: z.boolean().default(false),
-  ...knowledgeConsent, ...publication,
-}).refine(consentRefine, consentMsg) });
+  ...knowledgeConsent, ...natureGate, ...publication,
+}).refine(consentRefine, consentMsg).refine(natureRefine, natureMsg) });
 
 // 2.2 Traditional medicine — conditions and treatments, presented as heritage not health advice
 const medicine = defineCollection({ loader: md('medicine'), schema: z.object({
@@ -168,8 +187,8 @@ const medicine = defineCollection({ loader: md('medicine'), schema: z.object({
   stillPracticed: z.boolean().default(false),
   pharmacpiological: z.string().optional(),
   safetyNote: z.string().default('This is a cultural record, not medical advice. Consult a qualified health professional.'),
-  ...knowledgeConsent, ...publication,
-}).refine(consentRefine, consentMsg) });
+  ...knowledgeConsent, ...natureGate, ...publication,
+}).refine(consentRefine, consentMsg).refine(natureRefine, natureMsg) });
 
 // 2.3 Agriculture — heritage crop varieties, farming practices, seed preservation
 const agriculture = defineCollection({ loader: md('agriculture'), schema: z.object({
@@ -183,8 +202,8 @@ const agriculture = defineCollection({ loader: md('agriculture'), schema: z.obje
   preparation: z.string().optional(),
   storage: z.string().optional(),
   culturalRole: z.string().optional(),
-  ...knowledgeConsent, ...publication,
-}).refine(consentRefine, consentMsg) });
+  ...knowledgeConsent, ...natureGate, ...publication,
+}).refine(consentRefine, consentMsg).refine(natureRefine, natureMsg) });
 
 // 2.4 Livestock — indigenous breeds, husbandry, veterinary folk knowledge
 const livestock = defineCollection({ loader: md('livestock'), schema: z.object({
@@ -198,8 +217,8 @@ const livestock = defineCollection({ loader: md('livestock'), schema: z.object({
   culturalRole: z.string().optional(),
   conservation: z.enum(['common', 'crossbred', 'rare', 'locally-extinct', 'unknown']).default('unknown'),
   geneticInfo: z.string().optional(),
-  ...knowledgeConsent, ...publication,
-}).refine(consentRefine, consentMsg) });
+  ...knowledgeConsent, ...natureGate, ...publication,
+}).refine(consentRefine, consentMsg).refine(natureRefine, natureMsg) });
 
 // 2.5 Songs — musical heritage with full lyrics, context, and instruments
 const songs = defineCollection({ loader: md('songs'), schema: z.object({
@@ -239,8 +258,8 @@ const ecology = defineCollection({ loader: md('ecology'), schema: z.object({
   culturalMeaning: z.string().optional(),
   proverbs: z.array(z.string()).default([]),
   conservation: z.enum(['common', 'declining', 'rare', 'locally-extinct', 'unknown']).default('unknown'),
-  ...knowledgeConsent, ...publication,
-}).refine(consentRefine, consentMsg) });
+  ...knowledgeConsent, ...natureGate, ...publication,
+}).refine(consentRefine, consentMsg).refine(natureRefine, natureMsg) });
 
 // 2.8 Material culture — crafts, tools, architecture, instruments, clothing
 const material = defineCollection({ loader: md('material'), schema: z.object({

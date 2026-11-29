@@ -1,8 +1,9 @@
 // Ekegusii language dataset (decision #129). Withdrawn entries never show; the AI-training export
 // includes only entries whose contributors gave that separate consent.
 import { entries } from './content.js';
+import { isPublished } from './language-status.js';
 
-export const visible = (list) => list.filter((e) => e.data.consentPublish && !e.data.withdrawn);
+export const visible = (list) => list.filter((e) => isPublished(e.data));
 export const forTraining = (list) => visible(list).filter((e) => e.data.consentAiTraining);
 
 export async function languageItems() {
