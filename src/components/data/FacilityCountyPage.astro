@@ -1,0 +1,133 @@
+---
+// Kisii's Health and Schools pages (decision #161): the facility list for one county, built from its own records in
+// src/data/counties/kisii/facilities.json, in the shape of Nyamira's pages (headline counts, a table by ward, every
+// place linked to its page, and what is not yet collected). The county's own source is stated; nothing here is added
+// to or compared with another county's figures.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import CountyScope from '../CountyScope.astro';
+import EvidenceLabel from '../EvidenceLabel.astro';
+import MapHero from '../map/MapHero.astro';
+import Toggle from '../Toggle.astro';
+import facilities from '../../data/counties/kisii/facilities.json';
+import register from '../../data/ward-register.json';
+import { registerWard } from '../../lib/gusii.js';
+import { kisiiPlaceId } from '../../lib/places.js';
+import { countyBySlug } from '../../county.js';
+import { num } from '../../lib/fmt.js';
+
+interface Props { kind: 'health' | 'schools' }
+const { kind } = Astro.props;
+const county = countyBySlug.kisii;
+const isHealth = kind === 'health';
+const category = isHealth ? 'Health' : 'Education';
+const title = isHealth ? 'Health' : 'Schools';
+const path = isHealth ? '/counties/kisii/health/' : '/counties/kisii/schools/';
+const hub = isHealth ? '/counties/health/' : '/counties/schools/';
+const list = facilities.filter((f) => f.category === category);
+const sourceOf = [...new Set(list.map((f) => f.source))];
+const evidenceOf = [...new Set(list.map((f) => f.evidence))];
+const evidenceNote = [...new Set(list.map((f) => f.evidenceNote))].join('; ');
+const placeLabel = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ') : 'Not stated');
+const bySub = new Map();
+for (const f of list) bySub.set(f.subtype, (bySub.get(f.subtype) ?? 0) + 1);
+const subtypes = [...bySub.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([s]) => s);
+
+// One row per ward that has an entry, constituency by constituency, in alphabetical order.
+const wardRows = [...new Set(list.map((f) => f.ward))].map((slug) => registerWard(slug)).filter(Boolean)
+  .sort((a, b) => a.constituency.localeCompare(b.constituency) || a.name.localeCompare(b.name))
+  .map((w) => {
+    const here = list.filter((f) => f.ward === w.slug);
+    return { w, here, counts: Object.fromEntries(subtypes.map((s) => [s, here.filter((f) => f.subtype === s).length])) };
+  });
+const allWards = register.wards.filter((w) => w.county === 'kisii').length;
+const wardsWith = wardRows.length;
+const dash = (n) => (n === 0 ? '–' : num(n));
+const crumbs = [{ href: '/counties/map/', label: 'Places' }, { href: hub, label: title }, { href: path, label: county.countyName }];
+const lead = isHealth
+  ? 'The health facilities listed in Kisii County, by ward and by type, each with its place page. This is a 2017 national list: we have not yet checked whether each place is open, or what condition it is in.'
+  : 'The schools, colleges and libraries mapped in Kisii County, by ward and by type, each with its place page. This is a volunteer map, not the Ministry of Education list: we have not yet checked any of them.';
+---
+<Base title={`${title} in Kisii County`} description={lead}>
+  <div class={isHealth ? 'sec-rain' : 'sec-tea'}>
+    <PageHead eyebrow={`${county.countyName} · ${isHealth ? 'Health' : 'Education'}`} title={`${title} in Kisii County`} lead={lead} tone={isHealth ? 'rain' : 'tea'} crumbs={crumbs} />
+    <MapHero extent="county" county="kisii" id={`kisii-${kind}-map`} listHref="#by-ward" listLabel="The table by ward" />
+    <div class="stack-lg" style="margin-top:24px">
+      <CountyScope covered={['Kisii']} />
+
+      <section class="tiles" aria-label="Counts">
+        <div class="tile"><b>{num(list.length)}</b><span>{isHealth ? 'health facilities on the list' : 'schools, colleges, universities and libraries mapped'}</span>{evidenceOf.map((e) => <EvidenceLabel kind={e} />)}</div>
+        <div class="tile"><b>{wardsWith}</b><span>of Kisii's {allWards} wards have at least one</span></div>
+        {subtypes.slice(0, 2).map((s) => <div class="tile"><b>{num(bySub.get(s))}</b><span>{placeLabel(s)}</span></div>)}
+      </section>
+
+      {isHealth ? (
+        <p class="source"><EvidenceLabel kind="official" /> Source: Kenya Master Health Facility List, 2017 export via the Humanitarian Data Exchange (HDX). {evidenceNote}. The list gives each facility's type and level; it does not say if the facility is open, what services it offers now or what state it is in. Those are not yet checked for any Kisii facility.</p>
+      ) : (
+        <p class="source"><EvidenceLabel kind="unverified" /> Source: OpenStreetMap (ODbL), Overpass API. {evidenceNote}. OpenStreetMap is a map that volunteers draw; it is not the Ministry of Education's list of schools, so a school can be missing and a place can be mapped that has closed. It does not say whether a school is primary or secondary, public or private. Status and condition are not yet checked.</p>
+      )}
+      <p class="small muted">Source named in each record: {sourceOf.join('; ')}. Kisii's list is never added to Nyamira's, and we do not compare the two.</p>
+
+      <section class="stack" aria-labelledby="by-type">
+        <h2 id="by-type">By type</h2>
+        <div class="table-box"><table class="cards">
+          <thead><tr><th>Type</th><th class="num">Listed</th></tr></thead>
+          <tbody>{subtypes.map((s) => <tr><td>{placeLabel(s)}</td><td class="num" data-label="Listed">{num(bySub.get(s))}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+
+      <section class="stack" aria-labelledby="by-ward">
+        <h2 id="by-ward">By ward and type</h2>
+        <p class="small muted">A dash means none on this list for that ward. It does not mean the ward has none.{wardsWith < allWards ? ` ${allWards - wardsWith} wards have no entry and are not shown.` : ''}</p>
+        <div class="table-box"><table class="cards">
+          <thead><tr><th>Ward</th><th>Constituency</th>{subtypes.map((s) => <th class="num">{placeLabel(s)}</th>)}<th class="num">All</th></tr></thead>
+          <tbody>
+            {wardRows.map((r) => (
+              <tr>
+                <td><a href={`/counties/wards/${r.w.slug}/`}>{r.w.name}</a></td>
+                <td data-label="Constituency">{r.w.constituency}</td>
+                {subtypes.map((s) => <td class="num" data-label={placeLabel(s)}>{dash(r.counts[s])}</td>)}
+                <td class="num" data-label="All"><strong>{num(r.here.length)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+
+      <Toggle id="places" title={`Every ${isHealth ? 'facility' : 'place'}, with its page`} meta={`${num(list.length)} listed`}>
+        <div class="stack">
+          {wardRows.map((r) => (
+            <div class="stack" style="gap:6px">
+              <h3 class="mini" id={`ward-${r.w.slug}`}>{r.w.name} Ward <span class="small muted">· {r.w.constituency}</span></h3>
+              <ul>
+                {r.here.map((f) => (
+                  <li><a href={`/counties/places/${kisiiPlaceId(f.id)}/`}>{f.name}</a> <span class="small muted">· {placeLabel(f.subtype)}{f.level ? `, ${f.level}` : ''}{f.owner ? `, ${f.owner}` : ''} · {f.sourceRef}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Toggle>
+
+      <section class="stack" style="margin-top:32px" aria-labelledby="not-yet">
+        <h2 id="not-yet">What is not yet collected for Kisii</h2>
+        {isHealth ? (
+          <ul>
+            <li><strong>Whether each facility is open and what state it is in.</strong> Not yet checked. Residents' clinic checks can add this, place by place.</li>
+            <li><strong>Mother and child health figures</strong> from the Kenya Demographic and Health Survey for Kisii County. Not yet collected.</li>
+            <li><strong>Facility-level data</strong> (births, vaccinations, outpatient visits). The Kenya Health Information System needs a Ministry of Health login and is not public.</li>
+            <li><strong>Health projects and budgets</strong> for Kisii County. Department and programme budgets are not yet collected.</li>
+          </ul>
+        ) : (
+          <ul>
+            <li><strong>The Ministry of Education's school counts</strong> for Kisii County (public and private, by level). Not yet collected.</li>
+            <li><strong>KCSE candidates and learners per teacher</strong> for Kisii County. Not yet collected. KNEC publishes no county grades, so we show no rankings.</li>
+            <li><strong>Whether each place is open and what state it is in.</strong> Not yet checked.</li>
+            <li><strong>ECDE and school projects</strong> in Kisii's wards. Not yet collected.</li>
+          </ul>
+        )}
+        <p class="small">Know a source for one of these? <a href="/about/rules/#corrections">Tell us</a>, or <a href="/about/contribute/report/">report a place</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -102,7 +102,7 @@ export const pagePrefixes = {
   '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
   '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
   '/counties/environment': 'environment', '/alerts': 'environment', // /alerts is the old address (redirects)
-  '/counties/nyamira/money': 'money', '/counties/money': 'money',
+  '/counties/nyamira/money': 'money', '/counties/kisii/money': 'money', '/counties/money': 'money', // Kisii's money pages sit under its own county path (decision #161)
   '/counties/nyamira/economy': 'economy', '/counties/economy': 'economy',
   // Stories layer
   '/stories': 'stories', '/fact-check': 'stories', '/people': 'stories',
@@ -171,13 +171,14 @@ export const nav = [
       { label: 'Kisii County', path: '/counties/kisii/' }, { label: 'Nyamira County', path: '/counties/nyamira/' },
       { label: 'Wards', path: '/counties/wards/' }, { label: 'Population', path: '/counties/population/' }] },
     { label: 'Services and places', domain: 'governance', pages: [
-      { label: 'Map', path: '/counties/map/' }, { label: 'Health', path: '/counties/nyamira/health/' }, { label: 'Schools', path: '/counties/nyamira/schools/' },
+      { label: 'Map', path: '/counties/map/' }, { label: 'Health', path: '/counties/health/' }, { label: 'Schools', path: '/counties/schools/' },
       { label: 'Roads', planned: true }, { label: "What's working", path: '/whats-working/' }] },
     { label: 'Government', domain: 'governance', pages: [
       { label: 'Who holds each office', path: '/counties/government/offices/' }, { label: 'How the counties are governed', path: '/counties/government/how-governed/' },
       { label: 'National government', path: '/counties/government/national/' }, { label: 'Elections', path: '/counties/government/elections/' },
       { label: 'Ask your county', path: '/ask/' }, { label: 'Submission helper', path: '/take-part/submission/' }] },
     { label: 'Public money', domain: 'money', pages: [
+      { label: 'Money by county', path: '/counties/money/' }, { label: 'Kisii County money', path: '/counties/kisii/money/' },
       { label: 'Budget 2025/26', path: '/counties/nyamira/money/2025-26/' }, { label: 'Spending', path: '/counties/nyamira/money/spending/' },
       { label: 'Revenue', path: '/counties/nyamira/money/revenue/' }, { label: 'Budget since 2013', path: '/counties/nyamira/money/budget-history/' },
       { label: 'Contracts', path: '/counties/nyamira/money/contracts/' }, { label: 'Budget simulator', path: '/counties/nyamira/money/budget-simulator/' }] },

@@ -41,8 +41,8 @@ export const navTree = [
       { href: '/counties/population/', label: 'Population', icon: 'people' }] },
     { label: 'Services and places', domain: 'governance', pages: [
       { href: '/counties/map/', label: 'Map', icon: 'map', also: ['/counties/places/'] },
-      { href: '/counties/nyamira/health/', label: 'Health', icon: 'health' },
-      { href: '/counties/nyamira/schools/', label: 'Schools', icon: 'education' },
+      { href: '/counties/health/', label: 'Health', icon: 'health', also: ['/counties/kisii/health/', '/counties/nyamira/health/'] },
+      { href: '/counties/schools/', label: 'Schools', icon: 'education', also: ['/counties/kisii/schools/', '/counties/nyamira/schools/'] },
       // Roads is a jump link until its own page is built (brief 6.4 item 6).
       { href: '/counties/map/#roads', label: 'Roads', icon: 'road' },
       { href: '/counties/services/whats-working/', label: "What's working", icon: 'map' }] },
@@ -54,6 +54,8 @@ export const navTree = [
       { href: '/counties/government/ask/', label: 'Ask your county', icon: 'question' },
       { href: '/counties/government/submission/', label: 'Submission helper', icon: 'learn' }] },
     { label: 'Public money', domain: 'money', pages: [
+      { href: '/counties/money/', label: 'Money by county', icon: 'money' },
+      { href: '/counties/kisii/money/', label: 'Kisii County money', icon: 'money' },
       { href: '/counties/nyamira/money/2025-26/', label: 'Budget 2025/26', icon: 'money', also: ['/counties/nyamira/money/'] },
       { href: '/counties/nyamira/money/spending/', label: 'Spending' },
       { href: '/counties/nyamira/money/revenue/', label: 'Revenue' },

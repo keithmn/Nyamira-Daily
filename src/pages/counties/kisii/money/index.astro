@@ -1,0 +1,24 @@
+---
+// Kisii County's money since 2013 (decision #161): the Kisii counterpart of Nyamira's budget history, from the
+// Controller of Budget's annual reports as stored in src/data/counties/kisii/money.json. One component draws both.
+import MoneyShell from '../../../../components/money/MoneyShell.astro';
+import MoneyPage from '../../../../components/MoneyPage.astro';
+import MapHero from '../../../../components/map/MapHero.astro';
+import money from '../../../../lib/kisii-money.js';
+const first = money.years[0].fy, last = money.years.at(-1).fy;
+---
+<MoneyShell county="kisii" title="Kisii County's money since 2013" lead={`What Kisii County budgeted and spent each year from ${first} to ${last}, how much of its development money it used, what it raised itself, and what it owed.`} crumbs={[{ href: '/counties/kisii/money/', label: 'Money since 2013' }]}>
+  <MapHero slot="hero" extent="county" county="kisii" layer="ward-budget-per-voter" id="kisii-money-map" listHref="#not-collected" listLabel="What is not yet collected for Kisii" />
+  <p class="small muted">Updated when each financial year ends and the Controller of Budget publishes the annual County Budget Implementation Review Report.</p>
+  <MoneyPage data={money} name="Kisii County" slug="kisii" audit={false} summarySw={false} yearsWord="Thirteen" yearsNum="13" equitable={false} />
+  <section class="stack" id="not-collected" aria-labelledby="nc-h" style="margin-top:32px">
+    <h2 id="nc-h">What is not yet collected for Kisii</h2>
+    <ul>
+      <li><strong>Department and programme budgets.</strong> Kisii County's departments and programmes are not yet collected on Gusii Daily. This page has Kisii County's totals only, so the map above shows every ward hatched, not shaded.</li>
+      <li><strong>Ward project budgets.</strong> Not yet collected.</li>
+      <li><strong>Audit findings, contracts and the budget simulator.</strong> Nyamira County only so far.</li>
+    </ul>
+    <p class="small">Know a source for one of these? <a href="/about/rules/#corrections">Tell us</a>. We do not add Kisii's figures to Nyamira's, and we do not compare the two counties.</p>
+    <p><a href="/counties/money/">Back to Public money, both counties</a></p>
+  </section>
+</MoneyShell>

@@ -4,6 +4,7 @@ import { departmentCount } from '../lib/counts.js';
 import wards from '../data/wards.js';
 import { roads, roadPath, subtypeLabel, wardName } from '../lib/roads.js';
 import leaders from '../data/leaders.json' with { type: 'json' };
+import kisiiLeaders from '../data/counties/kisii/leaders.json' with { type: 'json' };
 import { topics, topicPath } from '../data/topics.js';
 import { departments, departmentPath, programmePath, yearPath, FY } from '../lib/county-budget.js';
 import { planned } from '../config.js';
@@ -27,7 +28,7 @@ export async function GET() {
     ['Fees you pay', '/counties/nyamira/money/revenue/#fees', 'finance act business permit market cess parking boda boda matatu slaughter building approval land rates liquor'],
     ['Contracts', '/counties/nyamira/money/contracts/', 'tenders contractors project tracker'], ['Economy and business', '/counties/economy/', 'economy business markets prices farming county'], ['Market prices', '/counties/economy/prices/', 'market prices maize beans milk potatoes tomatoes goro kobo field reporters'], ['The Nyamira economy', '/counties/nyamira/economy/', 'economy tea bonus ng-cdf national contracts market prices income'],
     ['Watch', '/stories/videos/', 'videos explainers'], ['Explainers', '/stories/explainers/'], ['Number of the week', '/stories/number-of-the-week/'],
-    ['Administration: who holds each seat', '/counties/government/offices/', 'governor deputy speaker mca senator mp woman representative'], ['What the county must do', '/counties/government/how-governed/', 'fourth schedule functions constitution devolution responsible'],
+    ['Who holds each office', '/counties/government/offices/', 'kisii nyamira governor deputy speaker mca senator mp woman representative'], ['What the county must do', '/counties/government/how-governed/', 'fourth schedule functions constitution devolution responsible'],
     ['About', '/about/'], ['Contact us', '/about/contact/', 'tips concerns'], ['Careers and volunteering', '/about/careers/', 'jobs correspondents'], ['Partner with us', '/about/partners/', 'data licence research sponsorship'], ['Counties', '/counties/', 'Kisii Nyamira constituencies wards Gusii homeland'], ['Kisii County', '/counties/kisii/', 'population voters wards budget'], ['Nyamira County', '/counties/nyamira/', 'population facts'], ['Community', '/gusii/', 'Abagusii Gusii culture Ekegusii language archive'], ['The Abagusii', '/gusii/abagusii/', 'Gusii people history culture identity'], ['Clans', '/gusii/clans/', 'clan groups people tree Abagusii structure lineage family homestead'], ['Learn Ekegusii', '/gusii/language/learn/', 'lessons schools teachers learn Ekegusii children diaspora'], ['Land and nature', '/gusii/nature/', 'plants seeds animals farming practices traditional knowledge Knowledge Council consent benefit-sharing Nagoya'], ['Plants and trees', '/gusii/nature/plants-and-trees/', 'plants trees Knowledge Council approved entries'], ['Seeds and farming', '/gusii/nature/seeds-and-farming/', 'seeds crops indigenous farming Knowledge Council approved entries'], ['Animals', '/gusii/nature/animals/', 'animals birds insects livestock Knowledge Council approved entries'], ['Practices', '/gusii/nature/practices/', 'farming husbandry practices tools Knowledge Council approved entries'], ['History', '/gusii/history/', 'Abagusii history sources reading list Mayer LeVine Ochieng'], ['How we work', '/about/rules/', 'evidence labels corrections'],
     ['Corrections', '/about/corrections/', 'wrong figure mistake fix report correction log'], ['Right of reply', '/about/rules/#right-of-reply'], ['Glossary', '/about/glossary/'], ['Terms and reuse', '/about/rules/#terms'], ['Privacy', '/about/rules/#privacy'],
     ['Environment and climate', '/counties/environment/', 'rain rainfall rivers landslide flood forecast weather climate kenya met meteorological'],
@@ -49,6 +50,13 @@ export async function GET() {
   add('What Nyamira County spent this year', '/counties/nyamira/money/spending/', 'spending absorption quarter report questions to ask unspent', 'Money');
   add('Where the money comes from', '/counties/nyamira/money/revenue/', 'revenue equitable share allocated received own source revenue fees grants', 'Money');
   add("Nyamira's money since 2013", '/counties/nyamira/money/budget-history/', 'history budget spending development pending bills since 2013', 'Money');
+  add('Public money, by county', '/counties/money/', 'kisii nyamira county budget spending revenue contracts choose a county', 'Money');
+  add("Kisii County's money since 2013", '/counties/kisii/money/', 'kisii history budget spending development pending bills own-source revenue since 2013 controller of budget', 'Money');
+  // Health and Schools, both counties (decision #161)
+  add('Health, Kisii and Nyamira', '/counties/health/', 'kisii nyamira health facilities dispensary hospital clinic county', 'Places');
+  add('Schools, Kisii and Nyamira', '/counties/schools/', 'kisii nyamira schools colleges education county', 'Places');
+  add('Health in Kisii County', '/counties/kisii/health/', 'kisii health facilities dispensary hospital clinic kmhfl ward', 'Places');
+  add('Schools in Kisii County', '/counties/kisii/schools/', 'kisii schools colleges university library openstreetmap ward', 'Places');
   for (const d of departments()) {
     add(d.name, departmentPath(d.vote), `vote ${d.vote} ${d.short} department budget ${FY}`, `Department · vote ${d.vote}`);
     for (const p of d.programmes) add(p.name, programmePath(d.vote, p.slug), `${d.name} ${d.short} programme ${p.rows.map((r) => r.name ?? '').join(' ')}`, `Programme · ${d.short}`);
@@ -67,8 +75,10 @@ export async function GET() {
     add(r.name, roadPath(r.id), `${r.id} road ${subtypeLabel[r.subtype]} ${where}`, where ? `Road · ${where}` : 'Road');
   }
   // Seat holders link to the Administration page only: no profiles (decision #110)
-  for (const l of [...leaders.county, ...leaders.national]) add(l.name, '/counties/government/offices/', l.office, l.office);
+  for (const l of [...leaders.county, ...leaders.national]) add(l.name, '/counties/government/offices/#nyamira', l.office, `${l.office} · Nyamira County`);
   for (const [slug, m] of Object.entries(leaders.mcas)) add(m.name, `/counties/government/offices/#ward-${slug}`, 'mca', `MCA, ${wards.find((w) => w.slug === slug)?.name}`);
+  for (const l of [...kisiiLeaders.county, ...kisiiLeaders.national]) add(l.name, '/counties/government/offices/#kisii', l.office, `${l.office} · Kisii County`);
+  for (const [slug, m] of Object.entries(kisiiLeaders.mcas)) add(m.name, `/counties/government/offices/#ward-${slug}`, 'mca kisii', `MCA, ${registerWard(slug)?.name} · Kisii County`);
   for (const f of F.fees) add(f.item, '/counties/nyamira/money/revenue/#fees', `${f.group} fee ${f.amountText}`, 'Fee');
   for (const p of W.projects) if (p.ward) add(p.name, `/counties/places/${p.projectId.toLowerCase()}/`, `${p.department} project ${p.fy}`, `Project in ${wards.find((w) => w.slug === p.ward)?.name}`);
   for (const e of await entries('explainers')) add(e.data.title, `/stories/explainers/${e.id}/`, e.data.summary ?? '', 'Explainer');

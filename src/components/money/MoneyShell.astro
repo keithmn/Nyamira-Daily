@@ -5,15 +5,23 @@ import PageHead from '../PageHead.astro';
 import CountyScope from '../CountyScope.astro';
 
 interface Crumb { href: string; label: string }
-interface Props { title: string; heading?: string; lead: string; description?: string; crumbs?: Crumb[] }
-const { title, heading = title, lead, description, crumbs = [] } = Astro.props;
-const trail = [{ href: '/counties/nyamira/money/', label: 'Money' }, ...crumbs];
+// `county="kisii"` frames a Kisii page: the trail runs Public money / Kisii County, and the scope line covers Kisii only
+// (Nyamira's pages are unchanged). The named `hero` slot holds a map between the head and the content (decision #161).
+interface Props { title: string; heading?: string; lead: string; description?: string; crumbs?: Crumb[]; county?: 'kisii' | 'nyamira' }
+const { title, heading = title, lead, description, crumbs = [], county = 'nyamira' } = Astro.props;
+const kisii = county === 'kisii';
+const trail = kisii
+  ? [{ href: '/counties/money/', label: 'Public money' }, ...crumbs]
+  : [{ href: '/counties/nyamira/money/', label: 'Money' }, ...crumbs];
 ---
 <Base title={title} description={description ?? lead}>
   <div class="sec-harvest">
     <PageHead eyebrow="Public money" title={heading} lead={lead} tone="harvest" crumbs={trail} />
+    <slot name="hero" />
     <div class="stack-lg" style="margin-top:24px">
-      <CountyScope covered={['Nyamira']} missing={['Kisii']} what="budget detail" />
+      {kisii
+        ? <CountyScope covered={['Kisii']} />
+        : <CountyScope covered={['Nyamira']} missing={['Kisii']} what="budget detail" />}
       <slot />
     </div>
   </div>

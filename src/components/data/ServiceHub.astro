@@ -1,0 +1,53 @@
+---
+// Health and Schools hubs for both counties (decision #161): one card per county, Kisii first, each with its own
+// count, its own source and a link to its page. The counties' lists have different sources and are never added together
+// or set side by side as a comparison.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import CountyScope from '../CountyScope.astro';
+import EvidenceLabel from '../EvidenceLabel.astro';
+import nyamiraFacilities from '../../data/facilities.json';
+import kisiiFacilities from '../../data/counties/kisii/facilities.json';
+import { num } from '../../lib/fmt.js';
+
+interface Props { kind: 'health' | 'schools' }
+const { kind } = Astro.props;
+const isHealth = kind === 'health';
+const category = isHealth ? 'Health' : 'Education';
+const title = isHealth ? 'Health' : 'Schools';
+const tally = (rows) => {
+  const list = rows.filter((f) => f.category === category);
+  const by = new Map();
+  for (const f of list) by.set(`${f.source}|${f.evidence}`, (by.get(`${f.source}|${f.evidence}`) ?? 0) + 1);
+  return { total: list.length, parts: [...by.entries()].map(([k, n]) => ({ source: k.split('|')[0], evidence: k.split('|')[1], n })) };
+};
+const cards = [
+  { slug: 'kisii', name: 'Kisii County', href: `/counties/kisii/${kind}/`, ...tally(kisiiFacilities),
+    has: isHealth ? 'The facility list by ward and type, each with its place page. County health survey figures are not yet collected.'
+      : 'The mapped schools and colleges by ward and type, each with its place page. Ministry of Education counts and KCSE figures are not yet collected.' },
+  { slug: 'nyamira', name: 'Nyamira County', href: `/counties/nyamira/${kind === 'health' ? 'health' : 'schools'}/`, ...tally(nyamiraFacilities),
+    has: isHealth ? 'Mother and child health figures from the 2022 Demographic and Health Survey, the facility list by ward, clinic checks and health projects.'
+      : 'Ministry of Education 2020 school counts, KCSE candidates, the schools by ward and school projects.' },
+];
+const lead = isHealth
+  ? 'Where the health facilities are in Kisii and Nyamira counties, and what we know about them. Choose a county.'
+  : 'Where the schools are in Kisii and Nyamira counties, and what we know about them. Choose a county.';
+---
+<Base title={title} description={lead}>
+  <PageHead eyebrow="Services and places" title={title} lead={lead} crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: `/counties/${kind}/`, label: title }]} />
+  <div class="stack-lg" style="margin-top:16px">
+    <CountyScope covered={['Kisii', 'Nyamira']} />
+    <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+      {cards.map((c) => (
+        <li id={c.slug}>
+          <h2>{c.name}</h2>
+          <div class="tiles"><div class="tile"><b>{num(c.total)}</b><span>{isHealth ? 'health facilities' : 'schools and learning places'} on {c.name}'s list</span></div></div>
+          <p class="source">{c.parts.map((p, i) => <>{i > 0 && ' '}<EvidenceLabel kind={p.evidence} /> {num(p.n)} from {p.source}.</>)}</p>
+          <p>{c.has}</p>
+          <p><a href={c.href}>{title} in {c.name}</a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="callout"><span>The two lists come from different sources and are not added together. We do not compare the counties unless both use the same source and year.</span></p>
+  </div>
+</Base>

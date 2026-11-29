@@ -1,24 +1,46 @@
 ---
-// Public money, county chooser (decision #146): each county's money pages live under its own path, so a second
-// county's budget never shares an address with Nyamira's. Only Nyamira's is loaded today.
+// Public money, county chooser (decision #146, #161): each county's money pages live under its own path, so one
+// county's budget never shares an address with the other's. Kisii first, then Nyamira. Both have a year-by-year
+// history from the Controller of Budget; Nyamira also has department and programme budgets, spending, revenue,
+// audit, contracts and the budget simulator, which Kisii does not yet have.
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import CountyScope from '../../../components/CountyScope.astro';
 import { counties } from '../../../county.js';
 
-const rows = [...counties].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ ...c, loaded: c.slug === 'nyamira' }));
+const more = {
+  kisii: {
+    here: [{ href: '/counties/kisii/money/', label: "Kisii County's money since 2013" }],
+    gap: 'Department and programme budgets, ward project budgets, spending detail, audit findings and contracts are not yet collected for Kisii County.',
+  },
+  nyamira: {
+    here: [
+      { href: '/counties/nyamira/money/', label: "Nyamira County's money" },
+      { href: '/counties/nyamira/money/budget-history/', label: 'Budget since 2013' },
+      { href: '/counties/nyamira/money/2025-26/', label: 'Budget 2025/26, by department' },
+      { href: '/counties/nyamira/money/spending/', label: 'Spending' },
+      { href: '/counties/nyamira/money/revenue/', label: 'Revenue' },
+      { href: '/counties/nyamira/money/contracts/', label: 'Contracts' },
+      { href: '/counties/nyamira/money/budget-simulator/', label: 'Budget simulator' },
+    ],
+    gap: null,
+  },
+};
+const rows = [...counties].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ ...c, ...more[c.slug] }));
 ---
-<Base title="Public money" description="County budgets, spending, revenue and contracts, one county at a time. Nyamira's are here; Kisii's are not collected yet.">
+<Base title="Public money" description="County budgets, spending, revenue and contracts, one county at a time. Kisii County's budget since 2013 and Nyamira County's money, each with its source.">
   <PageHead title="Public money" lead="What each county budgets, spends and raises, from the Controller of Budget and the county's own reports. Choose a county." />
   <div class="stack-lg" style="margin-top:16px">
+    <CountyScope covered={['Kisii', 'Nyamira']} />
     <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
       {rows.map((c) => (
         <li>
           <h2>{c.countyName}</h2>
-          {c.loaded
-            ? <p><a href={`/counties/${c.slug}/money/`}>{c.countyName}'s money</a></p>
-            : <p class="muted">Not collected yet. We do not add one county's figures to another's.</p>}
+          <ul>{c.here.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          {c.gap && <p class="small muted">{c.gap}</p>}
         </li>
       ))}
     </ul>
+    <p class="callout"><span>We never add Kisii County's figures to Nyamira County's, and we do not compare the two unless both use the same source and year.</span></p>
   </div>
 </Base>
