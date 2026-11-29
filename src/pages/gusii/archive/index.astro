@@ -2,6 +2,7 @@
 // The culture archive (decision #122): recordings, stories and knowledge, each with its consent and review.
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../nav.js';
 import CommunityRules from '../../../components/CommunityRules.astro';
 import { archiveItems } from '../../../lib/archive.js';
 import { date } from '../../../lib/fmt.js';
@@ -9,8 +10,8 @@ const items = await archiveItems();
 const kindLabel = { story: 'Story', song: 'Song', proverb: 'Proverb', custom: 'Custom', craft: 'Craft', food: 'Food', history: 'History', name: 'Names', riddle: 'Riddle', lullaby: 'Lullaby', ceremony: 'Ceremony', medicine: 'Traditional medicine', other: 'Other' };
 const kinds = ['Stories', 'Songs', 'Proverbs', 'Riddles', 'Lullabies', 'Customs', 'Ceremonies', 'Crafts', 'Food', 'Medicine', 'History', 'Naming'];
 ---
-<Base title="Culture archive" description="Abagusii plants, medicine, songs, traditions and knowledge — collected, verified and published as public cultural information.">
-  <PageHead eyebrow="Community · Recordings & Knowledge" title="Culture archive" lead="Plants, medicine, songs, traditions and community knowledge — public information belonging to the Abagusii, collected and structured with the same rigour we apply to county budgets. Each entry names its source, its reviewer and its date." crumbs={[{ href: '/gusii/', label: 'Community' }]} />
+<Base title="Culture archive" description="Plants, medicine, songs and traditions of the Abagusii, kept with the community. Each entry names its source and reviewer.">
+  <PageHead eyebrow="People and culture" title="Culture archive" lead="Plants, medicine, songs and traditions of the Abagusii, kept with the community. Each entry names its source, its reviewer and its date." crumbs={menuCrumbs('/gusii/archive/')} />
   <div class="stack-lg">
     <section class="fg-sheet">
       <div class="fg-sec-head" style="margin-bottom:18px">

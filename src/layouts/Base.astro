@@ -13,7 +13,7 @@ import PageTools from '../components/PageTools.astro';
 interface Props { title: string; description?: string; tools?: boolean; image?: string; imageAlt?: string; noindex?: boolean; chain?: { name?: string; label?: string; href: string | null }[] }
 const {
   title,
-  description = 'Gusii Daily: facts about Kisii and Nyamira counties: language, heritage, and for Nyamira County its money, services, laws and leaders, in plain language.',
+  description = 'Gusii Daily keeps the Gusii language and story, with the community. Ekegusii, culture, and the money, services and government of Kisii and Nyamira counties, with sources.',
   tools = true,
   image,
   imageAlt = 'Gusii Daily',
@@ -57,7 +57,7 @@ const websiteLd = isHome ? JSON.stringify({
   '@type': 'WebSite',
   name: 'Gusii Daily',
   url: new URL('/', Astro.site).toString(),
-  description: 'The Gusii language, heritage and public record for Kisii and Nyamira counties, Kenya — every public place mapped, every shilling sourced.',
+  description: 'Gusii Daily keeps the Gusii language and story, with the community: Ekegusii, culture, and the public record of Kisii and Nyamira counties, Kenya. Every figure has its source.',
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: new URL('/search/?q={search_term_string}', Astro.site).toString() }, 'query-input': 'required name=search_term_string' },
 }) : null;
 ---

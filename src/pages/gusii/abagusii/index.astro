@@ -3,6 +3,7 @@
 // Nothing is written here until it has a source and the review panel has checked it.
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../nav.js';
 import CommunityRules from '../../../components/CommunityRules.astro';
 import { archiveItems } from '../../../lib/archive.js';
 import { languageItems } from '../../../lib/language.js';
@@ -32,7 +33,7 @@ const cultureAreas = [
 ];
 ---
 <Base title="The Abagusii" description="Who the Abagusii are: history, culture, language and identity, from named sources.">
-  <PageHead eyebrow="Community · Living Heritage" title="The Abagusii" lead="Who we are and where we came from, told by our elders and from named sources." crumbs={[{ href: '/gusii/', label: 'Community' }]} />
+  <PageHead eyebrow="People and culture" title="The Abagusii" lead="Who the Abagusii are and where they come from, told by elders and from named sources." crumbs={menuCrumbs('/gusii/abagusii/')} />
   <div class="stack-lg">
 
     <section class="fg-sheet">
@@ -97,7 +98,7 @@ const cultureAreas = [
         <span class="fg-kicker">LANGUAGE</span>
         <h2 id="lang-link">Ekegusii: spoken by millions, barely digital</h2>
       </div>
-      <p>Ekegusii is the first language of most people in Kisii and Nyamira counties, but it has almost no presence in digital tools — no spell-checker, no translator, no voice assistant. We are building an open, consent-first language dataset to change that.</p>
+      <p>Ekegusii is the first language of most people in Kisii and Nyamira counties, but it has almost no presence in digital tools — no spell-checker, no translator, no voice assistant. We are building the Ekegusii database, in public and with the community, to change that. It uses only data that speakers agreed to give.</p>
       <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px">
         <div class="fg-stat-tile"><span class="fg-stat-num">{langCount}</span><span class="fg-stat-label">entries so far</span></div>
       </div>

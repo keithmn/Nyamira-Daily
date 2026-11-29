@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../../nav.js';
 import CommunityRules from '../../../../components/CommunityRules.astro';
 import { languageItems, grammarItems } from '../../../../lib/language.js';
 import { date } from '../../../../lib/fmt.js';
@@ -10,10 +11,10 @@ const grammar = grammarItems(await languageItems());
 ---
 <Base title="Ekegusii grammar" description="Grammar reference for Ekegusii: noun classes, verb forms and sentence patterns, documented from speakers and published sources.">
   <PageHead
-    eyebrow="Community · Language"
-    title="Ekegusii grammar reference"
-    lead="How Ekegusii works: noun classes, verb forms and sentence patterns — from published sources and reviewed speaker contributions."
-    crumbs={[{ href: '/gusii/', label: 'Community' }, { href: '/gusii/language/', label: 'Ekegusii language' }, { href: '/gusii/language/grammar/', label: 'Grammar' }]}
+    eyebrow="Language"
+    title="Grammar"
+    lead="How Ekegusii works: noun classes, verb forms and sentence patterns. They come from published sources and reviewed speakers."
+    crumbs={menuCrumbs('/gusii/language/grammar/')}
   />
 
   <div class="stack-lg">

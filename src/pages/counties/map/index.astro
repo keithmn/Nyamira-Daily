@@ -20,13 +20,13 @@ const sectorPills = [
   { href: '/counties/nyamira/economy/farming/', label: `Farming & markets (${facilities.filter((f) => f.type === 'Market').length})` },
 ];
 ---
-<Base title="Places in Nyamira County" description="Find any ward, school, clinic, market or road in Nyamira County. Tap the map to see what is there and what condition it is in.">
+<Base title="Map of Nyamira County" description="Find any ward, school, clinic, market or road in Nyamira County. Tap the map to see what is there and what condition it is in.">
   <PageHead
     cover="statement"
     figure={{ value: String(facilities.length), source: `Gusii Daily list of public places in Nyamira; ${checked} checked on site so far` }}
-    eyebrow="Places · Public places listed"
-    title="Explore places, wards & roads across the Gusii counties"
-    lead="Tap any ward or switch to facilities and ward money to inspect schools, clinics, water points, markets and roads — with source and verification status on every listing."
+    eyebrow="Services and places"
+    title="Map"
+    lead="Find a place in Nyamira County. Tap a ward, or switch to facilities and ward money, to see schools, clinics, water points, markets and roads. Each listing shows its source and whether it was checked."
   />
   <CountyScope covered={['Nyamira']} missing={['Kisii']} what="places" />
 
@@ -57,7 +57,7 @@ const sectorPills = [
     <section class="fg-dashed-sheet stack" aria-labelledby="sec-browse">
       <div class="fg-sec-head is-compact">
         <span class="fg-kicker">Browse by Category</span>
-        <h2 id="sec-browse">Jump into a <span class="fg-hl">sector or ward directory</span></h2>
+        <h2 id="sec-browse">Jump to a <span class="fg-hl">sector or ward</span></h2>
       </div>
       <ul class="fg-pill-grid">
         {sectorPills.map((p) => (

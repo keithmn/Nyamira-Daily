@@ -65,29 +65,29 @@ const stories = [
 
 // Curated 3-column Field Guide directory (inspired by civictech.guide)
 const dirGusii = [
-  { href: '/gusii/language/', label: 'Open Ekegusii language dataset', bold: true },
-  { href: '/gusii/language/words/', label: 'Ekegusii word list & dictionary' },
-  { href: '/gusii/language/grammar/', label: 'Grammar reference' },
-  { href: '/gusii/abagusii/', label: 'The Abagusii (history & culture)', bold: true },
-  { href: '/gusii/archive/', label: 'Culture archive & oral history' },
-  { href: '/gusii/', label: 'Community heritage hub' },
+  { href: '/gusii/language/', label: 'Ekegusii language', bold: true },
+  { href: '/gusii/language/words/', label: 'Ekegusii words' },
+  { href: '/gusii/language/grammar/', label: 'Ekegusii grammar' },
+  { href: '/gusii/abagusii/', label: 'The Abagusii: history and culture', bold: true },
+  { href: '/gusii/archive/', label: 'Culture archive' },
+  { href: '/gusii/', label: 'Gusii: language and culture' },
 ];
 const dirCounty = [
-  { href: '/counties/map/', label: `Interactive facility map (${facilities.length})`, bold: true },
-  { href: '/counties/wards/', label: `All ${wardCount} wards & receipts` },
+  { href: '/counties/map/', label: `Map of places (${facilities.length})`, bold: true },
+  { href: '/counties/wards/', label: `All ${wardCount} wards` },
   { href: '/counties/nyamira/health/', label: `Health (${healthCount}) · Education (${schoolCount})` },
-  { href: '/counties/map/#roads', label: `Roads tracker (${roads.length})` },
-  { href: '/counties/nyamira/money/', label: `Nyamira County money (${last.fy})`, bold: true },
+  { href: '/counties/map/#roads', label: `Roads (${roads.length})` },
+  { href: '/counties/nyamira/money/', label: `Public money, Nyamira County (${last.fy})`, bold: true },
   { href: '/counties/nyamira/money/2025-26/', label: `Budget (${bn(last.budget)}) · Spent (${bn(last.spent)})` },
-  { href: '/counties/nyamira/money/contracts/', label: `Contracts & NG-CDF (${contracts.length.toLocaleString('en-GB')})` },
-  { href: '/counties/nyamira/economy/', label: 'The Nyamira economy' },
+  { href: '/counties/nyamira/money/contracts/', label: `Contracts and NG-CDF (${contracts.length.toLocaleString('en-GB')})` },
+  { href: '/counties/nyamira/economy/', label: 'The economy of Nyamira County' },
 ];
 const dirStories = [
-  { href: '/stories/videos/', label: 'Stories & video explainers', bold: true },
+  { href: '/stories/videos/', label: 'Stories: videos and explainers', bold: true },
   { href: '/stories/number-of-the-week/', label: 'Number of the week' },
-  { href: '/about/licences/', label: 'Data and licences: CSVs and JSON API' },
-  { href: '/about/rules/', label: 'Guiding rules & 4 evidence labels' },
-  { href: '/about/glossary/', label: 'Plain-language civic glossary' },
+  { href: '/about/licences/', label: 'Data and licences' },
+  { href: '/about/rules/', label: 'Rules and the four evidence labels' },
+  { href: '/about/glossary/', label: 'Glossary: plain meanings of words' },
 ];
 
 // Budget calendar milestones sorted soonest first from today
@@ -110,7 +110,7 @@ const wardRows = wards.map((w) => ({
   c: forWard(w.slug).length,
 }));
 ---
-<Base title="Today" description="Gusii Daily: the Ekegusii language and cultural database for Kisii and Nyamira counties, plus Nyamira County budget, ward and contract data, all with sources." tools={false}>
+<Base title="Today" description="Gusii Daily keeps the Gusii language and story, with the community: the Ekegusii database, built in public, and the public record of Kisii and Nyamira counties, each figure with its source." tools={false}>
   <Fragment slot="hero">
    <div class="home-ink">
     {nowItems.length > 0 && (
@@ -141,16 +141,16 @@ const wardRows = wards.map((w) => ({
   <section class="fg-band fg-band-white" aria-labelledby="dir-h">
     <div class="wrap">
       <header class="fg-sec-head">
-        <span class="fg-kicker">The Database</span>
-        <h2 id="dir-h">Explore <span class="fg-hl">the Gusii knowledge base</span><br />and every public record we hold</h2>
+        <span class="fg-kicker">Gusii and Counties</span>
+        <h2 id="dir-h">Explore <span class="fg-hl">Gusii language and culture</span><br />and the public record of two counties</h2>
       </header>
 
       <div class="fg-dir-grid">
         <div class="fg-dir-col is-comm">
           <div class="fg-dir-top">
             <h3><a href="/gusii/">Gusii Language &amp; Culture</a></h3>
-            <span class="fg-dir-pre">The Knowledge Base</span>
-            <p>Ekegusii words, grammar, oral history, traditional knowledge and Abagusii heritage — recorded with consent.</p>
+            <span class="fg-dir-pre">Gusii</span>
+            <p>Ekegusii words and grammar, history and culture of the Abagusii, recorded with consent.</p>
           </div>
           <ul class="fg-pill-stack">
             {dirGusii.map((item) => (
@@ -166,9 +166,9 @@ const wardRows = wards.map((w) => ({
 
         <div class="fg-dir-col is-places">
           <div class="fg-dir-top">
-            <span class="fg-dir-pre">The</span>
+            <span class="fg-dir-pre">Counties</span>
             <h3><a href="/counties/map/">Nyamira County data</a></h3>
-            <p>Wards, facilities, roads, budgets, contracts and elected seats — every figure with its source.</p>
+            <p>Wards, services, roads, budgets, contracts and elected seats. Every figure has its source.</p>
           </div>
           <ul class="fg-pill-stack">
             {dirCounty.map((item) => (
@@ -186,7 +186,7 @@ const wardRows = wards.map((w) => ({
           <div class="fg-dir-top">
             <span class="fg-dir-pre">&amp;</span>
             <h3><a href="/stories/videos/">Stories &amp; Reference</a></h3>
-            <p>Plain-language explainers, fact-checks, data and licences and the rules we work by.</p>
+            <p>Explainers, fact-checks, data and licences, and the rules we work by.</p>
           </div>
           <ul class="fg-pill-stack">
             {dirStories.map((item) => (
@@ -203,13 +203,13 @@ const wardRows = wards.map((w) => ({
 
       <!-- Floating knowledgebase search & 20-ward quick jumper -->
       <div class="fg-kb-wrap">
-        <p class="fg-kb-caption">Search the Gusii knowledge base, all {wardCount} wards &amp; every public record</p>
+        <p class="fg-kb-caption">Search all {wardCount} wards and every public record</p>
         <div class="fg-kb-box">
           <form class="fg-kb-form" action="/search/" method="get" role="search">
             <label class="vh" for="kb-q">Search every record on Gusii Daily</label>
             <Icon name="search" size={20} />
             <input id="kb-q" type="search" name="q" placeholder="Search a ward, dispensary, school, road, department or law..." autocomplete="off" />
-            <button class="fg-cta-btn" type="submit">Search guide</button>
+            <button class="fg-cta-btn" type="submit">Search</button>
           </form>
 
           <div class="fg-kb-constituencies" data-ward-only="">

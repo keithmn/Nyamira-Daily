@@ -1,134 +1,15 @@
 {
  "source": {
-  "total": 76,
+  "total": 4,
   "files": {
-   "src/pages/about/index.astro": {
-    "database": 1,
-    "the-county-alone": 1
-   },
-   "src/pages/about/partners/index.astro": {
-    "open-data": 1,
-    "non-profit": 1
-   },
    "src/pages/counties/government/how-governed/index.astro": {
     "the-county-alone": 1
    },
-   "src/pages/ask/index.astro": {
-    "the-county-alone": 4
-   },
-   "src/pages/gusii/index.astro": {
-    "knowledge-base": 1
-   },
-   "src/pages/gusii/language/progress/index.astro": {
-    "database": 3
-   },
-   "src/pages/counties/index.astro": {
-    "open-data": 1
-   },
-   "src/pages/counties/kisii/index.astro": {
-    "the-county-alone": 1
-   },
-   "src/pages/counties/nyamira/index.astro": {
-    "the-county-alone": 2
-   },
-   "src/pages/index.astro": {
-    "open-data": 2,
-    "knowledge-base": 3,
-    "database": 1
-   },
-   "src/pages/counties/map/index.astro": {
-    "directory": 1
-   },
-   "src/pages/counties/nyamira/money/spending.astro": {
-    "the-county-alone": 1
-   },
    "src/pages/counties/nyamira/money/[fy]/index.astro": {
-    "official-alone": 1,
-    "the-county-alone": 2
-   },
-   "src/pages/search.astro": {
-    "directory": 1
-   },
-   "src/pages/take-part/submission/index.astro": {
-    "the-county-alone": 1
-   },
-   "src/pages/counties/nyamira/money/budget-simulator/index.astro": {
-    "the-county-alone": 1
-   },
-   "src/pages/counties/wards/[slug]/sheet.astro": {
-    "the-county-alone": 4
-   },
-   "src/components/AtlasMap.astro": {
-    "open-data": 1
-   },
-   "src/components/data/AuditPage.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/data/HealthPage.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/folded/Fees.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/folded/HowWeWork.astro": {
-    "database": 1,
     "official-alone": 1
-   },
-   "src/components/folded/KeyDates.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/folded/Terms.astro": {
-    "ny-watch": 1,
-    "the-county-alone": 2
-   },
-   "src/components/HeroMap.astro": {
-    "knowledge-base": 1,
-    "database": 1
-   },
-   "src/components/money/MoneyOverview.astro": {
-    "the-county-alone": 2
-   },
-   "src/components/MyWard.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/place/RoadPlace.astro": {
-    "the-county-alone": 2
-   },
-   "src/components/PlaceSummary.astro": {
-    "the-county-alone": 1
-   },
-   "src/components/SiteFooter.astro": {
-    "database": 1
-   },
-   "src/components/SiteHeader.astro": {
-    "open-data": 1,
-    "directory": 1
    },
    "src/components/TopicPage.astro": {
     "open-data": 2
-   },
-   "src/components/ward/CountyWard.astro": {
-    "the-county-alone": 2
-   },
-   "src/components/ward/FullWard.astro": {
-    "the-county-alone": 2
-   },
-   "src/content/explainers/development-budget.md": {
-    "the-county-alone": 3
-   },
-   "src/content/explainers/twelve-years-method.md": {
-    "the-county-alone": 1
-   },
-   "src/content/explainers/twelve-years-of-county-money.md": {
-    "the-county-alone": 5
-   },
-   "src/content/numbers/2026-10-26-development-37.md": {
-    "the-county-alone": 2
-   },
-   "src/nav.js": {
-    "open-data": 1,
-    "database": 1,
-    "the-county-alone": 2
    }
   }
  },

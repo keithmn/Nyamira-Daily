@@ -41,7 +41,7 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
       </section>
       <div class="stack">
         <div class="tiles ward-figs">
-          <div class="tile"><b>{num(r.registeredVoters2022)}</b><span>registered voters, 2022 ({share}% of the county)</span><span class="label official">Official claim</span></div>
+          <div class="tile"><b>{num(r.registeredVoters2022)}</b><span>registered voters, 2022 ({share}% of {c.countyName})</span><span class="label official">Official claim</span></div>
           {facilitiesFile && <a class="tile" href="#services"><b>{facilities.length}</b><span>services listed</span><span class="label unverified">Unverified</span></a>}
           <div class="tile tile-text"><b>{mca?.name ?? 'Not confirmed'}</b><span>MCA for {r.name}{mca?.since ? `, since ${mca.since}` : ''}</span></div>
         </div>
@@ -84,7 +84,7 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
 
     <section class="stack" aria-labelledby="more-h">
       <h2 id="more-h">More about {r.name}</h2>
-      <p>Ward projects, budgets, roads and contracts for {c.countyName} are not on Gusii Daily yet{facilitiesFile ? '' : ', and neither are its listed public services'}. <a href={`/counties/${r.county}/`}>About {c.countyName}</a> has the county's budget and spending.</p>
+      <p>Ward projects, budgets, roads and contracts for {c.countyName} are not on Gusii Daily yet{facilitiesFile ? '' : ', and neither are its listed public services'}. <a href={`/counties/${r.county}/`}>About {c.countyName}</a> has the budget and spending for {c.countyName}.</p>
       {siblings.length > 0 && (
         <p><strong>Other wards in {r.constituency}:</strong> {siblings.map((s, i) => <>{i > 0 && ', '}<a href={`/counties/wards/${s.slug}/`}>{s.name}</a></>)}. <a href={`/counties/${r.county}/#${constAnchor}`}>All {r.constituency} wards and voters</a>.</p>
       )}
