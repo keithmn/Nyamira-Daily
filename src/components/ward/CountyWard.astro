@@ -13,6 +13,7 @@ import register from '../../data/ward-register.json';
 import { countyBySlug } from '../../county.js';
 import { countyData, wardFacilities, wardMca, constituencyMp } from '../../lib/gusii.js';
 import { num } from '../../lib/fmt.js';
+import { kisiiPlaceId, placePath } from '../../lib/places.js';
 
 interface Props { r: (typeof register.wards)[number] }
 import { crumbsFor } from '../../lib/hierarchy.js';
@@ -69,7 +70,7 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
                     <tbody>
                       {byCat[k].map((f) => (
                         <tr>
-                          <td>{f.name}</td>
+                          <td><a href={placePath(kisiiPlaceId(f.id))}>{f.name}</a></td>
                           <td data-label="Type">{f.subtype}{f.level ? ` · ${f.level}` : ''}{f.owner ? ` · ${f.owner}` : ''}</td>
                           <td data-label="Evidence"><EvidenceLabel kind={f.evidence} /></td>
                           <td class="small muted" data-label="Source">{f.source}</td>

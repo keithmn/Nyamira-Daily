@@ -11,19 +11,24 @@ import wards from '../data/wards.json' with { type: 'json' };
 import { roads } from './roads.js';
 import { byProject, statusShort, sources } from './projects.js';
 import events from '../data/living/events.json' with { type: 'json' };
+import register from '../data/ward-register.json' with { type: 'json' };
+import kisiiFacilities from '../data/counties/kisii/facilities.json' with { type: 'json' };
 
 export const placePath = (id) => `/counties/places/${id.toLowerCase()}/`;
-const wardName = (slug) => wards.find((w) => w.slug === slug)?.name ?? slug;
+const wardName = (slug) => wards.find((w) => w.slug === slug)?.name ?? register.wards.find((w) => w.slug === slug)?.name ?? slug;
 
 // The Constitution's Fourth Schedule, Part 2 (src/data/constitution.json): the county's functions, by item number.
-const county = (item, what) => ({ who: 'Nyamira County Government', why: `${what} is a county function (Constitution, Fourth Schedule, Part 2, item ${item}).` });
+const county = (item, what, name = 'Nyamira') => ({ who: `${name} County Government`, why: `${what} is a county function (Constitution, Fourth Schedule, Part 2, item ${item}).` });
 const NOT_ESTABLISHED = { who: null, why: 'We have not yet established who is responsible for this place.' };
 const privately = (owner) => /private|company|christian|catholic|episcopal|church|mission/i.test(owner ?? '');
 
+const countyFn = county;
 export function responsibleFor(place) {
-  if (place.kind === 'road') return county(5, 'County roads');
+  if (place.kind === 'road') return countyFn(5, 'County roads');
   if (place.kind === 'project') return { who: 'Nyamira County Government', why: 'Nyamira County planned or paid for this work, as its own documents show.' };
   const f = place.facility;
+  const cn = place.county === 'kisii' ? 'Kisii' : 'Nyamira';
+  const county = (item, what) => countyFn(item, what, cn);
   if (privately(f.owner)) return { who: f.owner, why: 'The listing names a private or faith-based owner.' };
   switch (f.category) {
     case 'Health': return county(2, 'County health services, including county health facilities,');
@@ -55,9 +60,25 @@ const projectPlaces = [...byProject().entries()].map(([pid, list]) => ({
   wards: list[0].ward ? [list[0].ward] : [], owner: 'Nyamira County Government', coordinates: null, evidence: 'official',
   records: list, partOf: roadOfProject.get(pid) ? { id: roadOfProject.get(pid).id.toLowerCase(), name: roadOfProject.get(pid).name } : null,
 }));
+// `places` is Nyamira's registry: its length is the "listed public places in Nyamira" figure, so Kisii is never added to it.
+for (const p of facilityPlaces) p.county = 'nyamira';
+for (const p of [...roadPlaces, ...projectPlaces]) p.county = 'nyamira';
 export const places = [...facilityPlaces, ...roadPlaces, ...projectPlaces];
-export const placeById = new Map(places.map((p) => [p.id, p]));
-export const placesInWard = (slug) => places.filter((p) => p.wards.includes(slug));
+
+// Kisii places (decision #159): one place per Kisii facility record, id `kis-<kind letter><number>` (the record's own
+// KSI- code with the prefix changed to the place family's `kis-`). Only records whose ward resolves through the ward
+// register, in Kisii County, become places; the rest are listed in `kisiiUnresolved`, never guessed.
+const regWard = new Map(register.wards.map((w) => [w.slug, w]));
+export const kisiiPlaceId = (code) => String(code).replace(/^KSI-/i, 'kis-').toLowerCase();
+export const kisiiUnresolved = kisiiFacilities.filter((f) => regWard.get(f.ward)?.county !== 'kisii').map((f) => ({ id: f.id, ward: f.ward }));
+export const kisiiPlaces = kisiiFacilities.filter((f) => regWard.get(f.ward)?.county === 'kisii').map((f) => ({
+  id: kisiiPlaceId(f.id), code: f.id, kind: 'facility', county: 'kisii', name: f.name, type: f.category, subtype: f.subtype,
+  wards: [f.ward], owner: f.owner ?? null, coordinates: f.coordinates ?? null, evidence: f.evidence, facility: f,
+}));
+export const allPlaces = [...places, ...kisiiPlaces];
+export const placeById = new Map(allPlaces.map((p) => [p.id, p]));
+if (placeById.size !== allPlaces.length) throw new Error('Duplicate place id across the places registry');
+export const placesInWard = (slug) => allPlaces.filter((p) => p.wards.includes(slug));
 
 // Living events
 export const FIELDS = ['status', 'condition'];

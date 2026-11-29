@@ -9,9 +9,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { validateEvents, placeById } from '../../src/lib/places.js';
+import { validateEvents, placeById, statusLabel, conditionLabel } from '../../src/lib/places.js';
 import { validatePrices } from '../../src/lib/prices.js';
 import { validatePhotos } from '../../src/lib/place-photo-rules.js';
+import { reviewerCode } from '../lib/reviewer-code.mjs';
 import { parseCsv } from '../fieldwork/build-forms.mjs';
 import register from '../../src/data/ward-register.json' with { type: 'json' };
 
@@ -20,7 +21,9 @@ const living = path.join(root, 'src', 'data', 'living');
 const APPROVED = 'validation_status_approved';
 const evidenceFor = (method) => (method === 'visit' ? 'verified' : 'unverified');
 const dateOf = (s) => (s.today || s._submission_time || '').slice(0, 10);
-const reviewerOf = (s) => s._validation_status?.by_whom || 'kobo-approved';
+
+// The reviewer is a pseudonymous code, never the Kobo username (decision #159): see scripts/lib/reviewer-code.mjs.
+const reviewerOf = (s) => reviewerCode(s._validation_status?.by_whom);
 const approved = (list) => list.filter((s) => s?._validation_status?.uid === APPROVED && s.privacy_ok);
 const words = (v) => String(v ?? '').split(' ').filter(Boolean);
 
@@ -33,6 +36,7 @@ const wardBySlug = new Map(register.wards.map((w) => [w.slug, w]));
 const constituencyKey = (v) => { // accepts the slug, the name or the IEBC code
   const s = slugOf(v); return register.constituencies.find((c) => slugOf(c.name) === s || c.code === String(v).trim())?.name ?? null;
 };
+export { reviewerCode };
 export function resolveChain(s, label) {
   const at = `${label}: `;
   const ward = wardBySlug.get(slugOf(s.ward));
@@ -49,12 +53,36 @@ export function resolveChain(s, label) {
 }
 
 // --- Kobo forms -> events ---------------------------------------------------------------------------
+const clean = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
+// The fields of a visit to a place that is not in the registry yet, in the same shape the events and photo records use
+// (same validation), kept on the new-place record.
+function heldVisit(s) {
+  const held = {};
+  if (s.status) { if (!statusLabel[s.status]) throw new Error(`place visit ${s._id}: unknown status ${s.status}`); held.status = s.status; }
+  if (s.condition) { if (!conditionLabel[s.condition]) throw new Error(`place visit ${s._id}: unknown condition ${s.condition}`); held.condition = s.condition; }
+  const services = words(s.services).filter((x) => x !== 'none');
+  const water = ['water_available', 'power_available'].filter((q) => s[q] === 'yes' || s[q] === 'no').map((q) => [q === 'water_available' ? 'running-water' : 'electricity', s[q]]);
+  if (services.length || water.length) held.services = [...services.map((x) => [x, 'yes']), ...water].map(([name, value]) => ({ name, value }));
+  const profile = {};
+  if (clean(s.opening_hours)) profile['opening-hours'] = clean(s.opening_hours);
+  if (clean(s.institution_contact) && s.contact_is_institution) profile.contact = clean(s.institution_contact);
+  const access = words(s.accessibility).filter((x) => x !== 'none' || words(s.accessibility).length === 1);
+  if (access.length) profile.accessibility = access.join(' ');
+  if (Object.keys(profile).length) held.profile = profile;
+  const photos = heldPhotos(s);
+  if (photos.length) held.photos = photos;
+  return held;
+}
 export function fromPlaceVisits(subs) {
   const events = []; const newPlaces = [];
   for (const s of approved(subs)) {
     const chain = resolveChain(s, `place visit ${s._id}`);
     const base = { ...chain, observed_on: dateOf(s), method: s.method, source: `kobo:place-visit:${s._id}`, via: 'kobo-place-visit', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
-    if (s.place === 'new') { newPlaces.push({ name: s.new_place_name, type: s.new_place_type, ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
+    if (s.place === 'new') {
+      // A place not on the list is held with everything the visit recorded, until an editor adds it to the registry (docs/LIVING_DATA or fieldwork/KOBO_SETUP.md).
+      newPlaces.push({ name: s.new_place_name, type: s.new_place_type, ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source, via: 'kobo-place-visit', method: s.method, evidence: base.evidence, reviewed_by: base.reviewed_by, held: heldVisit(s) });
+      continue;
+    }
     const place = String(s.place).toLowerCase();
     if (s.status) events.push({ place, field: 'status', value: s.status, ...base });
     if (s.condition) events.push({ place, field: 'condition', value: s.condition, ...base });
@@ -74,19 +102,50 @@ export function fromPlaceVisits(subs) {
 // Photo references go to the review queue as `pending`, never approved (docs/PLACE_PHOTOS.md). A photo is referenced
 // only when the reporter ticked both confirmations. The reporter is a pseudonymous code, never a username.
 const reporterCode = (s) => 'rep-' + crypto.createHash('sha256').update(String(s._submitted_by || s._submission_time || s._id)).digest('hex').slice(0, 8);
+// The photo references of one submission, as pending review records (without the place). A photo is referenced only when
+// both confirmations are ticked; the file name must be a plain name.
+function photoRefs(s) {
+  if (!s.photo_no_people || !s.photo_consent_ok) return [];
+  const out = [];
+  for (const q of ['photo_outside', 'photo_inside']) {
+    const file = String(s[q] ?? '').trim();
+    if (!file || /[\\/]/.test(file) || file.includes('..')) continue;
+    out.push({ file, caption: String(s.photo_caption ?? '').trim(), alt: String(s.photo_alt ?? '').trim(),
+      credit: s.method === 'visit' ? 'Gusii Daily field team' : 'A resident, shared with permission', taken_on: dateOf(s), reporter_id: reporterCode(s),
+      consent_ok: true, no_identifiable_people_confirmed: true, reviewed_by: '', reviewed_on: '', status: 'pending', source: `kobo:place-visit:${s._id}` });
+  }
+  return out;
+}
+const heldPhotos = (s) => photoRefs(s);
 export function photosFromPlaceVisits(subs) {
   const out = [];
   for (const s of approved(subs)) {
-    if (!s.place || s.place === 'new' || !s.photo_no_people || !s.photo_consent_ok) continue;
-    for (const q of ['photo_outside', 'photo_inside']) {
-      const file = String(s[q] ?? '').trim();
-      if (!file || /[\\/]/.test(file) || file.includes('..')) continue;
-      out.push({ place_id: String(s.place).toLowerCase(), file, caption: String(s.photo_caption ?? '').trim(), alt: String(s.photo_alt ?? '').trim(),
-        credit: s.method === 'visit' ? 'Gusii Daily field team' : 'A resident, shared with permission', taken_on: dateOf(s), reporter_id: reporterCode(s),
-        consent_ok: true, no_identifiable_people_confirmed: true, reviewed_by: '', reviewed_on: '', status: 'pending', source: `kobo:place-visit:${s._id}` });
-    }
+    if (!s.place || s.place === 'new') continue;
+    for (const ref of photoRefs(s)) out.push({ place_id: String(s.place).toLowerCase(), ...ref });
   }
   return out;
+}
+// A submission that is no longer approved in Kobo (un-approved, put on hold or deleted) loses its events and prices on
+// the next sync. Its photo record is handled here, and a reviewer's decision is never overwritten:
+//   pending  -> rejected (with a note, and `rejected_by_sync` so a later re-approval can put it back in the queue);
+//   rejected -> left as it is, unless the sync itself rejected it and the submission is approved again (back to pending);
+//   approved -> left as it is, with a warning: someone must decide to take it down (docs/PLACE_PHOTOS.md, Takedown).
+const KOBO_SRC = /^kobo:place-visit:/;
+export function reconcilePhotos(existing, approvedSubs) {
+  const live = new Set(approvedSubs.map((s) => `kobo:place-visit:${s._id}`));
+  const rejected = []; const restored = []; const warnings = [];
+  const photos = existing.map((p) => {
+    if (!KOBO_SRC.test(p.source ?? '')) return p;
+    const id = `${p.place_id}/${p.file}`;
+    if (live.has(p.source)) {
+      if (p.status === 'rejected' && p.rejected_by_sync) { const { rejected_by_sync, note, ...rest } = p; restored.push(id); return { ...rest, status: 'pending' }; }
+      return p;
+    }
+    if (p.status === 'pending') { rejected.push(id); return { ...p, status: 'rejected', rejected_by_sync: true, note: 'Its Kobo submission is no longer approved (un-approved, on hold or deleted); rejected by the sync.' }; }
+    if (p.status === 'approved') warnings.push(`photo ${id} is APPROVED but its Kobo submission (${p.source}) is no longer approved. It was left as it is; decide whether to take it down (docs/PLACE_PHOTOS.md, Takedown).`);
+    return p;
+  });
+  return { photos, rejected, restored, warnings };
 }
 // Existing records are never changed (a reviewer's decision stands); only photos not yet listed are added, as pending.
 export function mergePhotos(existing, incoming) {
@@ -98,7 +157,15 @@ export function fromRoadChecks(subs) {
   for (const s of approved(subs)) {
     const chain = resolveChain(s, `road check ${s._id}`);
     const base = { ...chain, observed_on: dateOf(s), method: s.method, source: `kobo:road-check:${s._id}`, via: 'kobo-road-check', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
-    if (s.road === 'new') { newPlaces.push({ name: s.new_road_name, type: 'Road', ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
+    if (s.road === 'new') {
+      const held = {};
+      if (s.condition) { if (!conditionLabel[s.condition]) throw new Error(`road check ${s._id}: unknown condition ${s.condition}`); held.condition = s.condition; }
+      if (words(s.passable_by).length) held.passable_by = words(s.passable_by);
+      if (s.drainage && s.drainage !== 'unknown') held.drainage = s.drainage;
+      if (s.works_seen === 'yes') held.status = 'under-construction';
+      newPlaces.push({ name: s.new_road_name, type: 'Road', ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source, via: 'kobo-road-check', method: s.method, evidence: base.evidence, reviewed_by: base.reviewed_by, held });
+      continue;
+    }
     const place = String(s.road).toLowerCase();
     if (s.condition) events.push({ place, field: 'condition', value: s.condition, ...base });
     for (const mode of words(s.passable_by)) events.push({ place, field: `service:passable-by-${mode}`, value: 'yes', ...base });
@@ -159,6 +226,11 @@ export function merge(existing, incoming, channelsRead) {
   return [...kept, ...incoming].sort((a, b) => a.observed_on.localeCompare(b.observed_on) || a.place.localeCompare(b.place) || a.field.localeCompare(b.field) || a.source.localeCompare(b.source));
 }
 
+// New places (not on the list) are replaced per channel too, so reading only the place visits never drops the roads.
+export function mergeNewPlaces(existing, incoming, channelsRead) {
+  return [...existing.filter((p) => !channelsRead.includes(p.via)), ...incoming].sort((a, b) => a.observed_on.localeCompare(b.observed_on) || a.source.localeCompare(b.source));
+}
+
 // --- fetching ------------------------------------------------------------------------------------
 async function kobo(uid) {
   const server = process.env.KOBO_SERVER || 'https://kf.kobotoolbox.org';
@@ -198,12 +270,16 @@ if (isMain) {
   // Every price needs a market, item, unit, quantity, date, source, evidence label and a ward chain that agrees with the register.
   if (get.market && writeJson(path.join(living, 'prices.json'), validatePrices(fromMarketPrices(get.market)))) changed.push('prices.json');
   if (get.videos && writeJson(path.join(living, 'videos.json'), fromSheetVideos(get.videos))) changed.push('videos.json');
-  const newPlaces = [...(pv?.newPlaces ?? []), ...(rc?.newPlaces ?? [])];
-  if ((pv || rc) && writeJson(path.join(living, 'new-places.json'), newPlaces)) changed.push(`new-places.json (${newPlaces.length} to add by hand)`);
+  const newPlaces = mergeNewPlaces(readJson(path.join(living, 'new-places.json'), []), [...(pv?.newPlaces ?? []), ...(rc?.newPlaces ?? [])], [...(pv ? ['kobo-place-visit'] : []), ...(rc ? ['kobo-road-check'] : [])]);
+  if ((pv || rc) && writeJson(path.join(living, 'new-places.json'), newPlaces)) changed.push(`new-places.json (${newPlaces.length} held, to add to the registry by hand)`);
   if (pv) {
-    const photos = mergePhotos(readJson(path.join(living, 'photos.json'), []), photosFromPlaceVisits(get.visit));
+    const r = reconcilePhotos(readJson(path.join(living, 'photos.json'), []), approved(get.visit));
+    const photos = mergePhotos(r.photos, photosFromPlaceVisits(get.visit));
     validatePhotos(photos, { processed: false });
     if (writeJson(path.join(living, 'photos.json'), photos)) changed.push(`photos.json (${photos.filter((p) => p.status === 'pending').length} pending review)`);
+    for (const id of r.rejected) console.log(`Photo ${id}: its submission is no longer approved in Kobo, marked rejected.`);
+    for (const id of r.restored) console.log(`Photo ${id}: its submission is approved again, back in the review queue.`);
+    for (const w of r.warnings) console.log(`WARNING: ${w}`);
   }
   const missing = Object.entries(get).filter(([, v]) => v == null).map(([k]) => k);
   console.log(changed.length ? `Updated: ${changed.join(', ')}` : 'No changes.');

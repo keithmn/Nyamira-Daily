@@ -35,6 +35,10 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 - **Phones first:** a static SVG hero under about 30 KB, readable at 375 px, with tap targets of 44 px; any zoom or pan is an optional upgrade for capable phones.
 - **Accessible:** every map has a text alternative (the top figures in words) and a table one tap away.
 
+## Kisii place pages (decision #159)
+
+Each Kisii facility record (`src/data/counties/kisii/facilities.json`) whose ward is in the IEBC register is a place at `/counties/places/kis-<code>/` (the record's `KSI-` code with the prefix `kis-`), with the county chain breadcrumbs, the ward map hero (`ward-outline`, no point: no Kisii record has coordinates), "Not yet collected" for every field and "Not yet" for the last check. The Kisii ward page links each listed service to its place page. `src/lib/places.js` exports `places` (Nyamira only: its length is the "247 listed public places in Nyamira" figure), `kisiiPlaces`, `kisiiUnresolved` (records whose ward is not in the register; none today) and `allPlaces` (both; used for ids, events, photos, forms, search and the build). Counts on Home, the map and Partners stay Nyamira's. The public report form is not shown on Kisii pages (its API only knows Nyamira facilities).
+
 ## Field profiles and photos (from Kobo)
 
 - Each place's profile grows from field visits: the latest status and condition, services, opening hours, contacts of the institution (not of people), and **profile photos**.

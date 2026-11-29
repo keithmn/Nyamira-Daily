@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { validatePrices } from '../../src/lib/prices.js';
-import { photosFromPlaceVisits, mergePhotos, fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
+import { reviewerCode, photosFromPlaceVisits, mergePhotos, fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
 import { validateEvents } from '../../src/lib/places.js';
 
+process.env.REVIEWER_SALT = 'test-salt-not-a-secret';
 const ok = { uid: 'validation_status_approved', by_whom: 'reviewer1' };
 const visit = { _id: 11, today: '2026-11-20', _validation_status: ok, privacy_ok: 'OK', ward: 'esise', place: 'nym-f0006', status: 'open', condition: 'fair',
   services: 'outpatient immunisation', water_available: 'no', power_available: 'unknown', method: 'visit', video_id: 'AbCdEfGhIjK', notes: 'Spoke to Jane, phone 0700' };
@@ -11,7 +12,7 @@ const visit = { _id: 11, today: '2026-11-20', _validation_status: ok, privacy_ok
 test('only approved place visits with the privacy box ticked become events, and notes never do', () => {
   const { events } = fromPlaceVisits([visit, { ...visit, _id: 12, _validation_status: { uid: 'validation_status_on_hold' } }, { ...visit, _id: 13, privacy_ok: '' }]);
   assert.deepEqual(events.map((e) => e.field), ['status', 'condition', 'service:outpatient', 'service:immunisation', 'service:running-water']);
-  assert.ok(events.every((e) => e.source === 'kobo:place-visit:11' && e.evidence === 'verified' && e.reviewed_by === 'reviewer1' && e.video === 'AbCdEfGhIjK'));
+  assert.ok(events.every((e) => e.source === 'kobo:place-visit:11' && e.evidence === 'verified' && e.reviewed_by === reviewerCode('reviewer1') && e.video === 'AbCdEfGhIjK'));
   assert.ok(!JSON.stringify(events).includes('Jane') && !JSON.stringify(events).includes('0700'));
   assert.doesNotThrow(() => validateEvents(events));
 });

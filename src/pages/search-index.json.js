@@ -11,6 +11,8 @@ import F from '../data/fees.json' with { type: 'json' };
 import W from '../data/wardspend.json' with { type: 'json' };
 import { entries } from '../lib/content.js';
 import { clanGroups } from '../lib/people-tree.js';
+import { kisiiPlaces } from '../lib/places.js';
+import { registerWard } from '../lib/gusii.js';
 
 export async function GET() {
   const items = [];
@@ -53,6 +55,8 @@ export async function GET() {
     add(`${w.name} Ward`, `/counties/wards/${w.slug}/`, `${w.subCounty} ${w.places.map((p) => p.name).join(' ')}`, 'Ward');
     for (const f of w.facilities) add(f.name, `/counties/places/${f.id.toLowerCase()}/`, `${f.id} ${f.category} ${f.subtype} ${w.name} ${w.subCounty}`, `Facility · ${f.category}`);
   }
+  // Kisii facilities (decision #159): each is a place page under its own kis- id
+  for (const p of kisiiPlaces) { const w = registerWard(p.wards[0]); add(p.name, `/counties/places/${p.id}/`, `${p.code} ${p.type} ${p.subtype} ${w.name} ${w.constituency} Kisii`, `Facility · ${p.type} · Kisii County`); }
   add('Roads', '/counties/map/#roads', 'roads bridges culverts road works money questions to ask', 'Places');
   for (const r of roads) {
     const where = r.wards.map(wardName).join(', ');

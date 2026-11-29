@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import register from '../../src/data/ward-register.json' with { type: 'json' };
-import { places } from '../../src/lib/places.js';
+import { allPlaces as places } from '../../src/lib/places.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const cli = process.argv.slice(2);
