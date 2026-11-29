@@ -23,6 +23,7 @@ Status as of 16 Nov 2026, after the refocus on the map and the money (`docs/refo
 
 ## Next (suggested order)
 
+0. **Field pilot (decision #158).** Four weeks in six wards, three in each county: `fieldwork/PILOT.md`, with `FIELD_GUIDE.md`, `KOBO_SETUP.md` and `ASSEMBLY_DATES.md`. Also seat the Knowledge Council: `docs/KNOWLEDGE_COUNCIL_PACK.md`.
 1. **First field visits.** Start with the 125 health facilities: visit, film where useful, record on the place visit form.
 2. **Add missing places** from `src/data/living/new-places.json` to the registry after each sync.
 3. **The economy, deeper:** load the KNBS Gross County Product report; find milk prices and tea volumes; record market prices on market days.
