@@ -51,7 +51,7 @@ export const navTree = [
       { href: '/counties/government/ask/', label: 'Ask your county', icon: 'question' },
       { href: '/counties/government/submission/', label: 'Submission helper', icon: 'learn' }] },
     { label: 'Public money', domain: 'money', pages: [
-      { href: '/counties/nyamira/money/2025-26/', label: 'Budget 2025/26', icon: 'money' },
+      { href: '/counties/nyamira/money/2025-26/', label: 'Budget 2025/26', icon: 'money', also: ['/counties/nyamira/money/'] },
       { href: '/counties/nyamira/money/spending/', label: 'Spending' },
       { href: '/counties/nyamira/money/revenue/', label: 'Revenue' },
       { href: '/counties/nyamira/money/budget-history/', label: 'Budget since 2013' },
