@@ -14,7 +14,9 @@ import { countyData, wardFacilities, wardMca, constituencyMp } from '../../lib/g
 import { num } from '../../lib/fmt.js';
 
 interface Props { r: (typeof register.wards)[number] }
+import { crumbsFor } from '../../lib/hierarchy.js';
 const { r } = Astro.props;
+const wardCrumbs = crumbsFor({ ward: r.slug });
 const c = countyBySlug[r.county];
 const iebc = register.source;
 const leaders = countyData(r.county, 'leaders');
@@ -29,8 +31,8 @@ const siblings = register.wards.filter((w) => w.county === r.county && w.constit
 const constAnchor = r.constituency.toLowerCase().split(' ').join('-');
 const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.county].registeredVoters2022) / 10;
 ---
-<Base title={`${r.name} Ward`} description={`${r.name} Ward, ${r.constituency} Constituency, ${c.countyName}: registered voters, its MCA and listed public services, each with a source.`}>
-  <PageHead eyebrow={`${r.constituency} Constituency · ${c.countyName}`} title={`${r.name} Ward`} crumbs={[{ href: '/ward/', label: 'Wards' }, { href: `/ward/${r.slug}/`, label: r.name }]} />
+<Base chain={wardCrumbs.slice(0, -1)} title={`${r.name} Ward`} description={`${r.name} Ward, ${r.constituency} Constituency, ${c.countyName}: registered voters, its MCA and listed public services, each with a source.`}>
+  <PageHead eyebrow={`${r.constituency} Constituency · ${c.countyName}`} title={`${r.name} Ward`} crumbs={wardCrumbs} />
 
   <div class="stack-lg" style="margin-top:8px">
     <div class="ward-top">

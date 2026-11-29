@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## The land chain (28 Nov 2026, branch feat/chain, decision #141, hierarchy phase 3)
+
+- **Helper:** `src/lib/hierarchy.js` (`counties`, `constituencies`, `wards`, `wardBySlug`, `chainFor`, `crumbsFor`) built from `src/county.js` and `ward-register.json`; an unknown ward is flagged, never guessed. Tests in `src/lib/hierarchy.test.js`.
+- **Data check:** `scripts/data-integrity.test.js` now resolves every ward-naming record (wards, facilities, ward places, roads, ward projects and totals, road conditions, facility observations, MCAs, the places model) to a county and constituency and compares any stored county with the register. No existing record failed; the `KNOWN_CHAIN_EXCEPTIONS` list is empty. Schools and health are county-level only; roads with no ward in the documents are not checked.
+- **Breadcrumbs:** ward, place (facility, road, project) and county pages show `Counties / <County> / <Constituency> / <Ward>`; `Base` takes an optional `chain` for the JSON-LD BreadcrumbList. Roads in several wards follow their first ward.
+- **Checks:** `npm test` 389 pass; build 921 pages; two ward, a facility, a road and a county page at 375 px: no sideways scroll.
+
 ## Lean footer and the Counties hub (28 Nov 2026, branch feat/hierarchy-footer, decision #140)
 
 - **Footer:** logo, one line, one row of eight links (Gusii, Places, Money, Counties, About, Contact, Open data, Rules and privacy), social accounts and the legal line. The multi-column directory and the footer search box are gone.

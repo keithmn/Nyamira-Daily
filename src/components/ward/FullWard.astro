@@ -62,10 +62,12 @@ const budgets = wards.map((x) => {
   return { label: x.name, ward: x.slug, value: amount, href: `/ward/${x.slug}/#projects`, display: amountLabel(amount) };
 });
 const wardContracts = contractsFor(w.slug);
+import { crumbsFor } from '../../lib/hierarchy.js';
+const wardCrumbs = crumbsFor({ ward: w.slug });
 const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
 ---
-<Base title={`${w.name} Ward`} image={`/brand/share/ward-${w.slug}.png`} imageAlt={`${w.name} Ward, ${w.subCounty} Constituency: ward projects budgeted in 2025/26, from the County Programme Based Budget`}>
-  <PageHead eyebrow={`${w.subCounty} Constituency`} title={`${w.name} Ward`} crumbs={[{ href: '/ward/', label: 'Wards' }, { href: `/ward/${w.slug}/`, label: w.name }]} />
+<Base chain={wardCrumbs.slice(0, -1)} title={`${w.name} Ward`} image={`/brand/share/ward-${w.slug}.png`} imageAlt={`${w.name} Ward, ${w.subCounty} Constituency: ward projects budgeted in 2025/26, from the County Programme Based Budget`}>
+  <PageHead eyebrow={`${w.subCounty} Constituency`} title={`${w.name} Ward`} crumbs={wardCrumbs} />
 
   <div class="stack-lg" style="margin-top:8px">
     <div class="ward-top">

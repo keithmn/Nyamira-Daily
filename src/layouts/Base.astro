@@ -10,7 +10,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SectionNav from '../components/SectionNav.astro';
 import PageTools from '../components/PageTools.astro';
 
-interface Props { title: string; description?: string; tools?: boolean; image?: string; imageAlt?: string; noindex?: boolean }
+interface Props { title: string; description?: string; tools?: boolean; image?: string; imageAlt?: string; noindex?: boolean; chain?: { name?: string; label?: string; href: string | null }[] }
 const {
   title,
   description = 'Gusii Daily: facts about Kisii and Nyamira counties: language, heritage, and for Nyamira County its money, services, laws and leaders, in plain language.',
@@ -18,6 +18,7 @@ const {
   image,
   imageAlt = 'Gusii Daily',
   noindex = false,
+  chain,
 } = Astro.props;
 
 const path = Astro.url.pathname;
@@ -32,7 +33,11 @@ const shareImage = new URL(image ?? '/og-default.png', Astro.site).toString();
 
 // Structured data: BreadcrumbList from URL segments, WebSite with SearchAction on home
 const crumbs = [{ name: 'Gusii Daily', url: new URL('/', Astro.site).toString() }];
-if (!isHome) {
+if (!isHome && chain?.length) {
+  // The page passed its place in the land tree (src/lib/hierarchy.js): use it instead of the URL segments.
+  for (const c of chain) if (c.href) crumbs.push({ name: c.name ?? c.label, url: new URL(c.href, Astro.site).toString() });
+  crumbs.push({ name: title, url: pageUrl });
+} else if (!isHome) {
   const segs = path.replace(/\/$/, '').split('/').filter(Boolean);
   let built = '';
   for (const seg of segs) {
