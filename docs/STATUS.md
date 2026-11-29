@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+
+## The website brief: build complete (29 Nov 2026, decision #157)
+
+All 17 code items of the brief's build list are on `main` (rounds 1 to 6; decisions #143 to #156), and the three process items are written up: `docs/REVIEW_ROUTES.md`, `docs/POST_LAUNCH_MENU_CHECK.md`, `docs/CONTRIBUTE_RETURN.md`. Checks at the last merge: 947 pages, 490 tests, 113,295 internal links, no language controls, no sideways scroll on the pages checked.
+- **Still needs a person:** connect gusiidaily.org and redirect the old pages.dev address (Cloudflare); counsel's review of the licence terms, the public-record question, the photo rules and the national-government statements; the 2027 election dates against the IEBC gazette; upload the updated Kobo forms with "Replace form"; seat the Knowledge Council and set its reference formats; the linguists' spelling guide, clan names and Ekegusii terms; real data (prices, place visits, photos, assembly dates); key-gating for the API and files; a named duty editor and second reader.
+- **Known follow-ups:** share images and thumbnails from place photos; a constituency page; the map layer switch on `/counties/map/`; the Kiswahili summaries are hidden until a native speaker has reviewed them and the language choice returns.
+
 ## Economy layers and Prices, M4 (29 Nov 2026, branch feat/r6-economy, decision #155)
 
 Build item 18. **Built:** `/counties/economy/` (county chooser, first in the Economy nav group; economy kept apart from public money) and `/counties/economy/prices/` (map hero with market dots, sortable table, static line charts per county, item and unit with 2+ dated prices, "Not yet collected" state with how prices are collected); `src/lib/prices.js` (validation, per-unit price, middle price per day, markers); layer `market-prices` in `map-layers.js`; `PriceChart.astro`; `EconomyCountyMap.astro` on the Nyamira economy and farming pages. The sync now validates price records (chain, unit, item, date, source, label, reviewer); data-integrity test added. Kobo form unchanged.
