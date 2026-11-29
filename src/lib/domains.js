@@ -95,7 +95,7 @@ export const pagePrefixes = {
   // Counties section
   '/counties': 'governance', '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
   '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
-  '/alerts': 'environment',
+  '/counties/environment': 'environment', '/alerts': 'environment', // /alerts is the old address (redirects)
   '/counties/nyamira/money': 'money', '/counties/money': 'money',
   '/counties/nyamira/economy': 'economy',
   // Stories layer
@@ -168,7 +168,7 @@ export const nav = [
       { label: 'Roads', planned: true }, { label: "What's working", path: '/whats-working/' }] },
     { label: 'Government', domain: 'governance', pages: [
       { label: 'Who holds each office', path: '/counties/government/offices/' }, { label: 'How the counties are governed', path: '/counties/government/how-governed/' },
-      { label: 'National government', planned: true }, { label: 'Elections', planned: true },
+      { label: 'National government', path: '/counties/government/national/' }, { label: 'Elections', path: '/counties/government/elections/' },
       { label: 'Ask your county', path: '/ask/' }, { label: 'Submission helper', path: '/take-part/submission/' }] },
     { label: 'Public money', domain: 'money', pages: [
       { label: 'Budget 2025/26', path: '/counties/nyamira/money/2025-26/' }, { label: 'Spending', path: '/counties/nyamira/money/spending/' },
@@ -177,7 +177,7 @@ export const nav = [
     { label: 'Economy', domain: 'economy', pages: [
       { label: 'The economy', path: '/counties/nyamira/economy/' }, { label: 'Farming', path: '/counties/nyamira/economy/farming/' }, { label: 'Prices', planned: true }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
-      { label: 'Environment and climate', planned: true }, { label: 'Alerts', path: '/alerts/' },
+      { label: 'Environment and climate', path: '/counties/environment/' }, { label: 'Alerts', path: '/counties/environment/alerts/' },
       { label: 'Rainfall and forecast', planned: true }, { label: 'Landslides and floods', planned: true }] },
   ] },
   { id: 'stories', label: 'Stories', landing: '/stories/', groups: [

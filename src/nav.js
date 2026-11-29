@@ -46,7 +46,8 @@ export const navTree = [
     { label: 'Government', domain: 'governance', pages: [
       { href: '/counties/government/offices/', label: 'Who holds each office', icon: 'people' },
       { href: '/counties/government/how-governed/', label: 'How the counties are governed', icon: 'government' },
-      { label: 'National government', planned: true }, { label: 'Elections', planned: true },
+      { href: '/counties/government/national/', label: 'National government', icon: 'government' },
+      { href: '/counties/government/elections/', label: 'Elections', icon: 'people' },
       { href: '/counties/government/ask/', label: 'Ask your county', icon: 'question' },
       { href: '/counties/government/submission/', label: 'Submission helper', icon: 'learn' }] },
     { label: 'Public money', domain: 'money', pages: [
@@ -61,7 +62,7 @@ export const navTree = [
       { href: '/counties/nyamira/economy/farming/', label: 'Farming', icon: 'farming' },
       { label: 'Prices', planned: true }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
-      { label: 'Environment and climate', planned: true },
+      { href: '/counties/environment/', label: 'Environment and climate', icon: 'map' },
       { href: '/counties/environment/alerts/', label: 'Alerts', icon: 'alert' },
       { label: 'Rainfall and forecast', planned: true }, { label: 'Landslides and floods', planned: true }] },
   ] },

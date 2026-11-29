@@ -83,6 +83,7 @@ Alerts (`src/content/alerts/`, spec item 1.8) are a calm record of what happened
 - **Security incidents:** official statements only, and only where residents need to act (for example, avoid an area).
 - **Emergency numbers** in `contacts` must be confirmed for Nyamira before an alert goes live.
 - **Keep it current.** Update `updatedAt` with every change and add a dated line to the update log. An active alert not updated for 72 hours shows "Not updated recently: check the source". Status runs active → monitoring → resolved.
+- **Environment hazards only (owner decision O3, decision #150).** The Alerts page (`/counties/environment/alerts/`) carries floods, landslides, storms and weather advisories. A closed road, a water or power outage, a clinic closure or a strike is a service disruption: it goes on the page of the place it affects, not on Alerts. Shape carries the level; red only for a real emergency (decision #25).
 - **Corrections.** If an alert was wrong, set `corrected:` with what changed and keep the alert. Never delete one silently.
 
 ## 12. Clans, lineages and cultural knowledge
@@ -129,3 +130,9 @@ Decision #71.
 - No ranking language. A company's total is "the most public work in these records", never "the biggest beneficiary" or similar. Terminations and audit findings are quoted, not characterised.
 - County and national money are separate sets and are never added together.
 - Corrections: a company named in the tracker may ask for a correction with a document; handle it like any other (`/how-we-work/#corrections`).
+
+## 17. Elections (owner decision O17, decision #150)
+
+- **Information only, non-partisan.** The Elections page (`/counties/government/elections/`) gives IEBC facts, the Constitution, and registered voters per ward from `ward-register.json` (2022, labelled with source and year). No party, turnout, forecast or ranking.
+- **Dates.** Quote election and campaign dates only from IEBC or Kenya Gazette sources, or press reports of them, cited. If reports differ, write "date to confirm" and cite each.
+- **Freeze rule.** From 29 May to 7 August 2027 (the campaign period), publish no new performance claim about a named incumbent, unless it is labelled as an audit finding (quoted from an Auditor-General or similar report). Facts about who holds a seat and public records already published stay as they are. Every candidate for a seat gets the same questions and space, or none appears (see `ElectionNotice`).

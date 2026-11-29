@@ -23,6 +23,11 @@ Build item 7. Pages now follow the brief's copy style sheet (section 8), the voc
 | "Ask Nyamira" (Take Part · Right to Information) | "Ask your county" (Government) |
 | Footer: "The Gusii language and cultural database, and a public record of..." | Positioning line A, then "Every word is recorded with consent. Every figure has its source." |
 | Default meta description "facts about Kisii and Nyamira counties..." | Positioning line A with the two counties and "with sources" |
+## Environment and climate, National government, Elections (29 Nov 2026, branch feat/r4-env, decision #150)
+
+- **Built:** `/counties/environment/` (map hero hatched "Not yet collected", official forecast link, two sourced statements, three not-yet-collected measures), `/counties/environment/alerts/` (moved from `/alerts/`; redirects updated incl. the RSS file), `/counties/government/national/`, `/counties/government/elections/`. In nav, registry, search and the Counties landing (six group tiles). Kiswahili summaries are marked for native-speaker review.
+- **Map:** three environment layers registered in `src/lib/map-layers.js`; `MapHero` and `heroModel` support a layer whose `missing_state.all` is true (every ward hatched, text alternative says no measure is published).
+- **Not done:** Rainfall and forecast and Landslides and floods pages (planned); no real rainfall, river or hazard data (none sourced). The Nation and People Daily landslide reports were blocked (403), so they are not cited. Election dates rest on press reports of the gazette notice; read the gazette itself before launch. Alerts still read "Nyamira" in `AlertBanner` data helpers; `/alerts/` links in `OpenData.astro` still work through the redirect.
 
 ## Map hero M0 and M1 (29 Nov 2026, branch feat/r3-map, decision #147)
 

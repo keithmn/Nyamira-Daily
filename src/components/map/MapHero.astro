@@ -68,7 +68,7 @@ const otherCounty = extent === 'county' && m.context.length > 0;
       <g class="mh-wards">
         {m.focus.map((w) => (
           <a href={w.href} aria-label={`${w.name} Ward, ${w.constituency} Constituency`}>
-            <use href={ref(w.slug)} class="mh-w" data-ward-row={markMine ? w.slug : undefined}><title>{w.name} ({w.constituency})</title></use>
+            <use href={ref(w.slug)} class={m.gap ? 'mh-w mh-gap' : 'mh-w'} style={m.gap ? `fill:url(#${id}-hatch)` : undefined} data-ward-row={markMine ? w.slug : undefined}><title>{w.name} ({w.constituency})</title></use>
           </a>
         ))}
       </g>
@@ -98,8 +98,9 @@ const otherCounty = extent === 'county' && m.context.length > 0;
 
   <figcaption class="mh-cap">
     <ul class="mh-key" aria-label="Key">
-      {extent === 'gusii' && <li><i class="mh-sw ward"></i>Ward (tap to open)</li>}
-      {(extent === 'county' || extent === 'constituency') && <li><i class="mh-sw ward"></i>Ward in {m.label}</li>}
+      {m.gap && <li><i class="mh-sw gap"></i>{missingState.text}: {m.layer.title.toLowerCase()}, every ward (tap to open)</li>}
+      {!m.gap && extent === 'gusii' && <li><i class="mh-sw ward"></i>Ward (tap to open)</li>}
+      {!m.gap && (extent === 'county' || extent === 'constituency') && <li><i class="mh-sw ward"></i>Ward in {m.label}</li>}
       {m.groups.length > 1 && <li><i class="mh-sw edge"></i>{groupNoun}</li>}
       {otherCounty && <li><i class="mh-sw ctx"></i>Other Gusii county</li>}
       {zoomed && !placesMissing && <li><i class="mh-sw this"></i>This ward</li>}

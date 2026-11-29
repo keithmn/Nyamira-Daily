@@ -1,0 +1,95 @@
+---
+// Environment and climate (domain 7; decision #150; brief 5.1, 7.1, 7.9). Landing page: what the domain covers,
+// where the official forecasts are, what is documented about landslides and floods (sourced statements only), and
+// the measures we have not collected yet. Nothing here is a measured value: a measure with no source says so.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import EvidenceLabel from '../../../components/EvidenceLabel.astro';
+import MapHero from '../../../components/map/MapHero.astro';
+import { menuCrumbs } from '../../../nav.js';
+import { layerById, missingState } from '../../../lib/map-layers.js';
+import { byId } from '../../../lib/domains.js';
+
+const domain = byId.environment;
+const measures = ['rainfall-vs-normal', 'river-levels', 'landslide-prone-wards'].map((id) => layerById[id]);
+const kmd = 'https://meteo.go.ke/';
+// Sourced statements. Each is quoted from a page read on 29 Nov 2026; nothing is added to what the page says.
+const statements = [
+  {
+    kind: 'unverified', when: 'Reported 4 May 2020',
+    text: 'The Star reported that more than 400 households from four wards in Kisii County had been displaced by landslides and floods. It named Sensi, Bogeka, Bogusero and Magenche wards. The household counts were given to the paper by the wards\u2019 MCAs, not by a disaster agency.',
+    source: 'The Star, \u201cFloods, landslides displace over 400 households in Kisii\u201d',
+    href: 'https://www.the-star.co.ke/news/2020-05-04-floods-landslides-displace-over-400-households-in-kisii/',
+    note: 'A news report of figures given by MCAs. We have not found an agency count to check it against.',
+  },
+  {
+    kind: 'official', when: 'Reported 10 March 2026',
+    text: 'The Kenya Meteorological Department\u2019s acting director said: \u201cRainfall may persist into early next week, maintaining elevated risks of flooding, landslides and water contamination.\u201d This was a statement for the whole country, not for Kisii or Nyamira alone.',
+    source: 'The Star, \u201cMet: Rains to reduce but risk of floods still high\u201d',
+    href: 'https://www.the-star.co.ke/news/2026-03-09-met-rains-to-reduce-but-risk-of-floods-still-high',
+    note: 'An official claim as reported by a newspaper. Read the department\u2019s own notices at meteo.go.ke.',
+  },
+];
+---
+<Base title="Environment and climate" description="Official forecast links, documented landslide and flood harm, and the rainfall, river and landslide measures we have not collected yet, for Kisii and Nyamira counties.">
+  <PageHead eyebrow={domain.kicker} title="Environment and climate" lead="Rain, rivers, landslides and floods in Kisii and Nyamira counties. We link to the official forecasts, report only what a source states, and say plainly where nothing has been collected yet." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/environment/')]} />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <MapHero extent="gusii" layer="landslide-prone-wards" id="env-map" listHref="#measures" listLabel="The measures and where each stands" />
+
+    <!-- Kiswahili: needs native-speaker review -->
+    <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Ukurasa huu unahusu mvua, mito, maporomoko ya ardhi na mafuriko katika kaunti za Kisii na Nyamira. Tunaelekeza kwenye utabiri rasmi wa Idara ya Hali ya Hewa ya Kenya na tunaripoti tu kile ambacho chanzo kinasema. Vipimo ambavyo bado hatujakusanya vimeandikwa wazi.</p></div>
+
+    <section class="stack" aria-labelledby="covers">
+      <h2 id="covers">What this covers</h2>
+      <p>Rainfall, river levels, landslides, floods, soil and forests, and the official forecasts for each county. Each measure is located by county and ward. Alerts for floods and landslides have their own page: <a href="/counties/environment/alerts/">Environment alerts</a>.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="forecast">
+      <h2 id="forecast">Official forecasts</h2>
+      <p>The Kenya Meteorological Department publishes a weekly forecast for each county, including Kisii County and Nyamira County, on its own site. We do not copy or summarise forecasts here, because they change weekly and the department&rsquo;s version is the one to rely on.</p>
+      <p><a class="fg-cta-btn" href={kmd} rel="noopener">Kenya Meteorological Department</a></p>
+      <p class="small"><EvidenceLabel kind="official" /> Source: Kenya Meteorological Department (meteo.go.ke). The forecasts are published as weekly county documents; start from the home page.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="documented">
+      <h2 id="documented">What is documented about landslides and floods</h2>
+      <p>The Gusii highlands are steep and wet, and rain-related harm has been reported before. These are the statements we have read in full and can cite. We add to this list only when we can read the source.</p>
+      <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+        {statements.map((s) => (
+          <li class="card">
+            <span class="eyebrow">{s.when}</span>
+            <p>{s.text}</p>
+            <p class="small"><EvidenceLabel kind={s.kind} /> <a href={s.href} rel="noopener">{s.source}</a>. {s.note}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">Other reports of landslides in Magenche and Bosoti-Sengera wards and of floods in Kisii County exist, but we could not confirm their dates or read them in full, so we do not quote them. Know of an official assessment? <a href="/about/contact/">Send it to us</a>.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="measures">
+      <h2 id="measures">Measures and where each stands</h2>
+      <p>Each measure below has no published value yet. We show no number for it, and the map hatches every ward until a source is agreed.</p>
+      <div class="table-box"><table class="cards">
+        <thead><tr><th>Measure</th><th>Unit</th><th>Source we need</th><th>State</th></tr></thead>
+        <tbody>
+          {measures.map((m) => (
+            <tr>
+              <td><strong>{m.title}</strong><br /><span class="small muted">{m.measure}</span></td>
+              <td data-label="Unit">{m.unit}</td>
+              <td data-label="Source">{m.source_title}</td>
+              <td data-label="State"><i class="gap-sw" aria-hidden="true"></i> {missingState.text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="small">Evidence label for every row until a source is held: <EvidenceLabel kind="unverified" />. Review route: {domain.review}.</p>
+    </section>
+
+    <p class="callout"><span>{domain.dataControl}. Gusii Daily is not an emergency service. In an emergency call 999 or 112.</span></p>
+  </div>
+</Base>
+
+<style>
+  .gap-sw { display: inline-block; width: 16px; height: 12px; border: 1px solid var(--ink, #111); border-radius: 2px; vertical-align: -1px; background: repeating-linear-gradient(45deg, #111 0 1.5px, #F4F0EA 1.5px 6px); }
+</style>

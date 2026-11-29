@@ -52,8 +52,12 @@ test('every registry layer carries the brief 7.7 fields and a known attribution'
   }
 });
 
-test('M1 registers only the outline and places layers; choropleths wait for M2', () => {
-  assert.deepEqual(layers.map((l) => l.id).sort(), ['osm-places', 'ward-outline']);
+test('M1 registers the outline and places layers and the three environment layers that are not yet collected; choropleths wait for M2', () => {
+  assert.deepEqual(layers.map((l) => l.id).sort(), ['landslide-prone-wards', 'osm-places', 'rainfall-vs-normal', 'river-levels', 'ward-outline']);
+  for (const l of layers.filter((x) => x.domain.number === 7)) {
+    assert.equal(l.state, 'not yet collected'); assert.equal(l.value_type, 'not-collected'); assert.equal(l.missing_state.text, 'Not yet collected');
+    assert.ok(l.measure && l.unit && l.source_title && l.evidence_label);
+  }
 });
 
 test('attribution: CC BY only where the geoBoundaries metadata says so; OSM kept separate', () => {
