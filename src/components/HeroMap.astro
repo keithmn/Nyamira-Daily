@@ -1,231 +1,129 @@
 ---
+// Home hero (owner decision 8; decision #147): a static, non-panning map of both Gusii counties, with the
+// "find your ward" picker and the list of wards directly below it. The map is MapHero (build-time SVG, no script);
+// each ward is a link. The picker is the site-wide one (Base.astro stores the choice); the tiny script below only
+// points the button at the chosen ward. Without JavaScript the list gives a plain link to every ward page.
 import { departmentCount } from '../lib/counts.js';
-// Field-guide home hero inspired by civictech.guide: luminous soft-mint topographic wash, giant dark charcoal
-// headline, 2x2 live metric grid, graphic Nyamira 20-ward interactive map with geometric arrow motif, and an
-// overlapping floating white ward-picker card with crisp charcoal offset shadow. Zero raw colours; real data only.
-import geo from '../data/geo.json';
-import nb from '../data/neighbours.json';
-import wards from '../data/wards.js';
+import MapHero from './map/MapHero.astro';
 import register from '../data/ward-register.json';
-import leaders from '../data/leaders.json';
 import { places } from '../lib/places.js';
-import { budget2526 } from '../lib/projects.js';
 import money from '../lib/county-money.js';
-import { ksh } from '../lib/fmt.js';
-import { lead } from '../lib/now.js';
 
 const facilities = places.filter((p) => p.kind === 'facility');
 const last = money.years[money.years.length - 1];
 const bn = (m) => 'KSh ' + parseFloat((m / 1000).toFixed(2)) + 'B';
-const subClass = { Borabu: 's1', 'Kitutu Masaba': 's2', 'North Mugirango': 's3', 'West Mugirango': 's4' };
-const nbLabels = [['Homa Bay', -110, 190], ['Kericho', 610, 80], ['Bomet', 630, 560]];
-
-// Every ward on the one map. Kisii wards have no facility or money records yet: their values stay null (unknown).
-const civic = Object.fromEntries(wards.map((w) => [w.slug, w]));
-const info = Object.fromEntries(register.wards.map((r) => {
-  const w = civic[r.slug];
-  const b = w ? budget2526(r.slug) : null;
-  const mca = leaders.mcas[r.slug];
-  return [r.slug, {
-    n: r.name,
-    s: r.constituency,
-    c: r.county,
-    f: w ? w.facilities.length : null,
-    b: b == null ? null : ksh(b),
-    m: mca?.name ?? null,
-  }];
+const countyLabel = { kisii: 'Kisii County', nyamira: 'Nyamira County' };
+const byCounty = ['kisii', 'nyamira'].map((c) => ({
+  key: c,
+  name: countyLabel[c],
+  groups: register.constituencies
+    .filter((k) => k.county === c)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((k) => ({ name: k.name, wards: register.wards.filter((w) => w.county === c && w.constituency === k.name).sort((a, b) => a.name.localeCompare(b.name)) })),
 }));
-
-const leadW = lead && info[lead.ward] ? { slug: lead.ward, name: info[lead.ward].name, cx: Number(geo.wards[lead.ward].cx), cy: Number(geo.wards[lead.ward].cy), title: lead.headline } : null;
-const dataJson = JSON.stringify(info).split('<').join('\\u003c');
+const names = JSON.stringify(Object.fromEntries(register.wards.map((w) => [w.slug, w.name]))).split('<').join('\\u003c');
 ---
-<section class="fg-hero" aria-label="Gusii Daily: language, heritage and public record">
-  <div class="wrap fg-hero-grid">
-    <!-- Left column: directional arrow stamp + display headline + 2x2 figure grid -->
-    <div class="fg-hero-left">
-      <div class="fg-title-wrap">
-        <svg class="fg-title-arrow" viewBox="0 0 96 96" aria-hidden="true">
-          <path d="M16 16 H80 V80 H58 V53 L26 85 L11 70 L43 38 H16 Z" fill="currentColor" />
-        </svg>
-        <h1>Recording the Gusii language, heritage &amp; public record.</h1>
+<section class="fg-hero mhh" aria-label="Gusii Daily: find your ward">
+  <div class="wrap mhh-grid">
+    <div class="mhh-title">
+      <h1>Recording the Gusii language, heritage &amp; public record.</h1>
+    </div>
+
+    <div class="mhh-map">
+      <MapHero extent="gusii" id="home-map" markMine listHref="#home-wards" listLabel={`All ${register.wards.length} wards, by constituency`} />
+
+      <div class="mhh-pick" aria-live="polite">
+        <label class="fg-fc-select">
+          <span class="mhh-pick-l">Find your ward</span>
+          <select data-ward-pick data-hero-pick>
+            <option value="">Choose your ward...</option>
+            {byCounty.map((c) => c.groups.map((g) => (
+              <optgroup label={`${g.name} Constituency (${c.name})`}>
+                {g.wards.map((w) => <option value={w.slug}>{w.name}</option>)}
+              </optgroup>
+            )))}
+          </select>
+        </label>
+        <a class="fg-fc-btn" data-hero-go data-all={register.wards.length} href="#home-wards">See all {register.wards.length} wards <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="fg-stat-quad" aria-label="What the database holds">
-        <div class="fg-sq-item">
-          <b class="fg-sq-num">Ekegusii</b>
-          <strong class="fg-sq-label">open language dataset</strong>
-          <p class="fg-sq-sub">
-            <a href="/gusii/language/words/">Words</a>, <a href="/gusii/language/grammar/">grammar</a> &amp; <a href="/gusii/language/">speech</a>, with speaker consent
-          </p>
-        </div>
-
-        <div class="fg-sq-item">
-          <b class="fg-sq-num">10</b>
-          <strong class="fg-sq-label">areas of Gusii knowledge</strong>
-          <p class="fg-sq-sub">
-            Plants, medicine, songs, food &amp; more in the <a href="/gusii/">knowledge base</a>
-          </p>
-        </div>
-
-        <div class="fg-sq-item">
-          <b class="fg-sq-num">{facilities.length}</b>
-          <strong class="fg-sq-label">listed public places in Nyamira</strong>
-          <p class="fg-sq-sub">
-            Browse <a href="/counties/nyamira/health/">Health</a>, <a href="/counties/nyamira/schools/">Schools</a> &amp; <a href="/counties/map/">Map</a>
-          </p>
-        </div>
-
-        <div class="fg-sq-item">
-          <b class="fg-sq-num">{bn(last.budget)}</b>
-          <strong class="fg-sq-label">Nyamira County budget ({last.fy})</strong>
-          <p class="fg-sq-sub">
-            Follow <a href="/counties/nyamira/money/2025-26/departments/">{departmentCount} departments</a> &amp; <a href="/counties/nyamira/money/spending/">what was spent</a>
-          </p>
-        </div>
+      <div class="mhh-list" id="home-wards">
+        {byCounty.map((c) => (
+          <div class="mhh-county">
+            <h2>{c.name} <span>· {c.groups.reduce((n, g) => n + g.wards.length, 0)} wards</span></h2>
+            {c.groups.map((g) => (
+              <details>
+                <summary>{g.name} <span>({g.wards.length})</span></summary>
+                <ul>{g.wards.map((w) => <li><a href={`/counties/wards/${w.slug}/`} data-ward-row={w.slug}>{w.name}</a></li>)}</ul>
+              </details>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
 
-    <!-- Right column: graphic interactive county map + outlined arrow motif + overlapping white ward card -->
-    <div class="fg-hero-right">
-      <div class="fg-map-stage">
-        <svg class="fg-corner-arrow" viewBox="0 0 110 110" aria-hidden="true">
-          <path d="M92 32 L52 72 H88 V94 H16 V22 H38 V58 L78 18 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-        </svg>
-
-        <div class="fg-map-frame">
-          <span class="fg-map-caption">Tap any of the {register.wards.length} wards</span>
-          <svg class="fg-hero-svg" viewBox={geo.frame} preserveAspectRatio="xMidYMid meet" aria-label={`Interactive map of the Gusii counties: ${register.wards.length} wards in Nyamira and Kisii. Each ward links to its page${leadW ? `; a dot marks ${leadW.name}` : ''}.`}>
-            <g class="fg-nb" aria-hidden="true">
-              {Object.entries(nb.counties).filter(([n]) => n !== 'Nyamira' && n !== 'Kisii').map(([, c]) => <path d={c.d} />)}
-              {nbLabels.map(([n, x, y]) => <text x={x} y={y}>{n}</text>)}
-            </g>
-            <g class="fg-county">
-              {Object.entries(geo.wards).map(([slug, w]) => (
-                <a href={`/counties/wards/${slug}/`} data-w={slug} aria-label={`${w.name} Ward, ${info[slug].s}`}>
-                  <path class={info[slug].c === 'nyamira' ? `fg-w ${subClass[info[slug].s]}` : 'fg-w k'} d={w.d} />
-                </a>
-              ))}
-            </g>
-            <g class="fg-towns" aria-hidden="true">
-              <circle cx="297" cy="316" r="8" /><text x="297" y="346">Nyamira</text>
-              <circle cx="352" cy="383" r="7" /><text x="369" y="389" class="left">Kebirigo</text>
-              <circle cx="322" cy="708" r="7" /><text x="339" y="714" class="left">Keroka</text>
-            </g>
-            {leadW && (
-              <a href={`/counties/wards/${leadW.slug}/`} class="fg-pulse" aria-label={leadW.title ? `${leadW.name}: ${leadW.title}` : leadW.name}>
-                <circle class="fg-ring" cx={leadW.cx} cy={leadW.cy} r="12" />
-                <circle class="fg-dot" cx={leadW.cx} cy={leadW.cy} r="7" />
-              </a>
-            )}
-            <g class="fg-tip" data-tip hidden aria-hidden="true">
-              <rect rx="16" ry="16" height="36" />
-              <text y="24" />
-            </g>
-          </svg>
-        </div>
-
-        <!-- Overlapping pure-white floating ward-finder card with hard offset shadow -->
-        <div class="fg-float-card" data-card aria-live="polite">
-          <strong class="fg-fc-title" data-fc-title>Know your ward. Follow the money.</strong>
-          <p class="fg-fc-sub" data-fc-sub>Pick your ward to inspect its clinics, schools, budget &amp; MCA.</p>
-          <label class="fg-fc-select">
-            <span class="vh">Choose your ward</span>
-            <select data-ward-pick data-hero-pick>
-              <option value="">Choose your ward...</option>
-              {register.constituencies.map((k) => (
-                <optgroup label={`${k.name} Constituency`}>
-                  {register.wards.filter((w) => w.county === k.county && w.constituency === k.name).map((w) => <option value={w.slug}>{w.name}</option>)}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <a class="fg-fc-btn" data-fc-btn data-all={register.wards.length} href="/counties/wards/">Browse all {register.wards.length} wards <span aria-hidden="true">→</span></a>
-        </div>
+    <div class="fg-stat-quad mhh-quad" aria-label="What the database holds">
+      <div class="fg-sq-item">
+        <b class="fg-sq-num">Ekegusii</b>
+        <strong class="fg-sq-label">open language dataset</strong>
+        <p class="fg-sq-sub"><a href="/gusii/language/words/">Words</a>, <a href="/gusii/language/grammar/">grammar</a> &amp; <a href="/gusii/language/">speech</a>, with speaker consent</p>
+      </div>
+      <div class="fg-sq-item">
+        <b class="fg-sq-num">10</b>
+        <strong class="fg-sq-label">areas of Gusii knowledge</strong>
+        <p class="fg-sq-sub">Plants, medicine, songs, food &amp; more in the <a href="/gusii/">knowledge base</a></p>
+      </div>
+      <div class="fg-sq-item">
+        <b class="fg-sq-num">{facilities.length}</b>
+        <strong class="fg-sq-label">listed public places in Nyamira</strong>
+        <p class="fg-sq-sub">Browse <a href="/counties/nyamira/health/">Health</a>, <a href="/counties/nyamira/schools/">Schools</a> &amp; <a href="/counties/map/">Map</a></p>
+      </div>
+      <div class="fg-sq-item">
+        <b class="fg-sq-num">{bn(last.budget)}</b>
+        <strong class="fg-sq-label">Nyamira County budget ({last.fy})</strong>
+        <p class="fg-sq-sub">Follow <a href="/counties/nyamira/money/2025-26/departments/">{departmentCount} departments</a> &amp; <a href="/counties/nyamira/money/spending/">what was spent</a></p>
       </div>
     </div>
   </div>
-
-  <script is:inline type="application/json" data-wards set:html={dataJson} />
+  <script is:inline type="application/json" data-hero-names set:html={names} />
 </section>
 
 <script is:inline>
 (function () {
-  var hero = document.querySelector('.fg-hero'); if (!hero) return;
-  var info = JSON.parse(hero.querySelector('[data-wards]').textContent);
-  var svg = hero.querySelector('.fg-hero-svg');
-  var tip = hero.querySelector('[data-tip]'), tipR = tip.querySelector('rect'), tipT = tip.querySelector('text');
-  var titleEl = hero.querySelector('[data-fc-title]');
-  var subEl = hero.querySelector('[data-fc-sub]');
-  var btnEl = hero.querySelector('[data-fc-btn]');
-  var links = Array.prototype.slice.call(svg.querySelectorAll('[data-w]'));
-  var bySlug = {}; links.forEach(function (a) { bySlug[a.getAttribute('data-w')] = a; });
-  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var shown = '', saved = '';
-  try { saved = localStorage.getItem('nd-ward') || ''; } catch (e) {}
-
-  function setCard(slug) {
-    var d = slug && info[slug];
-    if (!d) {
-      titleEl.textContent = 'Know your ward. Follow the money.';
-      subEl.textContent = 'Pick your ward to inspect its clinics, schools, budget & MCA.';
-      btnEl.href = '/counties/wards/';
-      btnEl.innerHTML = 'Browse all ' + btnEl.dataset.all + ' wards <span aria-hidden="true">\u2192</span>';
-      return;
-    }
-    titleEl.textContent = d.n + ' Ward';
-    var parts = [d.s, d.f == null ? 'places not yet listed' : d.f + ' places listed'];
-    if (d.b) parts.push(d.b + ' ward budget');
-    if (d.m) parts.push('MCA: ' + d.m);
-    subEl.textContent = parts.join(' \u00b7 ');
-    btnEl.href = '/counties/wards/' + slug + '/';
-    btnEl.innerHTML = 'Open ' + d.n + ' <span aria-hidden="true">\u2192</span>';
+  var hero = document.querySelector('.mhh'); if (!hero) return;
+  var names = JSON.parse(hero.querySelector('[data-hero-names]').textContent);
+  var go = hero.querySelector('[data-hero-go]');
+  function point(slug) {
+    if (slug && names[slug]) { go.href = '/counties/wards/' + slug + '/'; go.innerHTML = 'Open ' + names[slug] + ' Ward <span aria-hidden="true">→</span>'; }
+    else { go.href = '#home-wards'; go.innerHTML = 'See all ' + go.dataset.all + ' wards <span aria-hidden="true">→</span>'; }
   }
-
-  function showTip(slug) {
-    var a = bySlug[slug], d = info[slug];
-    if (!a || !d) { tip.setAttribute('hidden', ''); return; }
-    tipT.textContent = d.n;
-    tip.removeAttribute('hidden');
-    var w = Math.max(104, tipT.getComputedTextLength() + 34), b = a.getBBox();
-    var cx = Math.max(w / 2 - 120, Math.min(680 - w / 2, b.x + b.width / 2));
-    var y = b.y > 48 ? b.y - 42 : b.y + b.height + 8;
-    tipR.setAttribute('x', cx - w / 2); tipR.setAttribute('y', y); tipR.setAttribute('width', w);
-    tipT.setAttribute('x', cx); tipT.setAttribute('y', y + 24);
-  }
-
-  function on(slug) {
-    if (shown && bySlug[shown]) bySlug[shown].classList.remove('is-on');
-    shown = slug;
-    if (slug && bySlug[slug]) {
-      svg.querySelector('.fg-county').appendChild(bySlug[slug]);
-      bySlug[slug].classList.add('is-on');
-      showTip(slug);
-    } else {
-      tip.setAttribute('hidden', '');
-    }
-    setCard(slug || saved);
-  }
-
-  function markSaved(slug) {
-    links.forEach(function (a) { a.classList.toggle('mine', a.getAttribute('data-w') === slug); });
-    saved = slug;
-    if (slug && bySlug[slug]) svg.querySelector('.fg-county').appendChild(bySlug[slug]);
-    setCard(slug);
-  }
-
-  links.forEach(function (a) {
-    var slug = a.getAttribute('data-w');
-    if (fine) {
-      a.addEventListener('pointerenter', function () { on(slug); });
-      a.addEventListener('pointerleave', function () { on(''); });
-    } else {
-      a.addEventListener('click', function (e) { if (shown !== slug) { e.preventDefault(); on(slug); } });
-    }
-    a.addEventListener('focus', function () { on(slug); });
-    a.addEventListener('blur', function () { on(''); });
-  });
-
-  if (saved && info[saved]) markSaved(saved);
-  document.addEventListener('nd-ward', function (e) { markSaved(e.detail || ''); });
+  var saved = ''; try { saved = localStorage.getItem('nd-ward') || ''; } catch (e) {}
+  point(saved);
+  document.addEventListener('nd-ward', function (e) { point(e.detail || ''); });
 })();
 </script>
+
+<style>
+  .mhh { padding-block: clamp(20px, 4vw, 56px); }
+  .mhh-grid { display: grid; gap: 20px 52px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'title map' 'quad map'; grid-template-rows: auto 1fr; align-items: start; }
+  .mhh-title { grid-area: title; }
+  .mhh-title h1 { margin: 0; color: var(--gd-ink, #111); font-size: clamp(32px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1.04; }
+  .mhh-map { grid-area: map; display: grid; gap: 12px; min-width: 0; }
+  .mhh-quad { grid-area: quad; }
+  @media (max-width: 940px) {
+    .mhh-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'map' 'quad'; grid-template-rows: auto; gap: 20px; }
+  }
+  .mhh-pick { display: grid; gap: 10px; background: var(--gd-seed-10, #F7F2ED); border-radius: 16px; padding: 14px; }
+  .mhh-pick-l { display: block; font-weight: 600; margin-bottom: 6px; }
+  .mhh-pick .fg-fc-btn { justify-self: start; min-height: 44px; }
+  .mhh-list { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); scroll-margin-top: 80px; }
+  @media (max-width: 600px) { .mhh-list { grid-template-columns: minmax(0, 1fr); } }
+  .mhh-county h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .mhh-county h2 span { font-weight: 500; }
+  .mhh-list details { border-top: 1px solid rgb(17 17 17 / 0.15); }
+  .mhh-list summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+  .mhh-list summary span { font-weight: 400; }
+  .mhh-list ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .mhh-list li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gd-ink, #111); }
+  .mhh-list li a.mine { font-weight: 700; }
+</style>

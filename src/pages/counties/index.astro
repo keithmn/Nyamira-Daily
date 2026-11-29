@@ -7,6 +7,7 @@ import EvidenceLabel from '../../components/EvidenceLabel.astro';
 import register from '../../data/ward-register.json';
 import { counties } from '../../county.js';
 import { num } from '../../lib/fmt.js';
+import MapHero from '../../components/map/MapHero.astro';
 
 const iebc = register.source;
 const rows = [...counties]
@@ -20,6 +21,7 @@ const rows = [...counties]
 ---
 <Base title="Counties" description="The Abagusii live across two counties, Kisii and Nyamira. Each county's constituencies and wards, from the IEBC register, with links to its page and its wards.">
   <PageHead title="Counties" lead="The Abagusii live across two counties, Kisii and Nyamira. This is where the land and governance side of Gusii Daily starts: county, then constituency, ward and place." />
+  <MapHero extent="gusii" id="counties-map" markMine listHref="#list" listLabel="The two counties, with their constituencies and wards" />
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Abagusii wanaishi katika kaunti mbili, Kisii na Nyamira. Hapa unaona kila kaunti, majimbo na wodi zake kulingana na rejista ya IEBC, na viungo vya ukurasa wa kaunti na wodi zake.</p></div>
 

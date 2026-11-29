@@ -9,7 +9,7 @@ import { categoryIcon } from '../../lib/icons.js';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import EvidenceLabel from '../../components/EvidenceLabel.astro';
-import WardMap from '../../components/WardMap.astro';
+import MapHero from '../../components/map/MapHero.astro';
 import wards from '../../data/wards.js';
 import leaders from '../../data/leaders.json';
 import money from '../../lib/county-money.js';
@@ -71,6 +71,9 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
 
   <div class="stack-lg" style="margin-top:8px">
     <div class="ward-top">
+      <section class="stack ward-map" aria-label="Ward map">
+        <MapHero extent="ward" ward={w.slug} layer="osm-places" id="ward-map" listHref="#services" listLabel={`Services listed in ${w.name}`} />
+      </section>
       <div class="stack">
         <div class="tiles ward-figs">
           <a class="tile" href="#services"><b>{w.facilities.length}</b><span>services listed</span><span class="label unverified">Mostly unverified</span></a>
@@ -87,10 +90,6 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
         {mca?.note && <p class="small"><strong>Note on the MCA seat:</strong> {mca.note} {mca.src && <a href={mca.src} rel="noopener">Source</a>}</p>}
         {!leaders.mcaGazetteChecked && <p class="small muted">MCA names are from IEBC results and news reports; not yet checked against the Kenya Gazette. <a href="/counties/government/offices/">Full list with sources</a></p>}
       </div>
-      <section class="stack ward-map">
-        <h2 class="vh">Ward map</h2>
-        <WardMap mode="ward" slug={w.slug} />
-      </section>
     </div>
 
     <section class="gd-rules gd-ward-six" aria-labelledby="glance-h">
