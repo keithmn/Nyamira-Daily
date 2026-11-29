@@ -1,6 +1,6 @@
 # Gusii Daily
 
-A non-partisan, editorially independent information service about Nyamira County, Kenya, built and published by Underdogs Rising Group Limited (see `docs/DECISIONS.md` #73): its money, projects, services, laws and leaders, in plain language, with a source behind every fact.
+A non-partisan, editorially independent information service about Nyamira County, Kenya, built and published by Underdawgs Rising Group (see `docs/DECISIONS.md` #73): its money, projects, services, laws and leaders, in plain language, with a source behind every fact.
 
 **New here? Read [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) first.** It explains what the site is for, who it serves and what we are trying to achieve.
 

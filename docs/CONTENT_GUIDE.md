@@ -4,7 +4,7 @@ The site's content collections are built, with example entries showing the schem
 
 ## General rules
 
-- Every figure needs a source, a date and an evidence label (verified, audit, official, unverified). See `docs/EDITORIAL_RULES.md`.
+- Every figure needs a source, a date and an evidence label (verified, audit, official claim, unverified; the internal key stays `official`, only the visible text reads "Official claim"). See `docs/EDITORIAL_RULES.md`.
 - Never estimate, interpolate or invent data. If unknown, say unknown.
 - Questions, not accusations. Never write "corruption", "stole", "looted" or "ghost project" unless a court has established it.
 - `draft: true` entries are hidden unless built with `ND_DRAFTS=1`. Remove `draft: true` when the entry is reviewed and ready.

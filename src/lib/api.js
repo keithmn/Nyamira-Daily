@@ -1,6 +1,6 @@
-// Shared wrapper for machine-readable outputs (/api/…), documented on /about/data/.
+// Shared wrapper for machine-readable outputs (/api/…), documented on /about/data/ (Data and licences).
 export const licence = {
-  licence: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): free to reuse with credit to Gusii Daily and a link to the page.',
+  licence: 'Sourced public record, licensed for reuse. Reuse of this file needs a licence (free for public-interest use, paid for companies); see /about/data/. Quoting a figure with credit to Gusii Daily and a link to the page needs no licence. Draft terms, pending legal review.',
   credit: 'Source: Gusii Daily',
   note: 'Data derived from OpenStreetMap is © OpenStreetMap contributors, ODbL. Ward boundaries: geoBoundaries, CC BY 4.0.',
 };

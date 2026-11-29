@@ -20,7 +20,7 @@ These rules matter more than the code. The site is only useful if people can tru
 | Unverified | Reported or listed, not yet confirmed | Services listed from maps that no one has visited |
 
 The labels are implemented in `src/components/EvidenceLabel.astro`. Use them everywhere a figure appears.
-Where a claim has been checked, record what part of it was checked, the method, date, and responsible person or role. An official-source label is not an expenditure check; a physical-progress check is not proof that a service operates. “Verified” must describe the precise claim checked.
+Where a claim has been checked, record what part of it was checked, the method, date, and responsible person or role. An "official claim" label is not an expenditure check; a physical-progress check is not proof that a service operates. “Verified” must describe the precise claim checked.
 
 ## 3. Never manufacture wrongdoing
 
@@ -63,7 +63,7 @@ Successes, improvements and well-run projects get the same care and prominence a
 The site does not support or oppose any party, candidate or official. Contributors with a political role or ambition must not edit or approve content about the people they would compete with, or about themselves.
 
 - **The founder recuses** from deciding coverage of politicians, parties and county leadership. If the founder ever seeks political office, they leave all editorial and management roles first, on a published date.
-- **Commercial firewall (decision #73).** The site is published by Underdogs Rising Group Limited. The company's clients, sponsors and funders get no say over content and no preview. Neither the site nor the company takes money or paid work from parties, candidates, aspirants, sitting officials, the County Government of Nyamira or its contractors; if a story touches any client of the company, the link is disclosed on the page and the editor decides whether the founder steps back.
+- **Commercial firewall (decision #73).** The site is published by Underdawgs Rising Group. The company's clients, sponsors and funders get no say over content and no preview. Neither the site nor the company takes money or paid work from parties, candidates, aspirants, sitting officials, the County Government of Nyamira or its contractors; if a story touches any client of the company, the link is disclosed on the page and the editor decides whether the founder steps back.
 - **No paid political content**, ever, and above all in an election period (decision #77).
 
 ## 10. Privacy and safety

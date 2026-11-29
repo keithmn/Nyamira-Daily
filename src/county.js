@@ -50,25 +50,16 @@ export const countyBySlug = Object.fromEntries(counties.map((c) => [c.slug, c]))
 // civic records read this; pages that cover the Gusii community read `site` and `counties`.
 export const county = countyBySlug.nyamira;
 
-// Who builds and publishes the site (decision #73). Use the exact name on the certificate of incorporation.
-// CHECK BEFORE LAUNCH: confirm legalName against the certificate; spelling has varied in earlier drafts.
+// Who builds and publishes the site (decision #73, name per #143). Use the exact name on the certificate of incorporation.
+// Legal name confirmed by the owner, 29 Nov 2026: "Underdawgs Rising Group" (no "Limited").
 export const publisher = {
-  legalName: 'Underdogs Rising Group Limited',
-  shortName: 'Underdogs Rising',
+  legalName: 'Underdawgs Rising Group',
+  shortName: 'Underdawgs Rising',
   kind: 'a Kenyan media and technology company',
   // Legal details for /about/publisher/ (decision #122). Leave empty until confirmed against the certificate;
   // the page shows each line only when it is set.
   registrationNumber: '',
   registeredAddress: '',
   founder: 'Keith Morangwa Nyahach',
-  founderRole: 'founder of Gusii Daily and Managing Director of Underdogs Rising Group Limited',
-};
-
-// The commitment to spin Gusii Daily out into its own non-profit (decision #73). Kept for the record; no longer published on a page (decision #122).
-// Fill in `targetDate` and `criteria` once agreed; until then the page says they are being set.
-export const spinOut = {
-  form: 'a non-profit company limited by guarantee, which will then apply to be registered as a public benefit organisation (PBO)',
-  transfers: ['the Gusii Daily name and trademarks', 'the website domains and social media accounts', 'all datasets', 'the website code'],
-  targetDate: '',
-  criteria: [],
+  founderRole: 'founder of Gusii Daily and Managing Director of Underdawgs Rising Group',
 };

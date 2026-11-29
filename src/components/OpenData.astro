@@ -1,6 +1,7 @@
 ---
 import { nyamiraWardCount } from '../lib/counts.js';
-// Open data: CSV downloads and live data files — presented in the Civic Field Guide grid.
+// Data files and live endpoints, listed on Data and licences: CSV downloads and JSON files in the Civic Field Guide grid.
+// Reuse of these files and of /api/ needs a licence (decision #143). Key-gating is a follow-up, not built.
 const datasets = [
   {
     badge: 'CSV · v1 · 12 YEARS',
@@ -50,6 +51,7 @@ const datasets = [
 ];
 ---
 <div class="stack-lg fg-data-wrap">
+  <p class="callout" id="files-api-notice"><span><strong>Reuse needs a licence.</strong> The files below and the addresses under <code>/api/</code> and <code>/files/</code> are for reading and checking. To reuse them, get a licence: free for public-interest use, paid for companies. See <a href="#request-licence">Request a licence</a> above. Quoting a single figure with credit and a link needs no licence. Draft terms, pending legal review.</span></p>
   <div class="fg-data-grid">
     {datasets.map((d) => (
       <article class="fg-data-card">
@@ -67,7 +69,7 @@ const datasets = [
 
   <section class="fg-sheet stack">
     <div class="fg-sec-head" style="margin-bottom:8px">
-      <span class="fg-kicker">OPEN JSON & TEXT ENDPOINTS</span>
+      <span class="fg-kicker">JSON AND TEXT ENDPOINTS</span>
       <h2>Live data for <em>apps, newsrooms &amp; radio</em></h2>
       <p class="fg-sec-sub">These files are rebuilt every time the site changes. Each JSON file carries its licence, sources and the date it was generated.</p>
     </div>
@@ -95,6 +97,6 @@ const datasets = [
         </tbody>
       </table>
     </div>
-    <p class="small muted" style="text-align:center">Licence: <a href="/about/rules/#terms">CC BY 4.0</a>, free to reuse with credit to Gusii Daily. Data from OpenStreetMap is © OpenStreetMap contributors (ODbL). Ward boundaries: geoBoundaries (CC BY 4.0).</p>
+    <p class="small muted" style="text-align:center">Reuse needs a <a href="#request-licence">licence</a> (draft terms; see <a href="/about/rules/#terms">terms and reuse</a>). Quoting a figure with credit and a link is free. Data from OpenStreetMap is © OpenStreetMap contributors (ODbL). Ward boundaries: geoBoundaries (CC BY 4.0).</p>
   </section>
 </div>

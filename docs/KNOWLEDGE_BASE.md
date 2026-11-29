@@ -25,7 +25,7 @@ The codebase has the structural foundation:
 | **Heritage collection** | #130 | Stories with photos, sources, evidence labels. Empty. |
 | **Language metadata** | #129 | ISO 639-3 (guz), noun class system, linguistic sources. Complete. |
 | **Consent framework** | #65, #122 | Separate consent for publication and AI training. Withdrawal respected everywhere. Built into every schema. |
-| **Evidence labels** | Core | Verified, audit, official, unverified. Every claim needs one. |
+| **Evidence labels** | Core | Verified, audit, official claim, unverified. Every claim needs one. |
 
 What's missing: the structured knowledge domains that connect the archive's narrative entries to queryable, machine-readable facts.
 

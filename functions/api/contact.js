@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (!sameOrigin(request, env.CORRECTION_SITE_ORIGIN)) return jsonResponse({ error: 'This request is not allowed.' }, 403);
 
-  const parsed = await readFormFields(request, ['topic', 'name', 'contact', 'ward', 'message', 'consent', 'website', 'cf-turnstile-response']);
+  const parsed = await readFormFields(request, ['topic', 'name', 'contact', 'ward', 'message', 'consent', 'tier', 'organisation', 'use', 'website', 'cf-turnstile-response']);
   if (parsed.error) return jsonResponse({ error: parsed.error }, 400);
   const { fields } = parsed;
   if (fields.website) return jsonResponse({ error: 'The message could not be accepted.' }, 400);
