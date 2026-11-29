@@ -48,7 +48,7 @@ export const navTree = [
       { href: '/counties/services/whats-working/', label: "What's working", icon: 'map' }] },
     { label: 'Government', domain: 'governance', pages: [
       { href: '/counties/government/offices/', label: 'Who holds each office', icon: 'people' },
-      { href: '/counties/government/how-governed/', label: 'How the counties are governed', icon: 'government' },
+      { href: '/counties/government/how-governed/', label: 'How county government works', icon: 'government' },
       { href: '/counties/government/national/', label: 'National government', icon: 'government' },
       { href: '/counties/government/elections/', label: 'Elections', icon: 'people' },
       { href: '/counties/government/ask/', label: 'Ask your county', icon: 'question' },

@@ -16,8 +16,8 @@ const kisiiListed = kisiiPlaces.filter((p) => p.kind === 'facility').length;
 const checked = facilities.filter((p) => currentState(p).lastChecked).length;
 const sectorPills = [
   { href: '/counties/wards/', label: `All ${wardCount} wards` },
-  { href: '/counties/nyamira/health/', label: `Health facilities, Nyamira (${facilities.filter((f) => f.type === 'Health').length})` },
-  { href: '/counties/nyamira/schools/', label: `Schools & education, Nyamira (${facilities.filter((f) => f.type === 'Education').length})` },
+  { href: '/counties/health/', label: 'Health facilities, by county' },
+  { href: '/counties/schools/', label: 'Schools and education, by county' },
   { href: '/counties/nyamira/economy/farming/', label: `Farming & markets, Nyamira (${facilities.filter((f) => f.type === 'Market').length})` },
 ];
 ---

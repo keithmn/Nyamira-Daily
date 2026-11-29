@@ -174,7 +174,7 @@ export const nav = [
       { label: 'Map', path: '/counties/map/' }, { label: 'Health', path: '/counties/health/' }, { label: 'Schools', path: '/counties/schools/' },
       { label: 'Roads', planned: true }, { label: "What's working", path: '/whats-working/' }] },
     { label: 'Government', domain: 'governance', pages: [
-      { label: 'Who holds each office', path: '/counties/government/offices/' }, { label: 'How the counties are governed', path: '/counties/government/how-governed/' },
+      { label: 'Who holds each office', path: '/counties/government/offices/' }, { label: 'How county government works', path: '/counties/government/how-governed/' },
       { label: 'National government', path: '/counties/government/national/' }, { label: 'Elections', path: '/counties/government/elections/' },
       { label: 'Ask your county', path: '/ask/' }, { label: 'Submission helper', path: '/take-part/submission/' }] },
     { label: 'Public money', domain: 'money', pages: [

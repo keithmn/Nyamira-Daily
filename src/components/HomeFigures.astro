@@ -19,7 +19,7 @@ const wardsIn = (c) => register.wards.filter((w) => w.county === c).length;
 ---
 <div class="figures figures-pair" aria-label="The year in figures, Kisii and Nyamira counties">
   {kiOk ? (
-    <a class="fig-tile fig-statement" href="/counties/kisii/">
+    <a class="fig-tile fig-statement" href="/counties/kisii/money/">
       <span class="fig-k"><span class="seed" aria-hidden="true"></span>Kisii County: spent in {ki.fy}</span>
       <span class="fig-v">{pct(ki)}%</span>
       <span class="fig-s">of the {ki.fy} budget was spent: <strong>{mil(ki.spent)}</strong> of {mil(ki.budget)}.</span>
