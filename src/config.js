@@ -63,6 +63,9 @@ export const planned = new Set([
   '/whats-working/', '/people/', '/heritage/', '/fact-check/',
   // Built once as pages but cut in the refocus (decision #110): redirects.json sends them elsewhere, so nothing may link or search to them
   '/alerts/', '/ask/', '/take-part/submission/',
+  // Their new addresses (decision #146): built when their round comes (brief section 13)
+  '/counties/services/whats-working/', '/counties/government/ask/', '/counties/government/submission/',
+  '/counties/environment/alerts/', '/stories/fact-checks/', '/stories/people/',
   '/diaspora/', '/schools-programme/', '/fellowship/', '/state-of-nyamira/',
   // Media, news and heritage databases (decisions #63-#65): planned until their first checked entries
   '/news/', '/show/', '/ny-watch/', '/gusii/clans/', '/gusii/knowledge/',

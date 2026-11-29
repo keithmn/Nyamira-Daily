@@ -38,8 +38,8 @@ export const navTree = [
       { label: 'Population', planned: true }] },
     { label: 'Services and places', domain: 'governance', pages: [
       { href: '/counties/map/', label: 'Map', icon: 'map', also: ['/counties/places/'] },
-      { href: '/counties/health/', label: 'Health', icon: 'health' },
-      { href: '/counties/schools/', label: 'Schools', icon: 'education' },
+      { href: '/counties/nyamira/health/', label: 'Health', icon: 'health' },
+      { href: '/counties/nyamira/schools/', label: 'Schools', icon: 'education' },
       // Roads is a jump link until its own page is built (brief 6.4 item 6).
       { href: '/counties/map/#roads', label: 'Roads', icon: 'road' },
       { href: '/counties/services/whats-working/', label: "What's working", icon: 'map' }] },
@@ -55,10 +55,10 @@ export const navTree = [
       { href: '/counties/nyamira/money/revenue/', label: 'Revenue' },
       { href: '/counties/nyamira/money/budget-history/', label: 'Budget since 2013' },
       { href: '/counties/nyamira/money/contracts/', label: 'Contracts', icon: 'source' },
-      { href: '/counties/money/budget-simulator/', label: 'Budget simulator', icon: 'chart' }] },
+      { href: '/counties/nyamira/money/budget-simulator/', label: 'Budget simulator', icon: 'chart' }] },
     { label: 'Economy', domain: 'economy', pages: [
-      { href: '/counties/economy/', label: 'The economy', icon: 'chart' },
-      { href: '/counties/economy/farming/', label: 'Farming', icon: 'farming' },
+      { href: '/counties/nyamira/economy/', label: 'The economy', icon: 'chart' },
+      { href: '/counties/nyamira/economy/farming/', label: 'Farming', icon: 'farming' },
       { label: 'Prices', planned: true }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
       { label: 'Environment and climate', planned: true },

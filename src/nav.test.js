@@ -71,8 +71,8 @@ test('only one page is marked current inside a section', () => {
 
 test('breadcrumbs use section and group names from the menu', () => {
   assert.deepEqual(menuCrumbs('/counties/nyamira/money/revenue/').map((c) => c.label), ['Counties', 'Public money', 'Revenue']);
-  assert.deepEqual(menuCrumbs('/counties/economy/').map((c) => c.label), ['Counties', 'Economy', 'The economy']);
-  assert.deepEqual(menuCrumbs('/stories/fact-checks/').map((c) => c.label), ['Stories', 'Fact checks']);
+  assert.deepEqual(menuCrumbs('/counties/nyamira/economy/').map((c) => c.label), ['Counties', 'Economy', 'The economy']);
+  assert.deepEqual(menuCrumbs('/stories/number-of-the-week/').map((c) => c.label), ['Stories', 'Number of the week']);
   assert.deepEqual(menuCrumbs('/about/licences/').map((c) => c.label), ['About', 'Trust', 'Data and licences']);
   assert.deepEqual(menuCrumbs('/', {}), []);
 });
