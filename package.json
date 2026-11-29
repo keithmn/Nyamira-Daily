@@ -37,6 +37,7 @@
     "fieldwork:forms": "node scripts/fieldwork/build-forms.mjs",
     "living:sync": "node scripts/living/sync.mjs",
     "photos:process": "node scripts/fieldwork/process-photos.mjs",
+    "share:places": "node scripts/build-place-cards.mjs",
     "geo:pull-osm": "node scripts/geo/pull-osm.mjs",
     "geo:reconcile": "node scripts/geo/reconcile.mjs",
     "geo:apply": "node scripts/geo/apply-review.mjs",

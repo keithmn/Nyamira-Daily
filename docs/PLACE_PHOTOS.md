@@ -37,4 +37,4 @@ Pending photos are the records in `photos.json` with `status: pending`: `node -e
 
 ## Share images
 
-The share-card script (`scripts/build-share-cards.mjs`) draws ward cards only. Using an approved place photo in a share image or YouTube thumbnail is a follow-up.
+`npm run share:places` (`scripts/build-place-cards.mjs`, decision #160) draws a 1200x630 share image for each place with an approved, processed photo: the 1200 px hero cropped to fit, the v5 logo, the place name, the ward and the county, written to `public/brand/share/place-<id>.png`. Run it after `photos:process` and commit the PNGs. Place pages use the card as `og:image` only when it exists (otherwise the default share image); a card whose photo is no longer approved is deleted on the next run. With no approved photos it writes nothing and exits 0. It needs Playwright; set `CHROME_PATH` to a local Chrome or Chromium if Playwright's own browser is not installed. A YouTube thumbnail from a place photo is still a follow-up.

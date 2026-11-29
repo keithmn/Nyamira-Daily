@@ -105,7 +105,7 @@ Clans and villages are **not** directly related (owner, 29 Nov 2026): a village 
 ## How this shows on the site
 
 - **Gusii section:** Abagusii → Clans → a clan → its sub-clans → families (once approved content exists).
-- **Places section:** Counties (`/counties/`) → a county → its constituencies and wards → a ward → its places.
+- **Places section:** Counties (`/counties/`) → a county → its constituencies (`/counties/<county>/<constituency-slug>/`, decision #160) and wards → a ward → its places.
 - **Money section:** per county, down to the ward's allocations and projects.
 - **Breadcrumbs follow the tree**, so a reader always sees where they are: `Counties / Nyamira County / West Mugirango / Bogichora Ward / Ensoko Primary School` (built by `chainFor` in `src/lib/hierarchy.js`; the JSON-LD BreadcrumbList uses the same chain).
 - **Field forms** (Kobo) record the county and ward codes on every submission.

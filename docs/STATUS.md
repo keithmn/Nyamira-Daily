@@ -11,7 +11,13 @@ Kisii facilities are places (`kis-` ids, pages under `/counties/places/`, in sea
 
 All 17 code items of the brief's build list are on `main` (rounds 1 to 6; decisions #143 to #156), and the three process items are written up: `docs/REVIEW_ROUTES.md`, `docs/POST_LAUNCH_MENU_CHECK.md`, `docs/CONTRIBUTE_RETURN.md`. Checks at the last merge: 947 pages, 490 tests, 113,295 internal links, no language controls, no sideways scroll on the pages checked.
 - **Still needs a person:** connect gusiidaily.org and redirect the old pages.dev address (Cloudflare); counsel's review of the licence terms, the public-record question, the photo rules and the national-government statements; the 2027 election dates against the IEBC gazette; upload the updated Kobo forms with "Replace form"; seat the Knowledge Council and set its reference formats; the linguists' spelling guide, clan names and Ekegusii terms; real data (prices, place visits, photos, assembly dates); key-gating for the API and files; a named duty editor and second reader.
-- **Known follow-ups:** share images and thumbnails from place photos; a constituency page; the map layer switch on `/counties/map/`; the Kiswahili summaries are hidden until a native speaker has reviewed them and the language choice returns.
+- **Known follow-ups:** YouTube thumbnails from place photos (share images, the constituency pages and the map layer switch are done: round 7, decision #160); the Kiswahili summaries are hidden until a native speaker has reviewed them and the language choice returns.
+
+## Round 7: constituency pages, map layer switch, place share images (29 Nov 2026, branch feat/r7-ui, decision #160)
+
+- **Built:** 13 constituency pages at `/counties/<county>/<constituency-slug>/` (`hierarchy.js` `constituencyHref` now points at them; search index; governance domain; links from both county pages); `LayerSwitch.astro` on `/counties/map/` (CSS-only radio switch: ward boundaries, registered voters per county, Nyamira budget per voter, places by type per county; `osm-places` allows the county extent); `scripts/build-place-cards.mjs` (`npm run share:places`) and `src/lib/place-share.js`, with place pages using the card as og:image only when it exists; `CHROME_PATH` env var for both card scripts.
+- **Proved with a synthetic photo** (temporary `photos.json` entry and generated WebP, both removed before commit): the card drew at 1200x630, the place page carried it as og:image and other places kept the default. With zero approved photos the script writes nothing and exits 0.
+- **Not done / for the owner:** `AtlasMap.astro` is unused now (delete when agreed); the facilities-per-ward and ward-money views of the old map are replaced by the registry layers; place cards need real approved photos; YouTube thumbnails from place photos.
 
 ## Field pilot pack and Knowledge Council pack (29 Nov 2026, branch feat/field-pack, decision #158)
 

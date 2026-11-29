@@ -1,0 +1,153 @@
+---
+// The layer switch on /counties/map/ (decision #160; docs/MAP_HERO.md). One static SVG per layer and county, drawn at
+// build time from the layer registry (src/lib/map-layers.js) and the existing choropleth code: no panning, no zoom,
+// no map library. The switch is CSS only (radio buttons), so it works without JavaScript; a tiny script only lets a
+// link such as /counties/map/#voters open the right layer. Every layer panel carries its own key, source, evidence
+// label, "this map in words" text alternative and table. One county per scale: the two counties are never drawn on
+// one shaded scale and never compared. Where nothing is collected the panel says "Not yet collected".
+import MapHero from './MapHero.astro';
+import RateMap from './RateMap.astro';
+import EvidenceLabel from '../EvidenceLabel.astro';
+import register from '../../data/ward-register.json';
+import { layerById, missingState } from '../../lib/map-layers.js';
+import { heroModel } from '../../lib/map-hero.js';
+import { num } from '../../lib/fmt.js';
+
+const ward = layerById['ward-outline'];
+const osm = layerById['osm-places'];
+const budget = layerById['ward-budget-per-voter'];
+const voters = layerById['voters-share'];
+const tabs = [
+  { id: 'wards', label: 'Ward boundaries' },
+  { id: 'voters', label: 'Registered voters' },
+  { id: 'budget', label: 'Nyamira budget per voter' },
+  { id: 'places', label: 'Places by type' },
+];
+const counties = [{ slug: 'nyamira', name: 'Nyamira County' }, { slug: 'kisii', name: 'Kisii County' }];
+const wardRows = register.wards.map((w) => ({ ...w, countyName: w.county === 'nyamira' ? 'Nyamira County' : 'Kisii County' }))
+  .sort((a, b) => a.countyName.localeCompare(b.countyName) || a.constituency.localeCompare(b.constituency) || a.name.localeCompare(b.name));
+// Places by type, per county: the same model the map is drawn from, counted per ward for the table.
+const placeMaps = counties.map((c) => {
+  const m = heroModel({ extent: 'county', county: c.slug, layer: 'osm-places' });
+  const rows = register.wards.filter((w) => w.county === c.slug).sort((a, b) => a.name.localeCompare(b.name)).map((w) => {
+    const pts = m.places.points.filter((p) => p.ward === w.slug);
+    return { slug: w.slug, name: w.name, constituency: w.constituency, total: pts.length, by: Object.fromEntries(osm.categories.map((k) => [k.key, pts.filter((p) => p.cat === k.key).length])) };
+  });
+  return { ...c, rows, total: m.places.points.length };
+});
+---
+<section class="lsw" aria-labelledby="lsw-h">
+  <h2 id="lsw-h" class="lsw-h">Choose what the map shows</h2>
+  <input type="radio" name="lsw" id="lsw-wards" class="lsw-in" checked />
+  <input type="radio" name="lsw" id="lsw-voters" class="lsw-in" />
+  <input type="radio" name="lsw" id="lsw-budget" class="lsw-in" />
+  <input type="radio" name="lsw" id="lsw-places" class="lsw-in" />
+  <div class="lsw-tabs" role="group" aria-label="Map layer">
+    {tabs.map((t) => <label for={`lsw-${t.id}`} class="lsw-tab">{t.label}</label>)}
+  </div>
+
+  <div class="lsw-panels">
+    <section id="wards" class="lsw-p" aria-labelledby="lsw-wards-h">
+      <h3 id="lsw-wards-h">Ward boundaries</h3>
+      <p>All {register.wards.length} wards of the two Gusii counties, drawn with their constituency lines. Tap a ward to open its page.</p>
+      <MapHero extent="gusii" layer="ward-outline" id="lsw-m-wards" listHref="#lsw-t-wards" listLabel={`Table of the ${register.wards.length} wards`} />
+      <p class="source"><EvidenceLabel kind={ward.evidence_label} /> Source: <a href={ward.source_url} rel="noopener">{ward.source_title}</a>. {ward.year_or_date}.</p>
+      <details id="lsw-t-wards" class="lsw-tab-box">
+        <summary>Table: the {register.wards.length} wards, by county and constituency</summary>
+        <div class="table-box">
+          <table class="cards">
+            <thead><tr><th scope="col">Ward</th><th scope="col">Constituency</th><th scope="col">County</th></tr></thead>
+            <tbody>
+              {wardRows.map((w) => <tr><th scope="row" data-label="Ward"><a href={`/counties/wards/${w.slug}/`}>{w.name}</a></th><td data-label="Constituency">{w.constituency}</td><td data-label="County">{w.countyName}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="voters" class="lsw-p" aria-labelledby="lsw-voters-h">
+      <h3 id="lsw-voters-h">Registered voters</h3>
+      <p>Each ward's share of its own county's registered voters. Each county has its own scale; the two are not compared.</p>
+      {counties.map((c) => <RateMap layer="voters-share" county={c.slug as 'kisii' | 'nyamira'} id={`lsw-v-${c.slug}`} heading={c.name} headingLevel={4} />)}
+    </section>
+
+    <section id="budget" class="lsw-p" aria-labelledby="lsw-budget-h">
+      <h3 id="lsw-budget-h">Nyamira budget per voter</h3>
+      <p>What Nyamira County budgeted for each ward's own projects in {budget.year_or_date.split(',')[0]}, divided by the ward's registered voters (2022). The budget year and the voter year differ.</p>
+      <RateMap layer="ward-budget-per-voter" county="nyamira" id="lsw-b-nyamira" heading="Nyamira County" headingLevel={4} />
+      <p class="lsw-gap"><i class="lsw-hatch" aria-hidden="true"></i><strong>Kisii County: {missingState.text}.</strong> Kisii County's ward project budgets are not yet collected on Gusii Daily, so there is no Kisii map for this layer and no comparison with Nyamira.</p>
+    </section>
+
+    <section id="places" class="lsw-p" aria-labelledby="lsw-places-h">
+      <h3 id="lsw-places-h">Places by type</h3>
+      <p>Named places on OpenStreetMap, plus listed places that have a position. The symbol shows the type: triangle school, cross health, diamond place of worship, square market or shop, circle village, centre or other. OpenStreetMap does not hold everything, so a ward with few marks may simply be less mapped.</p>
+      {placeMaps.map((c) => (
+        <section class="lsw-sub" aria-labelledby={`lsw-pl-${c.slug}-h`}>
+          <h4 id={`lsw-pl-${c.slug}-h`}>{c.name}</h4>
+          <MapHero extent="county" county={c.slug} layer="osm-places" id={`lsw-m-pl-${c.slug}`} listHref={`#lsw-t-pl-${c.slug}`} listLabel={`Table of places by ward, ${c.name}`} />
+          <p class="source"><EvidenceLabel kind={osm.evidence_label} /> Source: <a href={osm.source_url} rel="noopener">{osm.source_title}</a>. {osm.year_or_date}. Not checked on the ground.</p>
+          <details id={`lsw-t-pl-${c.slug}`} class="lsw-tab-box">
+            <summary>Table: places by type and ward, {c.name} ({num(c.total)} places)</summary>
+            <div class="table-box">
+              <table class="cards">
+                <thead>
+                  <tr><th scope="col">Ward</th>{osm.categories.map((k) => <th scope="col" class="num">{k.label}</th>)}<th scope="col" class="num">All</th></tr>
+                </thead>
+                <tbody>
+                  {c.rows.map((r) => (
+                    <tr>
+                      <th scope="row" data-label="Ward"><a href={`/counties/wards/${r.slug}/`}>{r.name}</a></th>
+                      {osm.categories.map((k) => <td class="num" data-label={k.label}>{r.total ? r.by[k.key] : missingState.text}</td>)}
+                      <td class="num" data-label="All">{r.total ? r.total : missingState.text}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      ))}
+    </section>
+  </div>
+</section>
+
+<script is:inline>
+  // Open the layer named in the address (/counties/map/#voters). Without this the switch still works.
+  (function () {
+    function show() {
+      var r = document.getElementById('lsw-' + location.hash.slice(1));
+      if (r && r.name === 'lsw') r.checked = true;
+    }
+    show();
+    window.addEventListener('hashchange', show);
+  })();
+</script>
+
+<style>
+  .lsw { display: grid; gap: 12px; }
+  .lsw-h { margin: 0; }
+  .lsw-in { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+  .lsw-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lsw-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--gd-ink); border-radius: var(--gd-radius-pill); font-weight: 600; cursor: pointer; background: transparent; color: var(--gd-ink); }
+  #lsw-wards:checked ~ .lsw-tabs [for="lsw-wards"],
+  #lsw-voters:checked ~ .lsw-tabs [for="lsw-voters"],
+  #lsw-budget:checked ~ .lsw-tabs [for="lsw-budget"],
+  #lsw-places:checked ~ .lsw-tabs [for="lsw-places"] { background: var(--gd-brown); }
+  .lsw-in:focus-visible ~ .lsw-tabs .lsw-tab { outline: none; }
+  #lsw-wards:focus-visible ~ .lsw-tabs [for="lsw-wards"],
+  #lsw-voters:focus-visible ~ .lsw-tabs [for="lsw-voters"],
+  #lsw-budget:focus-visible ~ .lsw-tabs [for="lsw-budget"],
+  #lsw-places:focus-visible ~ .lsw-tabs [for="lsw-places"] { outline: 3px solid var(--gd-ink); outline-offset: 3px; }
+  /* Only the chosen layer shows. If the styles ever fail to load, every layer simply shows in turn. */
+  .lsw-p { display: none; gap: 12px; }
+  #lsw-wards:checked ~ .lsw-panels #wards,
+  #lsw-voters:checked ~ .lsw-panels #voters,
+  #lsw-budget:checked ~ .lsw-panels #budget,
+  #lsw-places:checked ~ .lsw-panels #places { display: grid; }
+  .lsw-p h3, .lsw-p h4, .lsw-p p { margin: 0; }
+  .lsw-sub { display: grid; gap: 12px; }
+  .lsw-tab-box summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .lsw-gap { display: flex; gap: 10px; align-items: flex-start; }
+  .lsw-hatch { flex: none; width: 16px; height: 12px; margin-top: 5px; border: 1px solid var(--gd-ink); border-radius: 2px; background: repeating-linear-gradient(45deg, var(--gd-ink) 0 1.5px, var(--gd-cream) 1.5px 6px); }
+  .lsw .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

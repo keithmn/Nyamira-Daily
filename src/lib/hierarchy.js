@@ -15,10 +15,10 @@ export function constituencies(county) {
     .map((c) => ({ key: c.name, code: c.code, name: c.name, county: c.county, href: constituencyHref(c.county, c.name) }));
 }
 
-// Nyamira's constituencies are sections of the ward index; Kisii's are sections of the Kisii county page.
-export function constituencyHref(county, name) {
-  return county === 'nyamira' ? `/counties/wards/#${anchor(name)}` : `/counties/${county}/#${anchor(name)}`;
-}
+// Every constituency has its own page (decision #160): /counties/<county>/<constituency-slug>/, for both counties.
+export const constituencySlug = (name) => anchor(name);
+export const constituencyHref = (county, name) => `/counties/${county}/${constituencySlug(name)}/`;
+export const constituencyBySlug = (county, slug) => register.constituencies.find((c) => c.county === county && constituencySlug(c.name) === slug) ?? null;
 
 export function wards({ county, constituency } = {}) {
   return register.wards.filter((w) => (!county || w.county === county) && (!constituency || w.constituency === constituency));

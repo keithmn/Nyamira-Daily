@@ -18,6 +18,7 @@ import { heroOf } from '../../lib/place-photos.js';
 import { placeById } from '../../lib/places.js';
 // A facility's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
+import { placeShare } from '../../lib/place-share.js';
 const place = placeById.get(Astro.props.id);
 const facility = place.facility;
 const isKisii = place.county === 'kisii';
@@ -31,6 +32,7 @@ const capabilitySummaries = latestFacilityCapabilities(reviewedObservations, fac
 const facilityHistory = observationsForFacility(reviewedObservations, facility.id);
 ---
 <Base
+  {...placeShare(place)}
   chain={placeCrumbs.slice(0, -1)}
   title={facility.name}
   description={`Facility record for ${facility.name} in ${ward.name} Ward, ${ward.subCounty}. Sources, evidence and current unknowns.`}

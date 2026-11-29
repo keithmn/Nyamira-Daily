@@ -173,22 +173,22 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     };
   };
 
-  // Places layer (OSM points) for a zoomed ward. Duplicates (a point and a building outline) are drawn once.
+  // Places layer (OSM points) for a zoomed ward, or a whole county (decision #160). Duplicates (a point and a
+  // building outline) are drawn once. Every point carries its ward, so a county table can count places per ward.
   let places = null;
   if (layer === 'osm-places') {
-    const pts = [...new Map(geo.wards[ward].points.map((p) => [`${p.cat}|${p.name}|${Math.round(p.x)}|${Math.round(p.y)}`, p])).values()];
-    const counts = L.categories.map((c) => ({ ...c, n: pts.filter((p) => p.cat === c.key).length })).filter((c) => c.n);
+    const pts = [...new Map(focus.flatMap((s) => geo.wards[s].points.map((p) => ({ ...p, ward: s }))).map((p) => [`${p.cat}|${p.name}|${Math.round(p.x)}|${Math.round(p.y)}`, p])).values()];
     // The places model (src/lib/places.js) adds listed places with coordinates that OSM does not carry (water points,
     // offices, community centres), drawn as "other". A model place already on the map (same name or within 2 map
     // units of a point) is not drawn twice.
     const near = (x, y) => pts.some((p) => Math.hypot(p.x - x, p.y - y) < 2);
-    const extra = placeModel.filter((p) => p.coordinates && p.wards.includes(ward) && !pts.some((o) => o.name === p.name)).map((p) => {
+    const extra = placeModel.filter((p) => p.coordinates && p.wards.some((x) => focus.includes(x)) && !pts.some((o) => o.name === p.name)).map((p) => {
       const [x, y] = project(p.coordinates.lon, p.coordinates.lat);
-      return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), name: p.name, cat: 'place' };
+      return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), name: p.name, cat: 'place', ward: p.wards.find((w) => focus.includes(w)) };
     }).filter((p) => !near(p.x, p.y));
     const all_ = [...pts, ...extra];
     const counts2 = L.categories.map((c) => ({ ...c, shape: L.shapes[c.key], n: all_.filter((p) => p.cat === c.key).length })).filter((c) => c.n);
-    places = { points: all_.map((p) => ({ x: p.x, y: p.y, name: p.name, cat: p.cat, shape: L.shapes[p.cat] ?? 'circle' })), counts: counts2, missing: all_.length === 0 };
+    places = { points: all_.map((p) => ({ x: p.x, y: p.y, name: p.name, cat: p.cat, ward: p.ward, shape: L.shapes[p.cat] ?? 'circle' })), counts: counts2, missing: all_.length === 0 };
   }
 
   let marker = null;

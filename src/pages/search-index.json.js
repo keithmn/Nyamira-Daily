@@ -13,6 +13,8 @@ import { entries } from '../lib/content.js';
 import { clanGroups } from '../lib/people-tree.js';
 import { kisiiPlaces } from '../lib/places.js';
 import { registerWard } from '../lib/gusii.js';
+import { constituencies, constituencyHref } from '../lib/hierarchy.js';
+import { countyBySlug } from '../county.js';
 
 export async function GET() {
   const items = [];
@@ -51,6 +53,8 @@ export async function GET() {
     add(d.name, departmentPath(d.vote), `vote ${d.vote} ${d.short} department budget ${FY}`, `Department · vote ${d.vote}`);
     for (const p of d.programmes) add(p.name, programmePath(d.vote, p.slug), `${d.name} ${d.short} programme ${p.rows.map((r) => r.name ?? '').join(' ')}`, `Programme · ${d.short}`);
   }
+  // Constituency pages, both counties (decision #160)
+  for (const k of constituencies()) add(`${k.name} Constituency`, constituencyHref(k.county, k.name), `${countyBySlug[k.county].countyName} constituency wards registered voters`, `Constituency · ${countyBySlug[k.county].countyName}`);
   for (const w of wards) {
     add(`${w.name} Ward`, `/counties/wards/${w.slug}/`, `${w.subCounty} ${w.places.map((p) => p.name).join(' ')}`, 'Ward');
     for (const f of w.facilities) add(f.name, `/counties/places/${f.id.toLowerCase()}/`, `${f.id} ${f.category} ${f.subtype} ${w.name} ${w.subCounty}`, `Facility · ${f.category}`);

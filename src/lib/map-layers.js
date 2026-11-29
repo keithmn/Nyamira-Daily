@@ -108,7 +108,7 @@ export const layers = [
     id: 'osm-places',
     title: 'Named places on OpenStreetMap',
     domain: { number: 4, id: 'governance', label: 'Governance and public services' },
-    extent_levels: ['ward', 'point'],
+    extent_levels: ['county', 'ward', 'point'],
     geometry_source: { id: 'osm', licence: 'ODbL 1.0' },
     data_file: 'src/data/geo.json (wards.<slug>.points)',
     unit: 'places',

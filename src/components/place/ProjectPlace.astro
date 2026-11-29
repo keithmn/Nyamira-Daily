@@ -16,6 +16,7 @@ import PlaceHero from './PlaceHero.astro';
 import { placeById } from '../../lib/places.js';
 // A county project's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
+import { placeShare } from '../../lib/place-share.js';
 const place = placeById.get(Astro.props.id);
 const id = place.code;
 const list = place.records;
@@ -27,7 +28,7 @@ const linked = forProject(id);
 const placeCrumbs = w ? crumbsFor({ ward: w.slug, place }) : [{ href: '/counties/', label: 'Counties' }, { href: '/counties/nyamira/', label: 'Nyamira County' }, { href: '/counties/nyamira/money/#projects', label: 'Projects' }, { href: null, label: first.name }];
 const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first.name;
 ---
-<Base chain={placeCrumbs.slice(0, -1)} title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
+<Base {...placeShare(place)} chain={placeCrumbs.slice(0, -1)} title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
   <PageHead eyebrow={`County project · ${w ? w.name + ' ward' : 'County-wide'} · ${id}`} title={title} crumbs={placeCrumbs} />
   <PlaceHero place={place} />
   <PlaceSummary place={place} />

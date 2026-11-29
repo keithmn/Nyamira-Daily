@@ -98,7 +98,8 @@ export const pagePrefixes = {
   '/gusii/history': 'people-culture',
   '/heritage': 'people-culture',
   // Counties section
-  '/counties': 'governance', '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
+  '/counties': 'governance', '/counties/kisii': 'governance', '/counties/nyamira': 'governance', // county pages and the 13 constituency pages (decision #160)
+  '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
   '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
   '/counties/environment': 'environment', '/alerts': 'environment', // /alerts is the old address (redirects)
   '/counties/nyamira/money': 'money', '/counties/money': 'money',

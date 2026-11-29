@@ -13,6 +13,7 @@ import PlaceSummary from '../PlaceSummary.astro';
 import PlaceHero from './PlaceHero.astro';
 import { placeById } from '../../lib/places.js';
 // A road's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
+import { placeShare } from '../../lib/place-share.js';
 const place = placeById.get(Astro.props.id);
 import { crumbsFor } from '../../lib/hierarchy.js';
 const road = place.road;
@@ -24,6 +25,7 @@ const length = road.lengthKm != null ? ` · ${road.lengthKm} km, as stated in Ny
 const fromAudit = road.projectIds.length === 0;
 ---
 <Base
+  {...placeShare(place)}
   chain={placeCrumbs.slice(0, -1)}
   title={road.name}
   description={`${subtypeLabel[road.subtype]} in ${where}: what Nyamira County's documents and the Auditor-General say, and the questions to ask.`}
