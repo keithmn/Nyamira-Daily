@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Domain registry and vocabulary check (29 Nov 2026, branch feat/b2-registry, decision #144)
+
+- **Registry:** `src/lib/domains.js` (7 domains, 4 layers, `domainFor`, `domainOfCollection`, `domainOfDataFile`, `nav` description). `src/lib/domains.test.js` fails on any unmapped collection, data file or page. `src/nav.js` is not replaced yet.
+- **Vocabulary:** `src/data/vocabulary.json`; `scripts/check-vocabulary.mjs` (in `npm test`) fails only on new violations over `scripts/vocabulary-baseline.json` (76 existing in source copy, mostly "the county" alone, "database", "open data"). `node scripts/check-vocabulary.mjs --dist` reports the built pages (6,588 occurrences, mostly shared nav and footer). After fixing wording, run `--update-baseline` to lower it.
+- **Next:** drive the baseline to zero; generate `src/nav.js` from the registry; kicker, group and licence line on every page.
+
 ## The land chain (28 Nov 2026, branch feat/chain, decision #141, hierarchy phase 3)
 
 - **Helper:** `src/lib/hierarchy.js` (`counties`, `constituencies`, `wards`, `wardBySlug`, `chainFor`, `crumbsFor`) built from `src/county.js` and `ward-register.json`; an unknown ward is flagged, never guessed. Tests in `src/lib/hierarchy.test.js`.
