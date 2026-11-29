@@ -1,21 +1,53 @@
-# Three domains, two trees
+# Domains and the two trees
 
 Owner, 28-29 Nov 2026 (decision #140). Pages, URLs, breadcrumbs, data files, analyses and field forms follow this document. Phases below say what is built and what comes next.
 
-## The three domains
+## The domains
 
-Every page, dataset, menu label and analysis belongs to **one** domain, and the site makes it obvious which one a reader is in.
+Found by going through the repository (29 Nov 2026): every page, data file, content collection and field form. Every page, dataset, menu label and analysis belongs to **one** domain, and the site makes it obvious which one a reader is in. The owner's starting three (governance, culture, economy) stand; the repository shows three more that need their own rules, plus three layers that serve every domain.
 
-| Domain | Purpose | What belongs here | Structure |
-|---|---|---|---|
-| **People and culture** | Tell the Abagusii story correctly | Ekegusii language, the Abagusii, clans and their histories, customs, heritage, traditional knowledge (seeds, trees, medicinal practices), the Gusii AI's progress | The people tree (section 1) |
-| **Governance and public services** | Civic data: what government does, owns and spends | Counties and their administration, offices, county assemblies and public participation, public places and their condition, county budgets, spending, revenue, contracts, alerts | The land tree (section 2); public money county → department → programme → ward → project |
-| **Economy and business** | How the local economy works, to inform business activity | Markets and prices, farming as a business (tea, milk, value chains, cooperatives), trade, businesses and jobs, household income, business initiatives | By sector or value chain, located by county and ward where relevant |
+### Six domains
 
-- **Public money is governance; private money and trade are economy.** County budgets never mix with business or household figures.
-- **Farming splits by purpose:** indigenous seeds and farming knowledge are culture; produce, prices and cooperatives are economy; agriculture department budgets are governance.
-- **Stories, Contribute and About serve all three** and say which domain each item belongs to.
-- The final menu, labels and page mapping for the three domains come from the research-led marketing brief (`reports/Gusii Daily marketing brief prompt.md` in the owner's workspace).
+| # | Domain | Purpose | What belongs here (in the repo today) | Structure | Data control |
+|---|---|---|---|---|---|
+| 1 | **Ekegusii language** | Digitise the language: the core objective and the Gusii AI's data | `language` collection (words, phrases, grammar), `/community/language/`, the progress page, `language-meta.json`, the speech-recording and text-share forms, the `gusii-ai` repository | Entries by type (word, proverb, name, grammar note), linked to speakers only by consent | **Licensed only; no free data.** Voice never in this repo |
+| 2 | **People and culture** | Tell the Abagusii story correctly | `/community/abagusii/`, `/community/archive/`, `/heritage/`; collections `archive`, `oral-history`, `songs`, `traditions`, `food`, `material`, `heritage` | The people tree: Abagusii → clans → sub-clans → families (section 1) | Licensed; clan and family content needs Knowledge Council approval |
+| 3 | **Land and nature knowledge** | Keep traditional knowledge of plants, trees, seeds and animals | Collections `plants`, `medicine`, `ecology`, `agriculture` (indigenous crops and seed knowledge), `livestock` (traditional husbandry); the knowledge-survey form | By kind (plant, tree, seed, animal, practice), never by clan | Licensed; **council-gated**; medicinal and seed knowledge also falls under the Traditional Knowledge Act 2016 and Nagoya access-and-benefit rules |
+| 4 | **Governance and public services** | Civic data: who governs and what public services exist and work | `/counties/`, `/ward/`, `/place/`, `/map/`, `/administration/`, `/alerts/`, `/ask/`, `/take-part/submission/`, `/whats-working/`; data `ward-register`, `wards`, `facilities`, `health`, `schools`, `roads`, `towns`, `geo`, `sublocations`, `leaders`, `constitution`, `asks`, `census`, `census-social`, `assembly`, living `events`, `new-places`, `now`; place-visit and road-check forms | The land tree: homeland → county → constituency → ward → place (section 2) | Open civic record (licence to be set by the owner) |
+| 5 | **Public money** | What government receives, spends and owes, and who checks it | `/money/` (budget, track, revenue, history, contracts), `/tools/budget-simulator/`; data `money`, `budget-sectors`, `audit`, `contracts`, `wardspend`, `ward-places`, `ngcdf`, `fees`, `unit-costs`, `reports`, `funders` | county → department → programme → ward → project; national funds (NG-CDF) kept apart and labelled national | Open civic record |
+| 6 | **Economy and business** | How the local economy works, to inform business activity | `/money/economy/`, `/money/farming/`; data `teamilk`, living `prices`, `impact`; market-prices form | By sector or value chain (tea, milk, crops, trade), located by county and ward where relevant | Open, except anything a business or person gave us in confidence |
+
+### Three layers that serve every domain (not domains themselves)
+
+| Layer | What it is | Rule |
+|---|---|---|
+| **Stories** | Videos, explainers, fact checks, the number of the week, people stories (`/watch/`, `/explainers/`, `/fact-check/`, `/number-of-the-week/`, `/people/`; collections `stories`, `explainers`, `factchecks`, `numbers`, `people`) | Every item is tagged with the one domain it is about and links to that domain's pages |
+| **Contribute** | Every way in: share words and stories, report a place, prices, volunteer, partner (`/contribute/`, `/community/share/`, `/report/`) | Each contribution type routes to its domain and that domain's consent and review rules |
+| **Trust and about** | Who we are, rules, corrections, privacy, open data and API, the brand, partners and licensing (`/about/*`, `/api/`, `/files/`, `corrections.json`); `/review/` is internal | Shared by all domains; says plainly which data is open and which is licensed |
+
+### How domains are kept apart
+
+1. **One home per item.** Each page, dataset and content entry has one domain. A page that touches two (a ward's farm-gate prices, a clinic built from a county budget) lives in its main domain and links to the other; it never mixes their figures.
+2. **Never mix the money.** Public money (domain 5) never adds to, or is compared directly with, business, household or national figures (domain 6, or national funds) unless the same source and year allow it. County figures for Kisii and Nyamira are never added together.
+3. **Farming splits by purpose.** Indigenous seeds, crops and husbandry knowledge are domain 3; produce, prices and cooperatives are domain 6; agriculture department budgets are domain 5; extension offices and services are domain 4.
+4. **The two trees stay separate.** The people tree (domain 2) and the land tree (domains 4 to 6) are not linked: clans and villages are not directly related. A family's link to a place appears only in its own approved entry. Land-and-nature entries (domain 3) are never organised by clan.
+5. **Each domain keeps its own review route.** Language and culture: consent, the linguists, the Knowledge Council. Land and nature: the Knowledge Council and the traditional-knowledge rules. Governance, money and economy: the editor, sources and evidence labels.
+6. **Each domain keeps its own data control.** Domains 1 to 3 are licensed only. Domains 4 to 6 are the civic record; the owner sets their open-data licence.
+7. **Readers always know where they are.** The domain shows in the menu, the page's kicker label and the breadcrumbs, within brand v5 (no new colours: a label, not a hue).
+8. **The code carries it.** Every content collection, data file and page is mapped to its domain in one registry (to build: `src/lib/domains.js`), and the data checks refuse a new collection or data file without one.
+
+### How the menu holds them (until the research brief confirms it)
+
+| Menu section | Domains |
+|---|---|
+| **Gusii** | 1 Ekegusii language · 2 People and culture · 3 Land and nature knowledge (three groups in the section) |
+| **Places** | 4 Governance and public services |
+| **Money** | 5 Public money (economy pages move out) |
+| **Economy** | 6 Economy and business (from `/money/economy/` and `/money/farming/`, with redirects) |
+| **Stories** | The Stories layer, filterable by domain |
+| Footer and phone menu | Trust and about; **Contribute** stays the one button |
+
+This keeps five sections in the menu (About moves to the footer and the phone menu) and four plus Contribute in the phone tab bar. The research-led marketing brief (`reports/Gusii Daily marketing brief prompt.md` in the owner's workspace) tests the labels and this menu before the copy is rewritten.
 
 ## 1. People: Gusii comes first
 
