@@ -8,6 +8,11 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 - **Licence form:** topic `licence` in `functions/_shared/contact.js` (tier A or B, organisation, intended use; folded into the stored message, no table change), shown by `ContactForm` when `topics={['licence']}`. Tests in `functions/_shared/contact.test.js`.
 - **Sweep:** non-profit, NGO, charity, PBO, spin-off removed from public copy; legal name Underdawgs Rising Group; "Official claim" label text; no "Gusii AI" or "open data" in public copy (`scripts/public-copy.test.js`).
 - **Not built:** key-gating of `/api/` and `/files/` (needs a decision on keys and hosting); the files and API still answer to everyone, with a licence notice. `/api/` and `/files/` have no human index page of their own, so the notice sits on Data and licences and in every JSON file's `licence` field. The page addresses were not moved (address clean-up is a later round).
+## Domain registry and vocabulary check (29 Nov 2026, branch feat/b2-registry, decision #144)
+
+- **Registry:** `src/lib/domains.js` (7 domains, 4 layers, `domainFor`, `domainOfCollection`, `domainOfDataFile`, `nav` description). `src/lib/domains.test.js` fails on any unmapped collection, data file or page. `src/nav.js` is not replaced yet.
+- **Vocabulary:** `src/data/vocabulary.json`; `scripts/check-vocabulary.mjs` (in `npm test`) fails only on new violations over `scripts/vocabulary-baseline.json` (76 existing in source copy, mostly "the county" alone, "database", "open data"). `node scripts/check-vocabulary.mjs --dist` reports the built pages (6,588 occurrences, mostly shared nav and footer). After fixing wording, run `--update-baseline` to lower it.
+- **Next:** drive the baseline to zero; generate `src/nav.js` from the registry; kicker, group and licence line on every page.
 
 ## The land chain (28 Nov 2026, branch feat/chain, decision #141, hierarchy phase 3)
 
