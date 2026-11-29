@@ -19,6 +19,7 @@
     "db:migrate:local": "wrangler d1 migrations apply nyamira-corrections --local",
     "db:migrate:remote": "wrangler d1 migrations apply nyamira-corrections --remote",
     "test": "node --test --test-concurrency=3",
+    "preview:phone": "node scripts/preview-phone.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:national": "node scripts/national/check-national.mjs",
