@@ -24,7 +24,7 @@ export async function GET() {
     ['Watch', '/stories/videos/', 'videos explainers'], ['Explainers', '/stories/explainers/'], ['Number of the week', '/stories/number-of-the-week/'],
     ['Administration: who holds each seat', '/counties/government/offices/', 'governor deputy speaker mca senator mp woman representative'], ['What the county must do', '/counties/government/how-governed/', 'fourth schedule functions constitution devolution responsible'],
     ['About', '/about/'], ['Contact us', '/about/contact/', 'tips concerns'], ['Careers and volunteering', '/about/careers/', 'jobs correspondents'], ['Partner with us', '/about/partners/', 'data licence research sponsorship'], ['Counties', '/counties/', 'Kisii Nyamira constituencies wards Gusii homeland'], ['Kisii County', '/counties/kisii/', 'population voters wards budget'], ['Nyamira County', '/counties/nyamira/', 'population facts'], ['Community', '/gusii/', 'Abagusii Gusii culture Ekegusii language archive'], ['How we work', '/about/rules/', 'evidence labels corrections'],
-    ['Right of reply', '/about/rules/#right-of-reply'], ['Glossary', '/about/glossary/'], ['Terms and reuse', '/about/rules/#terms'], ['Privacy', '/about/rules/#privacy'],
+    ['Corrections', '/about/corrections/', 'wrong figure mistake fix report correction log'], ['Right of reply', '/about/rules/#right-of-reply'], ['Glossary', '/about/glossary/'], ['Terms and reuse', '/about/rules/#terms'], ['Privacy', '/about/rules/#privacy'],
     ['Alerts', '/alerts/', 'emergency disruption notice incident flood fire road closure outage'],
     ['Fact check', '/fact-check/', 'claims true false misleading verified'],
     ["What's working", '/whats-working/', 'stories evidence water road school health working'],

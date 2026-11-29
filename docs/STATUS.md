@@ -2,6 +2,11 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Corrections page (29 Nov 2026, branch feat/r3-corrections, decision #148)
+
+- `/about/corrections/` (log from `corrections.json`, handling, right of reply, report form with the correction topic preselected, Kiswahili summary to review). "Report a wrong figure" link in `PageTools` (not on `/about/` or `/review/`), pre-filling the page address. Nav, domain registry and search updated.
+- **Not done:** the existing correction intake (D1, Turnstile) stays disabled until an owner and cadence are assigned; the page uses the contact form meanwhile.
+
 ## Clean addresses and 301 redirects (29 Nov 2026, branch feat/r2-urls, decision #146)
 
 - **New addresses:** `/gusii/` (was `/community/`), `/counties/wards/<slug>/` (+ `sheet/`), `/counties/places/<id>/`, `/counties/map/`, `/counties/government/offices/` and `how-governed/`, `/counties/nyamira/money/...` (budget, spending, revenue, budget-history, contracts, budget-simulator), `/counties/nyamira/economy/` and `farming/`, `/counties/nyamira/health/` and `schools/`, `/stories/videos|explainers|number-of-the-week/`, `/about/licences/`, `/about/contribute/` (+ `share/`, `report/`, `report/clinic/`). Full table in `docs/HIERARCHY.md`. New small pages: `/counties/money/` (county chooser) and `/stories/` (landing, until the menu work replaces it).

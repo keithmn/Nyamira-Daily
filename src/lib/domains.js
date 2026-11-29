@@ -193,6 +193,6 @@ export const nav = [
       { label: 'Contribute', path: '/about/contribute/', domain: 'contribute' }] },
     { label: 'Trust', domain: 'trust', pages: [
       { label: 'Data and licences', path: '/about/licences/' }, { label: 'Rules and privacy', path: '/about/rules/' },
-      { label: 'Corrections', planned: true }, { label: 'Glossary', path: '/about/glossary/' }, { label: 'Brand', path: '/about/brand/' }] },
+      { label: 'Corrections', path: '/about/corrections/' }, { label: 'Glossary', path: '/about/glossary/' }, { label: 'Brand', path: '/about/brand/' }] },
   ] },
 ];

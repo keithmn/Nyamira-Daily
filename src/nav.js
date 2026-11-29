@@ -87,7 +87,7 @@ export const navTree = [
     { label: 'Trust', domain: 'trust', pages: [
       { href: '/about/licences/', label: 'Data and licences', icon: 'data' },
       { href: '/about/rules/', label: 'Rules and privacy', icon: 'source' },
-      { label: 'Corrections', planned: true },
+      { href: '/about/corrections/', label: 'Corrections', icon: 'source' },
       { href: '/about/glossary/', label: 'Glossary', icon: 'learn' },
       { href: '/about/brand/', label: 'Brand', icon: 'stories' }] },
   ] },
