@@ -36,18 +36,18 @@ Found by going through the repository (29 Nov 2026): every page, data file, cont
 7. **Readers always know where they are.** The domain shows in the menu, the page's kicker label and the breadcrumbs, within brand v5 (no new colours: a label, not a hue).
 8. **The code carries it.** Every content collection, data file and page is mapped to its domain in one registry (to build: `src/lib/domains.js`), and the data checks refuse a new collection or data file without one.
 
-### How the menu holds them (until the research brief confirms it)
+### The menu to test (owner, 29 Nov 2026; not built yet)
 
-| Menu section | Domains |
+**Gusii · Counties · Stories · About.** No Contribute button for now (the Contribute page sits under About). Phone tab bar: Home · Gusii · Counties · Stories · About.
+
+| Menu section | Domains, as groups |
 |---|---|
-| **Gusii** | 1 Ekegusii language · 2 People and culture · 3 Land and nature knowledge (three groups in the section) |
-| **Places** | 4 Governance and public services |
-| **Money** | 5 Public money (economy pages move out) |
-| **Economy** | 6 Economy and business (from `/money/economy/` and `/money/farming/`, with redirects) |
-| **Stories** | The Stories layer, filterable by domain |
-| Footer and phone menu | Trust and about; **Contribute** stays the one button |
+| **Gusii** | 1 Ekegusii language · 2 People and culture · 3 Land and nature knowledge |
+| **Counties** | One roof for the land side, with the domains kept apart as groups: The counties · Services and places · Government (4) · Public money (5) · Economy (6) |
+| **Stories** | The Stories layer: Watch and read · People |
+| **About** | Trust and about, plus Contribute |
 
-This keeps five sections in the menu (About moves to the footer and the phone menu) and four plus Contribute in the phone tab bar. The research-led marketing brief (`reports/Gusii Daily marketing brief prompt.md` in the owner's workspace) tests the labels and this menu before the copy is rewritten.
+Nothing is built from this until the research-led brief (`reports/Gusii Daily marketing brief prompt.md` in the owner's workspace) has tested it, decided the possibly missing domains (history, learning Ekegusii, environment and climate, population, community institutions, national government, elections, Gusii AI and licensing, a calendar) and fixed the secondary navigation.
 
 ## 1. People: Gusii comes first
 
