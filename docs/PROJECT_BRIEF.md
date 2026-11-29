@@ -29,12 +29,12 @@ PEOPLE: Gusii comes first                     LAND AND GOVERNANCE: Places and Mo
 Abagusii                                      Gusii homeland
  └─ Clans                                      └─ Counties: Kisii, Nyamira
      └─ Sub-clans                                  └─ Constituencies
-         └─ Villages and families                      └─ Wards
+         └─ Families                                   └─ Wards
              (traits, totems, tales, names,                └─ Places: clinics, schools, roads, markets
               history: Knowledge Council review)    Money: county → department → programme → ward → project
 ```
 
-**Villages are where the two trees meet:** a village belongs to a sub-clan's story and also sits in a ward. That link is shown only with care and consent (land and clan history can be sensitive).
+**The two trees are separate.** Clans and villages are not directly related: a village is a place on the land tree; the people tree runs clan → sub-clan → family. A family's link to a place appears only in its own approved entry, with consent. The exact kinship levels and their Ekegusii names are confirmed with elders and linguists before they are built (`HIERARCHY.md`).
 
 ## Who it is for
 

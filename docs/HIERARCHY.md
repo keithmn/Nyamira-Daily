@@ -9,11 +9,11 @@ Owner, 28 Nov 2026 (decision #140). Everything Gusii Daily collects, shows and a
 | **Abagusii** | The people as a whole | History, language (Ekegusii), shared customs | Editors, with sources |
 | **Clan** | A clan of the Abagusii | Its name, origin and history, traits, totem, tales, places associated with it | **Knowledge Council** (sensitive) |
 | **Sub-clan** | A branch of a clan | The same fields, at sub-clan level | Knowledge Council |
-| **Village and family** | Where a sub-clan's people live and their lineages | Village names, family histories, elders' accounts | Knowledge Council; family consent |
+| **Family** | A family line within a sub-clan | Family histories and lineages, elders' accounts | Knowledge Council; the family's consent |
 
 Rules for the people tree:
 
-- **Nothing is written about a clan, sub-clan, village or family until elders supply and check it.** The structure can exist empty; the content cannot be guessed, inferred or machine-written.
+- **Nothing is written about a clan, sub-clan or family until elders supply and check it.** The structure can exist empty; the content cannot be guessed, inferred or machine-written.
 - **Every entry is `council` sensitivity** (the same tier as medicinal and seed knowledge in `gusii-ai`): published only with a Knowledge Council approval reference.
 - **No ranking or comparing clans.** No "largest", "oldest" or "most important". Totems are described as the clan's own account, never used as a brand mark or decoration.
 - **Names in Ekegusii are spelled as the elders and the linguists confirm**, never machine-translated.
@@ -40,13 +40,13 @@ Rules for the land tree:
 - **Never add or compare the two counties' figures** unless both come from the same source and year.
 - **"The county" only when the county is already named** in the same view; otherwise name it.
 
-## Where the trees meet: villages
+## The two trees are separate
 
-A village belongs to a sub-clan's story and also sits in a ward. Linking the two is useful (whose land, which clinic serves them) but can be sensitive (land and clan history). The link is shown only with Knowledge Council approval and never used to rank or single out a clan.
+Clans and villages are **not** directly related (owner, 29 Nov 2026): a village is a place on the land tree, and the people tree runs clan → sub-clan → family. A family lives somewhere, but the site does not map clans or families onto villages or wards. Any link between a family and a place (for example a family history that names where it settled) appears only inside that family's own approved entry, with the family's consent and Knowledge Council approval, and never to rank or single out a clan. How Abagusii kinship is actually organised (the levels below the clan, and their Ekegusii names) is being researched and confirmed with elders and the Kisii University linguists before phase 4 is built.
 
 ## How this shows on the site
 
-- **Gusii section:** Abagusii → Clans → a clan → its sub-clans → villages (once approved content exists).
+- **Gusii section:** Abagusii → Clans → a clan → its sub-clans → families (once approved content exists).
 - **Places section:** Counties (`/counties/`) → a county → its constituencies and wards → a ward → its places.
 - **Money section:** per county, down to the ward's allocations and projects.
 - **Breadcrumbs follow the tree**, so a reader always sees where they are: `Counties / Nyamira County / West Mugirango / Bogichora Ward / Ensoko Primary School` (built by `chainFor` in `src/lib/hierarchy.js`; the JSON-LD BreadcrumbList uses the same chain).
@@ -59,4 +59,4 @@ A village belongs to a sub-clan's story and also sits in a ward. Linking the two
 | 1 | Lean footer; the Counties hub (`/counties/`) with Kisii and Nyamira under it; this document and the rewritten project brief | In progress (decision #140) |
 | 2 | Wording sweep: name the county wherever it matters, show both counties the same way, say plainly where Kisii data is missing | Next |
 | 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page; Kobo forms carry the codes | **Done (decision #141):** `src/lib/hierarchy.js` and the chain check in `scripts/data-integrity.test.js` (no record failed); breadcrumbs on ward, place and county pages and in the JSON-LD; the Kobo forms (place visit, road check, market prices, knowledge survey, speech recording) ask county → constituency → ward from the register; `scripts/living/sync.mjs` refuses mismatches and derives the chain for ward-only records (`chain_derived: true`) |
-| 4 | The people structure: clans, sub-clans and villages as an empty, council-gated framework, ready for elders' content | Planned |
+| 4 | The people structure: clans, sub-clans and families as an empty, council-gated framework, ready for elders' content; levels confirmed by research and elders first | Planned |
