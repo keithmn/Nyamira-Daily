@@ -15,7 +15,7 @@ Built from the CSV sources in `fieldwork/kobo/<form>/` by `npm run fieldwork:for
 
 | Form | File | Records |
 |---|---|---|
-| Place visit | `kobo/place-visit.xlsx` | Ward, place (or a new one), location, open or not, condition, services seen working, staff on duty, water, power, photos, video ID |
+| Place visit | `kobo/place-visit.xlsx` | Ward, place (or a new one), location, open or not, condition, services seen working, staff on duty, water, power, opening hours, the institution's public contact (never a person's), accessibility, photos with caption, description and two confirmations, video ID. Version 2026112902 (decision #153) |
 | Road check | `kobo/road-check.xlsx` | Ward, road (or a new one), location, condition (good to impassable), what can pass, drains, works, photo, video ID |
 | Market prices | `kobo/market-prices.xlsx` | Ward, market, then a repeat of item, unit, quantity, price and seller type |
 
@@ -23,7 +23,9 @@ Built from the CSV sources in `fieldwork/kobo/<form>/` by `npm run fieldwork:for
 
 **Text sharing (decision #138).** A fourth language form, `kobo/text-share.xlsx` ("share a word, proverb or story"), feeds the gusii-ai text intake rather than the site: see `docs/TEXT_SHARING.md`. Build it alone with `npm run fieldwork:forms -- --only text-share`.
 
-**Privacy.** Every form ends with a box the recorder must tick: no names, faces or phone numbers. The notes field is for the reviewer and is never published. The sync copies only the fields listed in `scripts/living/sync.mjs`; photos and notes stay in Kobo.
+**Privacy.** Every form ends with a box the recorder must tick: no names, faces or phone numbers. The notes field is for the reviewer and is never published. The sync copies only the fields listed in `scripts/living/sync.mjs`; notes stay in Kobo. Photo files stay in Kobo too: the sync adds a `pending` reference to `src/data/living/photos.json` (pseudonymous reporter code, never approved by the sync) and only if the reporter ticked both photo confirmations. Review and publishing: `docs/PLACE_PHOTOS.md`.
+
+**Profile fields (decision #153).** Opening hours, the institution's contact (only if the reporter confirmed it is the institution's own) and accessibility become `profile:opening-hours`, `profile:contact` and `profile:accessibility` events in `events.json`, with the same chain checks, review and evidence labels as other fields; the place page shows them, or "Not yet collected".
 
 **Who recorded it.** "Gusii Daily field team" becomes a `visit` with the label Verified; "A resident" becomes a `resident-report` with the label Unverified.
 

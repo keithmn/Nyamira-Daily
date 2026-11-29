@@ -10,6 +10,7 @@ import { checkStatusLabel, gradeLabel } from '../../lib/road-conditions.js';
 import RoadConditionForm from '../RoadConditionForm.astro';
 
 import PlaceSummary from '../PlaceSummary.astro';
+import PlaceHero from './PlaceHero.astro';
 import { placeById } from '../../lib/places.js';
 // A road's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 const place = placeById.get(Astro.props.id);
@@ -33,6 +34,7 @@ const fromAudit = road.projectIds.length === 0;
     lead={`${where}${length}`}
     crumbs={placeCrumbs}
   />
+  <PlaceHero place={place} />
   <PlaceSummary place={place} />
 
   <div class="stack-lg" style="margin-top:8px">

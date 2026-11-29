@@ -12,6 +12,8 @@ import { latestFacilityCapabilities, observationsForFacility, validateFacilityOb
 const reviewedObservations = validateFacilityObservations(observationRecords, facilities);
 
 import PlaceSummary from '../PlaceSummary.astro';
+import PlaceHero from './PlaceHero.astro';
+import { heroOf } from '../../lib/place-photos.js';
 import { placeById } from '../../lib/places.js';
 // A facility's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
@@ -37,6 +39,7 @@ const facilityHistory = observationsForFacility(reviewedObservations, facility.i
     lead={`${facility.category} · ${facility.subtype} · ${ward.name} Ward, ${ward.subCounty}`}
     crumbs={placeCrumbs}
   />
+  <PlaceHero place={place} />
   <PlaceSummary place={place} />
 
   <div class="stack-lg" style="margin-top:8px">
@@ -65,6 +68,7 @@ const facilityHistory = observationsForFacility(reviewedObservations, facility.i
       <p class="small muted">These are dated, source-reported observations, not a live service guarantee. A later-dated record is shown as the latest observation; older reviewed entries remain in the history below.</p>
     </section>
 
+    {!heroOf(place.id) && (
     <section class="stack" aria-labelledby="facility-photo-heading">
       <h2 id="facility-photo-heading">Photographs</h2>
       <div class="photo-grid">
@@ -73,6 +77,7 @@ const facilityHistory = observationsForFacility(reviewedObservations, facility.i
         <PhotoSlot icon="map" ratio="square" title="Location" note="A map point appears once the location is reviewed. The ward is known; the exact spot is not yet." />
       </div>
     </section>
+    )}
 
     <section class="stack" aria-labelledby="facility-history-heading">
       <h2 id="facility-history-heading">Reviewed history</h2>

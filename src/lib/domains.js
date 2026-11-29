@@ -73,7 +73,7 @@ export const dataFileDomains = {
   leaders: 'governance', constitution: 'governance', asks: 'governance', assembly: 'governance',
   census: 'governance', 'census-social': 'governance', // population sits in governance (brief 5.2)
   reports: 'governance', topics: 'governance', counties: 'governance',
-  'living/events': 'governance', 'living/new-places': 'governance', 'living/now': 'governance', 'living/assembly': 'governance',
+  'living/events': 'governance', 'living/photos': 'governance', 'living/new-places': 'governance', 'living/now': 'governance', 'living/assembly': 'governance',
   // 5 public money
   money: 'money', 'budget-sectors': 'money', 'budget-steps': 'money', audit: 'money', contracts: 'money',
   wardspend: 'money', 'ward-places': 'money', ngcdf: 'money', // ngcdf is national money, labelled national

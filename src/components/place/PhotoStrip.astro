@@ -1,0 +1,31 @@
+---
+// The photo strip on a ward page (decision #153): approved place photos from this ward, at most six, loaded lazily.
+// Nothing renders when the ward has none.
+import { photosInWard, photoPath } from '../../lib/place-photos.js';
+import { placePath } from '../../lib/places.js';
+import { date } from '../../lib/fmt.js';
+
+const { ward } = Astro.props;
+const photos = photosInWard(ward, 6);
+---
+{photos.length > 0 && (
+  <section class="photo-strip" aria-labelledby="photo-strip-h">
+    <h2 id="photo-strip-h">Places in this ward, photographed</h2>
+    <ul>
+      {photos.map((p) => (
+        <li>
+          <a href={placePath(p.place_id)}>
+            <img src={photoPath(p.place_id, 640)} width="640" height={Math.round(640 * p.height / p.width)} alt={p.alt} loading="lazy" decoding="async" />
+            <span><strong>{p.place.name}</strong><br /><span class="muted">{p.credit}, {date(p.taken_on)}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .photo-strip ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .photo-strip a { display: block; text-decoration: none; color: inherit; }
+  .photo-strip img { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); background: var(--surface-2, #eee); }
+  .photo-strip span { display: block; font-size: .875rem; margin-top: 4px; }
+</style>

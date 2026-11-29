@@ -1,0 +1,35 @@
+---
+// The hero of a place page (decision #153; docs/MAP_HERO.md, brief 7.5): the approved profile photo when there is
+// one, with the zoomed ward map below it; otherwise the zoomed ward map alone. The photo is the only eager image
+// on the page, has explicit width and height and a 640/1200 srcset, plain alt text and a caption with credit and date.
+import MapHero from '../map/MapHero.astro';
+import { heroOf, photoPath } from '../../lib/place-photos.js';
+import { date } from '../../lib/fmt.js';
+import { wardName } from '../../lib/places.js';
+
+const { place } = Astro.props;
+const photo = heroOf(place.id);
+const ward = place.wards[0] ?? null;
+// Public display rounds the position to about 10 m (4 decimal places); the exact point stays in the source data.
+const r4 = (n) => Number(n.toFixed(4));
+const point = place.coordinates ? { lon: r4(place.coordinates.lon), lat: r4(place.coordinates.lat), label: place.name } : null;
+---
+{photo && (
+  <figure class="place-photo">
+    <img src={photoPath(place.id, 1200)} srcset={`${photoPath(place.id, 640)} 640w, ${photoPath(place.id, 1200)} 1200w`} sizes="(min-width: 1000px) 960px, 100vw"
+      width={photo.width} height={photo.height} alt={photo.alt} loading="eager" fetchpriority="high" decoding="async" />
+    <figcaption>{photo.caption} <span class="muted">Photo: {photo.credit}, taken {date(photo.taken_on)}.</span></figcaption>
+  </figure>
+)}
+{ward && (
+  <section class="place-map" aria-label={`Map of ${place.name}'s ward`}>
+    <MapHero extent={point ? 'point' : 'ward'} ward={ward} point={point ?? undefined} layer="ward-outline" id="place-map" listHref={`/counties/wards/${ward}/`} listLabel={`Everything listed in ${wardName(ward)} Ward`} />
+  </section>
+)}
+<style>
+  .place-photo { margin: 0; }
+  .place-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); background: var(--surface-2, #eee); }
+  @media (min-width: 900px) { .place-photo img { max-height: 440px; object-fit: cover; } }
+  .place-photo figcaption { font-size: .875rem; margin-top: 6px; }
+  .place-map { margin-top: 12px; }
+</style>

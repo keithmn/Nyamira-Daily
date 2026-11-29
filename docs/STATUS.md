@@ -5,6 +5,11 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 ## Learn Ekegusii and Land and nature (29 Nov 2026, branch feat/r6-gusii, decision #154)
 
 Build items 15 and 17. **Built:** `/gusii/language/learn/` (framework, schools route, partnership form); `/gusii/nature/` and four kind pages from one template (`[kind]`); `src/lib/nature.js` (Council gate, medicinal gate, no coordinates) with `nature.test.js`; `src/lib/language-status.js` (status flow gate); schema fields on `language` and the five nature collections; menu, registry, search; `docs/LANGUAGE_ENTRIES.md`, `docs/NATURE_ENTRIES.md`. **Not done:** no entries, no lessons collection, no Medicine page (by design); the Ekegusii menu labels and the spelling guide wait for the linguists; the legal summary on `/gusii/nature/` follows the strategy report and has not had a lawyer's review. `/gusii/knowledge/` stays in the planned set (unused).
+## Map M3: place profiles and photos (29 Nov 2026, branch feat/r6-place, decision #153)
+
+- **Built:** place-visit form v2026112902 (hours, institution contact, accessibility, photo caption/alt/two confirmations); `photos.json` review file and validator (`src/lib/place-photo-rules.js`, tested); `npm run photos:process` (sharp, optional; EXIF stripped, 1200/640 px WebP within 120 KB); `PlaceHero.astro` (photo then ward map, or map alone) on facility, road and project pages; `PhotoStrip.astro` on both ward page types; profile rows and latest-visit caption in `PlaceSummary`; sync carries `profile:*` events and pending photo references. Docs: `docs/PLACE_PHOTOS.md`.
+- **Checked:** with a generated test photo (removed afterwards): place page with and without a photo, a road, and a ward page at 375 and 1440 px, no sideways scroll, no script errors; the hero photo is the only eager image.
+- **Not done:** share images from place photos (the share-card script draws ward cards only); galleries (one photo per place); no real photos or profile data yet; the exact point is not stored from Kobo (map uses listed coordinates).
 
 ## People tree and History shell (29 Nov 2026, branch feat/r5-people, decision #152)
 

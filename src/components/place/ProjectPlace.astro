@@ -12,6 +12,7 @@ import wards from '../../data/wards.json';
 import ContractRow from '../ContractRow.astro';
 import { forProject } from '../../lib/contracts.js';
 import PlaceSummary from '../PlaceSummary.astro';
+import PlaceHero from './PlaceHero.astro';
 import { placeById } from '../../lib/places.js';
 // A county project's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
@@ -28,6 +29,7 @@ const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first
 ---
 <Base chain={placeCrumbs.slice(0, -1)} title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
   <PageHead eyebrow={`County project · ${w ? w.name + ' ward' : 'County-wide'} · ${id}`} title={title} crumbs={placeCrumbs} />
+  <PlaceHero place={place} />
   <PlaceSummary place={place} />
   <div class="stack-lg" style="margin-top:8px">
     {first.name.length > 110 && <p>{first.name}</p>}
