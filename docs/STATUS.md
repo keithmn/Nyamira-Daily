@@ -2,6 +2,10 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## People tree and History shell (29 Nov 2026, branch feat/r5-people, decision #152)
+
+Build item 13. `src/data/people-tree.json` and `src/lib/people-tree.js` hold five configurable levels and the seven clan groups (alphabetical, each cited, status to confirm). Content fields (history, traits, totem, tales) are empty and render only with `council_status` approved, an approval reference and consent. Pages: `/gusii/clans/`, seven `/gusii/clans/<slug>/` pages and `/gusii/history/` (People and culture group), all with the "No approved content yet" empty state and no map or photos. The Abagusii page links in. Review route and checklist: `docs/PEOPLE_TREE.md`. Open for elders and linguists: labels, count, spellings, terms, colonial-era names. Primary texts (Mayer, LeVine and LeVine, Ochieng') still to obtain.
+
 ## Copy rewrite of existing pages (29 Nov 2026, branch feat/r4-copy, decision #149)
 
 Build item 7. Pages now follow the brief's copy style sheet (section 8), the vocabulary file and positioning short form A ("Gusii Daily keeps the Gusii language and story, with the community"). Copy-check baseline lowered from **76 to 4**; the 4 left are not copy (the evidence-label value `official` in a content file and a code expression, and the internal topic key `open-data`, which stays because it feeds an address). Wording fixes: bare "the county" named, "directory", "field guide", "knowledge base", "open dataset" and loose "database" gone. Kickers now name the domain (Language, People and culture, Services and places, Government, Public money, Environment and climate, Contribute, About, Stories). Hand-written crumbs that said "Places", "Money" or "Community" now use `menuCrumbs()` or the menu's names. Kiswahili text was not changed. Not touched (other engineer): `src/nav.js`, `src/lib/domains.js`, Counties landing, `counties/environment/**`, `counties/government/**`.

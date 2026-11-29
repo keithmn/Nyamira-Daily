@@ -1,0 +1,8 @@
+---
+// The empty state for people-tree and history pages (decision #152): shown whenever nothing has been approved yet.
+interface Props { what?: string }
+const { what = 'content' } = Astro.props;
+---
+<div class="callout" role="status">
+  <span><strong>No approved {what} yet.</strong> We are working with elders and the Knowledge Council. Nothing is shown here until it has a named source, the Council's approval and the consent of the people it is about.</span>
+</div>

@@ -64,6 +64,8 @@ export const collectionDomains = {
 export const dataFileDomains = {
   // 1 language
   'language-meta': 'language', 'living/progress': 'language',
+  // 2 people and culture
+  'people-tree': 'people-culture',
   // 4 governance and public services
   'ward-register': 'governance', wards: 'governance', facilities: 'governance', 'facility-observations': 'governance',
   health: 'governance', schools: 'governance', roads: 'governance', 'road-conditions': 'governance',
@@ -91,6 +93,8 @@ export const pagePrefixes = {
   '/gusii/language': 'language',
   '/gusii/abagusii': 'people-culture',
   '/gusii/archive': 'people-culture',
+  '/gusii/clans': 'people-culture',
+  '/gusii/history': 'people-culture',
   '/heritage': 'people-culture',
   // Counties section
   '/counties': 'governance', '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
@@ -153,8 +157,8 @@ export const nav = [
       { label: 'Grammar', path: '/gusii/language/grammar/' }, { label: 'Progress', path: '/gusii/language/progress/' },
       { label: 'Learn Ekegusii', planned: true }] },
     { label: 'People and culture', domain: 'people-culture', pages: [
-      { label: 'The Abagusii', path: '/gusii/abagusii/' }, { label: 'Clans', planned: true, hiddenUntilCouncil: true },
-      { label: 'History', planned: true }, { label: 'Culture archive', path: '/gusii/archive/' }] },
+      { label: 'The Abagusii', path: '/gusii/abagusii/' }, { label: 'Clans', path: '/gusii/clans/' },
+      { label: 'History', path: '/gusii/history/' }, { label: 'Culture archive', path: '/gusii/archive/' }] },
     { label: 'Land and nature', domain: 'land-nature', pages: [
       { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },
       { label: 'Seeds and crops', planned: true }, { label: 'Animals', planned: true }] },

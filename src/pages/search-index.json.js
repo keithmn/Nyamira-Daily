@@ -10,6 +10,7 @@ import { planned } from '../config.js';
 import F from '../data/fees.json' with { type: 'json' };
 import W from '../data/wardspend.json' with { type: 'json' };
 import { entries } from '../lib/content.js';
+import { clanGroups } from '../lib/people-tree.js';
 
 export async function GET() {
   const items = [];
@@ -23,7 +24,7 @@ export async function GET() {
     ['Contracts', '/counties/nyamira/money/contracts/', 'tenders contractors project tracker'], ['The Nyamira economy', '/counties/nyamira/economy/', 'economy tea bonus ng-cdf national contracts market prices income'],
     ['Watch', '/stories/videos/', 'videos explainers'], ['Explainers', '/stories/explainers/'], ['Number of the week', '/stories/number-of-the-week/'],
     ['Administration: who holds each seat', '/counties/government/offices/', 'governor deputy speaker mca senator mp woman representative'], ['What the county must do', '/counties/government/how-governed/', 'fourth schedule functions constitution devolution responsible'],
-    ['About', '/about/'], ['Contact us', '/about/contact/', 'tips concerns'], ['Careers and volunteering', '/about/careers/', 'jobs correspondents'], ['Partner with us', '/about/partners/', 'data licence research sponsorship'], ['Counties', '/counties/', 'Kisii Nyamira constituencies wards Gusii homeland'], ['Kisii County', '/counties/kisii/', 'population voters wards budget'], ['Nyamira County', '/counties/nyamira/', 'population facts'], ['Community', '/gusii/', 'Abagusii Gusii culture Ekegusii language archive'], ['How we work', '/about/rules/', 'evidence labels corrections'],
+    ['About', '/about/'], ['Contact us', '/about/contact/', 'tips concerns'], ['Careers and volunteering', '/about/careers/', 'jobs correspondents'], ['Partner with us', '/about/partners/', 'data licence research sponsorship'], ['Counties', '/counties/', 'Kisii Nyamira constituencies wards Gusii homeland'], ['Kisii County', '/counties/kisii/', 'population voters wards budget'], ['Nyamira County', '/counties/nyamira/', 'population facts'], ['Community', '/gusii/', 'Abagusii Gusii culture Ekegusii language archive'], ['The Abagusii', '/gusii/abagusii/', 'Gusii people history culture identity'], ['Clans', '/gusii/clans/', 'clan groups people tree Abagusii structure lineage family homestead'], ['History', '/gusii/history/', 'Abagusii history sources reading list Mayer LeVine Ochieng'], ['How we work', '/about/rules/', 'evidence labels corrections'],
     ['Corrections', '/about/corrections/', 'wrong figure mistake fix report correction log'], ['Right of reply', '/about/rules/#right-of-reply'], ['Glossary', '/about/glossary/'], ['Terms and reuse', '/about/rules/#terms'], ['Privacy', '/about/rules/#privacy'],
     ['Environment and climate', '/counties/environment/', 'rain rainfall rivers landslide flood forecast weather climate kenya met meteorological'],
     ['Environment alerts', '/counties/environment/alerts/', 'alert flood landslide storm weather advisory emergency notice'],
@@ -74,6 +75,8 @@ export async function GET() {
   if (live('/counties/environment/alerts/')) for (const e of await alertItems()) add(e.data.title, `/counties/environment/alerts/${e.id}/`, `${e.data.summary} ${e.data.wards.join(' ')}`, `Alert · ${e.data.level}`);
   // Ekegusii language entries (decision #129): each word or phrase is searchable by its Ekegusii term and English translation
   const { languageItems } = await import('../lib/language.js');
+  // Clan groups, in alphabetical order: the name only, as the sources give it (decision #152)
+  for (const g of clanGroups()) add(`${g.name} clan group`, `/gusii/clans/${g.slug}/`, 'clan group to confirm', 'Clan group');
   for (const e of await languageItems()) add(`${e.data.term} — ${e.data.translationEn}`, `/gusii/language/words/#cat-${e.data.category}`, `${e.data.translationSw ?? ''} ${e.data.usageExample ?? ''} ${e.data.category}`.trim(), 'Ekegusii');
   // Tool pages
   if (live('/ask/')) add('Ask Nyamira', '/ask/', 'right to information article 35 access to information request county government', 'Tool');

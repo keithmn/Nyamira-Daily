@@ -1,0 +1,93 @@
+---
+// Clans (decision #152; brief 5.3). The structure of the people tree and the clan groups as the sources give them.
+// No details about any group until the Knowledge Council approves. Never ranked, never mapped.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import NoApprovedContent from '../../../components/NoApprovedContent.astro';
+import { menuCrumbs } from '../../../nav.js';
+import { levels, clanGroups, sourceTerms, levelById } from '../../../lib/people-tree.js';
+const groups = clanGroups();
+const terms = sourceTerms();
+const steps = [
+  ['Sources', 'A group, clan or family is named only where a published source names it, with the citation shown.'],
+  ['Elders and linguists', 'Elders and the Kisii University linguists confirm the names, the spellings and the levels.'],
+  ['Consent', 'The elders and, for a family, the family agree to what is written.'],
+  ['Knowledge Council', 'The Council approves each entry and its reference is recorded. Only then does it appear.'],
+];
+---
+<Base title="Clans" description="How the Abagusii people are organised, from named sources. The clan groups are listed as the sources give them, to be confirmed with elders.">
+  <PageHead eyebrow="People and culture" title="Clans" lead="How the Abagusii are organised, from named sources. We list the clan groups the sources name. We write nothing about any of them until elders and the Knowledge Council approve it." crumbs={menuCrumbs('/gusii/clans/')} />
+  <div class="stack-lg">
+
+    <p class="callout"><span><strong>Being confirmed.</strong> The names, the count (sources say six or seven) and the spellings on this page are being confirmed with elders and the Kisii University linguists. Treat everything here as to confirm.</span></p>
+
+    <section class="fg-sheet stack" aria-labelledby="levels">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">THE LEVELS</span>
+        <h2 id="levels">How the people tree is built</h2>
+        <p class="small muted">The sources describe a ladder from the whole people down to a single home. We set the levels out here so elders can change them. We add, drop or rename a level when they tell us to.</p>
+      </div>
+      <ol class="rows">
+        {levels().map((l, i) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px">
+            <span class="t">{i + 1}. {l.label}</span>
+            <span class="d">{l.plain}</span>
+            <span class="small muted">Source: {l.source}. Status: {l.status}.</span>
+          </div></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="groups">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">CLAN GROUPS</span>
+        <h2 id="groups">The clan groups the sources name</h2>
+        <p class="small muted">Listed in alphabetical order, and for no other reason. The order says nothing about any group. We give no counts, comparisons or places.</p>
+      </div>
+      <ul class="rows">
+        {groups.map((g) => (
+          <li><a class="row-link" href={`/gusii/clans/${g.slug}/`}>
+            <span><span class="t">{g.name}</span><span class="d">Named by the eHRAF summary and Hakansson. Status: {g.status}. No approved content yet.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="small muted">Where the sources differ: the eHRAF summary and Hakansson list seven clan clusters. Wikipedia, a tertiary source, lists six principal clans. The eHRAF summary writes Getutu for Kitutu and Nchari for Wanjare. Whether these are clans or clan groups, and whether the count is six or seven, is for elders to say.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="terms">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">TERMS IN THE SOURCES</span>
+        <h2 id="terms">Words the sources use</h2>
+        <p class="small muted">We quote these from the sources. They are not Gusii Daily's own labels. All are to confirm with elders and the Kisii University linguists, and sources spell some of them differently.</p>
+      </div>
+      <ul class="rows">
+        {terms.map((t) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px">
+            <span class="t">For the {levelById(t.level)?.label.toLowerCase()}: "{t.quote}"</span>
+            <span class="d">Quoted from {t.quoted_from}.{t.also ? ` ${t.also}.` : ''} To confirm.</span>
+          </div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="approval">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">HOW CONTENT IS APPROVED</span>
+        <h2 id="approval">Nothing is written until it is approved</h2>
+      </div>
+      <ol class="rows">
+        {steps.map(([t, d], i) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">{i + 1}. {t}</span><span class="d">{d}</span></div></li>
+        ))}
+      </ol>
+      <p>We never rank clans or groups, and we never put them on a map. We do not profile living people. Read <a href="/about/rules/">how we work</a>, or <a href="/about/contribute/share/">share a source or an elder to record</a>.</p>
+      <h3>What an entry looks like until then</h3>
+      <NoApprovedContent what="content for this group" />
+      <div class="fg-cta-row">
+        <a class="fg-cta-btn" href="/about/contribute/share/">Share a source or an elder to record</a>
+        <a class="fg-outline-btn" href="/gusii/abagusii/">The Abagusii</a>
+      </div>
+    </section>
+  </div>
+</Base>

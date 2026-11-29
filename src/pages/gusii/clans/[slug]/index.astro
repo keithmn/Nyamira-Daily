@@ -1,0 +1,38 @@
+---
+// One clan group (decision #152). Name, citation and the confirm note only, until the Knowledge Council approves more.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import NoApprovedContent from '../../../../components/NoApprovedContent.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { clanGroups, approvedContent } from '../../../../lib/people-tree.js';
+export function getStaticPaths() {
+  return clanGroups().map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const shown = approvedContent(g);
+---
+<Base title={`${g.name} (clan group)`} description={`${g.name}, a clan group named in the sources. Names and spellings are being confirmed with elders.`}>
+  <PageHead eyebrow="People and culture" title={g.name} lead="A clan group named in the sources." crumbs={menuCrumbs(`/gusii/clans/${g.slug}/`, { current: g.name })} />
+  <div class="stack-lg">
+    <p class="callout"><span><strong>Being confirmed.</strong> The name, the count of clan groups (sources say six or seven) and the spelling are being confirmed with elders and the Kisii University linguists.</span></p>
+    <section class="fg-sheet stack" aria-labelledby="cite">
+      <div class="fg-sec-head is-compact"><span class="fg-kicker">NAMED BY</span><h2 id="cite">Where the sources name {g.name}</h2></div>
+      <ul class="rows">
+        {g.citations.map((c) => (
+          <li><div style="padding:10px 0; display:flex; flex-direction:column; gap:2px"><a class="t" href={c.url}>{c.source}</a><span class="d">{c.note}</span></div></li>
+        ))}
+      </ul>
+      <p class="small muted">Status: {g.status}.</p>
+    </section>
+    <section class="fg-sheet stack" aria-labelledby="content">
+      <div class="fg-sec-head is-compact"><span class="fg-kicker">ACCOUNT</span><h2 id="content">What we can say</h2></div>
+      {shown.length === 0 ? <NoApprovedContent /> : shown.map((f) => (
+        <div><h3>{f.field}</h3><p>{f.body}</p><p class="small muted">Approved: {f.approved_ref}.</p></div>
+      ))}
+    </section>
+    <div class="fg-cta-row">
+      <a class="fg-cta-btn" href="/gusii/clans/">All clan groups and how this works</a>
+      <a class="fg-outline-btn" href="/about/contribute/share/">Share a source or an elder to record</a>
+    </div>
+  </div>
+</Base>
