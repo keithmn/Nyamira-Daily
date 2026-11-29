@@ -166,7 +166,7 @@ export const nav = [
   { id: 'counties', label: 'Counties', landing: '/counties/', groups: [
     { label: 'The counties', domain: 'governance', pages: [
       { label: 'Kisii County', path: '/counties/kisii/' }, { label: 'Nyamira County', path: '/counties/nyamira/' },
-      { label: 'Wards', path: '/counties/wards/' }, { label: 'Population', planned: true }] },
+      { label: 'Wards', path: '/counties/wards/' }, { label: 'Population', path: '/counties/population/' }] },
     { label: 'Services and places', domain: 'governance', pages: [
       { label: 'Map', path: '/counties/map/' }, { label: 'Health', path: '/counties/nyamira/health/' }, { label: 'Schools', path: '/counties/nyamira/schools/' },
       { label: 'Roads', planned: true }, { label: "What's working", path: '/whats-working/' }] },

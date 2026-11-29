@@ -56,7 +56,7 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 |---|---|---|
 | M0 | Licence audit; contrast test of the green ramp | **Done** 29 Nov 2026 (decision #147) |
 | M1 | The `MapHero` component and layer registry; the Home, counties, county and ward heroes from existing boundaries | **Done** 29 Nov 2026 (decision #147) |
-| M2 | Money and population choropleths per county; place points by type | Next |
+| M2 | Money and population choropleths per county; place points by type | **Done** 29 Nov 2026 (decision #151) |
 | M3 | Place profiles from Kobo, with the photo review queue and photo heroes | |
 | M4 | Economy layers (markets, prices, value chains) as data arrives | |
 
@@ -103,3 +103,13 @@ Adjacent steps differ by only 1.28, 1.43 and 2.05 to 1, so **fills alone do not 
 - **Heroes now in place:** Home (both counties, with the "Find your ward" picker and the 65-ward list by constituency right under the map, owner decision 8); `/counties/` (both counties); `/counties/kisii/` and `/counties/nyamira/` (that county zoomed, constituency lines, the other county faded); every ward page `/counties/wards/<slug>/` (that ward zoomed, OpenStreetMap places, touching wards faded and named). Place pages keep their hero until M3. `/counties/map/` keeps `AtlasMap` (pan and zoom views; moving it is an M2 job).
 - **Sizes (gzipped, measured on the build):** Home hero about 14 KB, `/counties/` 14 KB, Kisii 13 KB, Nyamira 11 KB, ward heroes 2 to 3 KB. All under the 30 KB budget.
 - **Not done in M1:** places by type (all points use one Ink symbol; M2); constituency pages (the extent works, no page exists yet); a real low-end Android and screen-reader pass (to do before M2 ships).
+
+## M2: what was built (29 Nov 2026, decision #151)
+
+- **Honest shading, in code (`src/lib/choropleth.js`):** values are rates; at most four quantile classes (the green-4 scale, Green Deep on top); breaks are rounded for display and every break is in the legend ("3.14% to under 4.27%", the last class "to" the highest ward) with the number of wards in each class; one county per scale (rows from two counties throw, and the registry layers allow the county extent only); a ward with no value is "not yet collected" and a ward under the layer's minimum denominator is "too few to rate", both drawn with the Ink hatch, never zero and never the lowest class. Tests: `src/lib/choropleth.test.js`.
+- **Layers:** `voters-share` (share of the county's registered voters per ward; IEBC 2022, official) and `ward-budget-per-voter` (Nyamira FY2025/26 ward-coded budget lines per registered voter, minimum 1,000 voters; Kisii is all "Not yet collected"). Both carry the brief 7.7 fields. Data in `src/lib/choropleth-data.js`.
+- **`MapHero`** accepts the choropleth layers with `extent="county"`; the legend, the unit line and the text alternative (highest and lowest three wards) come from the model. **`RateMap.astro`** adds the source line with the evidence label, a note slot and the sortable table (a tiny progressive-enhancement script; the table reads fine without it).
+- **Place points by type:** Ink shapes, never hue (triangle school, cross health, diamond place of worship, square market, circle village, centre or other), each in the legend with its count. Places from the places model with coordinates that OSM lacks are added as "other"; nothing is drawn twice. Roads and projects have no coordinates, so they are not drawn.
+- **Where:** `/counties/nyamira/money/` (hero: Nyamira per voter; Kisii hatched in a toggle), `/counties/population/` (voters by ward per county). Not done: `/counties/map/` stays AtlasMap.
+- **Sizes (gzipped hero markup):** 12.4 to 14.2 KB per county hero; ward heroes 3.1 KB. All under 30 KB.
+- **Population page:** the census has no ward figures, so the ward maps show registered voters and say so; ward population fields stay null.

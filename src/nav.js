@@ -35,7 +35,7 @@ export const navTree = [
       { href: '/counties/kisii/', label: 'Kisii County', icon: 'map' },
       { href: '/counties/nyamira/', label: 'Nyamira County', icon: 'map' },
       { href: '/counties/wards/', label: 'Wards', icon: 'ward' },
-      { label: 'Population', planned: true }] },
+      { href: '/counties/population/', label: 'Population', icon: 'people' }] },
     { label: 'Services and places', domain: 'governance', pages: [
       { href: '/counties/map/', label: 'Map', icon: 'map', also: ['/counties/places/'] },
       { href: '/counties/nyamira/health/', label: 'Health', icon: 'health' },

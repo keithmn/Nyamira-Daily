@@ -5,6 +5,12 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 ## People tree and History shell (29 Nov 2026, branch feat/r5-people, decision #152)
 
 Build item 13. `src/data/people-tree.json` and `src/lib/people-tree.js` hold five configurable levels and the seven clan groups (alphabetical, each cited, status to confirm). Content fields (history, traits, totem, tales) are empty and render only with `council_status` approved, an approval reference and consent. Pages: `/gusii/clans/`, seven `/gusii/clans/<slug>/` pages and `/gusii/history/` (People and culture group), all with the "No approved content yet" empty state and no map or photos. The Abagusii page links in. Review route and checklist: `docs/PEOPLE_TREE.md`. Open for elders and linguists: labels, count, spellings, terms, colonial-era names. Primary texts (Mayer, LeVine and LeVine, Ochieng') still to obtain.
+## Map M2: shaded maps, place shapes, Population page (29 Nov 2026, branch feat/r5-map, decision #151)
+
+- **Built:** choropleth layers `voters-share` and `ward-budget-per-voter` (rates, one county per scale, 4 classes, legend with breaks, hatch states); `RateMap.astro` (map, source, sortable table); heroes on `/counties/nyamira/money/` (Kisii hatched, in a toggle) and `/counties/population/` (new page, Counties, The counties group); place points by type on ward maps; tests in `src/lib/choropleth.test.js` and `map-layers.test.js`.
+- **Sizes (gzipped hero markup):** money overview 12.4 KB (Nyamira) and 13.7 KB (Kisii); population 14.2 KB (Kisii) and 12.3 KB (Nyamira); ward page 3.1 KB.
+- **Not done:** `/counties/map/` (AtlasMap) has no choropleth switch. No ward population (the census does not publish it). Kisii ward budgets are not collected. The 2022 voter register and the 2025/26 budget are different years (stated on the map).
+
 
 ## Copy rewrite of existing pages (29 Nov 2026, branch feat/r4-copy, decision #149)
 
