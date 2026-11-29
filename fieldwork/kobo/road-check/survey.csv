@@ -3,7 +3,9 @@ start,start,,,,,,,,
 end,end,,,,,,,,
 today,today,,,,,,,,
 note,intro,"Record the road as it is today. Do not record anyone's name, face or phone number.",,,,,,,
-select_one ward,ward,Ward,,yes,,,,minimal,
+select_one county,county,County,Choose the county first,yes,,,,minimal,
+select_one constituency,constituency,Constituency,,yes,,,,minimal,county=${county}
+select_one ward,ward,Ward,,yes,,,,minimal,constituency=${constituency}
 select_one road,road,Road,"Type part of the name. Choose ""Not on the list"" if you cannot find it.",yes,,,,minimal autocomplete,"selected(wards, ${ward}) or wards='any'"
 text,new_road_name,Name or description of the road,For example: from Kebirigo market to the dispensary,yes,${road}='new',,,,
 geopoint,location,Location,Where you checked it,,,,,,

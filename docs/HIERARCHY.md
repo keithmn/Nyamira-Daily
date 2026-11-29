@@ -58,5 +58,5 @@ A village belongs to a sub-clan's story and also sits in a ward. Linking the two
 |---|---|---|
 | 1 | Lean footer; the Counties hub (`/counties/`) with Kisii and Nyamira under it; this document and the rewritten project brief | In progress (decision #140) |
 | 2 | Wording sweep: name the county wherever it matters, show both counties the same way, say plainly where Kisii data is missing | Next |
-| 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page; Kobo forms carry the codes | Planned |
+| 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page. **Forms and sync carry the chain** (done: Kobo forms ask county → constituency → ward from the ward register; the sync checks every record against it and derives the chain for older ward-only records) | In progress |
 | 4 | The people structure: clans, sub-clans and villages as an empty, council-gated framework, ready for elders' content | Planned |

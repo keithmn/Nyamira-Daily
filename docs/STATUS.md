@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Forms and sync carry the land chain (29 Nov 2026, branch feat/chain-forms, decision #140 phase 3)
+
+- **Forms:** place visit, road check, market prices, knowledge survey and speech recording now ask County, then Constituency, then Ward as cascading selects (), generated from  for Kisii and Nyamira (alphabetical). Submitted values are codes: county key, constituency slug, ward slug. Text sharing asks nothing about place, so it is unchanged. Rebuilt  at version 2026112901. English labels only; no Ekegusii or Kiswahili columns exist, none added.
+- **Sync:**  checks every Kobo record's county, constituency and ward against the register and refuses a mismatch with a clear message. Older records with only a ward get county and constituency from the register and carry . Events, new places and prices now carry the chain.
+- **Not verified:** the new forms are not uploaded to KoboToolbox (replace the form in each project, keeping the project). Existing submissions without county or constituency are still accepted (derived).
+
 ## Lean footer and the Counties hub (28 Nov 2026, branch feat/hierarchy-footer, decision #140)
 
 - **Footer:** logo, one line, one row of eight links (Gusii, Places, Money, Counties, About, Contact, Open data, Rules and privacy), social accounts and the legal line. The multi-column directory and the footer search box are gone.

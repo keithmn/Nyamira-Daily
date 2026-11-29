@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge } from './sync.mjs';
+import { fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
 import { validateEvents } from '../../src/lib/places.js';
 
 const ok = { uid: 'validation_status_approved', by_whom: 'reviewer1' };
@@ -24,7 +24,7 @@ test('a resident report is unverified, and a place not on the list goes to new p
 });
 
 test('road checks and market prices', () => {
-  const { events } = fromRoadChecks([{ _id: 5, today: '2026-11-21', _validation_status: ok, privacy_ok: 'OK', road: 'NYM-R0001', condition: 'impassable', passable_by: 'foot', drainage: 'blocked', works_seen: 'no', method: 'visit' }]);
+  const { events } = fromRoadChecks([{ _id: 5, today: '2026-11-21', _validation_status: ok, privacy_ok: 'OK', ward: 'township', road: 'NYM-R0001', condition: 'impassable', passable_by: 'foot', drainage: 'blocked', works_seen: 'no', method: 'visit' }]);
   assert.deepEqual(events.map((e) => `${e.field}=${e.value}`), ['condition=impassable', 'service:passable-by-foot=yes', 'service:drains=blocked']);
   assert.doesNotThrow(() => validateEvents(events));
   const prices = fromMarketPrices([{ _id: 7, today: '2026-11-22', _validation_status: ok, privacy_ok: 'OK', ward: 'township', market: 'new', new_market_name: 'Nyamira market', method: 'visit',
@@ -59,4 +59,26 @@ test('a video keeps its links as address and label, and refuses a link off the s
   const [v] = fromSheetVideos(`${head}\nv-1,T,AbCdEfGhIjK,2026-11-25,nym-f0006,/place/nym-f0006/ Chepngombe Health Centre; /money/ Money,S,KM`);
   assert.deepEqual(v.links, [{ href: '/place/nym-f0006/', label: 'Chepngombe Health Centre' }, { href: '/money/', label: 'Money' }]);
   assert.throws(() => fromSheetVideos(`${head}\nv-2,T,AbCdEfGhIjK,2026-11-25,,https://evil.example/ x,S,KM`), /site address/);
+});
+
+test('a record with a full, matching chain passes and is not marked derived', () => {
+  const { events } = fromPlaceVisits([{ ...visit, county: 'nyamira', constituency: 'borabu', ward: 'esise' }]);
+  assert.ok(events.every((e) => e.county === 'nyamira' && e.constituency === 'borabu' && e.ward === 'esise' && !e.chain_derived));
+  const kisii = resolveChain({ county: 'kisii', constituency: 'Bonchari', ward: 'bomariba' }, 'x');
+  assert.deepEqual(kisii, { county: 'kisii', constituency: 'bonchari', ward: 'bomariba' });
+});
+
+test('an older record with only a ward gets county and constituency from the register, marked derived', () => {
+  const { events } = fromPlaceVisits([visit]);
+  assert.ok(events.every((e) => e.county === 'nyamira' && e.constituency === 'borabu' && e.chain_derived === true));
+  const [p] = fromMarketPrices([{ _id: 7, today: '2026-11-22', _validation_status: ok, privacy_ok: 'OK', ward: 'township', market: 'new', new_market_name: 'M', method: 'visit', price: [{ item: 'maize', unit: 'kg', quantity: '1', price_ksh: '60' }] }]);
+  assert.equal(p.county, 'nyamira');
+  assert.equal(p.chain_derived, true);
+});
+
+test('records that disagree with the register are refused with a clear message', () => {
+  assert.throws(() => fromPlaceVisits([{ ...visit, county: 'kisii' }]), /place visit 11: ward Esise is in Nyamira County, not "kisii"/);
+  assert.throws(() => fromRoadChecks([{ _id: 5, today: '2026-11-21', _validation_status: ok, privacy_ok: 'OK', road: 'NYM-R0001', ward: 'esise', constituency: 'bonchari', method: 'visit' }]), /not "bonchari"/);
+  assert.throws(() => fromPlaceVisits([{ ...visit, ward: 'atlantis' }]), /not in the ward register/);
+  assert.throws(() => fromPlaceVisits([{ ...visit, ward: '' }]), /ward is missing/);
 });

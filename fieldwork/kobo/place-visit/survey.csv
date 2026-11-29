@@ -3,7 +3,9 @@ start,start,,,,,,,,
 end,end,,,,,,,,
 today,today,,,,,,,,
 note,intro,"Record what you see at this place, today. Do not record anyone's name, face or phone number.",,,,,,,
-select_one ward,ward,Ward,,yes,,,,minimal,
+select_one county,county,County,Choose the county first,yes,,,,minimal,
+select_one constituency,constituency,Constituency,,yes,,,,minimal,county=${county}
+select_one ward,ward,Ward,,yes,,,,minimal,constituency=${constituency}
 select_one place,place,Place,"Type part of the name. Choose ""Not on the list"" if you cannot find it.",yes,,,,minimal autocomplete,"selected(wards, ${ward}) or wards='any'"
 text,new_place_name,Name of the place,As written on its sign,yes,${place}='new',,,,
 select_one place_type,new_place_type,What kind of place is it?,,yes,${place}='new',,,,
