@@ -22,8 +22,8 @@ export const navTree = [
       { label: 'Learn Ekegusii', planned: true }] },
     { label: 'People and culture', domain: 'people-culture', pages: [
       { href: '/gusii/abagusii/', label: 'The Abagusii', icon: 'people' },
-      { label: 'Clans', planned: true, hiddenUntilCouncil: true },
-      { label: 'History', planned: true },
+      { href: '/gusii/clans/', label: 'Clans', icon: 'people' },
+      { href: '/gusii/history/', label: 'History', icon: 'stories' },
       { href: '/gusii/archive/', label: 'Culture archive', icon: 'stories' }] },
     { label: 'Land and nature', domain: 'land-nature', pages: [
       { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },

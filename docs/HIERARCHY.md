@@ -62,9 +62,12 @@ The people tree is Abagusii, clan group, clan, lineage or branch, family (homest
 | Level | What it is | What it holds | Who checks it |
 |---|---|---|---|
 | **Abagusii** | The people as a whole | History, language (Ekegusii), shared customs | Editors, with sources |
-| **Clan** | A clan of the Abagusii | Its name, origin and history, traits, totem, tales, places associated with it | **Knowledge Council** (sensitive) |
-| **Sub-clan** | A branch of a clan | The same fields, at sub-clan level | Knowledge Council |
-| **Family** | A family line within a sub-clan | Family histories and lineages, elders' accounts | Knowledge Council; the family's consent |
+| **Clan group** | A large grouping of clans, as the sources name them (seven: Kitutu, North Mugirango, South Mugirango, Majoge, Wanjare, Bassi, Nyaribari; some sources say six). **Shown**, with citations and a "to confirm" note | The name and citation only, until approved | **Knowledge Council** |
+| **Clan** | A clan of the Abagusii | Its name, origin and history, traits, totem, tales | **Knowledge Council** (sensitive) |
+| **Lineage or branch** | One flexible level below a clan (sources say lineage; some say sub-clan) | The same fields | Knowledge Council |
+| **Family (homestead)** | A family and its home | Family histories and lineages, elders' accounts | Knowledge Council; the family's consent |
+
+The levels are configurable data (`src/data/people-tree.json`, decision #152), not hard-wired. Clan groups are listed alphabetically, never ranked, never mapped. See `docs/PEOPLE_TREE.md`.
 
 Rules for the people tree:
 

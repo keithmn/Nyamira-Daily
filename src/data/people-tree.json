@@ -1,0 +1,527 @@
+{
+  "_about": "The people tree (decision #152). Levels are configurable: add, drop or relabel a level here and the pages follow. Entries carry no place, size, rank or map fields, by rule. Content fields stay empty and render only with council_status approved, an approved_ref and recorded consent. See docs/PEOPLE_TREE.md.",
+  "levels": [
+    {
+      "id": "abagusii",
+      "label": "Abagusii",
+      "plain": "The people as a whole.",
+      "source": "All sources",
+      "status": "to confirm"
+    },
+    {
+      "id": "clan-group",
+      "label": "Clan group",
+      "plain": "A large grouping of clans. Sources call these clan clusters or clan groups, and some call them clans.",
+      "source": "eHRAF summary and Hakansson (seven clusters); Wikipedia (six principal clans)",
+      "status": "to confirm"
+    },
+    {
+      "id": "clan",
+      "label": "Clan",
+      "plain": "A family line that shares descent and does not marry within itself.",
+      "source": "Hakansson; Mayer 1949 as summarised by eHRAF",
+      "status": "to confirm"
+    },
+    {
+      "id": "lineage",
+      "label": "Lineage or branch",
+      "plain": "A smaller line within a clan. This is one flexible level: sources use lineage, and some use sub-clan.",
+      "source": "Mayer 1949 (lineage); Ayuka 2017 (sub-clans)",
+      "status": "to confirm"
+    },
+    {
+      "id": "family",
+      "label": "Family (homestead)",
+      "plain": "A family and the home it keeps.",
+      "source": "Hakansson; Wikipedia; LeVine 1994 as listed by eHRAF",
+      "status": "to confirm"
+    }
+  ],
+  "source_terms": [
+    {
+      "level": "lineage",
+      "quote": "egesaku",
+      "quoted_from": "Mayer 1949, Memorandum 24, as given in the eHRAF abstract",
+      "also": "Hakansson spells it \"riiga\""
+    },
+    {
+      "level": "clan",
+      "quote": "abaamate",
+      "quoted_from": "Mayer 1949, Memorandum 24, as given in the eHRAF abstract",
+      "also": "Hakansson spells it \"eamaate\""
+    },
+    {
+      "level": "family",
+      "quote": "omochie",
+      "quoted_from": "Hakansson and Wikipedia, for a homestead",
+      "also": ""
+    }
+  ],
+  "entries": [
+    {
+      "id": "bassi",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "bassi",
+      "name": "Bassi",
+      "alt_names": [
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Ababasi"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "kitutu",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "kitutu",
+      "name": "Kitutu",
+      "alt_names": [
+        {
+          "source": "eHRAF summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "spelling": "Getutu"
+        },
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abagetutu"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "majoge",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "majoge",
+      "name": "Majoge",
+      "alt_names": [
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abamachoge"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "north-mugirango",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "north-mugirango",
+      "name": "North Mugirango",
+      "alt_names": [
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abagirango (one entry covering both Mugirango groups)"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "nyaribari",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "nyaribari",
+      "name": "Nyaribari",
+      "alt_names": [
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abanyaribari"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "south-mugirango",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "south-mugirango",
+      "name": "South Mugirango",
+      "alt_names": [
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abagirango (one entry covering both Mugirango groups)"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "wanjare",
+      "level": "clan-group",
+      "parent": null,
+      "slug": "wanjare",
+      "name": "Wanjare",
+      "alt_names": [
+        {
+          "source": "eHRAF summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "spelling": "Nchari"
+        },
+        {
+          "source": "Wikipedia, Kisii people (a tertiary source that lists six principal clans)",
+          "url": "https://en.wikipedia.org/wiki/Kisii_people",
+          "spelling": "Abanchari"
+        }
+      ],
+      "citations": [
+        {
+          "source": "eHRAF World Cultures, Gusii summary",
+          "url": "https://ehrafworldcultures.yale.edu/cultures/fl08/summary",
+          "note": "Lists seven clan clusters. Seen only as a search result; the page itself did not load for the research team."
+        },
+        {
+          "source": "Hakansson, Encyclopedia of World Cultures, Gusii entry (Encyclopedia.com, Gale, 2018 update)",
+          "url": "https://www.encyclopedia.com/places/africa/kenyan-political-geography/gusii",
+          "note": "Describes clusters of clans."
+        }
+      ],
+      "status": "to confirm",
+      "content": {
+        "history": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "traits": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "totem": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        },
+        "tales": {
+          "council_status": "none",
+          "approved_ref": "",
+          "consent": {
+            "status": "none",
+            "ref": ""
+          },
+          "body": ""
+        }
+      }
+    }
+  ]
+}

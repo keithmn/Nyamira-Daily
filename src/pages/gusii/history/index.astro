@@ -1,0 +1,45 @@
+---
+// History (decision #152; brief 5.2): a group in People and culture. A shell until the Knowledge Council approves entries.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import NoApprovedContent from '../../../components/NoApprovedContent.astro';
+import { menuCrumbs } from '../../../nav.js';
+// Primary sources the research found. None has been read in full yet.
+const readings = [
+  ['Mayer, Philip (1949)', 'The Lineage Principle in Gusii Society. International African Institute, Memorandum 24, 35 pages. Fieldwork 1946 to 1948, South Nyanza. Studies the lineage and its place among the clan and the tribal group.'],
+  ['LeVine, Robert A. and Barbara B. LeVine (1966)', 'Nyansongo: A Gusii Community in Kenya. Six Cultures Series. A community study; the catalogue records the community name as a pseudonym (to verify).'],
+  ["Ochieng', William R. (1974)", 'A Pre-Colonial History of the Gusii of Western Kenya, from about A.D. 1500 to 1914. Cited in later work on Gusii origins and settlement. Historians disagree on some points, and we will show where.'],
+];
+---
+<Base title="History" description="Abagusii history, from named sources, kept empty until elders and the Knowledge Council approve it. Includes a reading list.">
+  <PageHead eyebrow="People and culture" title="History" lead="Abagusii history, from named sources and told by several voices. This page stays empty until elders and the Knowledge Council approve what goes on it." crumbs={menuCrumbs('/gusii/history/')} />
+  <div class="stack-lg">
+    <section class="fg-sheet stack" aria-labelledby="hold">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHAT IT WILL HOLD</span>
+        <h2 id="hold">A sourced timeline, with every account named</h2>
+      </div>
+      <p>Each entry will name its source, whether a book, an archive or an elder who agreed to be recorded. Where accounts differ, we show each one and do not choose a winner. We do not rank clans or groups, we do not map them, and we do not profile living people.</p>
+      <NoApprovedContent what="history" />
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="reading">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">READING LIST</span>
+        <h2 id="reading">The main written sources</h2>
+        <p class="small muted">Our research found these primary texts. We are obtaining them and have not read them in full. Until we have, our citations come from abstracts and later works that cite them, and we give no page numbers.</p>
+      </div>
+      <ul class="rows">
+        {readings.map(([t, d]) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">{t}</span><span class="d">{d}</span></div></li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="fg-cta-row">
+      <a class="fg-cta-btn" href="/about/contribute/share/">Share a source or an elder to record</a>
+      <a class="fg-outline-btn" href="/gusii/clans/">Clans</a>
+      <a class="fg-outline-btn" href="/gusii/abagusii/">The Abagusii</a>
+    </div>
+  </div>
+</Base>

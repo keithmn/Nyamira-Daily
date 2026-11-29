@@ -68,7 +68,7 @@ export const planned = new Set([
   '/stories/fact-checks/', '/stories/people/',
   '/diaspora/', '/schools-programme/', '/fellowship/', '/state-of-nyamira/',
   // Media, news and heritage databases (decisions #63-#65): planned until their first checked entries
-  '/news/', '/show/', '/ny-watch/', '/gusii/clans/', '/gusii/knowledge/',
+  '/news/', '/show/', '/ny-watch/', '/gusii/knowledge/',
   // Phase 2: planned until a channel is set above
   ...(canReport ? [] : ['/about/contribute/report/', '/about/contribute/report/clinic/']),
   ...(adoptSignupUrl ? [] : ['/adopt/']),
