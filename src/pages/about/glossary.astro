@@ -1,5 +1,9 @@
 ---
 import { nyamiraWardCount, nyamiraConstituencyCount } from '../../lib/counts.js';
+import register from '../../data/ward-register.json';
+import { countyBySlug } from '../../county.js';
+const kisiiWardCount = register.counties.kisii.wards;
+const kisiiConstituencyCount = countyBySlug.kisii.constituencies.length;
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { menuCrumbs } from '../../nav.js';
@@ -18,7 +22,7 @@ const terms = [
   ['KCSE', 'Kenya Certificate of Secondary Education. The national exam taken at the end of secondary school, set and marked by KNEC.'],
   ['KDHS', 'Kenya Demographic and Health Survey. A nationwide household survey carried out roughly every five years, covering health, fertility, nutrition and HIV.'],
   ['KeNHA', 'Kenya National Highways Authority. The national agency responsible for major highways (Class A, B and C roads).'],
-  ['KeRRA', 'Kenya Rural Roads Authority. The national agency responsible for rural roads (Class D and below), including most roads in Nyamira County.'],
+  ['KeRRA', 'Kenya Rural Roads Authority. The national agency responsible for rural roads (Class D and below), including most of the roads listed for Nyamira County.'],
   ['KHIS', 'Kenya Health Information System. The national database of health facility records — births, vaccinations, outpatient visits and more — maintained by the Ministry of Health.'],
   ['KNEC', 'Kenya National Examinations Council. The body that sets and marks national exams, including KCSE and KCPE.'],
   ['KURA', 'Kenya Urban Roads Authority. The national agency responsible for roads in municipalities and towns.'],
@@ -32,11 +36,11 @@ const terms = [
   ['Public participation', 'The legal requirement for the county to involve residents in decisions.'],
   ['Recurrent budget', 'Money for running costs, such as salaries, drugs and fuel.'],
   ['Supplementary budget', 'A revised budget passed during the financial year to adjust spending up or down from the original approved budget.'],
-  ['Ward', `The smallest unit of elected government in Kenya. Each ward elects one MCA. Nyamira County has ${nyamiraWardCount} wards in ${nyamiraConstituencyCount} constituencies.`],
+  ['Ward', `The smallest unit of elected government in Kenya. Each ward elects one MCA. Kisii County has ${kisiiWardCount} wards in ${kisiiConstituencyCount} constituencies. Nyamira County has ${nyamiraWardCount} wards in ${nyamiraConstituencyCount} constituencies.`],
   ['Ward Development Fund', 'A share of the county development budget set aside for projects chosen at the ward level, through public participation.'],
 ];
 ---
-<Base title="Civic glossary: county government terms explained">
+<Base title="Civic glossary: county government terms explained" description="Plain meanings of the words used in county government and public money in Kenya, for readers in Kisii and Nyamira counties.">
   <PageHead eyebrow="About · Trust" title="Glossary" lead="Plain meanings of words you will meet on this site." crumbs={menuCrumbs('/about/glossary/')} />
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Maneno 30 ya bajeti na serikali ya kaunti yaliyoelezwa kwa lugha nyepesi — kama vile bajeti ya maendeleo, mgao sawa, PBB, NG-CDF na madeni yanayosubiri.</p></div>

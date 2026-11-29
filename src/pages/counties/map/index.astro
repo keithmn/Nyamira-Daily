@@ -5,30 +5,31 @@ import PageHead from '../../../components/PageHead.astro';
 import LayerSwitch from '../../../components/map/LayerSwitch.astro';
 import EvidenceLabel from '../../../components/EvidenceLabel.astro';
 import Roads from '../../../components/folded/Roads.astro';
-import { places, currentState } from '../../../lib/places.js';
+import { places, kisiiPlaces, currentState } from '../../../lib/places.js';
 import { roads } from '../../../lib/roads.js';
 import wards from '../../../data/wards.js';
 import register from '../../../data/ward-register.json';
 import CountyScope from '../../../components/CountyScope.astro';
 
 const facilities = places.filter((p) => p.kind === 'facility');
+const kisiiListed = kisiiPlaces.filter((p) => p.kind === 'facility').length;
 const checked = facilities.filter((p) => currentState(p).lastChecked).length;
 const sectorPills = [
   { href: '/counties/wards/', label: `All ${wardCount} wards` },
-  { href: '/counties/nyamira/health/', label: `Health facilities (${facilities.filter((f) => f.type === 'Health').length})` },
-  { href: '/counties/nyamira/schools/', label: `Schools & education (${facilities.filter((f) => f.type === 'Education').length})` },
-  { href: '/counties/nyamira/economy/farming/', label: `Farming & markets (${facilities.filter((f) => f.type === 'Market').length})` },
+  { href: '/counties/nyamira/health/', label: `Health facilities, Nyamira (${facilities.filter((f) => f.type === 'Health').length})` },
+  { href: '/counties/nyamira/schools/', label: `Schools & education, Nyamira (${facilities.filter((f) => f.type === 'Education').length})` },
+  { href: '/counties/nyamira/economy/farming/', label: `Farming & markets, Nyamira (${facilities.filter((f) => f.type === 'Market').length})` },
 ];
 ---
-<Base title="Map of Nyamira County" description="Find any ward, school, clinic, market or road in Nyamira County. Tap the map to see what is there and what condition it is in.">
+<Base title="Map of Kisii and Nyamira counties" description="Find any ward in Kisii or Nyamira County, and the schools, clinics, markets and roads we have listed. Tap the map to see what is there, its source and how sure we are of it.">
   <PageHead
     cover="statement"
-    figure={{ value: String(facilities.length), source: `Gusii Daily list of public places in Nyamira; ${checked} checked on site so far` }}
+    figure={{ value: String(wardCount), source: `Wards in the IEBC register for the 2022 election: ${register.wards.filter((w) => w.county === 'kisii').length} in Kisii County and ${register.wards.filter((w) => w.county === 'nyamira').length} in Nyamira County` }}
     eyebrow="Services and places"
-    title="Map"
-    lead="Choose what the map shows: ward boundaries, registered voters, Nyamira budget per voter, or places by type. Tap a ward to open its page. Each layer shows its source and how sure we are of it."
+    title="Map of Kisii and Nyamira counties"
+    lead="Choose what the map shows: ward boundaries, registered voters, Nyamira budget per voter (Kisii's is not yet collected), or places by type. Tap a ward to open its page. Each layer shows its source and how sure we are of it."
   />
-  <CountyScope covered={['Nyamira']} missing={['Kisii']} what="places" />
+  <CountyScope covered={['Kisii', 'Nyamira']} missing={['Kisii']} what="roads and on-site checks" />
 
   <div class="stack-lg">
     <ul class="fg-kpi-strip" aria-label="Places summary">
@@ -37,16 +38,20 @@ const sectorPills = [
         <div class="fg-tk-body"><strong>Wards mapped</strong><span>Across {register.constituencies.length} constituencies in two counties</span></div>
       </li>
       <li class="fg-ticket-kpi">
+        <div class="fg-tk-stub"><b>{kisiiListed}</b></div>
+        <div class="fg-tk-body"><strong>Listed places, Kisii</strong><span>2017 health facility list and OpenStreetMap; <EvidenceLabel kind="unverified" /></span></div>
+      </li>
+      <li class="fg-ticket-kpi">
         <div class="fg-tk-stub"><b>{facilities.length}</b></div>
-        <div class="fg-tk-body"><strong>Listed facilities</strong><span>Schools, clinics, water &amp; markets</span></div>
+        <div class="fg-tk-body"><strong>Listed places, Nyamira</strong><span>Schools, clinics, water &amp; markets</span></div>
       </li>
       <li class="fg-ticket-kpi">
         <div class="fg-tk-stub"><b>{roads.length}</b></div>
-        <div class="fg-tk-body"><strong>County roads</strong><span>Printed status &amp; questions</span></div>
+        <div class="fg-tk-body"><strong>Nyamira county roads</strong><span>Printed status &amp; questions</span></div>
       </li>
       <li class="fg-ticket-kpi">
         <div class="fg-tk-stub"><b>{checked}/{facilities.length}</b></div>
-        <div class="fg-tk-body"><strong>Checked on site</strong><span><EvidenceLabel kind="unverified" /></span></div>
+        <div class="fg-tk-body"><strong>Checked on site, Nyamira</strong><span><EvidenceLabel kind="unverified" /></span></div>
       </li>
     </ul>
 

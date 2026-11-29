@@ -74,13 +74,14 @@ const dirGusii = [
   { href: '/gusii/', label: 'Gusii: language and culture' },
 ];
 const dirCounty = [
-  { href: '/counties/map/', label: `Map of places (${facilities.length})`, bold: true },
+  { href: '/counties/map/', label: 'Map of Kisii and Nyamira counties', bold: true },
+  { href: '/counties/kisii/', label: 'About Kisii County' },
   { href: '/counties/wards/', label: `All ${wardCount} wards` },
-  { href: '/counties/nyamira/health/', label: `Health (${healthCount}) · Education (${schoolCount})` },
-  { href: '/counties/map/#roads', label: `Roads (${roads.length})` },
+  { href: '/counties/nyamira/health/', label: `Nyamira health (${healthCount}) · education (${schoolCount})` },
+  { href: '/counties/map/#roads', label: `Nyamira roads (${roads.length})` },
   { href: '/counties/nyamira/money/', label: `Public money, Nyamira County (${last.fy})`, bold: true },
-  { href: '/counties/nyamira/money/2025-26/', label: `Budget (${bn(last.budget)}) · Spent (${bn(last.spent)})` },
-  { href: '/counties/nyamira/money/contracts/', label: `Contracts and NG-CDF (${contracts.length.toLocaleString('en-GB')})` },
+  { href: '/counties/nyamira/money/2025-26/', label: `Nyamira budget (${bn(last.budget)}) · spent (${bn(last.spent)})` },
+  { href: '/counties/nyamira/money/contracts/', label: `Nyamira contracts and NG-CDF (${contracts.length.toLocaleString('en-GB')})` },
   { href: '/counties/nyamira/economy/', label: 'The economy of Nyamira County' },
 ];
 const dirStories = [
@@ -129,8 +130,8 @@ const wardRows = wards.map((w) => ({
       <div class="wrap">
         <header class="ink-head">
           <span class="seed-kicker"><span class="seed" aria-hidden="true"></span>The year in figures</span>
-          <h2 id="fig-h">Nyamira County money, <span class="ink-hl">2025/26</span></h2>
-          <CountyScope covered={['Nyamira']} missing={['Kisii']} what="budget" />
+          <h2 id="fig-h">Kisii and Nyamira county money, <span class="ink-hl">2025/26</span></h2>
+          <CountyScope covered={['Kisii', 'Nyamira']} />
         </header>
         <HomeFigures />
       </div>
@@ -168,8 +169,8 @@ const wardRows = wards.map((w) => ({
         <div class="fg-dir-col is-places">
           <div class="fg-dir-top">
             <span class="fg-dir-pre">Counties</span>
-            <h3><a href="/counties/map/">Nyamira County data</a></h3>
-            <p>Wards, services, roads, budgets, contracts and elected seats. Every figure has its source.</p>
+            <h3><a href="/counties/map/">Kisii and Nyamira county data</a></h3>
+            <p>Wards, services, roads, budgets, contracts and elected seats, for each county. Every figure has its source; what we have not collected says so.</p>
           </div>
           <ul class="fg-pill-stack">
             {dirCounty.map((item) => (
@@ -329,7 +330,7 @@ const wardRows = wards.map((w) => ({
 
         <a class="fg-peek-card" href="/counties/map/">
           <div class="fg-peek-art is-mint">
-            <span class="fg-art-tag">20 Wards · Facility Atlas</span>
+            <span class="fg-art-tag">Nyamira: 20 wards · Facility Atlas</span>
             <b class="fg-art-big">{checked} / {facilities.length}</b>
             <div class="fg-art-bar" aria-hidden="true">
               <i class="is-fill" style={`width:${Math.round((checked / facilities.length) * 100)}%`}></i>
@@ -338,7 +339,7 @@ const wardRows = wards.map((w) => ({
             <span class="fg-art-sub">{healthCount} health · {schoolCount} schools · {waterCount + officeCount} water &amp; offices</span>
           </div>
           <div class="fg-peek-body">
-            <h3>Facility map &amp; site checks</h3>
+            <h3>Nyamira facility map &amp; site checks</h3>
             <p>{facilities.length} public places and {roads.length} roads listed from OpenStreetMap and official registers, awaiting on-site checks of real condition.</p>
             <span class="fg-peek-meta"><EvidenceLabel kind="unverified" /></span>
           </div>
