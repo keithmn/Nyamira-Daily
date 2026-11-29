@@ -1,6 +1,6 @@
 ---
 // A ward page for a county with full civic coverage (Nyamira): services, projects, roads, contracts, money and
-// leaders. Rendered by src/pages/ward/[slug].astro; register-only wards use CountyWard.astro (decision #134).
+// leaders. Rendered by src/pages/counties/wards/[slug].astro; register-only wards use CountyWard.astro (decision #134).
 import Toggle from '../../components/Toggle.astro';
 import ContractRow from '../../components/ContractRow.astro';
 import { forWard as contractsFor } from '../../lib/contracts.js';
@@ -46,7 +46,7 @@ const shareText = [
   'MCA: ' + mcaLine,
   'Services listed: ' + w.facilities.length + ' (' + catLine + ')',
   (b2526 != null ? 'Ward projects budgeted 2025/26: ' + amountLabel(b2526) + '\n' : '') + 'County spent ' + bn(last.spent) + ' in ' + last.fy + '; ' + last.devAbs + '% of the development budget was used.',
-  new URL('/ward/' + w.slug + '/', Astro.site).toString(),
+  new URL('/counties/wards/' + w.slug + '/', Astro.site).toString(),
 ].join('\n');
 const wa = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 const sc = statusCounts(w.slug);
@@ -59,7 +59,7 @@ const statusCaveats = [
 ].filter(Boolean);
 const budgets = wards.map((x) => {
   const amount = budget2526(x.slug);
-  return { label: x.name, ward: x.slug, value: amount, href: `/ward/${x.slug}/#projects`, display: amountLabel(amount) };
+  return { label: x.name, ward: x.slug, value: amount, href: `/counties/wards/${x.slug}/#projects`, display: amountLabel(amount) };
 });
 const wardContracts = contractsFor(w.slug);
 import { crumbsFor } from '../../lib/hierarchy.js';
@@ -75,17 +75,17 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
         <div class="tiles ward-figs">
           <a class="tile" href="#services"><b>{w.facilities.length}</b><span>services listed</span><span class="label unverified">Mostly unverified</span></a>
           <a class="tile is-statement" href="#projects"><b>{b2526 != null ? amountLabel(b2526) : 'Not found'}</b><span>ward projects budgeted, 2025/26</span><span class="label official">Official claim</span></a>
-          <a class="tile tile-text" href={`/administration/#ward-${w.slug}`}><b>{mca ? mca.name : 'Not confirmed'}</b><span>MCA for {w.name}</span></a>
+          <a class="tile tile-text" href={`/counties/government/offices/#ward-${w.slug}`}><b>{mca ? mca.name : 'Not confirmed'}</b><span>MCA for {w.name}</span></a>
         </div>
         <p class="source">Sources: MCA from IEBC 2022 results and later by-elections; ward budget from Nyamira County's Programme Based Budget 2025/26 (Table 18); services from the Gusii Daily list, mostly not yet checked on site.</p>
         <div class="page-tools">
           <a class="btn" href={wa} rel="noopener">Share this receipt on WhatsApp</a>
           <button class="btn quiet" type="button" data-set-ward={w.slug}>Make {w.name} my ward</button>
-          <a class="btn quiet" href={`/ward/${w.slug}/sheet/`}>Print a ward sheet</a>
+          <a class="btn quiet" href={`/counties/wards/${w.slug}/sheet/`}>Print a ward sheet</a>
           <span class="small" data-ward-only={w.slug} hidden><strong>This is your ward.</strong></span>
         </div>
         {mca?.note && <p class="small"><strong>Note on the MCA seat:</strong> {mca.note} {mca.src && <a href={mca.src} rel="noopener">Source</a>}</p>}
-        {!leaders.mcaGazetteChecked && <p class="small muted">MCA names are from IEBC results and news reports; not yet checked against the Kenya Gazette. <a href="/administration/">Full list with sources</a></p>}
+        {!leaders.mcaGazetteChecked && <p class="small muted">MCA names are from IEBC results and news reports; not yet checked against the Kenya Gazette. <a href="/counties/government/offices/">Full list with sources</a></p>}
       </div>
       <section class="stack ward-map">
         <h2 class="vh">Ward map</h2>
@@ -113,7 +113,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
 
     <Toggle id="services" title={`Services in ${w.name}`} meta={`${w.facilities.length} listed, by type`}>
     <section class="stack">
-      <p class="muted small">Listed from public sources. Health facilities from the Kenya Master Health Facility List (2017 export); schools and other places from OpenStreetMap and Google Maps. "Unverified" means our correspondents have not yet visited. <a href="/report/">Report a change</a>.</p>
+      <p class="muted small">Listed from public sources. Health facilities from the Kenya Master Health Facility List (2017 export); schools and other places from OpenStreetMap and Google Maps. "Unverified" means our correspondents have not yet visited. <a href="/about/contribute/report/">Report a change</a>.</p>
       <Pictos counts={order.filter((c) => byCat[c]).map((c) => ({ cat: c, n: byCat[c].length, href: `#svc-${c.toLowerCase().split(' ').join('-')}` }))} />
       {order.filter((c) => byCat[c]).map((c) => (
         <details id={`svc-${c.toLowerCase().split(' ').join('-')}`}>
@@ -124,7 +124,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
               <tbody>
                 {byCat[c].map((f) => (
                   <tr>
-                    <td><a href={`/place/${f.id.toLowerCase()}/`}>{f.name}</a></td>
+                    <td><a href={`/counties/places/${f.id.toLowerCase()}/`}>{f.name}</a></td>
                     <td data-label="Type">{f.subtype}{f.level ? ` · ${f.level}` : ''}{f.owner ? ` · ${f.owner}` : ''}</td>
                     <td data-label="Evidence"><EvidenceLabel kind={f.evidence} /></td>
                     <td class="small muted" data-label="Source">{f.source}</td>
@@ -152,7 +152,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
               </tbody>
             </table>
           </div>
-          <p class="small"><a href="/map/#roads">All roads in Nyamira County</a></p>
+          <p class="small"><a href="/counties/map/#roads">All roads in Nyamira County</a></p>
         </details>
       )}
     </section>
@@ -163,7 +163,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
     {auditHere.length > 0 && (
     <Toggle id="audit" title={`What the Auditor-General said about ${w.name}`} meta={'Audit findings, not court rulings'}>
       <section class="stack">
-        <p class="muted small">From the Auditor-General's reports on Nyamira County. These are the auditor's findings, not court rulings. <a href="/money/#audit">All audit findings</a></p>
+        <p class="muted small">From the Auditor-General's reports on Nyamira County. These are the auditor's findings, not court rulings. <a href="/counties/nyamira/money/#audit">All audit findings</a></p>
         <ul class="alist">{auditHere.map((f) => <li><AuditFinding f={f} /></li>)}</ul>
       </section>
     </Toggle>
@@ -208,7 +208,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
             const rest = p.status && p.status.includes('|') ? p.status.split('|').slice(1).join('|').trim() : '';
             return (
               <li>
-                <span class="pn"><a href={`/place/${p.projectId.toLowerCase()}/`}>{p.name}</a>{p.location && p.location !== `${w.name} Ward` ? ` (${p.location})` : ''}</span>
+                <span class="pn"><a href={`/counties/places/${p.projectId.toLowerCase()}/`}>{p.name}</a>{p.location && p.location !== `${w.name} Ward` ? ` (${p.location})` : ''}</span>
                 <span class="pa">{amountLabel(p.amount)}</span>
                 <span class="pm">
                   <span>{kindLabel[p.kind] ?? p.kind}</span>
@@ -222,7 +222,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
           })}</ul>
         </details>
       ))}
-      <a class="small" href="/money/#projects">Compare all wards</a>
+      <a class="small" href="/counties/nyamira/money/#projects">Compare all wards</a>
     </section>
     </Toggle>
 
@@ -234,7 +234,7 @@ const constSlug = w.subCounty.toLowerCase().split(' ').join('-');
     )}
     <Toggle id="contracts" title={`Contracts in ${w.name}`} meta={`${wardContracts.length} on record`}>
       {wardContracts.length ? <ul class="ct-list">{wardContracts.map((c) => <ContractRow c={c} />)}</ul> : <p class="muted">No contract in the tracker names this ward yet. Many contracts give only a road or a constituency.</p>}
-      <p class="small"><a href={`/money/contracts/?ward=${w.slug}`}>Every contract that names {w.name}</a> · <a href={`/money/contracts/?group=ng-cdf&q=${encodeURIComponent(w.subCounty)}`}>NG-CDF in {w.subCounty}</a></p>
+      <p class="small"><a href={`/counties/nyamira/money/contracts/?ward=${w.slug}`}>Every contract that names {w.name}</a> · <a href={`/counties/nyamira/money/contracts/?group=ng-cdf&q=${encodeURIComponent(w.subCounty)}`}>NG-CDF in {w.subCounty}</a></p>
     </Toggle>
     <Toggle id="receipt" title={`${w.name} Ward receipt`} meta="Everything on one card, to share, print or embed">
     <section class="receipt" aria-label={`${w.name} ward summary`}>

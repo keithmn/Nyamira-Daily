@@ -12,4 +12,4 @@ export const topics = [
 export const peopleAndPlaces = { slug: 'people', tone: 'bloom', title: 'People and places', question: 'How many people live in Nyamira and in your sub-location, and what services are listed?', status: '2019 census for the county, sub-counties and all 113 sub-locations; services listed by ward', sources: ['KNBS 2019 census', 'Gusii Daily list'] };
 
 // Where each topic page lives since the refocus (decision #110): Health and Education under Map, Money and Farming under Money, Data and licences under About.
-export const topicPath = { money: '/money/', farming: '/money/farming/', health: '/map/health/', education: '/map/education/', 'open-data': '/about/data/' };
+export const topicPath = { money: '/counties/nyamira/money/', farming: '/counties/nyamira/economy/farming/', health: '/counties/nyamira/health/', education: '/counties/nyamira/schools/', 'open-data': '/about/licences/' };

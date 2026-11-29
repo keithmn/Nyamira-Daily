@@ -87,22 +87,21 @@ export const dataFileDomains = {
 export const pagePrefixes = {
   '/': 'site', '/404': 'site', '/search': 'site', '/search-index.json': 'site',
   // Gusii section
-  '/community': 'people-culture', // landing; the section covers domains 1 to 3
-  '/community/language': 'language',
-  '/community/abagusii': 'people-culture',
-  '/community/archive': 'people-culture',
-  '/community/share': 'contribute',
+  '/gusii': 'people-culture', // landing; the section covers domains 1 to 3
+  '/gusii/language': 'language',
+  '/gusii/abagusii': 'people-culture',
+  '/gusii/archive': 'people-culture',
   '/heritage': 'people-culture',
   // Counties section
-  '/counties': 'governance', '/ward': 'governance', '/place': 'governance', '/map': 'governance',
-  '/administration': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
+  '/counties': 'governance', '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
+  '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
   '/alerts': 'environment',
-  '/money': 'money', '/tools': 'money',
-  '/money/economy': 'economy', '/money/farming': 'economy',
+  '/counties/nyamira/money': 'money', '/counties/money': 'money',
+  '/counties/nyamira/economy': 'economy',
   // Stories layer
-  '/watch': 'stories', '/explainers': 'stories', '/fact-check': 'stories', '/number-of-the-week': 'stories', '/people': 'stories',
+  '/stories': 'stories', '/fact-check': 'stories', '/people': 'stories',
   // Contribute layer
-  '/contribute': 'contribute', '/report': 'contribute',
+  '/about/contribute': 'contribute',
   // Trust and about
   '/about': 'trust', '/api': 'trust', '/files': 'trust', '/review': 'trust',
   // Calendar (page not built yet)
@@ -148,14 +147,14 @@ export function domainOfDataFile(name) {
 // Navigation description for the generator of src/nav.js (a later round). Paths are today's addresses.
 // planned: true means the page is not built; it appears in the menu only once built.
 export const nav = [
-  { id: 'gusii', label: 'Gusii', landing: '/community/', groups: [
+  { id: 'gusii', label: 'Gusii', landing: '/gusii/', groups: [
     { label: 'Language', domain: 'language', pages: [
-      { label: 'Ekegusii language', path: '/community/language/' }, { label: 'Words', path: '/community/language/words/' },
-      { label: 'Grammar', path: '/community/language/grammar/' }, { label: 'Progress', path: '/community/language/progress/' },
+      { label: 'Ekegusii language', path: '/gusii/language/' }, { label: 'Words', path: '/gusii/language/words/' },
+      { label: 'Grammar', path: '/gusii/language/grammar/' }, { label: 'Progress', path: '/gusii/language/progress/' },
       { label: 'Learn Ekegusii', planned: true }] },
     { label: 'People and culture', domain: 'people-culture', pages: [
-      { label: 'The Abagusii', path: '/community/abagusii/' }, { label: 'Clans', planned: true, hiddenUntilCouncil: true },
-      { label: 'History', planned: true }, { label: 'Culture archive', path: '/community/archive/' }] },
+      { label: 'The Abagusii', path: '/gusii/abagusii/' }, { label: 'Clans', planned: true, hiddenUntilCouncil: true },
+      { label: 'History', planned: true }, { label: 'Culture archive', path: '/gusii/archive/' }] },
     { label: 'Land and nature', domain: 'land-nature', pages: [
       { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },
       { label: 'Seeds and crops', planned: true }, { label: 'Animals', planned: true }] },
@@ -163,37 +162,37 @@ export const nav = [
   { id: 'counties', label: 'Counties', landing: '/counties/', groups: [
     { label: 'The counties', domain: 'governance', pages: [
       { label: 'Kisii County', path: '/counties/kisii/' }, { label: 'Nyamira County', path: '/counties/nyamira/' },
-      { label: 'Wards', path: '/ward/' }, { label: 'Population', planned: true }] },
+      { label: 'Wards', path: '/counties/wards/' }, { label: 'Population', planned: true }] },
     { label: 'Services and places', domain: 'governance', pages: [
-      { label: 'Map', path: '/map/' }, { label: 'Health', path: '/map/health/' }, { label: 'Schools', path: '/map/education/' },
+      { label: 'Map', path: '/counties/map/' }, { label: 'Health', path: '/counties/nyamira/health/' }, { label: 'Schools', path: '/counties/nyamira/schools/' },
       { label: 'Roads', planned: true }, { label: "What's working", path: '/whats-working/' }] },
     { label: 'Government', domain: 'governance', pages: [
-      { label: 'Who holds each office', path: '/administration/' }, { label: 'How the counties are governed', path: '/administration/duties/' },
+      { label: 'Who holds each office', path: '/counties/government/offices/' }, { label: 'How the counties are governed', path: '/counties/government/how-governed/' },
       { label: 'National government', planned: true }, { label: 'Elections', planned: true },
       { label: 'Ask your county', path: '/ask/' }, { label: 'Submission helper', path: '/take-part/submission/' }] },
     { label: 'Public money', domain: 'money', pages: [
-      { label: 'Budget 2025/26', path: '/money/2025-26/' }, { label: 'Spending', path: '/money/track/' },
-      { label: 'Revenue', path: '/money/revenue/' }, { label: 'Budget since 2013', path: '/money/history/' },
-      { label: 'Contracts', path: '/money/contracts/' }, { label: 'Budget simulator', path: '/tools/budget-simulator/' }] },
+      { label: 'Budget 2025/26', path: '/counties/nyamira/money/2025-26/' }, { label: 'Spending', path: '/counties/nyamira/money/spending/' },
+      { label: 'Revenue', path: '/counties/nyamira/money/revenue/' }, { label: 'Budget since 2013', path: '/counties/nyamira/money/budget-history/' },
+      { label: 'Contracts', path: '/counties/nyamira/money/contracts/' }, { label: 'Budget simulator', path: '/counties/nyamira/money/budget-simulator/' }] },
     { label: 'Economy', domain: 'economy', pages: [
-      { label: 'The economy', path: '/money/economy/' }, { label: 'Farming', path: '/money/farming/' }, { label: 'Prices', planned: true }] },
+      { label: 'The economy', path: '/counties/nyamira/economy/' }, { label: 'Farming', path: '/counties/nyamira/economy/farming/' }, { label: 'Prices', planned: true }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
       { label: 'Environment and climate', planned: true }, { label: 'Alerts', path: '/alerts/' },
       { label: 'Rainfall and forecast', planned: true }, { label: 'Landslides and floods', planned: true }] },
   ] },
-  { id: 'stories', label: 'Stories', landing: '/watch/', groups: [
+  { id: 'stories', label: 'Stories', landing: '/stories/', groups: [
     { label: 'Stories', domain: 'stories', pages: [
-      { label: 'Videos', path: '/watch/' }, { label: 'Explainers', path: '/explainers/' },
-      { label: 'Number of the week', path: '/number-of-the-week/' }, { label: 'Fact checks', path: '/fact-check/' },
+      { label: 'Videos', path: '/stories/videos/' }, { label: 'Explainers', path: '/stories/explainers/' },
+      { label: 'Number of the week', path: '/stories/number-of-the-week/' }, { label: 'Fact checks', path: '/fact-check/' },
       { label: 'People', path: '/people/' }] },
   ] },
   { id: 'about', label: 'About', landing: '/about/', groups: [
     { label: 'Gusii Daily', domain: 'trust', pages: [
       { label: 'About Gusii Daily', path: '/about/' }, { label: 'Contact', path: '/about/contact/' },
       { label: 'Careers', path: '/about/careers/' }, { label: 'Partners', path: '/about/partners/' },
-      { label: 'Contribute', path: '/contribute/', domain: 'contribute' }] },
+      { label: 'Contribute', path: '/about/contribute/', domain: 'contribute' }] },
     { label: 'Trust', domain: 'trust', pages: [
-      { label: 'Data and licences', path: '/about/data/' }, { label: 'Rules and privacy', path: '/about/rules/' },
+      { label: 'Data and licences', path: '/about/licences/' }, { label: 'Rules and privacy', path: '/about/rules/' },
       { label: 'Corrections', planned: true }, { label: 'Glossary', path: '/about/glossary/' }, { label: 'Brand', path: '/about/brand/' }] },
   ] },
 ];

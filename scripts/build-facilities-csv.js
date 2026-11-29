@@ -50,7 +50,7 @@ export function renderFacilitiesV2Csv(records = facilities, wards = wardRecords)
     return [
       facility.id,
       facility.name,
-      `/place/${facility.id.toLowerCase()}/`,
+      `/counties/places/${facility.id.toLowerCase()}/`,
       facility.category,
       facility.subtype,
       ward.name,

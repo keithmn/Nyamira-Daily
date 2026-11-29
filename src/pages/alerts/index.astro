@@ -13,7 +13,7 @@ const resolved = resolvedAlerts(all);
 const statusLabel = { active: 'Active', monitoring: 'Monitoring', resolved: 'Resolved' };
 ---
 <Base title="Alerts" description="Confirmed incidents and public notices affecting Nyamira County.">
-  <PageHead eyebrow="Places · Safety & Services" title="Alerts" lead="Confirmed incidents and public notices affecting Nyamira County. Each shows its source and evidence label." crumbs={[{ href: '/map/', label: 'Places' }]} />
+  <PageHead eyebrow="Places · Safety & Services" title="Alerts" lead="Confirmed incidents and public notices affecting Nyamira County. Each shows its source and evidence label." crumbs={[{ href: '/counties/map/', label: 'Places' }]} />
   <CountyScope covered={['Nyamira']} missing={['Kisii']} what="alerts" />
   <div class="stack-lg">
     {all.length > 0 ? (

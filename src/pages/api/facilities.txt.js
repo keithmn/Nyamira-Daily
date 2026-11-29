@@ -16,7 +16,7 @@ export function GET() {
     `Choose a ward for details:`,
     ...wards.map((w) => `${w.name}: ${w.facilities.length} facilities`),
     ``,
-    `More: https://gusiidaily.org/map/`,
+    `More: https://gusiidaily.org/counties/map/`,
   ];
   return text(lines.join('\n').slice(0, 900));
 }

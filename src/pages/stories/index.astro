@@ -1,0 +1,20 @@
+---
+// Stories landing (decision #146): the section's first address. The menu and the full landing page follow in the
+// navigation work; until then this lists the Stories pages that exist.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const pages = [
+  { href: '/stories/videos/', title: 'Videos', note: 'Videos, explainers and numbers in one list.' },
+  { href: '/stories/explainers/development-budget/', title: 'Explainers', note: 'Plain-words guides to how county money works.' },
+  { href: '/stories/number-of-the-week/', title: 'Number of the week', note: 'One figure, its source and what it means.' },
+];
+---
+<Base title="Stories" description="Videos, explainers and the number of the week, each with its sources.">
+  <PageHead title="Stories" lead="Videos, explainers and the number of the week, each with its sources." />
+  <div class="stack-lg" style="margin-top:16px">
+    <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+      {pages.map((p) => (<li><h2><a href={p.href}>{p.title}</a></h2><p class="muted">{p.note}</p></li>))}
+    </ul>
+  </div>
+</Base>

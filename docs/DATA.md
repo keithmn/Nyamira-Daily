@@ -26,7 +26,7 @@ All Gusii Daily data lives in `src/data/` as JSON files, built into pages at bui
 | `fees.json` | 93 fees from the Nyamira County Finance Act, 2025 | The Act (nyamira.go.ke), Kenya Gazette Supplement No. 12, 22 Dec 2025 | 22 Oct 2026 | When a new Finance Act is passed |
 | `corrections.json` | Public, accepted corrections to published Gusii Daily content | Correction record source for each accepted correction | No accepted corrections recorded | Review submissions in the Cloudflare D1 inbox. Acceptance is not publication: verify the source, update the relevant public data/content in a reviewed change, import only the accepted public fields from the export, and rebuild. Intake is disabled until database, anti-spam, retention, reviewer access and monitoring are configured. See `docs/CORRECTIONS_SERVICE.md`. |
 | `census.json` | Population, households, age groups, household indicators, by county and census sub-county; earlier registered voters per ward | KNBS 2019 Census Volumes I–IV; Nyamira CIDP 2018–22 Table 7 (IEBC 2018 voters) | 22 Oct 2026 | Next census |
-| `constitution.json` | Chapter 11 articles 174–200 with plain-language summaries and Nyamira notes; Fourth Schedule Part 2 functions (shown on `/administration/duties/` and cited by place pages; the Chapter 11 pages were removed in decision #112) | Constitution of Kenya, 2010 (Kenya Law) | Oct 2026 | Check titles and summaries against Kenya Law before launch |
+| `constitution.json` | Chapter 11 articles 174–200 with plain-language summaries and Nyamira notes; Fourth Schedule Part 2 functions (shown on `/counties/government/how-governed/` and cited by place pages; the Chapter 11 pages were removed in decision #112) | Constitution of Kenya, 2010 (Kenya Law) | Oct 2026 | Check titles and summaries against Kenya Law before launch |
 | `topics.js` | Data topics, their question and honest status | — | — | When a topic's status changes |
 | `reports.json` | Community reports (Is it working?, Clinic check). **Empty at launch.** Only reports with `checkedOn` set are shown; latest per place; older than 90 days flagged "may be out of date". Services, never people: strip names from notes | Residents via WhatsApp or the report form; checked by Gusii Daily | — | As reports are checked. `TODO(service)`: receiving and storing reports |
 | `wardspend.json` → `projectId` | A stable ID per project; existing IDs are persistent, and new records use ward + normalized name unless a reviewed alias applies | `scripts/project-ids.py`; reviewed aliases in `data-src/project-id-overrides.json` | Oct 2026 | Re-run the script after adding records. It preserves every existing ID and reuses an existing ID for a new record with the same normalized ward/name key. Renamed records with a different key need an explicit alias with a reason and source; uncertain matches must not be added. Today 404 records make 349 projects; only 1 is matched across years automatically, because the documents name the same project differently. Current identity IDs are unchanged. Progress summaries use reviewed IDs and explicit observation dates; financial-year labels and source publication dates are not observation dates. After source review, 25 CADP 2026/27 rows for 15 project IDs in section 2.3.2 have `observedOn: 2025-06-30`, from the section heading “Status of projects as at 30th June 2025” (printed pp. 54–61); see `PROJECT_DATE_AUDIT.md`. This is source-reported progress, not proof of an inspection or operational service. Two similar Biticha Morera OPD records remain separate IDs and are counted separately pending identity review. The summary accepts physically labelled progress/completion/implementation percentages and supported completion wording, not financial, target, procurement or mobilisation percentages. Other undated and conflicting progress remains outside the counted denominator and is disclosed. |
@@ -55,10 +55,10 @@ Dated events that change over time (decisions #114, #115). Written only by `npm 
 |---|---|---|
 | `events.json` | One row per change to a place: `place`, `field` (`status`, `condition`, `service:<name>`), `value`, `observed_on`, `method`, `source`, `via` (the channel), `evidence`, `reviewed_by`, optional `video` | `validateEvents` in `src/lib/places.js`, at every build |
 | `videos.json` | Published videos: ID, title, YouTube ID, date, places, links to the pages with their figures | The sync refuses unknown places and links off the site |
-| `prices.json` | Market prices from the market form: market, item, unit, quantity, price, seller type, date | Shown on `/money/economy/` |
+| `prices.json` | Market prices from the market form: market, item, unit, quantity, price, seller type, date | Shown on `/counties/nyamira/economy/` |
 | `new-places.json` | Places a recorder said were not on the list, for a person to add to the registry | Not shown on the site |
 | `assembly.json` | Documents on the Kisii and Nyamira county assembly websites (order papers, Hansard, bills, public participation, committee reports): title, type, county, link, the date in the title, the upload date the site shows, first and last seen; public participation alerts; the last run's page checks. Written by `node scripts/assembly/watch.mjs` (daily GitHub artefact, decision #138), not by the sync. Links only, nothing downloaded | `validateAssembly` in `src/lib/assembly.js`, in `npm test` and before every write |
-| `progress.json` | The Ekegusii database's public progress feed (aggregates only; people counts under 3 are "fewer than 3"). Written by the gusii-ai tools (format 2 of the build brief); a sample with `practice_mode: true` and zeros until recording starts | `validateProgress` in `src/lib/progress.js`, at every build; shown on `/community/language/progress/` |
+| `progress.json` | The Ekegusii database's public progress feed (aggregates only; people counts under 3 are "fewer than 3"). Written by the gusii-ai tools (format 2 of the build brief); a sample with `practice_mode: true` and zeros until recording starts | `validateProgress` in `src/lib/progress.js`, at every build; shown on `/gusii/language/progress/` |
 
 The site's own report forms still write `facility-observations.json` and `road-conditions.json` (decision #49); the sync turns their reviewed records into events.
 
@@ -68,14 +68,14 @@ Markdown files, one per entry, checked against `src/content.config.ts` at build 
 
 | Collection | Page | Notes |
 |---|---|---|
-| `numbers` | `/number-of-the-week/`, latest on the home page and Watch | One checked figure a week, with source, radio script and Kiswahili line |
-| `explainers` | `/explainers/` | Plain-language explainers with sources. One live: development budget |
-| `projectlogs` | Photo timeline on the project's place page, `/place/<id>/` | Adopt a project: `projectId`, date, photo (with credit and consent), note, observer (first name or "Volunteer"), consent. Shown only when `consent: true` |
+| `numbers` | `/stories/number-of-the-week/`, latest on the home page and Watch | One checked figure a week, with source, radio script and Kiswahili line |
+| `explainers` | `/stories/explainers/` | Plain-language explainers with sources. One live: development budget |
+| `projectlogs` | Photo timeline on the project's place page, `/counties/places/<id>/` | Adopt a project: `projectId`, date, photo (with credit and consent), note, observer (first name or "Volunteer"), consent. Shown only when `consent: true` |
 
 
 ## Machine-readable outputs
 
-Built with the site and documented on `/about/data/`:
+Built with the site and documented on `/about/licences/`:
 
 **Core JSON endpoints:** `/api/wards.json`, `/api/ward/<slug>.json`, `/api/money.json`, `/api/facilities.json`, `/api/contracts.json`, `/api/language.json`, `/api/alerts.json`, `/api/alerts-active.json`. CSV files in `public/files/`.
 
@@ -91,7 +91,7 @@ Built with the site and documented on `/about/data/`:
 
 **Metadata:** `/api/meta.json` — Data freshness for all 13 datasets: last-checked date, record count, refresh trigger, API endpoints.
 
-The facts, projects, opportunities and alerts APIs were removed in decision #112. `/money/contracts/search.json` is the compact list the contracts search loads.
+The facts, projects, opportunities and alerts APIs were removed in decision #112. `/counties/nyamira/money/contracts/search.json` is the compact list the contracts search loads.
 
 ## Known caveats (do not remove from the site)
 

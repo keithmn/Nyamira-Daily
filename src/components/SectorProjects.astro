@@ -14,8 +14,8 @@ const byWard = wards.map((w) => ({ w, list: ids.filter(([, l]) => l[0].ward === 
   <p class="small muted">{ids.length} projects in Nyamira County's plans and budgets. {note} A budget line is planned money, not proof that work was done.</p>
   {byWard.map((g) => (
     <div class="stack" style="gap:4px">
-      <h4><a href={`/ward/${g.w.slug}/#projects`}>{g.w.name}</a></h4>
-      <ul class="small">{g.list.map((p) => <li><a href={`/place/${p.id.toLowerCase()}/`}>{p.name}</a> · FY{p.latest.fy} · {amountLabel(p.latest.amount)}</li>)}</ul>
+      <h4><a href={`/counties/wards/${g.w.slug}/#projects`}>{g.w.name}</a></h4>
+      <ul class="small">{g.list.map((p) => <li><a href={`/counties/places/${p.id.toLowerCase()}/`}>{p.name}</a> · FY{p.latest.fy} · {amountLabel(p.latest.amount)}</li>)}</ul>
     </div>
   ))}
 </div>

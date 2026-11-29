@@ -2,17 +2,23 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
 import { resolveSite } from './scripts/site-config.js';
-import refocusRedirects from './redirects.json' with { type: 'json' };
+import { writeFileSync } from 'node:fs';
+import { astroRedirects, cloudflareRules } from './scripts/redirect-rules.js';
 
-// Pages removed by the refocus (decision #110, phase R2) redirect to their closest page (redirects.json).
-// Older redirects that pointed at a removed page follow it to the same place, so there are no chains.
-function withRefocus(old) {
-  const out = {};
-  for (const [from, to] of Object.entries(old)) {
-    const [path, hash] = to.split('#');
-    out[from] = refocusRedirects[path] ? refocusRedirects[path] + (hash && !refocusRedirects[path].includes('#') ? '#' + hash : '') : to;
-  }
-  return { ...out, ...refocusRedirects };
+// Every old address redirects to its new one in one hop (decision #146): redirects.json lists single addresses,
+// redirect-patterns.json the families. Astro builds the redirect pages; the same rules go to Cloudflare as permanent
+// (301) rules in dist/_redirects, which the host applies before it serves any file.
+function cloudflareRedirects() {
+  return {
+    name: 'gusii-daily-301-redirects',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const { lines } = cloudflareRules();
+        const header = '# Generated from redirects.json and redirect-patterns.json (scripts/redirect-rules.js). Do not edit.';
+        writeFileSync(fileURLToPath(new URL('_redirects', dir)), [header, ...lines, ''].join(String.fromCharCode(10)));
+      },
+    },
+  };
 }
 
 const isBuild = process.argv.includes('build');
@@ -22,7 +28,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 // Gusii Daily: a light, static, phone-first site.
 export default defineConfig({
   site,
-  integrations: [sitemap({ filter: (page) => !page.includes('/review/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/review/') }), cloudflareRedirects()],
   // The county figure registry is read from the repo at build time (src/lib/county-registry.js)
   vite: {
     define: { __ND_ROOT__: JSON.stringify(root) },
@@ -32,24 +38,5 @@ export default defineConfig({
   // Astro 7's default ('jsx') drops spaces between inline elements; keep the spacing the pages were written with
   compressHTML: true,
   build: { format: 'directory' },
-  // Old data pages now live inside the sector pages (decision #30)
-  redirects: withRefocus({
-    '/data/projects/': '/money/#projects',
-    '/data/audit/': '/money/#audit',
-    '/data/compare/': '/money/#compare',
-    '/data/then-and-now/': '/community/nyamira-since-2013/',
-    '/data/elections/': '/government/elections/',
-    '/data/tea-milk/': '/money/farming/',
-    '/data/schools/': '/map/education/',
-    '/data/sub-locations/': '/community/people-and-places/#sub-locations',
-    '/data/services/': '/community/people-and-places/#services',
-    // Stories became Community, and People and places moved there from Data (decision #58)
-    '/stories/': '/community/',
-    '/stories/nyamira-since-2013/': '/community/nyamira-since-2013/',
-    '/data/people/': '/community/people-and-places/',
-    // Show episodes moved to Today as NY Watch, now a podcast (decision #63)
-    '/learn/episodes/': '/ny-watch/',
-    '/data/prices/': '/money/farming/',
-    '/data/plans/': '/money/',
-  }),
+  redirects: astroRedirects(),
 });

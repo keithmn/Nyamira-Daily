@@ -11,7 +11,7 @@ export function GET() {
     ...L.national.map((l) => `${l.office}: ${l.name} (${l.party})`),
     ``,
     `Reply with a ward name for its MCA.`,
-    `More: https://gusiidaily.org/administration/`,
+    `More: https://gusiidaily.org/counties/government/offices/`,
   ];
   return text(lines.join('\n').slice(0, 900));
 }

@@ -16,7 +16,7 @@ test('counties, constituencies and wards come from the register', () => {
 test('chainFor gives county, constituency, ward and place, with real hrefs', () => {
   const chain = chainFor({ ward: 'bogichora', place: { id: 'NYM-F0001', name: 'Ensoko Primary School' } });
   assert.deepEqual(chain.map((c) => c.level), ['county', 'constituency', 'ward', 'place']);
-  assert.deepEqual(chain.map((c) => c.href), ['/counties/nyamira/', '/ward/#west-mugirango', '/ward/bogichora/', '/place/nym-f0001/']);
+  assert.deepEqual(chain.map((c) => c.href), ['/counties/nyamira/', '/counties/wards/#west-mugirango', '/counties/wards/bogichora/', '/counties/places/nym-f0001/']);
   assert.equal(chain[0].name, 'Nyamira County');
   assert.equal(chain[2].name, 'Bogichora Ward');
 });

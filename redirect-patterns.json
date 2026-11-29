@@ -1,0 +1,21 @@
+{
+  "_about": "Redirect families (decision #146). redirects.json lists single old addresses; this file lists whole families by pattern. [name] is one path segment. kind 'family': Astro builds a redirect page for every id the destination page has. kind 'legacy': the old addresses are already listed one by one in redirects.json (Astro builds those); the pattern only shortens the Cloudflare rule list. kind 'file': a feed or file address, a Cloudflare rule only. More specific patterns come first.",
+  "patterns": [
+    { "kind": "family", "from": "/place/[id]/", "to": "/counties/places/[id]/" },
+    { "kind": "family", "from": "/ward/[slug]/sheet/", "to": "/counties/wards/[slug]/sheet/" },
+    { "kind": "family", "from": "/ward/[slug]/", "to": "/counties/wards/[slug]/" },
+    { "kind": "family", "from": "/money/[fy]/departments/[vote]/[programme]/", "to": "/counties/nyamira/money/[fy]/departments/[vote]/[programme]/" },
+    { "kind": "family", "from": "/money/[fy]/departments/[vote]/", "to": "/counties/nyamira/money/[fy]/departments/[vote]/" },
+    { "kind": "legacy", "from": "/data/money/2025-26/departments/[vote]/[programme]/", "to": "/counties/nyamira/money/2025-26/departments/[vote]/[programme]/" },
+    { "kind": "legacy", "from": "/data/money/2025-26/departments/[vote]/", "to": "/counties/nyamira/money/2025-26/departments/[vote]/" },
+    { "kind": "legacy", "from": "/facility/[id]/", "to": "/counties/places/[id]/" },
+    { "kind": "legacy", "from": "/projects/[id]/", "to": "/counties/places/[id]/" },
+    { "kind": "legacy", "from": "/road/[id]/", "to": "/counties/places/[id]/" },
+    { "kind": "legacy", "from": "/embed/ward/[slug]/", "to": "/counties/wards/[slug]/" },
+    { "kind": "legacy", "from": "/constitution/article/[n]/", "to": "/counties/government/how-governed/" },
+    { "kind": "legacy", "from": "/tracker/c/[id]/", "to": "/counties/nyamira/money/contracts/?q=[id]" },
+    { "kind": "legacy", "from": "/tracker/contractor/[slug]/", "to": "/counties/nyamira/money/contracts/" },
+    { "kind": "file", "from": "/explainers/rss.xml", "to": "/stories/explainers/rss.xml" },
+    { "kind": "file", "from": "/number-of-the-week/rss.xml", "to": "/stories/number-of-the-week/rss.xml" }
+  ]
+}

@@ -56,7 +56,7 @@ const VB = geo.frame;
       </g>
       <g class="at-wards">
         {Object.entries(geo.wards).map(([s, g]) => (
-          <a href={`/ward/${s}/`} data-w={s}>
+          <a href={`/counties/wards/${s}/`} data-w={s}>
             <title>{info[s].name}</title>
             <path class={info[s].county === 'nyamira' ? `at-w sc${subIdx[info[s].sub]}` : 'at-w k'} d={g.d} data-f={step(info[s].fac.all, facMax)} data-m={step(money[s], moneyMax)} />
           </a>
@@ -91,7 +91,7 @@ const VB = geo.frame;
         <div><dt>Facilities listed</dt><dd data-c="fac"></dd></div>
         <div><dt>Ward projects, 2025/26</dt><dd data-c="money"></dd></div>
       </dl>
-      <a class="pill-btn" data-c="open" href="/ward/">Open ward page <span aria-hidden="true">→</span></a>
+      <a class="pill-btn" data-c="open" href="/counties/wards/">Open ward page <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -112,7 +112,7 @@ const VB = geo.frame;
         {fb.map((b, i) => <span class="key"><i class={`pm-sw f${i + 1}`}></i>{i === 0 ? `1–${b}` : `${fb[i - 1] + 1}–${b}`}</span>)}
         <span class="key" data-fscale>Facilities listed per ward</span>
       </div>
-      <p class="source small">Source: the Gusii Daily facility list; see <a href="/about/data/">Data and licences</a>.</p>
+      <p class="source small">Source: the Gusii Daily facility list; see <a href="/about/licences/">Data and licences</a>.</p>
     </div>
     <div class="at-key v-money">
       <p class="small"><strong>Ward money.</strong> What Nyamira County budgeted for each ward's own projects in 2025/26. Some lines are printed as KSh 0 in the budget; see each ward page.</p>
@@ -244,7 +244,7 @@ const VB = geo.frame;
     f('mca').textContent = w.mca || 'Not confirmed';
     f('fac').textContent = w.fac.all == null ? 'Not yet listed' : String(w.fac.all);
     f('money').textContent = w.money || 'Not found in the budget';
-    f('open').href = '/ward/' + s + '/';
+    f('open').href = '/counties/wards/' + s + '/';
     card.hidden = false;
     var b = w.vb.split(' ').map(Number);
     fly(fit([b[0] - b[2] * 0.35, b[1] - b[3] * 0.35, b[2] * 1.7, b[3] * 1.7]));

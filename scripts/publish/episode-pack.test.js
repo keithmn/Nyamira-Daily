@@ -24,7 +24,7 @@ function dir(files) {
 
 test('ids become site links; unknown ids are problems', () => {
   const { links, problems } = resolveLinks({ places: ['NYM-F0006', 'nope'], wards: ['manga', 'atlantis'], money: ['2025-26', 'track', 'lottery'] });
-  assert.deepEqual(links.map((l) => l.href), ['/place/nym-f0006/', '/ward/manga/', '/money/2025-26/', '/money/track/']);
+  assert.deepEqual(links.map((l) => l.href), ['/counties/places/nym-f0006/', '/counties/wards/manga/', '/counties/nyamira/money/2025-26/', '/counties/nyamira/money/spending/']);
   assert.equal(problems.length, 3);
 });
 
@@ -54,13 +54,13 @@ test('a complete episode makes a ready pack with every file', () => {
   assert.deepEqual(pack.problems, []);
   const f = pack.files;
   for (const n of ['description.txt', 'chapters.txt', 'tags.txt', 'pinned-comment.txt', 'caption-check.md', 'site-entry.json', 'sheet-row.csv']) assert.ok(f[n], n);
-  assert.match(f['description.txt'], new RegExp(`${SITE}/contribute/`));
+  assert.match(f['description.txt'], new RegExp(`${SITE}/about/contribute/`));
   assert.match(f['description.txt'], /evidence: Official/);
-  assert.match(f['description.txt'], /\/ward\/manga\//);
+  assert.match(f['description.txt'], /\/counties\/wards\/manga\//);
   assert.match(f['description.txt'], /agreed to appear/);
   assert.match(f['chapters.txt'], /^0:00 Why/);
   assert.ok(f['tags.txt'].length <= 501);
-  assert.match(f['pinned-comment.txt'], /\/watch\/v-test\//);
+  assert.match(f['pinned-comment.txt'], /\/stories\/videos\/v-test\//);
   assert.match(f['caption-check.md'], /TODO\(guz-reviewer\)/);
   const entry = JSON.parse(f['site-entry.json']);
   assert.deepEqual(Object.keys(entry), ['id', 'title', 'youtube_id', 'published_on', 'places', 'links', 'summary']);

@@ -18,13 +18,13 @@ const built = (path) => existsSync(join(DIST, path, 'index.html'));
 
 export function checkPages() {
   const problems = [];
-  if (!existsSync(join(DIST, 'data/money/index.html'))) return { problems: ['No build found: run the build first'], pages: 0 };
+  if (!existsSync(join(DIST, 'counties/nyamira/money/index.html'))) return { problems: ['No build found: run the build first'], pages: 0 };
   // The pages' own address functions, so this check cannot drift from what the site builds
   for (const d of departments()) {
     if (!built(departmentPath(d.vote))) problems.push(`No page for vote ${d.vote} (${d.name})`);
     for (const p of d.programmes) if (!built(programmePath(d.vote, p.slug))) problems.push(`No page for programme "${p.name}" of vote ${d.vote}`);
   }
-  const htmls = walk(join(DIST, 'data/money')).filter((f) => f.endsWith('.html'));
+  const htmls = walk(join(DIST, 'counties/nyamira/money')).filter((f) => f.endsWith('.html'));
   for (const f of htmls) {
     const html = readFileSync(f);
     const where = f.replace(DIST, '').replace(/\\/g, '/');

@@ -29,7 +29,7 @@ These two parts add up to slightly more than the total because each year's figur
 
 In 2013/14 the county spent KSh 2.4 billion. In 2023/24 it spent KSh 6.17 billion, its highest year so far. Development spending did not grow in the same way: it was KSh 1.4 billion in 2020/21 and KSh 1.05 billion in 2024/25.
 
-The share of the development budget the county actually used has ranged from **27.9%** (2017/18) to **65.3%** (2020/21). In 2024/25 it was **37%**. See [what "development budget used" means](/explainers/development-budget/).
+The share of the development budget the county actually used has ranged from **27.9%** (2017/18) to **65.3%** (2020/21). In 2024/25 it was **37%**. See [what "development budget used" means](/stories/explainers/development-budget/).
 
 ## What this does not tell us
 
@@ -43,4 +43,4 @@ The share of the development budget the county actually used has ranged from **2
 - Which development projects in my ward were budgeted but not paid for, and will they be budgeted again?
 - Why do the county's own reports for 2024/25 give a different total from the Controller of Budget?
 
-All the figures, year by year and with each report's page, are on the [Money page](/money/), and you can [download them](/about/data/).
+All the figures, year by year and with each report's page, are on the [Money page](/counties/nyamira/money/), and you can [download them](/about/licences/).

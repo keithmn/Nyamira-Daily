@@ -27,11 +27,11 @@ const present = cats.filter((c) => points.some((p) => p.cat === c.key));
 <figure class={`wardmap ${mode}`}>
   <svg viewBox={vb} role="img" aria-label={mode === 'county' ? `Map of the Gusii counties, Nyamira and Kisii, showing their ${list.length} wards. Tap a ward to open its page.` : `Map of ${me?.name} ward`}>
     {list.map(([s, w]) => mode === 'county' ? (
-      <a href={`/ward/${s}/`} aria-label={`${w.name} ward`}>
+      <a href={`/counties/wards/${s}/`} aria-label={`${w.name} ward`}>
         <path d={w.d} class={`ward ${shade(s)}`} data-ward-row={s}><title>{w.name} ({sub[s]})</title></path>
       </a>
     ) : (
-      s !== slug && <a href={`/ward/${s}/`} tabindex="-1"><path d={w.d} class="ward other"><title>{w.name}</title></path></a>
+      s !== slug && <a href={`/counties/wards/${s}/`} tabindex="-1"><path d={w.d} class="ward other"><title>{w.name}</title></path></a>
     ))}
     {mode === 'ward' && me && <path d={me.d} class="ward this" />}
     {mode === 'county' && list.map(([s, w]) => (

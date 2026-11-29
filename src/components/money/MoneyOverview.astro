@@ -26,14 +26,14 @@ const swatchRows = [
 const cards = [
   { href: yearPath(), t: `Budget ${FY}`, d: `${ksh(y.total.value)}: where each KSh 100 goes and comes from` },
   { href: `${yearPath()}departments/`, t: `The ${departmentCount} departments`, d: `${top.short} gets the most: ${ksh(top.total)}. Each with its programmes` },
-  { href: '/money/track/', t: 'What was spent this year', d: `Each department's spending to 30 June 2026, and questions to ask` },
-  { href: '/money/revenue/', t: 'Where the money comes from', d: 'Equitable share, local revenue and grants since 2013' },
-  { href: '/money/history/', t: 'Twelve years of money', d: 'Budget and spending, development, unpaid bills since 2013/14' },
+  { href: '/counties/nyamira/money/spending/', t: 'What was spent this year', d: `Each department's spending to 30 June 2026, and questions to ask` },
+  { href: '/counties/nyamira/money/revenue/', t: 'Where the money comes from', d: 'Equitable share, local revenue and grants since 2013' },
+  { href: '/counties/nyamira/money/budget-history/', t: 'Twelve years of money', d: 'Budget and spending, development, unpaid bills since 2013/14' },
 ];
 ---
 <div class="stack-lg" style="margin-top:24px">
   <StageStrip />
-  <p class="small muted">Who decides: the Nyamira County Assembly approves the budget, and the Nyamira County Governor's executive spends it. <a href="/administration/">Who holds each seat</a>. Farm money: <a href="/money/farming/">tea bonuses and farm spending</a>.</p>
+  <p class="small muted">Who decides: the Nyamira County Assembly approves the budget, and the Nyamira County Governor's executive spends it. <a href="/counties/government/offices/">Who holds each seat</a>. Farm money: <a href="/counties/nyamira/economy/farming/">tea bonuses and farm spending</a>.</p>
 
   <section class="two-figures" aria-label={`Budget and spending, ${FY}`}>
     <div class="figure">

@@ -10,16 +10,16 @@
     "open-data": 1,
     "non-profit": 1
    },
-   "src/pages/administration/duties.astro": {
+   "src/pages/counties/government/how-governed/index.astro": {
     "the-county-alone": 1
    },
    "src/pages/ask/index.astro": {
     "the-county-alone": 4
    },
-   "src/pages/community/index.astro": {
+   "src/pages/gusii/index.astro": {
     "knowledge-base": 1
    },
-   "src/pages/community/language/progress/index.astro": {
+   "src/pages/gusii/language/progress/index.astro": {
     "database": 3
    },
    "src/pages/counties/index.astro": {
@@ -36,13 +36,13 @@
     "knowledge-base": 3,
     "database": 1
    },
-   "src/pages/map/index.astro": {
+   "src/pages/counties/map/index.astro": {
     "directory": 1
    },
-   "src/pages/money/track.astro": {
+   "src/pages/counties/nyamira/money/spending.astro": {
     "the-county-alone": 1
    },
-   "src/pages/money/[fy]/index.astro": {
+   "src/pages/counties/nyamira/money/[fy]/index.astro": {
     "official-alone": 1,
     "the-county-alone": 2
    },
@@ -52,10 +52,10 @@
    "src/pages/take-part/submission/index.astro": {
     "the-county-alone": 1
    },
-   "src/pages/tools/budget-simulator/index.astro": {
+   "src/pages/counties/nyamira/money/budget-simulator/index.astro": {
     "the-county-alone": 1
    },
-   "src/pages/ward/[slug]/sheet.astro": {
+   "src/pages/counties/wards/[slug]/sheet.astro": {
     "the-county-alone": 4
    },
    "src/components/AtlasMap.astro": {
