@@ -1,18 +1,14 @@
 ---
-// Header (decision #145): a Signal Green bar with the kit's black logo, four sections, search and the language switch.
+// Header (decision #145): a Signal Green bar with the kit's black logo, four sections and search.
 // Text and icons on the bar are Ink and the active section has an Ink underline (brief 6.2; Seed Brown fails on green).
 import { sections as navSections, sectionFor, stateFor, groupsOf, tabs } from '../nav.js';
 import { planned } from '../config.js';
 import Icon from './Icon.astro';
-import navLabels from '../data/nav-labels.json';
 
 interface Props { path: string }
 const { path } = Astro.props;
 const active = sectionFor(path);
 const sections = navSections.filter((s) => !planned.has(s.href));
-// The Ekegusii switch appears only when every label is filled in and a fluent speaker has checked them (decision #137).
-const guz = navLabels.guz as Record<string, string>;
-const guzReady = Boolean(navLabels.reviewed_by) && Object.values(guz).every((v) => v && v.trim());
 const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href) || (active?.href === href));
 ---
 <header class="fg-header">
@@ -49,11 +45,6 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
     </nav>
 
     <div class="fg-hdr-cta">
-      <div class="fg-lang" role="group" aria-label="Language" data-guz={guzReady ? JSON.stringify(guz) : undefined} hidden>
-        <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
-        {guzReady && <button type="button" data-lang="guz" aria-pressed="false" title="Ekegusii">EKG</button>}
-        <button type="button" data-lang="sw" aria-pressed="false" title="Show the Kiswahili summary on this page" hidden>SW</button>
-      </div>
       <a class="fg-mob-icon fg-mob-search" href="/search/" aria-label="Search">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/></svg>
       </a>
@@ -127,50 +118,8 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
 </nav>
 
 <script is:inline>
-// Language switch (decision #137). EN is the default. SW shows the page's Kiswahili summary (the same choice as
-// "Soma kwa Kiswahili", stored as nd-sw). EKG swaps the menu labels to Ekegusii; it exists only once the labels are
-// checked by a fluent speaker (src/data/nav-labels.json). The reader's choice is kept in their browser only.
-// Runs after the page has loaded: the header comes before <main>, and SW appears only if <main> has a summary.
-document.addEventListener('DOMContentLoaded', function () {
-  var group = document.querySelector('.fg-lang');
-  if (!group) return;
-  var r = document.documentElement;
-  var guz = null;
-  try { guz = group.dataset.guz ? JSON.parse(group.dataset.guz) : null; } catch (e) { guz = null; }
-  var sw = group.querySelector('[data-lang="sw"]');
-  if (sw && document.querySelector('main .sw')) sw.hidden = false;
-  // Show the switch only when there is a real choice: Ekegusii labels exist, or this page has a Kiswahili summary.
-  if (!guz && (!sw || sw.hidden)) return;
-  group.hidden = false;
-  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function labels(on) {
-    document.querySelectorAll('[data-l]').forEach(function (el) {
-      if (!el.dataset.en) el.dataset.en = el.textContent;
-      el.textContent = on && guz && guz[el.dataset.l] ? guz[el.dataset.l] : el.dataset.en;
-    });
-    r.setAttribute('data-menu-lang', on ? 'guz' : 'en');
-  }
-  function show() {
-    var ekg = guz && read('nd-lang') === 'guz', swOn = r.classList.contains('sw-on');
-    group.querySelectorAll('button').forEach(function (b) {
-      var l = b.dataset.lang;
-      b.setAttribute('aria-pressed', String(l === 'guz' ? !!ekg : l === 'sw' ? swOn : !ekg && !swOn));
-    });
-    labels(!!ekg);
-  }
-  group.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-lang]');
-    if (!b) return;
-    var l = b.dataset.lang;
-    if (l === 'en') { store('nd-lang', 'en'); r.classList.remove('sw-on'); store('nd-sw', '0'); }
-    if (l === 'guz') store('nd-lang', read('nd-lang') === 'guz' ? 'en' : 'guz');
-    if (l === 'sw') { r.classList.toggle('sw-on'); store('nd-sw', r.classList.contains('sw-on') ? '1' : '0'); }
-    show();
-  });
-  show();
-});
-
+// The EN / EKG / SW language switch was removed (owner, 29 Nov 2026) until the Ekegusii translator exists.
+// Pages keep their own "Soma kwa Kiswahili" summary button; nav-labels.json waits for fluent-speaker review.
 (function () {
   var sheet = document.getElementById('site-menu');
   var openBtn = document.querySelector('[data-menu-open]');

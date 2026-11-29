@@ -3501,13 +3501,6 @@ html body .sim-fixed { border-style: solid !important; border-color: var(--line)
 .fg-contribute { font-family: var(--font); font-weight: 600; letter-spacing: 0; text-transform: none; }
 .fg-contribute[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
 
-.fg-lang { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px; gap: 2px; flex: none; }
-.fg-lang button {
-  min-width: 36px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
-  color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
-}
-.fg-lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.fg-lang button:focus-visible { outline: 3px solid var(--nd-green); outline-offset: 1px; }
 
 /* Phone tab bar: shown where the desktop sections are hidden (same 1080px break as the header) */
 .fg-tabbar { display: none; }
@@ -3529,9 +3522,7 @@ html body .sim-fixed { border-style: solid !important; border-color: var(--line)
   .fg-tab.is-action { color: var(--nd-charcoal); }
   .fg-tab.is-action .ico { background: var(--nd-green); border-radius: 999px; padding: 3px 12px; color: var(--nd-charcoal); }
   .fg-tab:focus-visible { outline: 3px solid var(--nd-green); outline-offset: -3px; }
-  .fg-lang button { min-width: 32px; padding: 0 6px; }
 }
-@media (max-width: 380px) { .fg-lang { display: none; } }
 @media print { .fg-tabbar { display: none; } body { padding-bottom: 0; } }
 
 /* =====================================================================================================
@@ -3688,9 +3679,6 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 .fg-header .fg-hdr-search input { color: var(--gd-ink); }
 .fg-header .fg-hdr-search input::placeholder { color: #4A4A47; }
 .fg-header .fg-hdr-search:focus-within { box-shadow: 0 0 0 2px var(--gd-ink); color: var(--gd-ink); }
-.fg-header .fg-lang { border: 1.5px solid var(--gd-ink); background: transparent; }
-.fg-header .fg-lang button { color: var(--gd-ink); }
-.fg-header .fg-lang button[aria-pressed="true"] { background: var(--gd-ink); color: var(--gd-green); }
 .fg-header .fg-mob-icon { background: transparent; border: 1.5px solid var(--gd-ink); color: var(--gd-ink); }
 .fg-header .fg-mob-icon:hover { background: var(--gd-ink); color: var(--gd-green); }
 /* Icons on the green bar draw their accent in Ink: a green magnifier handle vanished on the bar (decision #147). */
