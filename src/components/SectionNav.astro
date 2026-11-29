@@ -1,26 +1,34 @@
 ---
-// Horizontal field-guide category tab ribbon across all section pages.
-import { sectionFor, stateFor } from '../nav.js';
-import { planned } from '../config.js';
+// Secondary navigation under the header (decision #145, brief 6.3). On a section page: when the section has several
+// groups, one row of group tabs, then the pages of the group you are in; a flat section (Stories) is one row of pages.
+// A group with one built page shows that page's name, not a heading.
+import { sectionFor, groupsOf, pageFor, stateFor } from '../nav.js';
 
 interface Props { path: string; variant?: 'bar' | 'rail' | 'switch' }
 const { path } = Astro.props;
 const sec = path === '/' ? null : sectionFor(path);
-const pages = sec ? sec.pages.filter((p) => !planned.has(p.href)) : [];
-const show = Boolean(sec && sec.rail !== false && pages.length > 0);
-const onHome = Boolean(sec?.href && path === sec.href);
+const groups = sec ? groupsOf(sec) : [];
+const show = Boolean(sec && groups.length > 0);
+const onHome = Boolean(sec && path === sec.href);
+const here = sec ? pageFor(sec, path) : undefined;
+const activeGroup = groups.find((g) => g.pages.includes(here as never));
+const flat = groups.length === 1;
+const rowPages = flat ? groups[0].pages : (activeGroup?.pages ?? []);
 ---
 {show && (
   <nav class="fg-subnav" aria-label={`${sec.label} pages`}>
     <div class="wrap fg-subnav-inner">
-      {sec.href && (
-        <a class="fg-tab" href={sec.href} aria-current={onHome ? 'page' : undefined}>
-          {sec.label}
-        </a>
-      )}
-      {pages.map((p) => (
-        <a class="fg-tab" href={p.href} aria-current={stateFor(p, path)}>{p.label}</a>
+      <a class="fg-tab fg-tab-home" href={sec.href} aria-current={onHome ? 'page' : undefined}>{sec.label}</a>
+      {!flat && groups.map((g) => (
+        <a class="fg-tab fg-tab-group" href={g.pages[0].href} aria-current={g === activeGroup ? 'true' : undefined}>{g.pages.length > 1 ? g.name : g.pages[0].label}</a>
       ))}
     </div>
+    {rowPages.length > 0 && (flat || (activeGroup && activeGroup.pages.length > 1)) && (
+      <div class="wrap fg-subnav-inner fg-subnav-pages">
+        {rowPages.map((p) => (
+          <a class="fg-tab" href={p.href} aria-current={stateFor(p, path)}>{p.label}</a>
+        ))}
+      </div>
+    )}
   </nav>
 )}

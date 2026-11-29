@@ -8,6 +8,11 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 - **Redirects:** `redirects.json` (single addresses) and `redirect-patterns.json` (families), read by `astro.config.mjs` through `scripts/redirect-rules.js`; the build also writes `dist/_redirects` with 301 rules for Cloudflare Pages. No chains. Tests: `scripts/redirects.test.js`. Link check: `npm run check:links` after a build.
 - **For the menu work:** `src/nav.js`, `SiteHeader`, `SiteFooter` and `SectionNav` still link to the old addresses (they redirect, one hop); `npm run check:links` lists them as stale until they are updated.
 - **Not done:** host redirect from nyamira-daily.pages.dev (Cloudflare setting); `/api/` and `/files/` addresses unchanged; the seven cut pages (alerts, ask, submission helper, what's working, people, heritage, fact-check) are still unbuilt.
+## Navigation (29 Nov 2026, branch feat/r2-nav, decision #145)
+
+- **Menu:** four sections, green header, no Contribute button, five-tab phone bar, new addresses (brief 6.10), secondary navigation per 6.3 (`src/nav.js`, `SectionNav.astro`, drawer in `SiteHeader.astro`). `src/nav.test.js` ties it to the domain registry. Footer row updated.
+- **Depends on** the page-move round: menu links point at the new addresses and 404 until those pages and redirects merge. The registry's `nav` still lists old paths (labels and domains are what the test compares).
+- **Not done:** `PageHead` crumbs on pages still pass old hand-written labels (Places, Money); switch them to `menuCrumbs(path)` when the pages move. Roads is a jump link (`/counties/map/#roads`) until its page exists. Ekegusii menu labels (`nav-labels.json`) now Home, Gusii, Counties, Stories, About, all empty.
 
 ## Licensing and wording fix (29 Nov 2026, branch feat/b1-licensing, decision #143)
 

@@ -1,13 +1,11 @@
 {
-  "note": "Menu labels in Ekegusii (decision #137). The Ekegusii switch stays hidden until every label is filled in and checked by a fluent speaker, whose initials go in reviewed_by. Never machine-translate or guess these.",
+  "note": "Menu labels in Ekegusii (decision #137; four sections since decision #145). The Ekegusii switch stays hidden until every label is filled in and checked by a fluent speaker, whose initials go in reviewed_by. Never machine-translate or guess these.",
   "reviewed_by": "",
   "guz": {
     "Home": "",
     "Gusii": "",
-    "Places": "",
-    "Money": "",
+    "Counties": "",
     "Stories": "",
-    "About": "",
-    "Contribute": ""
+    "About": ""
   }
 }

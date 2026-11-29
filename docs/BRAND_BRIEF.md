@@ -62,13 +62,15 @@ Self-hosted Latin subsets in `public/brand/fonts/` (OFL). Tight letter-spacing (
 - **Cards:** Seed tint, 16px radius, the soft shadow from the tokens. No dashed boxes, hard shadows, gradients or glows.
 - **Forms:** a card on cream; visible Poppins Medium labels; fields with a 1px Ink-55% edge; a 2px Green Deep focus ring with a 2px offset; errors with an icon and a thicker Ink edge, never colour alone; success as a green panel with Ink text.
 
-## Navigation (#137, restyled by #139)
+## Header and navigation (#137, #139, restyled by #145)
 
-- **Five sections:** Gusii, Places, Money, Stories, About, in Poppins, sentence case. The section you are in carries a Seed Brown dot.
-- **One filled button: Contribute** (now a Seed Brown pill).
+- **Header bar:** a **Signal Green** bar with the kit's **black** logo (`gusii-daily_logo-horizontal_black.svg`; the black icon below 360px). Text, icons and outlines on the bar are **Ink** (about 9.3 to 1). The active section is marked by a 2px **Ink underline**: Seed Brown is 1.8 to 1 on green, so no brown dot, button or edge sits on the bar. Search is an Ink-outline pill; the language switch is an Ink-outline pill with the chosen language filled Ink. Focus rings on the bar are Ink. The page below stays cream; the beta strip and sub-navigation are cream tones, and the sub-navigation marks the current page with an Ink pill, not a second green.
+- **Four sections:** Gusii, Counties, Stories, About, in Poppins, sentence case. **No Contribute button** for now; Contribute is a page in About.
+- **Sub-navigation:** the section's groups as one row, then the pages of the group you are in; a group with one page shows without a heading; Stories is a flat list. Generated from `src/nav.js` (checked against the domain registry by `src/nav.test.js`).
 - **Language switch:** English, Ekegusii (once a fluent speaker has checked every label; never machine-translated) and Kiswahili. It appears only when there is a real choice.
-- **On phones:** a bottom tab bar with Home, Gusii, Places, Money and Contribute.
+- **On phones:** a bottom tab bar on the light surface with Home, Gusii, Counties, Stories and About, text labels on every tab, Ink icons and a Seed Brown dot on the active tab (fine on cream, 3.2 to 1). The menu drawer lists the four sections with their groups.
 - **Words:** "Ekegusii" names the language; "Gusii" names the section and the brand.
+- **Open point (owner O5):** a green bar plus green map steps on one screen is two loud greens; the map ramp should use lighter steps of the same green with an Ink outline per ward.
 
 ## Voice
 

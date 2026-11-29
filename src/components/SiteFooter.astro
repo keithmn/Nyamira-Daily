@@ -9,13 +9,12 @@ const order = ['youtube', 'tiktok', 'instagram', 'whatsapp', 'x', 'facebook'];
 const icons = order.filter((k) => k in social).map((k) => ({ id: k, label: names[k], href: /^https:\/\//.test(social[k]) ? social[k] : null }));
 const year = new Date().getFullYear();
 const links = [
-  { href: '/community/', label: 'Gusii' },
-  { href: '/map/', label: 'Places' },
-  { href: '/money/', label: 'Money' },
+  { href: '/gusii/', label: 'Gusii' },
   { href: '/counties/', label: 'Counties' },
+  { href: '/stories/', label: 'Stories' },
   { href: '/about/', label: 'About' },
   { href: '/about/contact/', label: 'Contact' },
-  { href: '/about/data/', label: 'Data and licences' },
+  { href: '/about/licences/', label: 'Data and licences' },
   { href: '/about/rules/', label: 'Rules and privacy' },
 ];
 ---
