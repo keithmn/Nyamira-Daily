@@ -12,3 +12,8 @@ sensitivity,council,It belongs to the elders or a council: ask them first
 sensitivity,unsure,I am not sure
 yesno,yes,Yes
 yesno,no,No
+scopes,dictionary_publication,"Show it in the dictionary and on Gusii Daily, if reviewers say anyone can read it."
+scopes,spellcheck,Use the word for the spellchecker word list.
+scopes,internal_training,Use it to train our language models (the Gusii AI). We cannot promise any result.
+scopes,research_licence,Share it with universities and researchers under a licence.
+scopes,commercial_licence,Share it with companies under a licence.

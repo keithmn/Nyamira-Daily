@@ -3,6 +3,11 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## Text-share consent v2: layered choices (30 Nov 2026, branch feat/text-consent, decision #163)
+
+The text-share Kobo form's old consent did not cover AI training or licensing. Rebuilt as `kobo-text-share-v2` (form version 2026113001): adults-only confirmation, required keep-and-review acknowledgement, and a multiple-choice `consent_scopes` question (none pre-selected) with withdrawal and Knowledge Council notes. `scripts/knowledge/text-share-csv.mjs` writes the new optional `consent_scopes` column and leaves out rows missing the 18+ or keep-and-review confirmation; the sheet template and `docs/TEXT_SHARING.md` are updated. The gusii-ai repo (same branch name) reads the column and narrows each contribution to what the person ticked.
+- **Needs a person:** counsel and the owner approve the DRAFT wording; then the data steward writes the v2 entry into `GUSII_DATA_ROOT/text/consent_versions.json`. Do not publish the form before that. Ekegusii and Kiswahili labels: TODO(guz-reviewer), TODO(sw-reviewer).
+
 ## Parity pages: Kisii money, offices, Health and Schools (30 Nov 2026, branch feat/parity-pages, decision #161)
 
 Many pages spoke only for Nyamira. Built from data already in the repo:
