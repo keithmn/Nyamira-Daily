@@ -2,7 +2,7 @@
 // The first screen of every place page (decision #110, phase R3): what it is, its status and condition, when it
 // was last checked, who is responsible, and what a resident can do. Below that, every reviewed event in order.
 import EvidenceLabel from './EvidenceLabel.astro';
-import { currentState, historyOf, responsibleFor, statusLabel, conditionLabel, wardName, placePath } from '../lib/places.js';
+import { currentState, historyOf, responsibleFor, statusLabel, conditionLabel, accessibilityLabel, wardName, placePath } from '../lib/places.js';
 import { date } from '../lib/fmt.js';
 import { videosForPlace, videoByYoutube, videoPath } from '../lib/videos.js';
 
@@ -11,10 +11,20 @@ const state = currentState(place);
 const who = responsibleFor(place);
 const history = historyOf(place.id);
 const methodLabel = { visit: 'Seen on a visit', 'resident-report': 'Reported by a resident', document: 'From a document' };
-const show = (e, labels) => (e ? e.text ?? labels[e.value] : 'Not yet checked');
+const show = (e, labels) => (e ? e.text ?? labels[e.value] : 'Not yet collected');
 const wardList = place.wards.map((w) => wardName(w)).join(' and ');
 // The latest reading of each service (history is newest first)
 const services = state.services.filter((e, i, all) => all.findIndex((x) => x.field === e.field) === i);
+// The latest field visit (the date, who, and how sure we are), for the civic-record caption
+const lastVisit = history.find((e) => e.method === 'visit') ?? null;
+const prof = state.profile;
+const isFacility = place.kind === 'facility';
+const accessText = prof.accessibility?.value.split(' ').map((v) => accessibilityLabel[v]).join('; ');
+const profileRows = isFacility ? [
+  ['Opening hours', prof['opening-hours'], prof['opening-hours']?.value],
+  ['Contact (the institution)', prof.contact, prof.contact?.value],
+  ['Access for people with disabilities', prof.accessibility, accessText],
+] : [];
 const videos = videosForPlace(place.id);
 // An event's video is its YouTube ID; link to our page for that video when we have one
 const videoHref = (yt) => (videoByYoutube.get(yt) ? videoPath(videoByYoutube.get(yt).id) : `https://www.youtube.com/watch?v=${yt}`);
@@ -29,10 +39,17 @@ const videoHref = (yt) => (videoByYoutube.get(yt) ? videoPath(videoByYoutube.get
       {state.status && <span class="small muted"> · {methodLabel[state.status.method]}{state.status.fy ? `, FY${state.status.fy}` : ''}{state.status.observed_on ? `, ${date(state.status.observed_on)}` : ''} <EvidenceLabel kind={state.status.evidence} /></span>}</dd></div>
     <div><dt>Condition</dt><dd>{show(state.condition, conditionLabel)}
       {state.condition && <span class="small muted"> · {methodLabel[state.condition.method]}, {date(state.condition.observed_on)} <EvidenceLabel kind={state.condition.evidence} /></span>}</dd></div>
+    {profileRows.map(([label, e, text]) => (
+      <div><dt>{label}</dt><dd>{e ? <>{text} <span class="small muted"> · {methodLabel[e.method]}, {date(e.observed_on)} <EvidenceLabel kind={e.evidence} /></span></> : 'Not yet collected'}</dd></div>
+    ))}
+    {isFacility && services.length === 0 && <div><dt>Services, as last seen</dt><dd>Not yet collected</dd></div>}
     {services.length > 0 && <div><dt>Services, as last seen</dt><dd>{services.map((e, i) => <>{i > 0 && '; '}{e.field.slice(8).split('-').join(' ')}: {({ yes: 'yes', no: 'no' })[e.value] ?? e.value}</>)} <span class="small muted">({date(services[0].observed_on)})</span></dd></div>}
     <div><dt>Last checked on site</dt><dd>{state.lastChecked ? date(state.lastChecked) : 'Not yet'}</dd></div>
     {place.partOf && <div><dt>Part of</dt><dd><a href={placePath(place.partOf.id)}>{place.partOf.name}</a></dd></div>}
   </dl>
+  <p class="small source">{lastVisit
+    ? <>Latest field visit: {date(lastVisit.observed_on)}, by the {lastVisit.evidence === 'verified' ? 'Gusii Daily field team' : 'a resident'} (<EvidenceLabel kind={lastVisit.evidence} />). Source: Gusii Daily field visit record, reviewed by {lastVisit.reviewed_by}.</>
+    : <>Not yet visited. Source: the documents named above; nobody from Gusii Daily has been on site.</>}</p>
   {state.status?.method === 'document' && <p class="small muted">Status as given in {state.status.source}. Nobody from Gusii Daily has checked it on site yet.</p>}
 
   <div class="stack" style="gap:6px">

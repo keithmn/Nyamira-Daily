@@ -61,6 +61,9 @@ export const placesInWard = (slug) => places.filter((p) => p.wards.includes(slug
 
 // Living events
 export const FIELDS = ['status', 'condition'];
+// Profile fields from field visits (decision #153): opening hours, the institution's own public contact, accessibility.
+export const PROFILE_FIELDS = ['opening-hours', 'contact', 'accessibility'];
+export const accessibilityLabel = { 'step-free': 'Step-free entrance or ramp', 'accessible-toilet': 'Toilet a wheelchair user can use', handrails: 'Handrails', 'wide-doors': 'Wide doors', 'wheelchair-road': 'Road to the entrance can be used by a wheelchair', none: 'None of these seen' };
 export const statusLabel = { open: 'Open', closed: 'Closed', 'under-construction': 'Under construction', stalled: 'Stalled', unknown: 'Not yet checked' };
 export const conditionLabel = { good: 'Good', fair: 'Fair', poor: 'Poor', impassable: 'Impassable (roads)', unknown: 'Not yet checked' };
 const METHODS = new Set(['visit', 'resident-report', 'document']);
@@ -72,13 +75,17 @@ export function validateEvents(list) {
     const isAlert = String(e.place).startsWith('alert:');
     if (!isAlert && !placeById.has(String(e.place).toLowerCase())) throw new Error(`${at}: unknown place ${e.place}`);
     if (isAlert && e.field !== 'status') throw new Error(`${at}: alert events only support the status field`);
-    if (!isAlert && !/^(status|condition|service:.+)$/.test(e.field)) throw new Error(`${at}: unknown field ${e.field}`);
+    if (!isAlert && !/^(status|condition|service:.+|profile:(opening-hours|contact|accessibility))$/.test(e.field)) throw new Error(`${at}: unknown field ${e.field}`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.observed_on)) throw new Error(`${at}: observed_on must be YYYY-MM-DD`);
     if (!METHODS.has(e.method)) throw new Error(`${at}: method must be visit, resident-report or document`);
     if (!e.source) throw new Error(`${at}: a source is required`);
     if (!['verified', 'audit', 'official', 'unverified'].includes(e.evidence)) throw new Error(`${at}: unknown evidence label`);
     if (isAlert && !ALERT_STATUSES.has(e.value)) throw new Error(`${at}: unknown alert status ${e.value}`);
     if (!isAlert && e.field === 'status' && !statusLabel[e.value]) throw new Error(`${at}: unknown status ${e.value}`);
+    if (e.field.startsWith('profile:')) {
+      if (typeof e.value !== 'string' || !e.value.trim() || e.value.length > 200) throw new Error(`${at}: ${e.field} needs a text value of up to 200 characters`);
+      if (e.field === 'profile:accessibility' && !e.value.split(' ').every((v) => accessibilityLabel[v])) throw new Error(`${at}: unknown accessibility value ${e.value}`);
+    }
     if (e.field === 'condition' && !conditionLabel[e.value]) throw new Error(`${at}: unknown condition ${e.value}`);
   }
   return list;
@@ -100,6 +107,7 @@ export function currentState(place) {
       state.status = { field: 'status', text: statusShort(withStatus.status), method: 'document', evidence: 'official', observed_on: null, source: src?.title ?? withStatus.sourceId, fy: withStatus.fy };
     }
   }
+  state.profile = Object.fromEntries(PROFILE_FIELDS.map((f) => [f, latest(`profile:${f}`)]));
   state.services = h.filter((e) => e.field.startsWith('service:'));
   state.lastChecked = h.find((e) => e.method === 'visit')?.observed_on ?? null;
   return state;

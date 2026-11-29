@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import EvidenceLabel from '../EvidenceLabel.astro';
 import MapHero from '../map/MapHero.astro';
+import PhotoStrip from '../place/PhotoStrip.astro';
 import Icon from '../Icon.astro';
 import { categoryIcon } from '../../lib/icons.js';
 import register from '../../data/ward-register.json';
@@ -48,6 +49,8 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
         <p class="source"><EvidenceLabel kind="official" /> Voters: <a href={iebc.url} rel="noopener">IEBC, {iebc.title}</a> (ward code {r.iebcWardCode}).{mca?.src && <> MCA: <a href={mca.src} rel="noopener">{leaders?.mcaSourceName ?? 'source'}</a>.</>}{mp?.name && <> MP for {r.constituency}: {mp.name}.</>}</p>
       </div>
     </div>
+
+    <PhotoStrip ward={r.slug} />
 
     {facilitiesFile && (
       <section class="stack" id="services" aria-labelledby="svc-h">

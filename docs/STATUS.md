@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Map M3: place profiles and photos (29 Nov 2026, branch feat/r6-place, decision #153)
+
+- **Built:** place-visit form v2026112902 (hours, institution contact, accessibility, photo caption/alt/two confirmations); `photos.json` review file and validator (`src/lib/place-photo-rules.js`, tested); `npm run photos:process` (sharp, optional; EXIF stripped, 1200/640 px WebP within 120 KB); `PlaceHero.astro` (photo then ward map, or map alone) on facility, road and project pages; `PhotoStrip.astro` on both ward page types; profile rows and latest-visit caption in `PlaceSummary`; sync carries `profile:*` events and pending photo references. Docs: `docs/PLACE_PHOTOS.md`.
+- **Checked:** with a generated test photo (removed afterwards): place page with and without a photo, a road, and a ward page at 375 and 1440 px, no sideways scroll, no script errors; the hero photo is the only eager image.
+- **Not done:** share images from place photos (the share-card script draws ward cards only); galleries (one photo per place); no real photos or profile data yet; the exact point is not stored from Kobo (map uses listed coordinates).
+
 ## People tree and History shell (29 Nov 2026, branch feat/r5-people, decision #152)
 
 Build item 13. `src/data/people-tree.json` and `src/lib/people-tree.js` hold five configurable levels and the seven clan groups (alphabetical, each cited, status to confirm). Content fields (history, traits, totem, tales) are empty and render only with `council_status` approved, an approval reference and consent. Pages: `/gusii/clans/`, seven `/gusii/clans/<slug>/` pages and `/gusii/history/` (People and culture group), all with the "No approved content yet" empty state and no map or photos. The Abagusii page links in. Review route and checklist: `docs/PEOPLE_TREE.md`. Open for elders and linguists: labels, count, spellings, terms, colonial-era names. Primary texts (Mayer, LeVine and LeVine, Ochieng') still to obtain.

@@ -7,8 +7,10 @@
 //                                                 # market-prices.json, events.csv, videos.csv (any may be missing)
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateEvents, placeById } from '../../src/lib/places.js';
+import { validatePhotos } from '../../src/lib/place-photo-rules.js';
 import { parseCsv } from '../fieldwork/build-forms.mjs';
 import register from '../../src/data/ward-register.json' with { type: 'json' };
 
@@ -56,11 +58,39 @@ export function fromPlaceVisits(subs) {
     if (s.status) events.push({ place, field: 'status', value: s.status, ...base });
     if (s.condition) events.push({ place, field: 'condition', value: s.condition, ...base });
     for (const svc of words(s.services).filter((x) => x !== 'none')) events.push({ place, field: `service:${svc}`, value: 'yes', ...base });
+    // Profile fields (decision #153). The contact counts only when the reporter confirmed it is the institution's own.
+    const text = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
+    if (text(s.opening_hours)) events.push({ place, field: 'profile:opening-hours', value: text(s.opening_hours), ...base });
+    if (text(s.institution_contact) && s.contact_is_institution) events.push({ place, field: 'profile:contact', value: text(s.institution_contact), ...base });
+    const access = words(s.accessibility).filter((x) => x !== 'none' || words(s.accessibility).length === 1);
+    if (access.length) events.push({ place, field: 'profile:accessibility', value: access.join(' '), ...base });
     for (const [q, svc] of [['water_available', 'running-water'], ['power_available', 'electricity']]) {
       if (s[q] === 'yes' || s[q] === 'no') events.push({ place, field: `service:${svc}`, value: s[q], ...base });
     }
   }
   return { events, newPlaces };
+}
+// Photo references go to the review queue as `pending`, never approved (docs/PLACE_PHOTOS.md). A photo is referenced
+// only when the reporter ticked both confirmations. The reporter is a pseudonymous code, never a username.
+const reporterCode = (s) => 'rep-' + crypto.createHash('sha256').update(String(s._submitted_by || s._submission_time || s._id)).digest('hex').slice(0, 8);
+export function photosFromPlaceVisits(subs) {
+  const out = [];
+  for (const s of approved(subs)) {
+    if (!s.place || s.place === 'new' || !s.photo_no_people || !s.photo_consent_ok) continue;
+    for (const q of ['photo_outside', 'photo_inside']) {
+      const file = String(s[q] ?? '').trim();
+      if (!file || /[\\/]/.test(file) || file.includes('..')) continue;
+      out.push({ place_id: String(s.place).toLowerCase(), file, caption: String(s.photo_caption ?? '').trim(), alt: String(s.photo_alt ?? '').trim(),
+        credit: s.method === 'visit' ? 'Gusii Daily field team' : 'A resident, shared with permission', taken_on: dateOf(s), reporter_id: reporterCode(s),
+        consent_ok: true, no_identifiable_people_confirmed: true, reviewed_by: '', reviewed_on: '', status: 'pending', source: `kobo:place-visit:${s._id}` });
+    }
+  }
+  return out;
+}
+// Existing records are never changed (a reviewer's decision stands); only photos not yet listed are added, as pending.
+export function mergePhotos(existing, incoming) {
+  const key = (p) => `${p.place_id}/${p.file}`; const have = new Set(existing.map(key));
+  return [...existing, ...incoming.filter((p) => !have.has(key(p)))];
 }
 export function fromRoadChecks(subs) {
   const events = []; const newPlaces = [];
@@ -168,6 +198,11 @@ if (isMain) {
   if (get.videos && writeJson(path.join(living, 'videos.json'), fromSheetVideos(get.videos))) changed.push('videos.json');
   const newPlaces = [...(pv?.newPlaces ?? []), ...(rc?.newPlaces ?? [])];
   if ((pv || rc) && writeJson(path.join(living, 'new-places.json'), newPlaces)) changed.push(`new-places.json (${newPlaces.length} to add by hand)`);
+  if (pv) {
+    const photos = mergePhotos(readJson(path.join(living, 'photos.json'), []), photosFromPlaceVisits(get.visit));
+    validatePhotos(photos, { processed: false });
+    if (writeJson(path.join(living, 'photos.json'), photos)) changed.push(`photos.json (${photos.filter((p) => p.status === 'pending').length} pending review)`);
+  }
   const missing = Object.entries(get).filter(([, v]) => v == null).map(([k]) => k);
   console.log(changed.length ? `Updated: ${changed.join(', ')}` : 'No changes.');
   if (missing.length) console.log(`Not read (no file or no settings): ${missing.join(', ')}`);

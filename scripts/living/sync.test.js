@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
+import { photosFromPlaceVisits, mergePhotos, fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
 import { validateEvents } from '../../src/lib/places.js';
 
 const ok = { uid: 'validation_status_approved', by_whom: 'reviewer1' };
@@ -81,4 +81,35 @@ test('records that disagree with the register are refused with a clear message',
   assert.throws(() => fromRoadChecks([{ _id: 5, today: '2026-11-21', _validation_status: ok, privacy_ok: 'OK', road: 'NYM-R0001', ward: 'esise', constituency: 'bonchari', method: 'visit' }]), /not "bonchari"/);
   assert.throws(() => fromPlaceVisits([{ ...visit, ward: 'atlantis' }]), /not in the ward register/);
   assert.throws(() => fromPlaceVisits([{ ...visit, ward: '' }]), /ward is missing/);
+});
+
+test('profile fields from an approved visit become dated events; the contact needs the institution box', () => {
+  const profile = { ...visit, opening_hours: ' Mon to Fri  8:00 to 17:00 ', institution_contact: '0700 000 000', contact_is_institution: 'OK', accessibility: 'step-free handrails' };
+  const { events } = fromPlaceVisits([profile]);
+  const by = Object.fromEntries(events.filter((e) => e.field.startsWith('profile:')).map((e) => [e.field, e.value]));
+  assert.deepEqual(by, { 'profile:opening-hours': 'Mon to Fri 8:00 to 17:00', 'profile:contact': '0700 000 000', 'profile:accessibility': 'step-free handrails' });
+  assert.doesNotThrow(() => validateEvents(events));
+  const noBox = fromPlaceVisits([{ ...profile, contact_is_institution: '' }]).events;
+  assert.ok(!noBox.some((e) => e.field === 'profile:contact'));
+  assert.throws(() => validateEvents([{ ...events[0], field: 'profile:accessibility', value: 'jacuzzi' }]), /accessibility/);
+});
+
+test('the land chain is still checked on a visit with profile fields', () => {
+  assert.throws(() => fromPlaceVisits([{ ...visit, opening_hours: '8 to 5', county: 'kisii' }]), /is in Nyamira County/);
+});
+
+test('photo references are pending and pseudonymous, need both confirmations, and never overwrite a review', () => {
+  const sub = { ...visit, _submitted_by: 'jane.atieno', photo_outside: 'front-123.jpg', photo_caption: 'Main entrance', photo_alt: 'A building with a blue roof', photo_no_people: 'OK', photo_consent_ok: 'OK' };
+  const ph = photosFromPlaceVisits([sub]);
+  assert.equal(ph.length, 1);
+  assert.equal(ph[0].status, 'pending');
+  assert.match(ph[0].reporter_id, /^rep-[0-9a-f]{8}$/);
+  assert.ok(!JSON.stringify(ph).includes('jane'));
+  assert.equal(photosFromPlaceVisits([{ ...sub, photo_no_people: '' }]).length, 0);
+  assert.equal(photosFromPlaceVisits([{ ...sub, photo_outside: '../x.jpg' }]).length, 0);
+  assert.equal(photosFromPlaceVisits([{ ...sub, place: 'new' }]).length, 0);
+  assert.equal(photosFromPlaceVisits([{ ...sub, _validation_status: { uid: 'validation_status_on_hold' } }]).length, 0);
+  const reviewed = { ...ph[0], status: 'approved', reviewed_by: 'KM' };
+  assert.deepEqual(mergePhotos([reviewed], ph), [reviewed]);
+  assert.equal(mergePhotos([], ph)[0].status, 'pending');
 });
