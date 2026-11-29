@@ -2,7 +2,7 @@
 
 This is the one rulebook for every assistant on this repo. Codex reads it directly; Claude Code reads it through `CLAUDE.md`. Edit the rules here.
 
-This repo is **Gusii Daily**, a non-partisan, editorially independent civic information and cultural knowledge website covering the Abagusii community across Nyamira and Kisii counties, Kenya. It is built and published by Underdogs Rising Group Limited, with a public commitment to spin out into its own non-profit (`docs/DECISIONS.md` #73). Never call it a non-profit, NGO, charity or PBO until that entity exists. Read `docs/PROJECT_BRIEF.md` for purpose and audience before making changes.
+This repo is **Gusii Daily**, a non-partisan, editorially independent civic information and cultural knowledge website covering the Abagusii community across Nyamira and Kisii counties, Kenya. It is built and published by Underdawgs Rising Group. Never call it a non-profit, NGO, charity or PBO, and never mention a spin-out, a company limited by guarantee or any future legal structure in public copy: decision #73's spin-out commitment is withdrawn from public copy and is an internal matter only (decision #143). Legal name: "Underdawgs Rising Group" (no "Limited"). Never say "open data" (the page is "Data and licences") and never use "Gusii AI" in public copy (code comments and docs only). Read `docs/PROJECT_BRIEF.md` for purpose and audience before making changes.
 
 ## How we work (Codex, Claude Code or a person)
 
@@ -14,7 +14,7 @@ This repo is **Gusii Daily**, a non-partisan, editorially independent civic info
 
 ## Non-negotiables
 
-- **Every figure has a source, a date and an evidence label** (`src/components/EvidenceLabel.astro`: verified, audit, official, unverified). Never add a number without them.
+- **Every figure has a source, a date and an evidence label** (`src/components/EvidenceLabel.astro`: verified, audit, official claim, unverified; the internal key stays `official`, only the visible text reads "Official claim"). Never add a number without them.
 - **Never estimate, interpolate or invent data.** If a value is unknown, show it as unknown.
 - **Questions, not accusations.** Repeat budgeting, stalled works or conflicting figures are presented as "questions to ask" with their source documents. Never write "corruption", "stole", "looted" or "ghost project" unless a court or competent authority has established it. Full rules: `docs/EDITORIAL_RULES.md`.
 - **Non-partisan.** No content supporting or opposing any party, candidate or official.

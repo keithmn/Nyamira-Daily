@@ -27,7 +27,7 @@ export const sections = [
   // Gusii language and cultural knowledge — the lead section (decision #110 recast for Gusii Daily rebrand).
   { href: '/community/', label: 'Gusii', icon: 'community', overview: 'Gusii language & culture', groups: ['Language', 'Heritage'],
     desc: 'The Ekegusii language database, Abagusii cultural knowledge and community heritage — recorded with consent.', pages: [
-    { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'An open Ekegusii text and speech dataset', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
+    { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'The Ekegusii language database', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
     { href: '/community/language/progress/', label: 'Progress', group: 'Language', icon: 'chart', desc: 'Built in public: what has been recorded so far' },
     { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
     { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
@@ -77,7 +77,7 @@ export const sections = [
     { href: '/about/contact/', label: 'Tell us', group: 'Gusii Daily', icon: 'question', desc: 'A place, a tip, a story or a correction', also: ['/report/'] },
     { href: '/about/careers/', label: 'Careers and volunteering', group: 'Gusii Daily', icon: 'people', desc: 'Ward correspondents and culture volunteers' },
     { href: '/about/partners/', label: 'Partner with us', group: 'Gusii Daily', icon: 'data', desc: 'Data, research and sponsorship' },
-    { href: '/about/data/', label: 'Open data', group: 'Gusii Daily', icon: 'data', desc: 'CSV tables and live JSON endpoints' },
+    { href: '/about/data/', label: 'Data and licences', group: 'Gusii Daily', icon: 'data', desc: 'What is free to read, and how to license downloads and the API' },
     { href: '/about/rules/', label: 'Rules and legal', group: 'Gusii Daily', icon: 'source', desc: 'How we work, right of reply, terms, privacy' },
     { href: '/ask/', label: 'Ask your county', group: 'Take part', icon: 'question', desc: 'Request information from the county' },
     { href: '/take-part/submission/', label: 'Submission helper', group: 'Take part', icon: 'learn', desc: 'Write a submission for a budget hearing' },

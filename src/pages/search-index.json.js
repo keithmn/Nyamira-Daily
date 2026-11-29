@@ -32,7 +32,7 @@ export async function GET() {
     ['Heritage', '/heritage/', 'places traditions soapstone culture Tabaka'],
   ];
   for (const [t, u, k] of pages) if (!planned.has(u)) add(t, u, k);
-  for (const t of topics) if (!planned.has(topicPath[t.slug])) add(t.title, topicPath[t.slug], t.question);
+  for (const t of topics) if (!planned.has(topicPath[t.slug])) add(t.title, topicPath[t.slug], t.slug === 'open-data' ? `${t.question} licence licences download API CSV tier free company` : t.question);
   add('County budget and spending', '/money/', 'money budget spending pending bills revenue controller of budget absorption');
   // The county budget pages (decision #105): each department and programme can be found by name
   add(`Nyamira's budget ${FY}`, yearPath(), 'budget estimates ksh 100 staff pay wage bill development equitable share', 'Money');

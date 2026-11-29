@@ -52,7 +52,7 @@ Abagusii                                      Gusii homeland
 
 ## Rules that hold everything up
 
-- Every figure has a source, a date and an evidence label (verified, audit, official, unverified). Corrections are made openly.
+- Every figure has a source, a date and an evidence label (verified, audit, official claim, unverified; the internal key stays `official`, only the visible text reads "Official claim"). Corrections are made openly.
 - One number, one plain sentence and one label first; the detail one tap deeper.
 - County money, national money and household income are never added together; Kisii and Nyamira figures are never added or compared without the same source and year.
 - Culture and language: consent before recording; withdrawal respected; clan, medicinal and seed knowledge go through the Knowledge Council; no Ekegusii is ever machine-translated or guessed.
@@ -71,7 +71,7 @@ Abagusii                                      Gusii homeland
 
 ## Who runs it
 
-Gusii Daily is a product of **Underdawgs Rising Group**, a media tech company (alongside its national budget explainer and The Sportscast), which supplies the developers and data journalists. It is a for-profit venture, editorially independent and non-partisan; a public-benefit spin-off remains possible if it is ever needed. Never describe Gusii Daily as a non-profit, NGO, charity or PBO. (The registered company spelling, "Underdawgs" or "Underdogs Rising Group Limited", is still to be confirmed by the owner; decision #73's earlier spin-out commitment is superseded by the owner's 28 Nov 2026 mandate and needs the owner's confirmation before public pages change.)
+Gusii Daily is a product of **Underdawgs Rising Group**, a media tech company (alongside its national budget explainer and The Sportscast), which supplies the developers and data journalists. It is a for-profit venture, editorially independent and non-partisan; any future structure is an internal matter and is not mentioned in public copy. Never describe Gusii Daily as a non-profit, NGO, charity or PBO. (Legal name, confirmed 29 Nov 2026: "Underdawgs Rising Group", no "Limited". Decision #73's spin-out commitment is withdrawn from public copy and recorded here as an internal matter only: no public page mentions non-profit, NGO, charity, PBO, company limited by guarantee or spin-off; see #143.)
 
 ## Languages
 

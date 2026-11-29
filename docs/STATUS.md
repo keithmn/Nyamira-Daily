@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Licensing and wording fix (29 Nov 2026, branch feat/b1-licensing, decision #143)
+
+- **Data and licences:** `/about/data/` (address unchanged) now explains free reading, Tier A (free, public interest), Tier B (paid, price on request), quoting, third-party layers and language and culture data. `src/components/DataLicences.astro` plus the file list in `OpenData.astro`. Terms are DRAFT pending legal review.
+- **Licence form:** topic `licence` in `functions/_shared/contact.js` (tier A or B, organisation, intended use; folded into the stored message, no table change), shown by `ContactForm` when `topics={['licence']}`. Tests in `functions/_shared/contact.test.js`.
+- **Sweep:** non-profit, NGO, charity, PBO, spin-off removed from public copy; legal name Underdawgs Rising Group; "Official claim" label text; no "Gusii AI" or "open data" in public copy (`scripts/public-copy.test.js`).
+- **Not built:** key-gating of `/api/` and `/files/` (needs a decision on keys and hosting); the files and API still answer to everyone, with a licence notice. `/api/` and `/files/` have no human index page of their own, so the notice sits on Data and licences and in every JSON file's `licence` field. The page addresses were not moved (address clean-up is a later round).
+
 ## The land chain (28 Nov 2026, branch feat/chain, decision #141, hierarchy phase 3)
 
 - **Helper:** `src/lib/hierarchy.js` (`counties`, `constituencies`, `wards`, `wardBySlug`, `chainFor`, `crumbsFor`) built from `src/county.js` and `ward-register.json`; an unknown ward is flagged, never guessed. Tests in `src/lib/hierarchy.test.js`.

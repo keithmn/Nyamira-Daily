@@ -23,7 +23,7 @@ Found by going through the repository (29 Nov 2026): every page, data file, cont
 |---|---|---|
 | **Stories** | Videos, explainers, fact checks, the number of the week, people stories (`/watch/`, `/explainers/`, `/fact-check/`, `/number-of-the-week/`, `/people/`; collections `stories`, `explainers`, `factchecks`, `numbers`, `people`) | Every item is tagged with the one domain it is about and links to that domain's pages |
 | **Contribute** | Every way in: share words and stories, report a place, prices, volunteer, partner (`/contribute/`, `/community/share/`, `/report/`) | Each contribution type routes to its domain and that domain's consent and review rules |
-| **Trust and about** | Who we are, rules, corrections, privacy, open data and API, the brand, partners and licensing (`/about/*`, `/api/`, `/files/`, `corrections.json`); `/review/` is internal | Shared by all domains; says plainly which data is open and which is licensed |
+| **Trust and about** | Who we are, rules, corrections, privacy, data and licences (`/about/data/`), the API, the brand, partners (`/about/*`, `/api/`, `/files/`, `corrections.json`); `/review/` is internal | Shared by all domains; says plainly which data is open and which is licensed |
 
 ### How domains are kept apart
 
@@ -32,7 +32,7 @@ Found by going through the repository (29 Nov 2026): every page, data file, cont
 3. **Farming splits by purpose.** Indigenous seeds, crops and husbandry knowledge are domain 3; produce, prices and cooperatives are domain 6; agriculture department budgets are domain 5; extension offices and services are domain 4.
 4. **The two trees stay separate.** The people tree (domain 2) and the land tree (domains 4 to 6) are not linked: clans and villages are not directly related. A family's link to a place appears only in its own approved entry. Land-and-nature entries (domain 3) are never organised by clan.
 5. **Each domain keeps its own review route.** Language and culture: consent, the linguists, the Knowledge Council. Land and nature: the Knowledge Council and the traditional-knowledge rules. Governance, money and economy: the editor, sources and evidence labels.
-6. **Each domain keeps its own data control.** Domains 1 to 3 are licensed only. Domains 4 to 6 are the civic record; the owner sets their open-data licence.
+6. **Each domain keeps its own data control.** Domains 1 to 3 are licensed only. Domains 4 to 6 are the civic record; the owner sets their data licence (Tier A free for public-interest use, Tier B paid; decision #143).
 7. **Readers always know where they are.** The domain shows in the menu, the page's kicker label and the breadcrumbs, within brand v5 (no new colours: a label, not a hue).
 8. **The code carries it.** Every content collection, data file and page is mapped to its domain in one registry (to build: `src/lib/domains.js`), and the data checks refuse a new collection or data file without one.
 

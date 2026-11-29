@@ -158,7 +158,7 @@ Their legal wording should come from a lawyer.
 
 **Facts the wording must reflect:**
 
-- **Publisher:** the site is built and published by Underdogs Rising Group Limited. It is editorially independent and non-partisan. It plans to move into its own non-profit once impact is shown. Until that entity exists, it must not be called a non-profit, NGO, charity or PBO (decision #73). Please check the registered company name against the certificate.
+- **Publisher:** the site is built and published by Underdawgs Rising Group. It is editorially independent and non-partisan. It must never be called a non-profit, NGO, charity or PBO (decisions #73, #143).
 - **Data:** shared under the Creative Commons Attribution 4.0 licence.
 - **No tracking:** no third-party scripts or trackers, and no accounts. A reader's chosen county and theme are kept only in their own browser.
 - **Forms that send:** only the corrections form, once it is switched on.

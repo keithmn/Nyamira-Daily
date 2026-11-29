@@ -6,10 +6,11 @@
 import { contact, hasContact } from '../config.js';
 import wards from '../data/wards.json';
 interface Props { topics?: string[]; preset?: string; id?: string }
-const all = { general: 'A general message', tip: 'A news tip', concern: 'A concern', correction: 'A correction', reply: 'Right of reply', partnership: 'A partnership', careers: 'Careers or volunteering', story: 'A story, song or record to share', volunteer: 'Volunteering to record' };
+const all = { general: 'A general message', tip: 'A news tip', concern: 'A concern', correction: 'A correction', reply: 'Right of reply', partnership: 'A partnership', careers: 'Careers or volunteering', story: 'A story, song or record to share', volunteer: 'Volunteering to record', licence: 'A data licence' };
 const { topics = ['general', 'tip', 'concern', 'correction', 'reply', 'partnership', 'careers'], preset = topics[0], id = 'contact-form' } = Astro.props;
 const enabled = import.meta.env.PUBLIC_CONTACT_INTAKE_ENABLED === 'true';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const isLicence = topics.length === 1 && topics[0] === 'licence';
 const live = enabled && siteKey;
 ---
 {live ? (
@@ -19,9 +20,27 @@ const live = enabled && siteKey;
         {topics.map((t) => <option value={t} selected={t === preset}>{all[t]}</option>)}
       </select>
     </label>
-    <label>Your message
+    {isLicence && (
+      <>
+        <label>Which licence?
+          <select class="field" name="tier" required>
+            <option value="">Choose a tier</option>
+            <option value="A">Tier A: public interest, free (journalists, schools, researchers, civil society)</option>
+            <option value="B">Tier B: company, paid (price on request)</option>
+          </select>
+        </label>
+        <label>Organisation
+          <input class="field" name="organisation" type="text" minlength="2" maxlength="160" autocomplete="organization" required />
+        </label>
+        <label>Intended use
+          <textarea name="use" minlength="10" maxlength="1000" rows="3" required></textarea>
+          <span class="hint">What you will do with the data, and where it will be published or used.</span>
+        </label>
+      </>
+    )}
+    <label>{isLicence ? 'Which data or files do you need?' : 'Your message'}
       <textarea name="message" minlength="10" maxlength="3000" rows="6" required></textarea>
-      <span class="hint">Do not include other people's private details.</span>
+      <span class="hint">{isLicence ? 'For example, the money CSV or the facilities API, and how often.' : "Do not include other people's private details."}</span>
     </label>
     <label>Your name (optional)
       <input class="field" name="name" type="text" maxlength="120" autocomplete="name" />

@@ -1,6 +1,6 @@
 ---
-// Partner with us (decision #122): what businesses, NGOs and researchers can do with our data, under two
-// public safeguards. Terms and prices are not set: the page says "talk to us". Published data stays CC BY 4.0.
+// Partner with us (decisions #122, #143): partnerships, commissioned research and sponsorship, under two public
+// safeguards. Data licensing lives on Data and licences (/about/data/); this page links to it once.
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import ContactForm from '../../../components/ContactForm.astro';
@@ -10,16 +10,16 @@ import money from '../../../lib/county-money.js';
 const n = (x) => x.toLocaleString('en-GB');
 const facilities = places.filter((p) => p.kind === 'facility').length;
 const offers = [
-  ['01', 'Data for your work', 'Extracts and tables shaped for your use, from the records we hold.'],
+  ['01', 'Data extracts', 'Extracts and tables shaped for your use, from the records we hold, under a licence (see Data and licences).'],
   ['02', 'Commissioned research', 'Ward surveys, price checks and facility checks, done by our field team.'],
   ['03', 'Sponsorship', 'Support for a show, a section or a community project, clearly labelled.'],
   ['04', 'Something else', 'If you have another use for the data, tell us and we will scope it plainly.'],
 ];
 ---
-<Base title="Partner with us" description="Work with Gusii Daily: data, commissioned research and sponsorship for businesses, NGOs and researchers.">
-  <PageHead eyebrow="About · Research & Data" title="Partner with us" lead="Need to understand Kisii or Nyamira County for your business, organisation or research? We can help, with data you can trace to its source." crumbs={[{ href: '/about/', label: 'About' }]} />
+<Base title="Partner with us" description="Work with Gusii Daily: partnerships, commissioned research and sponsorship.">
+  <PageHead eyebrow="About · Partners" title="Partner with us" lead="Want to work with Gusii Daily on research, a project or a show? We can help, with data you can trace to its source." crumbs={[{ href: '/about/', label: 'About' }]} />
   <!-- Kiswahili: needs native-speaker review -->
-  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Fanya kazi na Gusii Daily — data, utafiti na ufadhili kwa biashara, NGO na watafiti. Data yote ya umma ni CC BY 4.0. Hatukubali pesa kutoka vyama vya siasa au wagombea.</p></div>
+  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Fanya kazi na Gusii Daily — ushirikiano, utafiti na ufadhili. Leseni za data ziko kwenye ukurasa wa Data na leseni. Hatukubali pesa kutoka vyama vya siasa au wagombea.</p></div>
 
   <div class="stack-lg">
     <div class="fg-map-stats">
@@ -36,8 +36,8 @@ const offers = [
         <div class="fg-ticket-body"><h3>Contracts &amp; NG-CDF</h3><p>County and national records kept separate, each sourced</p></div>
       </div>
       <div class="fg-ticket">
-        <div class="fg-ticket-stub"><strong class="fg-stub-d">CC BY</strong></div>
-        <div class="fg-ticket-body"><h3>Open public files</h3><p><a href="/about/data/">Download open data</a> or read <a href="/about/rules/#terms">terms &amp; reuse</a></p></div>
+        <div class="fg-ticket-stub"><strong class="fg-stub-d">Licence</strong></div>
+        <div class="fg-ticket-body"><h3>Data and licences</h3><p>Downloads, files and the API are licensed. <a href="/about/data/">See the tiers and ask for a licence</a></p></div>
       </div>
     </div>
 

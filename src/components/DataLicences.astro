@@ -1,0 +1,59 @@
+---
+// Data and licences (decision #143; research brief section 6.8): the one place that explains what is free to read, what
+// needs a licence, the two tiers and how to ask. Licence terms are DRAFT until a lawyer has reviewed them.
+import ContactForm from './ContactForm.astro';
+---
+<div class="stack-lg">
+  <p class="callout"><span><strong>Draft terms.</strong> These licence terms are a draft and are waiting for a legal review. They may change before they take effect. Nothing here is a signed agreement.</span></p>
+  <!-- Kiswahili: needs native-speaker review -->
+  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Kusoma kila takwimu kwenye tovuti hii ni bure. Kupakua faili au kutumia API kunahitaji leseni: bure kwa matumizi ya manufaa ya umma (waandishi wa habari, shule, watafiti, mashirika ya kiraia), na kwa malipo kwa kampuni. Masharti ni rasimu inayosubiri ukaguzi wa kisheria.</p></div>
+
+  <section class="fg-sheet stack" id="what-is-free">
+    <div class="fg-sec-head" style="margin-bottom:8px">
+      <span class="fg-kicker">THE SHORT VERSION</span>
+      <h2>Read everything <em>free</em>. Reuse with a <em>licence</em>.</h2>
+      <p class="fg-sec-sub">Sourced public record, licensed for reuse.</p>
+    </div>
+    <div class="fg-data-grid">
+      <div class="fg-data-card">
+        <span class="fg-kicker">READ</span>
+        <h3>Free for everyone</h3>
+        <p class="muted">Every figure and page on this site, and the table shown on each page, is free to read. Quoting a figure with credit to Gusii Daily and a link to the page needs no licence.</p>
+      </div>
+      <div class="fg-data-card">
+        <span class="fg-kicker">TIER A</span>
+        <h3>Free for public-interest use</h3>
+        <p class="muted">Journalists, schools, researchers and civil society get downloads, files and the API at no cost. You sign up with your name, organisation and purpose, and accept the terms. Credit is required and you may not resell the data. A named reviewer answers within 5 working days (draft target).</p>
+      </div>
+      <div class="fg-data-card">
+        <span class="fg-kicker">TIER B</span>
+        <h3>Paid for companies</h3>
+        <p class="muted">Companies pay for downloads, files, bulk use and API volume. The licence is non-exclusive. Price: on request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fg-sheet stack" id="what-needs-a-licence">
+    <div class="fg-sec-head" style="margin-bottom:8px">
+      <span class="fg-kicker">THE DETAIL</span>
+      <h2>What needs a licence, <em>and what does not</em></h2>
+    </div>
+    <ul>
+      <li><strong>No licence needed:</strong> reading any page; quoting a figure with credit and a link to its page; printing a ward sheet for a meeting.</li>
+      <li><strong>Licence needed:</strong> downloading the CSV files, using the JSON files or the API, copying tables in bulk, and building a product or service on our data.</li>
+      <li><strong>Third-party layers keep their own terms.</strong> Ward boundaries come from geoBoundaries and map points from OpenStreetMap. Our licence cannot restrict them. OpenStreetMap data is &copy; OpenStreetMap contributors (ODbL), and geoBoundaries is CC BY 4.0. Every figure also shows its original public source, so you can get it there too.</li>
+      <li><strong>Language and culture data is licensed separately.</strong> The Ekegusii language database and cultural records are given by their speakers with consent, and they are licensed only under the rules of the Knowledge Council. Restricted knowledge needs a written agreement. This data is not part of Tier A or Tier B.</li>
+    </ul>
+  </section>
+
+  <section class="fg-sheet stack" id="request-licence">
+    <div class="fg-sec-head" style="margin-bottom:8px">
+      <span class="fg-kicker">ASK FOR A LICENCE</span>
+      <h2>Request a <em>licence</em></h2>
+      <p class="fg-sec-sub">Tell us who you are and what you will use the data for. We collect as little personal data as we can. If you are not sure which tier you are, choose A and say what you do.</p>
+    </div>
+    <ContactForm topics={['licence']} preset="licence" id="licence-form" />
+  </section>
+
+  <p class="small muted">Looking for partnerships or sponsorship instead? See <a href="/about/partners/">Partner with us</a>.</p>
+</div>
