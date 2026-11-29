@@ -3,6 +3,14 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## Parity pages: Kisii money, offices, Health and Schools (30 Nov 2026, branch feat/parity-pages, decision #161)
+
+Many pages spoke only for Nyamira. Built from data already in the repo:
+- **Kisii money** `/counties/kisii/money/` (13 years, FY2013/14 to FY2025/26; `src/lib/kisii-money.js` over `src/data/counties/kisii/money.json`), the same `MoneyPage`/`MoneyShell` as Nyamira's `/counties/nyamira/money/budget-history/`. Chooser `/counties/money/` lists both counties, Kisii first. FY2025/26's check status is still not recorded (see "Next for Kisii" in the older Kisii notes); the year's own note says it came from the national registry extract.
+- **Offices** `/counties/government/offices/`: both counties, one section each (Kisii first), MCAs through the ward register, past office holders, MCA source and gazette note as stored.
+- **Health and Schools** `/counties/kisii/health/`, `/counties/kisii/schools/`, hubs `/counties/health/`, `/counties/schools/`. Kisii's "Education" records are OpenStreetMap places (unverified), not the Ministry's list; the page says so.
+- **Still Nyamira-only:** the budget simulator, contracts and NG-CDF, tea and milk, department and programme budgets, audit findings, KDHS health figures, Ministry school counts and KCSE. The Home page, how-governed page, map page title and explainers are being edited elsewhere and still say or link Nyamira in places (Home links `/counties/nyamira/health/`).
+
 ## Kisii places and sync fixes (29 Nov 2026, branch feat/r7-kisii, decision #159)
 
 Kisii facilities are places (`kis-` ids, pages under `/counties/places/`, in search and the sitemap); "Not on the list" visits keep their fields with the new place; the sync stores reviewer codes, never Kobo usernames (`REVIEWER_SALT` or `REVIEWER_MAP`); un-approving rejects the pending photo record. See `docs/MAP_HERO.md`, `fieldwork/KOBO_SETUP.md`. Next: the owner sets `REVIEWER_SALT` before the pilot; the facility report API and CSV/API files are still Nyamira only.

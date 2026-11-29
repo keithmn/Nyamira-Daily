@@ -73,12 +73,12 @@ const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, l
       </details>
       <p class="small muted">Figures are as printed in each year's Controller of Budget report, so some are rounded. The FY2013/14 parts add up to 4.70bn against a printed total of 4.8bn; both are kept as printed.</p>
       <p class="source"><EvidenceLabel kind="official" /> Source: Controller of Budget, County Governments Budget Implementation Review Reports, FY2013/14 to FY2025/26 (one per year).</p>
-      <p><a href="/counties/nyamira/money/#compare">See how Kisii and Nyamira compare with their neighbours</a></p>
+      <p><a href="/counties/kisii/money/">Kisii County's money since 2013, in charts and tables</a> · <a href="/counties/nyamira/money/#compare">See how Kisii and Nyamira compare with their neighbours</a></p>
     </section>
 
     <section class="stack" aria-labelledby="wards">
       <h2 id="wards">The {reg.wards} wards</h2>
-      <p>Each ward elects one Member of the Kisii County Assembly. Every ward has a page with its voters, its map and its listed public services. Ward budgets, projects and MCAs for Kisii are not yet on Gusii Daily; the list below is the official IEBC register.</p>
+      <p>Each ward elects one Member of the Kisii County Assembly. Every ward has a page with its voters, its map and its listed public services. Each ward's MCA is on <a href="/counties/government/offices/#kisii">Who holds each office</a>. Ward budgets and projects for Kisii are not yet on Gusii Daily; the list below is the official IEBC register.</p>
       {groups.map((g) => (
         <details id={anchor(g.name)}>
           <summary>{g.name} Constituency · {g.wards.length} wards · {num(g.registeredVoters2022)} voters</summary>
