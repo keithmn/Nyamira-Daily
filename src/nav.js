@@ -26,8 +26,8 @@ const topic = (slug) => topics.find((t) => t.slug === slug);
 export const sections = [
   // Gusii language and cultural knowledge — the lead section (decision #110 recast for Gusii Daily rebrand).
   { href: '/community/', label: 'Gusii', icon: 'community', overview: 'Gusii language & culture', groups: ['Language', 'Heritage'],
-    desc: 'The Ekegusii language database, Abagusii cultural knowledge and community heritage — recorded with consent.', pages: [
-    { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'The Ekegusii language database', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
+    desc: 'The Ekegusii database, Abagusii cultural knowledge and community heritage — recorded with consent.', pages: [
+    { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'Words, proverbs, names and grammar', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
     { href: '/community/language/progress/', label: 'Progress', group: 'Language', icon: 'chart', desc: 'Built in public: what has been recorded so far' },
     { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
     { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
