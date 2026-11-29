@@ -47,7 +47,7 @@ For each of the three pilot projects:
   - Reviewers: permission to **view** and **validate** submissions (the permission that lets them set Approved or Not approved).
   - Data steward (you): manage the project.
   - Do not make a project public.
-  - **Account names:** the sync copies the Kobo username of whoever approves a submission into the data files (`reviewed_by`), and those files are in the repository. Give reviewers usernames that are initials or a code, not a full name.
+  - **Account names:** the sync never writes a Kobo username into the repository (decision #159). `reviewed_by` holds a pseudonymous reviewer code: `rv-` and 8 characters of a salted hash, or a code from a mapping file. Set one of these before every sync (section 5). Reviewers can still use any username.
 - **Location.** Phones record where the entry was made when the question asks. Public pages round the point (about 10 m). Do not turn on extra location collection.
 - **Anonymise.** The forms do not collect names. Do not add a question that asks for one.
 - **Asset ID.** Each project has an ID (the part after `/forms/` in its address in your browser). Write it down. The sync needs it (section 5).
@@ -76,6 +76,14 @@ export KOBO_PLACE_VISIT=<place visit asset id>
 export KOBO_ROAD_CHECK=<road check asset id>
 export KOBO_MARKET_PRICES=<market prices asset id>
 ```
+
+**Reviewer codes (required).** Set a secret salt, kept out of the repository (use the same one every time, or the same person gets a new code):
+
+```
+export REVIEWER_SALT=<a long random string>
+```
+
+Optionally keep a mapping file **outside the repository**, `{"kobo-username": "rv-ana"}`, and set `REVIEWER_MAP=<path to it>`; a name in the map gets its code, other names fall back to the salted hash if `REVIEWER_SALT` is set. With neither set the sync stops with a message rather than write a username. Codes are letters, digits and hyphens, never the username itself. The knowledge-survey sync (`scripts/knowledge/sync-kobo.mjs`) uses the same codes. Initials a reviewer types into the Google Sheet or `photos.json` are their own choice and are not Kobo usernames.
 
 In PowerShell, use `$env:KOBO_TOKEN = "<your token>"` and so on. `KOBO_SERVER` is optional. It defaults to `https://kf.kobotoolbox.org`. (If your project is on another Kobo server, set it.) `SHEET_EVENTS_CSV` and `SHEET_VIDEOS_CSV` are for the Google Sheet and are not needed for the pilot.
 
@@ -127,9 +135,9 @@ The full rules and checklist are in `docs/PLACE_PHOTOS.md`. The short version fo
 5. Process: `PLACE_PHOTOS_DIR=<folder> npm run photos:process`. It publishes only approved records, resizes to WebP, drops all location data, and writes `public/places/<place_id>/hero-1200.webp` and `hero-640.webp`. It needs `sharp`: if it complains, run `npm i --no-save sharp`.
 6. Commit `photos.json` and the two WebP files.
 7. **One approved photo per place** for now. A second is refused.
-8. A photo for a place marked "Not on the list" is not carried (only registry places can have a photo). Add the place to the registry first.
+8. A visit to a place marked "Not on the list" goes to `src/data/living/new-places.json` with everything it recorded (status, condition, services, profile fields and the photo references, under `held`). Nothing is lost, but nothing is published: only registry places show events or photos. Add the place to the registry, then enter its held fields as reviewed rows in the sheet (or correct the submission's place in Kobo and sync). A held photo is not in `photos.json` until then.
 9. **Takedown:** set `status: rejected`, run `photos:process`, commit. Delete the original if the request is about a person.
-10. Un-approving a submission in Kobo does **not** remove its photo record. Set the record to `rejected` yourself.
+10. Un-approving a submission in Kobo removes its events and prices on the next sync, and the sync marks its **pending** photo record `rejected` (with `rejected_by_sync` and a note). It never deletes a record and never changes a decision a reviewer made. An **approved** photo whose submission is no longer approved is left as it is, and the sync prints a WARNING: decide whether to take it down (Takedown, above). If the submission is approved again, a sync-made rejection goes back to `pending`.
 
 ## 7. Review files
 
@@ -173,7 +181,7 @@ Two tests. The first is offline and touches nothing in Kobo. The second goes thr
     {"price/item":"maize","price/unit":"kg","price/quantity":"1","price/price_ksh":"2","price/seller":"farmer"}]}]
 ```
 
-3. Run `npm run living:sync -- --from-dir ~/nd-dummy`. Expect: `Updated: prices.json`.
+3. Run `REVIEWER_SALT=dummy-salt npm run living:sync -- --from-dir ~/nd-dummy` (any salt works for the test; the record's `reviewed_by` will be a `rv-` code, not DUMMY-reviewer). Expect: `Updated: prices.json`.
 4. Look at `src/data/living/prices.json`. The record names `kobo:market-prices:999001`.
 5. `npm test`, then `npm run build`. Open the built page `/counties/economy/prices/` with `npm run preview` and find the row for the market and maize.
 6. **Delete the dummy:** `git checkout -- src/data/living/prices.json`. Check `git status` is clean.

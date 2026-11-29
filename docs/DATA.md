@@ -53,10 +53,10 @@ Dated events that change over time (decisions #114, #115). Written only by `npm 
 
 | File | What | Checked by |
 |---|---|---|
-| `events.json` | One row per change to a place: `place`, `field` (`status`, `condition`, `service:<name>`), `value`, `observed_on`, `method`, `source`, `via` (the channel), `evidence`, `reviewed_by`, optional `video` | `validateEvents` in `src/lib/places.js`, at every build |
+| `events.json` | One row per change to a place: `place`, `field` (`status`, `condition`, `service:<name>`), `value`, `observed_on`, `method`, `source`, `via` (the channel), `evidence`, `reviewed_by` (a reviewer code such as `rv-1a2b3c4d`, or sheet initials; never a Kobo username), optional `video` | `validateEvents` in `src/lib/places.js`, at every build |
 | `videos.json` | Published videos: ID, title, YouTube ID, date, places, links to the pages with their figures | The sync refuses unknown places and links off the site |
 | `prices.json` | Market prices from the market form: market, item, unit, quantity, price, seller type, date | Shown on `/counties/nyamira/economy/` |
-| `new-places.json` | Places a recorder said were not on the list, for a person to add to the registry | Not shown on the site |
+| `new-places.json` | Places a recorder said were not on the list, for a person to add to the registry. Each carries `via`, `method`, `evidence`, `reviewed_by` (a reviewer code, never a username) and `held`: the status, condition, services, profile fields and pending photo references from the visit, kept until the place is added (decision #159) | Not shown on the site |
 | `assembly.json` | Documents on the Kisii and Nyamira county assembly websites (order papers, Hansard, bills, public participation, committee reports): title, type, county, link, the date in the title, the upload date the site shows, first and last seen; public participation alerts; the last run's page checks. Written by `node scripts/assembly/watch.mjs` (daily GitHub artefact, decision #138), not by the sync. Links only, nothing downloaded | `validateAssembly` in `src/lib/assembly.js`, in `npm test` and before every write |
 | `progress.json` | The Ekegusii database's public progress feed (aggregates only; people counts under 3 are "fewer than 3"). Written by the gusii-ai tools (format 2 of the build brief); a sample with `practice_mode: true` and zeros until recording starts | `validateProgress` in `src/lib/progress.js`, at every build; shown on `/gusii/language/progress/` |
 

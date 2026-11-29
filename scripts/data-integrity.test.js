@@ -59,7 +59,7 @@ test('every register ward has a map shape', () => {
 // constituency in the register, and a stored county matches the register. KNOWN_CHAIN_EXCEPTIONS lists existing
 // records that fail, by source and id, so the test still guards every new record. Each needs a TODO to fix the data.
 const { chainFor } = await import('../src/lib/hierarchy.js');
-const { places } = await import('../src/lib/places.js');
+const { allPlaces: places } = await import('../src/lib/places.js');
 const regWard = new Map(register.wards.map((w) => [w.slug, w]));
 const KNOWN_CHAIN_EXCEPTIONS = {
   // TODO(owner): none known. Add 'source:id' entries here only for existing records that fail, then fix the data.

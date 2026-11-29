@@ -3,6 +3,10 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## Kisii places and sync fixes (29 Nov 2026, branch feat/r7-kisii, decision #159)
+
+Kisii facilities are places (`kis-` ids, pages under `/counties/places/`, in search and the sitemap); "Not on the list" visits keep their fields with the new place; the sync stores reviewer codes, never Kobo usernames (`REVIEWER_SALT` or `REVIEWER_MAP`); un-approving rejects the pending photo record. See `docs/MAP_HERO.md`, `fieldwork/KOBO_SETUP.md`. Next: the owner sets `REVIEWER_SALT` before the pilot; the facility report API and CSV/API files are still Nyamira only.
+
 ## The website brief: build complete (29 Nov 2026, decision #157)
 
 All 17 code items of the brief's build list are on `main` (rounds 1 to 6; decisions #143 to #156), and the three process items are written up: `docs/REVIEW_ROUTES.md`, `docs/POST_LAUNCH_MENU_CHECK.md`, `docs/CONTRIBUTE_RETURN.md`. Checks at the last merge: 947 pages, 490 tests, 113,295 internal links, no language controls, no sideways scroll on the pages checked.

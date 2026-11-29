@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reviewerCode } from '../lib/reviewer-code.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const contentDir = path.join(root, 'src', 'content');
@@ -73,7 +74,7 @@ function baseFrontmatter(s) {
     consentRecord: s.consent_record || 'verbal consent in audio',
     accessLevel: s.access_level || 'public',
     withdrawn: false,
-    reviewedBy: s._validation_status?.by_whom || 'kobo-approved',
+    reviewedBy: reviewerCode(s._validation_status?.by_whom), // a code, never the Kobo username (decision #159)
     reviewedOn: (s._submission_time || today).slice(0, 10),
     sources: [{ name: s.source_name === 'anonymous' ? 'Community elder' : s.source_name, date: (s.today || today).slice(0, 10) }],
     relatedEntries: [],

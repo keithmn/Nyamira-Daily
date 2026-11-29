@@ -5,7 +5,8 @@ import EvidenceLabel from '../EvidenceLabel.astro';
 import FacilityObservationForm from '../FacilityObservationForm.astro';
 import PhotoSlot from '../PhotoSlot.astro';
 import { categoryIcon } from '../../lib/icons.js';
-import wards, { facilities } from '../../data/wards.js';
+import nyWards, { facilities } from '../../data/wards.js';
+import { registerWard } from '../../lib/gusii.js';
 import observationRecords from '../../data/facility-observations.json';
 import { latestFacilityCapabilities, observationsForFacility, validateFacilityObservations } from '../../lib/facility-observations.js';
 
@@ -19,7 +20,9 @@ import { placeById } from '../../lib/places.js';
 import { crumbsFor } from '../../lib/hierarchy.js';
 const place = placeById.get(Astro.props.id);
 const facility = place.facility;
-const ward = wards.find((item) => item.slug === facility.ward);
+const isKisii = place.county === 'kisii';
+// Kisii wards come from the IEBC register (no ward civic record yet); Nyamira wards from wards.json.
+const ward = isKisii ? (() => { const r = registerWard(facility.ward); return r && { slug: r.slug, name: r.name, subCounty: r.constituency }; })() : nyWards.find((item) => item.slug === facility.ward);
 if (!ward) throw new Error(`Facility ${facility.id} has no matching ward record.`);
 const placeCrumbs = crumbsFor({ ward: facility.ward, place });
 const serviceAnchor = `svc-${facility.category.toLowerCase().split(' ').join('-')}`;
@@ -101,7 +104,7 @@ const facilityHistory = observationsForFacility(reviewedObservations, facility.i
       ) : <p class="muted">No dated, editor-reviewed observations are published for this profile yet.</p>}
     </section>
 
-    <FacilityObservationForm facilityId={facility.id} facilityName={facility.name} />
+    {!isKisii && <FacilityObservationForm facilityId={facility.id} facilityName={facility.name} />}
 
     <details>
       <summary>Source and record details</summary>

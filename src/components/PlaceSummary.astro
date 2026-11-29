@@ -60,8 +60,10 @@ const videoHref = (yt) => (videoByYoutube.get(yt) ? videoPath(videoByYoutube.get
     <h3>What you can do</h3>
     <ul class="small">
       <li><a href="/about/contribute/report/">Tell us what condition it is in</a>, with the date you saw it.</li>
-      <li>Ask about its money at a county budget hearing: see the <a href="/counties/nyamira/money/2025-26/#key-dates">budget calendar</a>.</li>
-      {place.type === 'Market' && <li>Market fees are set by Nyamira County's Finance Act: see <a href="/counties/nyamira/money/revenue/#fees">fees you pay</a>.</li>}
+      {place.county === 'kisii'
+        ? <li>See what <a href="/counties/kisii/">Kisii County's budget and spending</a> pages say about money for places like this.</li>
+        : <li>Ask about its money at a county budget hearing: see the <a href="/counties/nyamira/money/2025-26/#key-dates">budget calendar</a>.</li>}
+      {place.type === 'Market' && place.county !== 'kisii' && <li>Market fees are set by Nyamira County's Finance Act: see <a href="/counties/nyamira/money/revenue/#fees">fees you pay</a>.</li>}
     </ul>
   </div>
 
