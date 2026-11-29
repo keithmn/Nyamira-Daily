@@ -1,6 +1,21 @@
-# The two hierarchies
+# Three domains, two trees
 
-Owner, 28 Nov 2026 (decision #140). Everything Gusii Daily collects, shows and analyses belongs to one of two trees. Pages, URLs, breadcrumbs, data files and field forms follow them. Phases below say what is built and what comes next.
+Owner, 28-29 Nov 2026 (decision #140). Pages, URLs, breadcrumbs, data files, analyses and field forms follow this document. Phases below say what is built and what comes next.
+
+## The three domains
+
+Every page, dataset, menu label and analysis belongs to **one** domain, and the site makes it obvious which one a reader is in.
+
+| Domain | Purpose | What belongs here | Structure |
+|---|---|---|---|
+| **People and culture** | Tell the Abagusii story correctly | Ekegusii language, the Abagusii, clans and their histories, customs, heritage, traditional knowledge (seeds, trees, medicinal practices), the Gusii AI's progress | The people tree (section 1) |
+| **Governance and public services** | Civic data: what government does, owns and spends | Counties and their administration, offices, county assemblies and public participation, public places and their condition, county budgets, spending, revenue, contracts, alerts | The land tree (section 2); public money county → department → programme → ward → project |
+| **Economy and business** | How the local economy works, to inform business activity | Markets and prices, farming as a business (tea, milk, value chains, cooperatives), trade, businesses and jobs, household income, business initiatives | By sector or value chain, located by county and ward where relevant |
+
+- **Public money is governance; private money and trade are economy.** County budgets never mix with business or household figures.
+- **Farming splits by purpose:** indigenous seeds and farming knowledge are culture; produce, prices and cooperatives are economy; agriculture department budgets are governance.
+- **Stories, Contribute and About serve all three** and say which domain each item belongs to.
+- The final menu, labels and page mapping for the three domains come from the research-led marketing brief (`reports/Gusii Daily marketing brief prompt.md` in the owner's workspace).
 
 ## 1. People: Gusii comes first
 
