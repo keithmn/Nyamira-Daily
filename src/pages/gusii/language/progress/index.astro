@@ -1,0 +1,123 @@
+---
+// Built in public (decision #138): how far the Ekegusii database has come, from src/data/living/progress.json
+// (aggregates only, written by the gusii-ai tools). While practice_mode is true no voice has been recorded, because
+// the data-protection impact assessment comes first, and the page says so instead of showing zeros as failure.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import SplitBar from '../../../../components/viz/SplitBar.astro';
+import HBars from '../../../../components/viz/HBars.astro';
+import { progress as p, METRICS, explainScore, people, peopleValue, FEWER } from '../../../../lib/progress.js';
+import { num, date } from '../../../../lib/fmt.js';
+
+const hrs = (h) => `${num(Math.round(h * 10) / 10)} hours`;
+const source = `Gusii Daily's own database counts, updated ${date(p.updated)}`;
+const label = (k) => k.charAt(0).toUpperCase() + k.slice(1);
+const balanceRows = (group) => Object.entries(p.balance[group]).map(([k, v]) => ({ label: label(k), value: v === 0 ? null : peopleValue(v), display: people(v) }));
+const hasFewer = [p.speakers, p.consents_active, ...Object.values(p.balance.dialect), ...Object.values(p.balance.gender)].includes(FEWER);
+const counted = [
+  ['Hours recorded', 'Speech recorded by speakers who agreed, for the purposes they agreed to.'],
+  ['Hours reviewed', 'Recordings a fluent speaker has listened to and checked against their written text.'],
+  ['Hours released', 'Reviewed hours that went into a released version of the database.'],
+  ['Speakers and consents', 'How many people have recorded, and how many consents are still active. Anyone can withdraw; withdrawn recordings leave the count.'],
+  ['Wards reached', 'How many wards speakers come from, so no area is left out.'],
+  ['Balance', 'Speakers by dialect area and by gender, so the database is not built from one group only. Any group of fewer than 3 people is shown as "fewer than 3", so nobody can be identified.'],
+  ['Written items reviewed', 'Words, proverbs, names and stories shared in writing and checked by a reviewer.'],
+  ['Error rates', 'How often a speech or text tool trained on the database gets things wrong, measured on a test set it has never seen.'],
+];
+---
+<Base title="Progress: the Ekegusii database" description="Built in public, with the community: how much Ekegusii has been recorded, reviewed and released, and how the tools are doing.">
+  <PageHead
+    eyebrow="Gusii · Ekegusii language"
+    title="Built in public, with the community"
+    lead="How the Ekegusii database is growing: what has been recorded, checked and released, who it comes from, and how well the tools built from it work."
+    crumbs={[{ href: '/gusii/', label: 'Gusii' }, { href: '/gusii/language/', label: 'Ekegusii language' }, { href: '/gusii/language/progress/', label: 'Progress' }]}
+  />
+
+  <div class="stack-lg" style="margin-top:16px">
+    {p.practice_mode ? (
+      <section class="stack" aria-labelledby="notyet">
+        <h2 id="notyet">Recording has not started yet</h2>
+        <p class="callout"><span><strong>No voices have been recorded for the database.</strong> A voice is personal data under Kenya's Data Protection Act 2019. Before we record anyone, we complete a data-protection impact assessment and set up consent that is specific to each use and can be withdrawn at any time. That assessment comes first. Adults only: we do not record children's voices.</span></p>
+        <p>When recording starts, this page will show the counts below, updated as the work happens. Until then, nothing here is a failure: it is a start that has not happened yet.</p>
+        {p.text_items_reviewed > 0 && (
+          <p><b>{num(p.text_items_reviewed)}</b> written items (words, proverbs, names, stories) reviewed so far. <EvidenceLabel kind="unverified" /> <span class="small muted">{source}.</span></p>
+        )}
+      </section>
+    ) : (
+      <>
+        <section class="stack" aria-labelledby="hours">
+          <h2 id="hours">Hours of Ekegusii speech</h2>
+          <div class="tiles">
+            <div class="tile"><b>{hrs(p.hours.recorded)}</b><span>recorded</span></div>
+            <div class="tile"><b>{hrs(p.hours.reviewed)}</b><span>reviewed by a fluent speaker</span></div>
+            <div class="tile"><b>{hrs(p.hours.released)}</b><span>released in a version of the database</span></div>
+          </div>
+          <p class="small muted"><EvidenceLabel kind="unverified" /> {source}. Our own count; not yet checked by an outside reviewer.</p>
+        </section>
+
+        {p.milestones.length > 0 && (
+          <section class="stack" aria-labelledby="milestones">
+            <h2 id="milestones">Milestones</h2>
+            {p.milestones.map((m) => {
+              const done = Math.min(p.hours.reviewed, m.target_hours);
+              return (
+                <div class="stack" style="gap:6px">
+                  <h3 style="margin:0">{m.label}{m.done && m.date ? `: reached ${date(m.date)}` : ''}</h3>
+                  <SplitBar title={m.label} parts={[
+                    { value: done, label: 'reviewed', tone: 'good', show: hrs(done) },
+                    { value: Math.max(0, m.target_hours - done), label: 'to go', tone: 'quiet', show: hrs(Math.max(0, m.target_hours - done)) },
+                  ]} />
+                </div>
+              );
+            })}
+          </section>
+        )}
+
+        <section class="stack" aria-labelledby="who">
+          <h2 id="who">Who the voices come from</h2>
+          <div class="tiles">
+            <div class="tile"><b>{people(p.speakers)}</b><span>speakers</span></div>
+            <div class="tile"><b>{people(p.consents_active)}</b><span>active consents</span></div>
+            <div class="tile"><b>{num(p.wards_reached)}</b><span>wards reached</span></div>
+            <div class="tile"><b>{num(p.text_items_reviewed)}</b><span>written items reviewed</span></div>
+          </div>
+          <h3>By dialect area</h3>
+          <HBars title="Speakers by dialect area" rows={balanceRows('dialect')} sort={false} />
+          <h3>By gender</h3>
+          <HBars title="Speakers by gender" rows={balanceRows('gender')} sort={false} />
+          {hasFewer && <p class="small muted">"Fewer than 3" means one or two people. We never show a smaller number, so nobody can be picked out.</p>}
+          <p class="small muted"><EvidenceLabel kind="unverified" /> {source}.</p>
+        </section>
+
+        <section class="stack" aria-labelledby="scores">
+          <h2 id="scores">How well the tools work</h2>
+          {p.scores.length === 0 ? <p>No tool has been tested yet. Error rates appear here once a tool is measured on a test set it has never heard or seen.</p> : (
+            <ul class="rows">
+              {p.scores.map((s) => (
+                <li class="stack" style="gap:4px;padding:10px 0">
+                  <span><b>{METRICS[s.metric]?.name ?? s.metric}: {s.metric === 'WER' || s.metric === 'CER' ? `${Math.round(s.value * 100)}%` : s.value}</b> <span class="small muted">({s.model}, {s.task}, test set "{s.test_set}", {date(s.date)})</span></span>
+                  <span>{explainScore(s)} Lower is better.</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.scores.length > 0 && <p class="small muted"><EvidenceLabel kind="unverified" /> {source}. Measured by our team; each model's card explains the test.</p>}
+        </section>
+      </>
+    )}
+
+    <details>
+      <summary>What we count, and why</summary>
+      <ul class="stack" style="gap:8px;margin-top:10px">
+        {counted.map(([t, d]) => <li><b>{t}.</b> {d}</li>)}
+      </ul>
+      <p class="small muted">The page shows totals only: no names, recordings or transcripts. The database stays with the community; the code that builds the tools is open.</p>
+    </details>
+
+    <p><a class="btn" href="/about/contribute/share/">Share a word, a proverb or a story</a></p>
+
+    <!-- Kiswahili: needs native-speaker review -->
+    <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Ukurasa huu unaonyesha jinsi hifadhi ya Ekegusii inavyokua, hatua kwa hatua, pamoja na jamii. Kurekodi sauti bado hakujaanza: tathmini ya ulinzi wa data inakuja kwanza.</p></div>
+  </div>
+</Base>

@@ -13,7 +13,7 @@ import ContractRow from '../ContractRow.astro';
 import { forProject } from '../../lib/contracts.js';
 import PlaceSummary from '../PlaceSummary.astro';
 import { placeById } from '../../lib/places.js';
-// A county project's page (decision #110): rendered by src/pages/place/[id].astro for its place id.
+// A county project's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
 const place = placeById.get(Astro.props.id);
 const id = place.code;
@@ -23,7 +23,7 @@ const w = wards.find((x) => x.slug === first.ward);
 const logs = (await entries('projectlogs')).filter((e) => e.data.projectId === id && e.data.consent).sort((a, b) => b.data.date - a.data.date);
 const qs = questions.filter((q) => q.ward === first.ward && list.some((p) => p.name.includes(q.title) || q.title.includes(p.name)));
 const linked = forProject(id);
-const placeCrumbs = w ? crumbsFor({ ward: w.slug, place }) : [{ href: '/counties/', label: 'Counties' }, { href: '/counties/nyamira/', label: 'Nyamira County' }, { href: '/money/#projects', label: 'Projects' }, { href: null, label: first.name }];
+const placeCrumbs = w ? crumbsFor({ ward: w.slug, place }) : [{ href: '/counties/', label: 'Counties' }, { href: '/counties/nyamira/', label: 'Nyamira County' }, { href: '/counties/nyamira/money/#projects', label: 'Projects' }, { href: null, label: first.name }];
 const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first.name;
 ---
 <Base chain={placeCrumbs.slice(0, -1)} title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
@@ -56,14 +56,14 @@ const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first
         <h2>The contract</h2>
         <p class="small muted">From the national procurement portal, matched to this project by ward, name and amount. Contractor, sum and dates are as the portal prints them.</p>
         <ul class="ct-list">{linked.map((c) => <ContractRow c={c} />)}</ul>
-        <a href="/money/contracts/?group=county">All county contracts</a>
+        <a href="/counties/nyamira/money/contracts/?group=county">All county contracts</a>
       </section>
     )}
 
     <section class="stack">
       <h2>Photo log</h2>
       {logs.length === 0 ? (
-        <p class="muted">No photos yet. Seen it? <a href="/report/">Report what you saw</a>.</p>
+        <p class="muted">No photos yet. Seen it? <a href="/about/contribute/report/">Report what you saw</a>.</p>
       ) : (
         <ol class="timeline">{logs.map((e) => (
           <li><span class="tl-date">{date(e.data.date.toISOString())}</span>

@@ -6,7 +6,7 @@ import { weekOf } from '../lib/numbers.js';
 interface Props { e: any; full?: boolean }
 const { e, full = true } = Astro.props;
 const d = e.data;
-const url = new URL('/number-of-the-week/#' + e.id, Astro.site).toString();
+const url = new URL('/stories/number-of-the-week/#' + e.id, Astro.site).toString();
 const wa = `https://wa.me/?text=${encodeURIComponent(`Number of the week: ${d.figure} ${d.sentence}\n${d.explanation}\nSource: ${d.sources[0].name}\n${url}`)}`;
 ---
 <article class="figure numweek" id={e.id}>
@@ -17,7 +17,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent(`Number of the week: ${d.fi
   {full && <p>{d.explanation}</p>}
   <div class="page-tools">
     <a class="btn" href={wa} rel="noopener">Share on WhatsApp</a>
-    {!full && <a class="btn quiet" href={`/number-of-the-week/#${e.id}`}>Why it matters</a>}
+    {!full && <a class="btn quiet" href={`/stories/number-of-the-week/#${e.id}`}>Why it matters</a>}
   </div>
   {full && (
     <details>

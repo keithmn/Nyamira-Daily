@@ -12,7 +12,7 @@ const clinics = clinicSummary(ward);
 <section class="stack" id="reports">
   <h2>Community reports{wardName && ` in ${wardName}`}</h2>
   {sum.length === 0 && clinics.length === 0 ? (
-    <p class="muted">No checked reports yet. <a href="/report/">Report a water point, dispensary, streetlight, road or market</a>.</p>
+    <p class="muted">No checked reports yet. <a href="/about/contribute/report/">Report a water point, dispensary, streetlight, road or market</a>.</p>
   ) : (
     <>
       <ul>{sum.map((s) => <li>{s.text}</li>)}</ul>

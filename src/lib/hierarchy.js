@@ -17,7 +17,7 @@ export function constituencies(county) {
 
 // Nyamira's constituencies are sections of the ward index; Kisii's are sections of the Kisii county page.
 export function constituencyHref(county, name) {
-  return county === 'nyamira' ? `/ward/#${anchor(name)}` : `/counties/${county}/#${anchor(name)}`;
+  return county === 'nyamira' ? `/counties/wards/#${anchor(name)}` : `/counties/${county}/#${anchor(name)}`;
 }
 
 export function wards({ county, constituency } = {}) {
@@ -39,11 +39,11 @@ export function chainFor({ ward, place } = {}) {
     const c = countyList.find((x) => x.slug === w.county);
     chain.push({ level: 'county', key: c.slug, name: c.countyName, href: `/counties/${c.slug}/` });
     chain.push({ level: 'constituency', key: w.constituency, name: w.constituency, href: constituencyHref(w.county, w.constituency) });
-    chain.push({ level: 'ward', key: w.slug, name: `${w.name} Ward`, href: hasWardPage(w.slug) ? `/ward/${w.slug}/` : null });
+    chain.push({ level: 'ward', key: w.slug, name: `${w.name} Ward`, href: hasWardPage(w.slug) ? `/counties/wards/${w.slug}/` : null });
   } else if (ward) {
     chain.push({ level: 'ward', key: String(ward), name: String(ward), href: null, unknown: true });
   }
-  if (place?.id) chain.push({ level: 'place', key: place.id, name: place.name ?? place.id, href: `/place/${String(place.id).toLowerCase()}/` });
+  if (place?.id) chain.push({ level: 'place', key: place.id, name: place.name ?? place.id, href: `/counties/places/${String(place.id).toLowerCase()}/` });
   return chain;
 }
 

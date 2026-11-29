@@ -12,7 +12,7 @@ import { roads } from './roads.js';
 import { byProject, statusShort, sources } from './projects.js';
 import events from '../data/living/events.json' with { type: 'json' };
 
-export const placePath = (id) => `/place/${id.toLowerCase()}/`;
+export const placePath = (id) => `/counties/places/${id.toLowerCase()}/`;
 const wardName = (slug) => wards.find((w) => w.slug === slug)?.name ?? slug;
 
 // The Constitution's Fourth Schedule, Part 2 (src/data/constitution.json): the county's functions, by item number.

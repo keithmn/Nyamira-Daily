@@ -10,11 +10,11 @@ draft: true
 ---
 <!-- DRAFT method post for the editor (31 Oct 2026). Publish together with twelve-years-of-county-money.md. -->
 
-This note explains how we produced the figures in [KSh 59.6 billion: twelve years of Nyamira's money](/explainers/twelve-years-of-county-money/).
+This note explains how we produced the figures in [KSh 59.6 billion: twelve years of Nyamira's money](/stories/explainers/twelve-years-of-county-money/).
 
 ## Sources
 
-We used one source for every year: the Controller of Budget's annual County Governments Budget Implementation Review Report, from FY2013/14 to FY2024/25. Each year's report and page reference is listed on the [Money page](/money/) and in the [download](/files/money-v1.csv).
+We used one source for every year: the Controller of Budget's annual County Governments Budget Implementation Review Report, from FY2013/14 to FY2024/25. Each year's report and page reference is listed on the [Money page](/counties/nyamira/money/) and in the [download](/files/money-v1.csv).
 
 ## Steps
 

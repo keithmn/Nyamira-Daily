@@ -21,7 +21,7 @@ export function receipt(slug, site) { // site: Astro.site (astro.config.mjs)
   const cw = census.wards.find((x) => x.ward === slug);
   return {
     slug, name: w.name, subCounty: w.subCounty,
-    url: new URL(`/ward/${slug}/`, site).toString(),
+    url: new URL(`/counties/wards/${slug}/`, site).toString(),
     mca: mca ? { name: mca.name, party: mca.party ?? null, note: mca.note ?? null } : null,
     mp: mp ? mp.name : null,
     services: { total: w.facilities.length, byCategory: order.filter((c) => byCat[c]).map((c) => ({ category: c, count: byCat[c] })), evidence: 'unverified' },

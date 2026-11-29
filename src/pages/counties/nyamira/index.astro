@@ -33,23 +33,23 @@ const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, l
         <div class="tile"><b>{nyamiraWardCount}</b><span>wards, in {county.constituencies.join(', ')}</span></div>
       </div>
       <p class="source"><EvidenceLabel kind="official" /> Source: <a href={c.url} rel="noopener">Kenya National Bureau of Statistics, 2019 Population and Housing Census</a>, {c.page}.</p>
-      <p><a href="/ward/">See all {nyamiraWardCount} wards</a> · <a href="/money/economy/">The Nyamira economy</a> · <a href="/money/farming/">Farming</a></p>
+      <p><a href="/counties/wards/">See all {nyamiraWardCount} wards</a> · <a href="/counties/nyamira/economy/">The Nyamira economy</a> · <a href="/counties/nyamira/economy/farming/">Farming</a></p>
     </section>
 
     <section class="stack" aria-labelledby="places">
       <h2 id="places">Places to know</h2>
-      <p><strong>Towns:</strong> {townList.map((t, i) => <>{i > 0 && ', '}<a href={`/ward/${t.ward}/`}>{t.name}</a> ({wardName[t.ward]} ward)</>)}.</p>
-      <p><strong>Centres and markets:</strong> {centres.map((t, i) => <>{i > 0 && ', '}<a href={`/ward/${t.ward}/`}>{t.name}</a></>)}.</p>
+      <p><strong>Towns:</strong> {townList.map((t, i) => <>{i > 0 && ', '}<a href={`/counties/wards/${t.ward}/`}>{t.name}</a> ({wardName[t.ward]} ward)</>)}.</p>
+      <p><strong>Centres and markets:</strong> {centres.map((t, i) => <>{i > 0 && ', '}<a href={`/counties/wards/${t.ward}/`}>{t.name}</a></>)}.</p>
       <p class="source"><EvidenceLabel kind="unverified" /> Source: {towns.source}. Not yet checked on the ground.</p>
-      <p><a href="/map/">Open the Nyamira County map</a></p>
+      <p><a href="/counties/map/">Open the Nyamira County map</a></p>
     </section>
 
     <section class="stack" aria-labelledby="gov">
       <h2 id="gov">How it is governed</h2>
       <ul class="rows">
-        <li><a class="row-link" href="/administration/duties/"><span><span class="t">What the county must do</span><span class="d">The county's functions under the Constitution, and what stays with the national government.</span></span><span class="go" aria-hidden="true">→</span></a></li>
-        <li><a class="row-link" href="/administration/"><span><span class="t">Who holds each seat</span><span class="d">The Governor, the Deputy Governor, the Speaker and the 20 MCAs, with sources.</span></span><span class="go" aria-hidden="true">→</span></a></li>
-        <li><a class="row-link" href="/money/2025-26/#key-dates"><span><span class="t">How the budget is made</span><span class="d">The steps and dates, from the fiscal strategy to the audit.</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="row-link" href="/counties/government/how-governed/"><span><span class="t">What the county must do</span><span class="d">The county's functions under the Constitution, and what stays with the national government.</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="row-link" href="/counties/government/offices/"><span><span class="t">Who holds each seat</span><span class="d">The Governor, the Deputy Governor, the Speaker and the 20 MCAs, with sources.</span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="row-link" href="/counties/nyamira/money/2025-26/#key-dates"><span><span class="t">How the budget is made</span><span class="d">The steps and dates, from the fiscal strategy to the audit.</span></span><span class="go" aria-hidden="true">→</span></a></li>
         <li><a class="row-link" href="/about/glossary/"><span><span class="t">Glossary</span><span class="d">Budget and government terms, explained.</span></span><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
     </section>

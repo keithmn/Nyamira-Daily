@@ -15,7 +15,7 @@ const rows = [...counties]
     ...c,
     constituencyCount: register.constituencies.filter((k) => k.county === c.slug).length,
     wardCount: register.wards.filter((w) => w.county === c.slug).length,
-    wardsHref: c.slug === 'nyamira' ? '/ward/' : '/counties/kisii/#wards',
+    wardsHref: c.slug === 'nyamira' ? '/counties/wards/' : '/counties/kisii/#wards',
   }));
 ---
 <Base title="Counties" description="The Abagusii live across two counties, Kisii and Nyamira. Each county's constituencies and wards, from the IEBC register, with links to its page and its wards.">

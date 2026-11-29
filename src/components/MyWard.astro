@@ -34,7 +34,7 @@ const coming = {
     <p>Choose your ward and this site will show your ward's figures first, on every page.</p>
     <details>
       <summary>Or go straight to a ward page</summary>
-      <p class="small">{wards.map((w, i) => (<>{i > 0 && ' · '}<a href={`/ward/${w.slug}/`}>{w.name}</a></>))}</p>
+      <p class="small">{wards.map((w, i) => (<>{i > 0 && ' · '}<a href={`/counties/wards/${w.slug}/`}>{w.name}</a></>))}</p>
     </details>
   </div>
   {wards.map((w) => (
@@ -51,7 +51,7 @@ const coming = {
       {topic === 'projects' && (() => { const b = budget2526(w.slug); const r = total(w.slug, '2023/24', 'contract'); return <p><strong>{amountLabel(b)}</strong> in ward projects budgeted for FY2025/26{r ? `, and ${amountLabel(r.amount)} in FY2023/24 road maintenance contracts` : ''}.</p>; })()}
       {topic === 'people' && (() => { const c = census.wards.find((x) => x.ward === w.slug); return <p>The 2019 census did not publish ward populations. {c?.votersRegisteredEarlier ? <>{w.name} had <strong>{num(c.votersRegisteredEarlier)}</strong> registered voters on the IEBC 2018 register (as reported in the county's CIDP 2018–22).</> : ''}</p>; })()}
       {coming[topic] && <p class="muted">Coming soon for {w.name}: {coming[topic]}.</p>}
-      <div><a class="btn" href={`/ward/${w.slug}/`}>Open the {w.name} ward page</a></div>
+      <div><a class="btn" href={`/counties/wards/${w.slug}/`}>Open the {w.name} ward page</a></div>
     </div>
   ))}
 </section>

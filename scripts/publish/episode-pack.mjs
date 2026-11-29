@@ -32,6 +32,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const SITE = `https://${site.domain}`;
 const EVIDENCE = { verified: 'Verified', audit: 'Audit', official: 'Official', unverified: 'Unverified' };
 const MONEY_PAGES = { track: 'What was spent', revenue: 'Where the money comes from', history: 'County money since 2013', contracts: 'Contracts', economy: 'The economy', farming: 'Farming' };
+// The page names a video's `money` field may use, and where each page lives now
+const MONEY_PATHS = { track: 'money/spending', revenue: 'money/revenue', history: 'money/budget-history', contracts: 'money/contracts', economy: 'economy', farming: 'economy/farming' };
 const wardBySlug = new Map(register.wards.map((w) => [w.slug, w]));
 
 // --- links from ids -----------------------------------------------------------------------------------
@@ -45,11 +47,11 @@ export function resolveLinks(meta) {
   for (const slug of meta.wards ?? []) {
     const w = wardBySlug.get(slug);
     if (!w) { problems.push(`unknown ward ${slug}`); continue; }
-    links.push({ href: `/ward/${slug}/`, label: `${w.name} ward (${w.county === 'kisii' ? 'Kisii' : 'Nyamira'})`, kind: 'ward' });
+    links.push({ href: `/counties/wards/${slug}/`, label: `${w.name} ward (${w.county === 'kisii' ? 'Kisii' : 'Nyamira'})`, kind: 'ward' });
   }
   for (const m of meta.money ?? []) {
-    if (/^\d{4}-\d{2}$/.test(m)) links.push({ href: `/money/${m}/`, label: `County budget ${m.replace('-', '/')}`, kind: 'money' });
-    else if (MONEY_PAGES[m]) links.push({ href: `/money/${m}/`, label: MONEY_PAGES[m], kind: 'money' });
+    if (/^\d{4}-\d{2}$/.test(m)) links.push({ href: `/counties/nyamira/money/${m}/`, label: `County budget ${m.replace('-', '/')}`, kind: 'money' });
+    else if (MONEY_PAGES[m]) links.push({ href: `/counties/nyamira/${MONEY_PATHS[m]}/`, label: MONEY_PAGES[m], kind: 'money' });
     else problems.push(`unknown money page ${m}`);
   }
   return { links, problems };
@@ -151,7 +153,7 @@ export function buildPack(meta, baseDir, existing = videos) {
   const chapterProblems = checkChapters(meta.chapters, meta.duration); problems.push(...chapterProblems.map((p) => `chapters: ${p}`));
   const captions = checkCaptions(meta, baseDir); problems.push(...captions.problems);
 
-  const pageUrl = `${SITE}/watch/${meta.id}/`;
+  const pageUrl = `${SITE}/stories/videos/${meta.id}/`;
   const chapters = (meta.chapters ?? []).map((c) => `${c.at} ${c.title}`).join('\n');
   const D = [];
   D.push(meta.summary, '');
@@ -164,7 +166,7 @@ export function buildPack(meta, baseDir, existing = videos) {
   D.push(meta.consent);
   if ((meta.credits ?? []).length) D.push(`Credits: ${meta.credits.map((c) => `${c.role}, ${c.name}`).join('; ')}.`);
   D.push('Captions: English and Ekegusii.', '');
-  D.push(`Know something about these places, or seen a mistake? Contribute: ${SITE}/contribute/`);
+  D.push(`Know something about these places, or seen a mistake? Contribute: ${SITE}/about/contribute/`);
   D.push(`Gusii Daily is non-partisan. We publish questions, with their sources, not accusations.`);
   const description = D.join('\n');
   if (description.length > 5000) problems.push(`description is ${description.length} characters; YouTube allows 5,000`);
@@ -176,7 +178,7 @@ export function buildPack(meta, baseDir, existing = videos) {
   const firstPlace = links.find((l) => l.kind === 'place');
   const pinned = [
     `Every figure in this video, with its source document: ${pageUrl}`,
-    meta.pinned_question ?? (firstPlace ? `Have you been to ${firstPlace.label} recently? What did you find? Tell us here or report it: ${SITE}/report/` : `What should we look at next? Tell us: ${SITE}/contribute/`),
+    meta.pinned_question ?? (firstPlace ? `Have you been to ${firstPlace.label} recently? What did you find? Tell us here or report it: ${SITE}/about/contribute/report/` : `What should we look at next? Tell us: ${SITE}/about/contribute/`),
     `If we got something wrong, tell us and we will correct it: ${SITE}/about/contact/`,
   ].join('\n\n');
 

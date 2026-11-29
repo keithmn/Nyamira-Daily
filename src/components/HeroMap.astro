@@ -55,7 +55,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
           <b class="fg-sq-num">Ekegusii</b>
           <strong class="fg-sq-label">open language dataset</strong>
           <p class="fg-sq-sub">
-            <a href="/community/language/words/">Words</a>, <a href="/community/language/grammar/">grammar</a> &amp; <a href="/community/language/">speech</a>, with speaker consent
+            <a href="/gusii/language/words/">Words</a>, <a href="/gusii/language/grammar/">grammar</a> &amp; <a href="/gusii/language/">speech</a>, with speaker consent
           </p>
         </div>
 
@@ -63,7 +63,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
           <b class="fg-sq-num">10</b>
           <strong class="fg-sq-label">areas of Gusii knowledge</strong>
           <p class="fg-sq-sub">
-            Plants, medicine, songs, food &amp; more in the <a href="/community/">knowledge base</a>
+            Plants, medicine, songs, food &amp; more in the <a href="/gusii/">knowledge base</a>
           </p>
         </div>
 
@@ -71,7 +71,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
           <b class="fg-sq-num">{facilities.length}</b>
           <strong class="fg-sq-label">listed public places in Nyamira</strong>
           <p class="fg-sq-sub">
-            Browse <a href="/map/health/">Health</a>, <a href="/map/education/">Schools</a> &amp; <a href="/map/">Map</a>
+            Browse <a href="/counties/nyamira/health/">Health</a>, <a href="/counties/nyamira/schools/">Schools</a> &amp; <a href="/counties/map/">Map</a>
           </p>
         </div>
 
@@ -79,7 +79,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
           <b class="fg-sq-num">{bn(last.budget)}</b>
           <strong class="fg-sq-label">Nyamira County budget ({last.fy})</strong>
           <p class="fg-sq-sub">
-            Follow <a href="/money/2025-26/departments/">{departmentCount} departments</a> &amp; <a href="/money/track/">what was spent</a>
+            Follow <a href="/counties/nyamira/money/2025-26/departments/">{departmentCount} departments</a> &amp; <a href="/counties/nyamira/money/spending/">what was spent</a>
           </p>
         </div>
       </div>
@@ -101,7 +101,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
             </g>
             <g class="fg-county">
               {Object.entries(geo.wards).map(([slug, w]) => (
-                <a href={`/ward/${slug}/`} data-w={slug} aria-label={`${w.name} Ward, ${info[slug].s}`}>
+                <a href={`/counties/wards/${slug}/`} data-w={slug} aria-label={`${w.name} Ward, ${info[slug].s}`}>
                   <path class={info[slug].c === 'nyamira' ? `fg-w ${subClass[info[slug].s]}` : 'fg-w k'} d={w.d} />
                 </a>
               ))}
@@ -112,7 +112,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
               <circle cx="322" cy="708" r="7" /><text x="339" y="714" class="left">Keroka</text>
             </g>
             {leadW && (
-              <a href={`/ward/${leadW.slug}/`} class="fg-pulse" aria-label={leadW.title ? `${leadW.name}: ${leadW.title}` : leadW.name}>
+              <a href={`/counties/wards/${leadW.slug}/`} class="fg-pulse" aria-label={leadW.title ? `${leadW.name}: ${leadW.title}` : leadW.name}>
                 <circle class="fg-ring" cx={leadW.cx} cy={leadW.cy} r="12" />
                 <circle class="fg-dot" cx={leadW.cx} cy={leadW.cy} r="7" />
               </a>
@@ -139,7 +139,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
               ))}
             </select>
           </label>
-          <a class="fg-fc-btn" data-fc-btn data-all={register.wards.length} href="/ward/">Browse all {register.wards.length} wards <span aria-hidden="true">→</span></a>
+          <a class="fg-fc-btn" data-fc-btn data-all={register.wards.length} href="/counties/wards/">Browse all {register.wards.length} wards <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -168,7 +168,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
     if (!d) {
       titleEl.textContent = 'Know your ward. Follow the money.';
       subEl.textContent = 'Pick your ward to inspect its clinics, schools, budget & MCA.';
-      btnEl.href = '/ward/';
+      btnEl.href = '/counties/wards/';
       btnEl.innerHTML = 'Browse all ' + btnEl.dataset.all + ' wards <span aria-hidden="true">\u2192</span>';
       return;
     }
@@ -177,7 +177,7 @@ const dataJson = JSON.stringify(info).split('<').join('\\u003c');
     if (d.b) parts.push(d.b + ' ward budget');
     if (d.m) parts.push('MCA: ' + d.m);
     subEl.textContent = parts.join(' \u00b7 ');
-    btnEl.href = '/ward/' + slug + '/';
+    btnEl.href = '/counties/wards/' + slug + '/';
     btnEl.innerHTML = 'Open ' + d.n + ' <span aria-hidden="true">\u2192</span>';
   }
 

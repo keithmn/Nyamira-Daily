@@ -13,7 +13,7 @@ const reviewedObservations = validateFacilityObservations(observationRecords, fa
 
 import PlaceSummary from '../PlaceSummary.astro';
 import { placeById } from '../../lib/places.js';
-// A facility's page (decision #110): rendered by src/pages/place/[id].astro for its place id.
+// A facility's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
 import { crumbsFor } from '../../lib/hierarchy.js';
 const place = placeById.get(Astro.props.id);
 const facility = place.facility;
@@ -21,7 +21,7 @@ const ward = wards.find((item) => item.slug === facility.ward);
 if (!ward) throw new Error(`Facility ${facility.id} has no matching ward record.`);
 const placeCrumbs = crumbsFor({ ward: facility.ward, place });
 const serviceAnchor = `svc-${facility.category.toLowerCase().split(' ').join('-')}`;
-const wardServiceUrl = `/ward/${ward.slug}/#${serviceAnchor}`;
+const wardServiceUrl = `/counties/wards/${ward.slug}/#${serviceAnchor}`;
 const capabilitySummaries = latestFacilityCapabilities(reviewedObservations, facility.id);
 const facilityHistory = observationsForFacility(reviewedObservations, facility.id);
 ---

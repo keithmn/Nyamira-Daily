@@ -26,7 +26,7 @@ import wards from '../data/wards.js';
 const t = topics.find((x) => x.slug === Astro.props.slug);
 const by = budgetYear();
 const moneyFigure = { value: ksh(by.total.value), source: `${shortTitle(by.total.doc)}, ${by.total.page}`, sourceHref: by.total.doc.url };
-const hub = ['health', 'education'].includes(t.slug) ? { href: '/map/', label: 'Places' } : t.slug === 'open-data' ? { href: '/about/', label: 'About' } : { href: '/money/', label: 'Money' };
+const hub = ['health', 'education'].includes(t.slug) ? { href: '/counties/map/', label: 'Places' } : t.slug === 'open-data' ? { href: '/about/', label: 'About' } : { href: '/counties/nyamira/money/', label: 'Money' };
 ---
 <Base title={t.title}>
   <div class={`sec-${t.tone}`}>

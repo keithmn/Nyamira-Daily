@@ -7,7 +7,7 @@ import CountyScope from '../CountyScope.astro';
 interface Crumb { href: string; label: string }
 interface Props { title: string; heading?: string; lead: string; description?: string; crumbs?: Crumb[] }
 const { title, heading = title, lead, description, crumbs = [] } = Astro.props;
-const trail = [{ href: '/money/', label: 'Money' }, ...crumbs];
+const trail = [{ href: '/counties/nyamira/money/', label: 'Money' }, ...crumbs];
 ---
 <Base title={title} description={description ?? lead}>
   <div class="sec-harvest">

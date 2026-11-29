@@ -63,7 +63,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
   <section class="stack">
     <h2>Every ward, side by side</h2>
     <p class="muted">Budget lines are what Nyamira County planned to spend in each ward. Road contracts are what it signed for routine road maintenance in FY2023/24. Neither shows what was finished.</p>
-    <HBars title="Ward project budgets, FY2025/26" rows={rows.map((r) => ({ label: r.w.name, ward: r.w.slug, value: r.b, display: amountLabel(r.b), href: `/ward/${r.w.slug}/#projects`, note: [r.zero ? `${r.zero} reported as KSh 0` : null, r.amountUnavailable ? `${r.amountUnavailable} amount not reported` : null].filter(Boolean).join('; ') || undefined }))} />
+    <HBars title="Ward project budgets, FY2025/26" rows={rows.map((r) => ({ label: r.w.name, ward: r.w.slug, value: r.b, display: amountLabel(r.b), href: `/counties/wards/${r.w.slug}/#projects`, note: [r.zero ? `${r.zero} reported as KSh 0` : null, r.amountUnavailable ? `${r.amountUnavailable} amount not reported` : null].filter(Boolean).join('; ') || undefined }))} />
     <p class="source"><EvidenceLabel kind="official" /> Source: Programme Based Budget 2025/26, Table 18. Your ward is outlined once you choose it.</p>
     <div class="figure">
       <h3 class="mini">Latest dated physical progress reported for {sc.total} project IDs</h3>
@@ -81,7 +81,7 @@ const wname = Object.fromEntries(wards.map((w) => [w.slug, w.name]));
       <table class="cards">
         <thead><tr><th>Ward</th><th>Constituency</th><th class="num">FY2025/26 ward budget</th><th class="num">Budget lines</th><th class="num">FY2023/24 road contracts</th></tr></thead>
         <tbody>{rows.map((r) => (
-          <tr data-ward-row={r.w.slug}><td><a href={`/ward/${r.w.slug}/#projects`}>{r.w.name}</a></td><td data-label="Constituency">{r.w.subCounty}</td><td class="num" data-label="FY2025/26 budget">{amountLabel(r.b)}</td><td class="num" data-label="Budget lines">{r.n}{r.zero ? ` (${r.zero} reported as KSh 0)` : ''}{r.amountUnavailable ? ` (${r.amountUnavailable} amount not reported)` : ''}</td><td class="num" data-label="FY2023/24 roads">{r.roads === undefined ? "None listed" : amountLabel(r.roads)}</td></tr>
+          <tr data-ward-row={r.w.slug}><td><a href={`/counties/wards/${r.w.slug}/#projects`}>{r.w.name}</a></td><td data-label="Constituency">{r.w.subCounty}</td><td class="num" data-label="FY2025/26 budget">{amountLabel(r.b)}</td><td class="num" data-label="Budget lines">{r.n}{r.zero ? ` (${r.zero} reported as KSh 0)` : ''}{r.amountUnavailable ? ` (${r.amountUnavailable} amount not reported)` : ''}</td><td class="num" data-label="FY2023/24 roads">{r.roads === undefined ? "None listed" : amountLabel(r.roads)}</td></tr>
         ))}</tbody>
       </table>
     </div>

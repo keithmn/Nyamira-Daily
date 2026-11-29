@@ -1,7 +1,7 @@
 ---
 // A ward page for a county that so far has the ward register and some civic datasets, not full coverage
 // (decision #134). It shows only what is sourced for this ward; a dataset not yet collected is said to be missing,
-// never shown as zero. Rendered by src/pages/ward/[slug].astro.
+// never shown as zero. Rendered by src/pages/counties/wards/[slug].astro.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import EvidenceLabel from '../EvidenceLabel.astro';
@@ -54,7 +54,7 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
           <p>No public services are listed for this ward in the sources we have used so far.</p>
         ) : (
           <>
-            <p class="muted small">Listed from public sources: health facilities from the Kenya Master Health Facility List, other places from OpenStreetMap. "Unverified" means no one has checked them on site yet. <a href="/report/">Report a change</a>.</p>
+            <p class="muted small">Listed from public sources: health facilities from the Kenya Master Health Facility List, other places from OpenStreetMap. "Unverified" means no one has checked them on site yet. <a href="/about/contribute/report/">Report a change</a>.</p>
             {cats.map((k) => (
               <details id={`svc-${k.toLowerCase().split(' ').join('-')}`}>
                 <summary><Icon name={categoryIcon[k] ?? 'source'} size={20} />{k} ({byCat[k].length})</summary>
@@ -82,9 +82,9 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
 
     <section class="stack" aria-labelledby="more-h">
       <h2 id="more-h">More about {r.name}</h2>
-      <p>Ward projects, budgets, roads and contracts for {c.countyName} are not on Gusii Daily yet{facilitiesFile ? '' : ', and neither are its listed public services'}. <a href={`/about/${r.county}/`}>About {c.countyName}</a> has the county's budget and spending.</p>
+      <p>Ward projects, budgets, roads and contracts for {c.countyName} are not on Gusii Daily yet{facilitiesFile ? '' : ', and neither are its listed public services'}. <a href={`/counties/${r.county}/`}>About {c.countyName}</a> has the county's budget and spending.</p>
       {siblings.length > 0 && (
-        <p><strong>Other wards in {r.constituency}:</strong> {siblings.map((s, i) => <>{i > 0 && ', '}<a href={`/ward/${s.slug}/`}>{s.name}</a></>)}. <a href={`/about/${r.county}/#${constAnchor}`}>All {r.constituency} wards and voters</a>.</p>
+        <p><strong>Other wards in {r.constituency}:</strong> {siblings.map((s, i) => <>{i > 0 && ', '}<a href={`/counties/wards/${s.slug}/`}>{s.name}</a></>)}. <a href={`/counties/${r.county}/#${constAnchor}`}>All {r.constituency} wards and voters</a>.</p>
       )}
     </section>
 

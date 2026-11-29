@@ -10,7 +10,7 @@ import { conditionsForRoad, latestRoadCondition, validateRoadConditions } from '
 
 export const roads = data.roads;
 export const retiredRoads = data.retired;
-export const roadPath = (id) => `/place/${id.toLowerCase()}/`; // roads are places (decision #110)
+export const roadPath = (id) => `/counties/places/${id.toLowerCase()}/`; // roads are places (decision #110)
 export const roadsForWard = (slug) => roads.filter((road) => road.wards.includes(slug));
 export const wardName = (slug) => wards.find((w) => w.slug === slug)?.name ?? slug;
 export const subtypeLabel = {

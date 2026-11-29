@@ -1,0 +1,24 @@
+---
+// Public money, county chooser (decision #146): each county's money pages live under its own path, so a second
+// county's budget never shares an address with Nyamira's. Only Nyamira's is loaded today.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { counties } from '../../../county.js';
+
+const rows = [...counties].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ ...c, loaded: c.slug === 'nyamira' }));
+---
+<Base title="Public money" description="County budgets, spending, revenue and contracts, one county at a time. Nyamira's are here; Kisii's are not collected yet.">
+  <PageHead title="Public money" lead="What each county budgets, spends and raises, from the Controller of Budget and the county's own reports. Choose a county." />
+  <div class="stack-lg" style="margin-top:16px">
+    <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+      {rows.map((c) => (
+        <li>
+          <h2>{c.countyName}</h2>
+          {c.loaded
+            ? <p><a href={`/counties/${c.slug}/money/`}>{c.countyName}'s money</a></p>
+            : <p class="muted">Not collected yet. We do not add one county's figures to another's.</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

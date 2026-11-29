@@ -56,8 +56,8 @@ test('the site\'s own reviewed reports become resident reports', () => {
 
 test('a video keeps its links as address and label, and refuses a link off the site', () => {
   const head = 'video_id,title,youtube_id,published_on,places,links,summary,reviewed_by';
-  const [v] = fromSheetVideos(`${head}\nv-1,T,AbCdEfGhIjK,2026-11-25,nym-f0006,/place/nym-f0006/ Chepngombe Health Centre; /money/ Money,S,KM`);
-  assert.deepEqual(v.links, [{ href: '/place/nym-f0006/', label: 'Chepngombe Health Centre' }, { href: '/money/', label: 'Money' }]);
+  const [v] = fromSheetVideos(`${head}\nv-1,T,AbCdEfGhIjK,2026-11-25,nym-f0006,/counties/places/nym-f0006/ Chepngombe Health Centre; /counties/nyamira/money/ Money,S,KM`);
+  assert.deepEqual(v.links, [{ href: '/counties/places/nym-f0006/', label: 'Chepngombe Health Centre' }, { href: '/counties/nyamira/money/', label: 'Money' }]);
   assert.throws(() => fromSheetVideos(`${head}\nv-2,T,AbCdEfGhIjK,2026-11-25,,https://evil.example/ x,S,KM`), /site address/);
 });
 

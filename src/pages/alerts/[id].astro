@@ -19,7 +19,7 @@ const now = new Date();
 const stale = d.status === 'active' && (now - d.updatedAt) > 72 * 60 * 60 * 1000;
 ---
 <Base title={d.title} description={d.summary}>
-  <PageHead eyebrow={`${levelIcon[d.level]} ${levelLabel[d.level]} · ${d.type}`} title={d.title} lead={d.summary} crumbs={[{ href: '/map/', label: 'Places' }, { href: '/alerts/', label: 'Alerts' }]} />
+  <PageHead eyebrow={`${levelIcon[d.level]} ${levelLabel[d.level]} · ${d.type}`} title={d.title} lead={d.summary} crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: '/alerts/', label: 'Alerts' }]} />
   <div class="stack-lg">
     <section class="fg-sheet stack">
       {stale && (

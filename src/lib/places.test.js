@@ -6,7 +6,7 @@ test('every facility, road and county project is one place with a unique id', ()
   const ids = places.map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const kind of ['facility', 'road', 'project']) assert.ok(places.some((p) => p.kind === kind), kind);
-  assert.equal(placePath('NYM-F0001'), '/place/nym-f0001/');
+  assert.equal(placePath('NYM-F0001'), '/counties/places/nym-f0001/');
 });
 
 test('who is responsible follows the Fourth Schedule, and says so when unknown', () => {

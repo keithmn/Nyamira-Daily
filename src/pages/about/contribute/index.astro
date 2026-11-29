@@ -1,0 +1,26 @@
+---
+// Contribute (decision #137): every way to add to Gusii Daily, behind the one button in the header.
+// Voice recording is not offered here until the consent and data-protection process is complete.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Icon from '../../../components/Icon.astro';
+import { contribute } from '../../../nav.js';
+---
+<Base title="Contribute" description="Add to Gusii Daily: share what you know about Ekegusii and Abagusii culture, report a place, send a tip or a correction, volunteer, or partner with us.">
+  <PageHead
+    eyebrow="Contribute"
+    title="Build it with us"
+    lead="Gusii Daily is built in public, with the community. Every word, story and report you share is checked, credited if you wish, and kept with your agreement."
+  />
+
+  <!-- Kiswahili: needs native-speaker review -->
+  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Gusii Daily inajengwa pamoja na jamii. Shiriki neno, hadithi au taarifa kuhusu mahali, tuma marekebisho, jitolee, au shirikiana nasi.</p></div>
+
+  <ul class="rows" style="margin-top:24px">
+    {contribute.map((c) => (
+      <li><a class="row-link has-ico" href={c.href}><Icon name={c.icon} size={22} badge /><span style="flex:1"><span class="t">{c.label}</span><span class="d">{c.desc}</span></span><span class="go" aria-hidden="true">→</span></a></li>
+    ))}
+  </ul>
+
+  <p class="small muted" style="margin-top:20px">How we look after what you share: <a href="/about/rules/">our rules, privacy and right of reply</a>.</p>
+</Base>

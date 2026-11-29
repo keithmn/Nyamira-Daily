@@ -107,7 +107,7 @@ const websiteLd = isHome ? JSON.stringify({
   <a class="skip" href="#main">Skip to content</a>
   <SiteHeader path={path} />
   <BetaBanner />
-  <AlertBanner wardSlug={path.startsWith('/ward/') && path !== '/ward/' ? path.split('/')[2] : undefined} />
+  <AlertBanner wardSlug={path.startsWith('/counties/wards/') && path !== '/counties/wards/' ? path.split('/')[2] : undefined} />
 
   <main id="main" class={`sec-${toneFor(path)}`}>
     <slot name="hero" />

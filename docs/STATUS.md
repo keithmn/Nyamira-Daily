@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Clean addresses and 301 redirects (29 Nov 2026, branch feat/r2-urls, decision #146)
+
+- **New addresses:** `/gusii/` (was `/community/`), `/counties/wards/<slug>/` (+ `sheet/`), `/counties/places/<id>/`, `/counties/map/`, `/counties/government/offices/` and `how-governed/`, `/counties/nyamira/money/...` (budget, spending, revenue, budget-history, contracts, budget-simulator), `/counties/nyamira/economy/` and `farming/`, `/counties/nyamira/health/` and `schools/`, `/stories/videos|explainers|number-of-the-week/`, `/about/licences/`, `/about/contribute/` (+ `share/`, `report/`, `report/clinic/`). Full table in `docs/HIERARCHY.md`. New small pages: `/counties/money/` (county chooser) and `/stories/` (landing, until the menu work replaces it).
+- **Redirects:** `redirects.json` (single addresses) and `redirect-patterns.json` (families), read by `astro.config.mjs` through `scripts/redirect-rules.js`; the build also writes `dist/_redirects` with 301 rules for Cloudflare Pages. No chains. Tests: `scripts/redirects.test.js`. Link check: `npm run check:links` after a build.
+- **For the menu work:** `src/nav.js`, `SiteHeader`, `SiteFooter` and `SectionNav` still link to the old addresses (they redirect, one hop); `npm run check:links` lists them as stale until they are updated.
+- **Not done:** host redirect from nyamira-daily.pages.dev (Cloudflare setting); `/api/` and `/files/` addresses unchanged; the seven cut pages (alerts, ask, submission helper, what's working, people, heritage, fact-check) are still unbuilt.
+
 ## Licensing and wording fix (29 Nov 2026, branch feat/b1-licensing, decision #143)
 
 - **Data and licences:** `/about/data/` (address unchanged) now explains free reading, Tier A (free, public interest), Tier B (paid, price on request), quoting, third-party layers and language and culture data. `src/components/DataLicences.astro` plus the file list in `OpenData.astro`. Terms are DRAFT pending legal review.

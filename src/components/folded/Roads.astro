@@ -7,7 +7,7 @@ import wards from '../../data/wards.json';
 import identities from '../../../data-src/road-identities.json';
 
 const groups = [
-  ...wards.map((w) => ({ title: `${w.name} Ward`, href: `/ward/${w.slug}/#svc-roads`, list: roadsForWard(w.slug) })),
+  ...wards.map((w) => ({ title: `${w.name} Ward`, href: `/counties/wards/${w.slug}/#svc-roads`, list: roadsForWard(w.slug) })),
   { title: 'Ward not stated in the documents', href: null, list: roads.filter((r) => r.wards.length === 0) },
 ].filter((g) => g.list.length);
 const detailById = new Map(roads.map((r) => [r.id, roadDetail(r)]));

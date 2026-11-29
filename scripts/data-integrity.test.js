@@ -101,7 +101,7 @@ chainTest('places model', () => places.flatMap((p) => p.wards.map((w) => [p.id, 
 test('land chain: every place with a ward gets a place link in its chain', () => {
   for (const p of places.filter((x) => x.wards.length)) {
     const chain = chainFor({ ward: p.wards[0], place: p });
-    assert.equal(chain.at(-1).href, `/place/${p.id}/`, p.id);
+    assert.equal(chain.at(-1).href, `/counties/places/${p.id}/`, p.id);
   }
 });
 
