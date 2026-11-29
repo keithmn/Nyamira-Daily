@@ -1,0 +1,81 @@
+---
+// One kind of land and nature entry (decision #154). Shows only cleared entries (src/lib/nature.js): Council approval with
+// a reference, recorded consent, settled benefit-sharing. Otherwise "No approved entries yet". No map, no location, ever.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import NoApprovedContent from '../../../../components/NoApprovedContent.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { KINDS, cardsFor } from '../../../../lib/nature.js';
+import { entries } from '../../../../lib/content.js';
+import { byId } from '../../../../lib/domains.js';
+
+export function getStaticPaths() {
+  return KINDS.map((kind) => ({ params: { kind: kind.slug }, props: { slug: kind.slug } }));
+}
+const { slug } = Astro.props;
+const kind = KINDS.find((k) => k.slug === slug);
+const byCollection = {};
+for (const c of kind.collections) byCollection[c] = await entries(c);
+const cards = cardsFor(kind, byCollection);
+const domain = byId['land-nature'];
+const lead = {
+  'plants-and-trees': 'Plants and trees of the Gusii homeland, with the names and uses that the Knowledge Council has approved.',
+  'seeds-and-farming': 'Indigenous crops and seeds, with the knowledge of the people who keep them. Approved entries only.',
+  'animals': 'Wild animals, birds and insects, and indigenous livestock. Approved entries only.',
+  'practices': 'Farming and husbandry practices and tools, as the people who use them describe them. Approved entries only.',
+}[slug];
+const holds = {
+  'plants-and-trees': 'a plant or tree name as the holder gave it (to confirm with the linguists), its scientific name once a botanist checks it, and the uses the Council approves. A medicinal use shows only if the Council approves that use separately. None is shown today.',
+  'seeds-and-farming': 'a crop or seed, its varieties as the holders name them, the season it grows in and what it means in Gusii life. We never say where a seed can be found or bought.',
+  'animals': 'a wild animal or an indigenous breed, what it means in Gusii life and the proverbs that mention it. A folk treatment for an animal shows only with a separate Council approval.',
+  'practices': 'a farming or husbandry practice or a tool, described by the people who use it, with who agreed to share it.',
+}[slug];
+---
+<Base title={kind.label} description={`${kind.label} of the Gusii homeland, shown only once the Knowledge Council approves each entry. No approved entries yet.`}>
+  <PageHead eyebrow="Land and nature" title={kind.label} lead={lead} crumbs={menuCrumbs(`/gusii/nature/${slug}/`)} />
+  <div class="stack-lg">
+
+    <section class="fg-sheet stack" aria-labelledby="hold">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHAT AN ENTRY WILL HOLD</span>
+        <h2 id="hold">Entries, each one approved</h2>
+      </div>
+      <p>An entry will hold {holds}</p>
+      <p class="small muted">No entry has a place or a coordinate, and none is ever mapped. Entries are listed by name, never by clan. Medicine has no page, and nothing about it shows unless the Council approves it.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="entries">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">{cards.length ? `${cards.length} APPROVED` : 'NOTHING PUBLISHED YET'}</span>
+        <h2 id="entries">{kind.label}</h2>
+      </div>
+      {cards.length === 0 ? (
+        <NoApprovedContent what="entries" />
+      ) : (
+        <ul class="rows">
+          {cards.map((c) => (
+            <li id={c.id}><div style="padding:12px 0; display:flex; flex-direction:column; gap:4px">
+              <span class="t">{c.title}{c.titleGuz && <span> · <span lang="guz">{c.titleGuz}</span></span>}</span>
+              {c.scientific && <span class="d"><em>{c.scientific}</em></span>}
+              {c.facts.map(([k, v]) => <span class="d">{k}: {v}</span>)}
+              {c.notes.map(([k, v]) => <span class="d">{k}: {v}</span>)}
+              <span class="small muted">Approved by the Knowledge Council, reference {c.approvedRef}. {c.credit}. Licensed use.</span>
+            </div></li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="how">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">HOW IT GETS HERE</span>
+        <h2 id="how">Council approval comes first</h2>
+      </div>
+      <p>Each entry needs the holder's consent, a settled share of benefits and the Council's approval, with its reference shown. <a href="/gusii/nature/">How Land and nature works</a> explains the checks and the law. {domain.dataControl}.</p>
+      <div class="fg-cta-row">
+        <a class="fg-cta-btn" href="/about/contribute/share/">Share what you know, or a holder to record</a>
+        {KINDS.filter((k) => k.slug !== slug).map((k) => <a class="fg-outline-btn" href={`/gusii/nature/${k.slug}/`}>{k.label}</a>)}
+      </div>
+    </section>
+  </div>
+</Base>

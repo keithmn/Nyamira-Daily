@@ -2,6 +2,10 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Learn Ekegusii and Land and nature (29 Nov 2026, branch feat/r6-gusii, decision #154)
+
+Build items 15 and 17. **Built:** `/gusii/language/learn/` (framework, schools route, partnership form); `/gusii/nature/` and four kind pages from one template (`[kind]`); `src/lib/nature.js` (Council gate, medicinal gate, no coordinates) with `nature.test.js`; `src/lib/language-status.js` (status flow gate); schema fields on `language` and the five nature collections; menu, registry, search; `docs/LANGUAGE_ENTRIES.md`, `docs/NATURE_ENTRIES.md`. **Not done:** no entries, no lessons collection, no Medicine page (by design); the Ekegusii menu labels and the spelling guide wait for the linguists; the legal summary on `/gusii/nature/` follows the strategy report and has not had a lawyer's review. `/gusii/knowledge/` stays in the planned set (unused).
+
 ## People tree and History shell (29 Nov 2026, branch feat/r5-people, decision #152)
 
 Build item 13. `src/data/people-tree.json` and `src/lib/people-tree.js` hold five configurable levels and the seven clan groups (alphabetical, each cited, status to confirm). Content fields (history, traits, totem, tales) are empty and render only with `council_status` approved, an approval reference and consent. Pages: `/gusii/clans/`, seven `/gusii/clans/<slug>/` pages and `/gusii/history/` (People and culture group), all with the "No approved content yet" empty state and no map or photos. The Abagusii page links in. Review route and checklist: `docs/PEOPLE_TREE.md`. Open for elders and linguists: labels, count, spellings, terms, colonial-era names. Primary texts (Mayer, LeVine and LeVine, Ochieng') still to obtain.

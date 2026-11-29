@@ -1,0 +1,99 @@
+---
+// Land and nature (domain 3; decision #154; brief 5.1). Plants, seeds, animals and practices, by kind and never by clan.
+// A framework: entries show only with the Knowledge Council's approval, consent and settled benefit-sharing (src/lib/nature.js).
+// No plant or seed is ever mapped.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../nav.js';
+import { KINDS } from '../../../lib/nature.js';
+import { byId } from '../../../lib/domains.js';
+const domain = byId['land-nature'];
+const blurb = {
+  'plants-and-trees': 'The plants and trees of the homeland, with the names and uses the Council has approved.',
+  'seeds-and-farming': 'Indigenous crops and seeds. Produce prices and cooperatives are under Counties, Economy.',
+  'animals': 'Wild animals, birds and insects, and indigenous livestock, with what they mean in Gusii life.',
+  'practices': 'Farming and husbandry practices and tools, as the people who use them describe them.',
+};
+const steps = [
+  ['A holder shares', 'A holder of the knowledge, such as a farmer, a seed-keeper or an elder, shares it and says how they want it used. We write it down only with their agreement.'],
+  ['The traditional-knowledge check', 'We check who holds the knowledge, whether a community agreement is needed and what the law requires, before anything goes further.'],
+  ['Consent and benefit-sharing', 'Consent to publish is recorded, and so is how the benefit will be shared with the holders and the community.'],
+  ['Knowledge Council', 'The Council reviews the entry. Its approval reference is recorded, and only then can the entry appear.'],
+  ['A second check', 'An editor adds the entry, and a second person checks it before it is published.'],
+];
+const never = [
+  'Where a plant, tree or seed can be found. Nothing here is ever put on a map, and no entry has a coordinate.',
+  'Any medicinal use, treatment or preparation, unless the Council has approved that use separately. Even then it is a cultural record and never health advice.',
+  'Plant material, seeds or extracts. We do not collect, buy or sell them.',
+  'A grouping by clan. Entries are listed by kind and by name only.',
+];
+---
+<Base title="Land and nature" description="Plants, seeds, animals and practices of the Gusii homeland. Council-gated, never mapped, and empty until the Knowledge Council approves entries.">
+  <PageHead eyebrow="Land and nature" title="Land and nature" lead="What the Abagusii know about plants, seeds, animals and the land. Entries come from the people who hold the knowledge, and appear only when the Knowledge Council approves them." crumbs={menuCrumbs('/gusii/nature/')} />
+  <div class="stack-lg">
+
+    <section class="fg-sheet stack" aria-labelledby="kinds">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">BY KIND</span>
+        <h2 id="kinds">Four kinds of entry</h2>
+        <p class="small muted">Each page is empty until the first entry is approved. We list by kind and by name, and never by clan.</p>
+      </div>
+      <ul class="rows">
+        {KINDS.map((k) => (
+          <li><a class="row-link" href={`/gusii/nature/${k.slug}/`}>
+            <span><span class="t">{k.label}</span><span class="d">{blurb[k.slug]} No approved entries yet.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="why">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHY THE COUNCIL DECIDES</span>
+        <h2 id="why">This knowledge belongs to the people who hold it</h2>
+      </div>
+      <p>Knowledge about farming, plants and medicine is held by communities, and Kenyan law protects it. We follow the law and go further: the Gusii Knowledge Council has a binding say over what is published. {domain.dataControl}.</p>
+      <ul>
+        <li><strong>Traditional Knowledge Act 2016.</strong> It covers agricultural, environmental and medical knowledge held by a community that shares a language or culture. Protection needs no registration. Using the knowledge needs authorisation, which means documented community consultation and fair benefit-sharing. A user agreement that is not registered is void. Using knowledge without authorisation, distorting it or disclosing secret knowledge carries penalties of up to KES 2 million, up to 10 years in prison, or both.</li>
+        <li><strong>The Nagoya Protocol.</strong> Kenya has been a party since 2014. Collecting genetic resources, such as seeds, plant material and extracts, needs a National Environment Management Authority access permit with prior informed consent.</li>
+        <li><strong>What this means for us.</strong> Gusii Daily records what people say about plants and seeds, under its consent and Council process. It does not collect or sell plant material.</li>
+      </ul>
+      <p class="small muted">This is our plain-words summary, not legal advice. Where no owner of the knowledge can be found, the Act gives the rights to the home county of the knowledge.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="how">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">HOW AN ENTRY IS APPROVED</span>
+        <h2 id="how">Nothing is written until it is approved</h2>
+      </div>
+      <ol class="rows">
+        {steps.map(([t, d], i) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">{i + 1}. {t}</span><span class="d">{d}</span></div></li>
+        ))}
+      </ol>
+      <p>A holder can withdraw their knowledge at any time, and a withdrawn entry is removed from the site and from every export. A share of any licence income goes back to the holders and to a community fund. The terms are being agreed with the Council.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="never">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHAT WE NEVER PUBLISH</span>
+        <h2 id="never">Four things stay off this site</h2>
+      </div>
+      <ul>{never.map((n) => <li>{n}</li>)}</ul>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="apart">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">KEPT APART</span>
+        <h2 id="apart">Traditional knowledge, and measured fact</h2>
+      </div>
+      <p>Traditional weather and rain knowledge belongs here, and it is never mixed into the measured rainfall, river levels and forecasts under <a href="/counties/environment/">Environment and climate</a>. Farm prices and cooperatives are under Economy, and agriculture budgets are under Public money.</p>
+      <div class="fg-cta-row">
+        <a class="fg-cta-btn" href="/about/contribute/share/">Share what you know, or a holder to record</a>
+        <a class="fg-outline-btn" href="/about/licences/">Data and licences</a>
+        <a class="fg-outline-btn" href="/gusii/clans/">Clans</a>
+      </div>
+    </section>
+  </div>
+</Base>

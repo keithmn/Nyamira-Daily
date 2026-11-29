@@ -2,9 +2,14 @@
 // Shared helpers for all knowledge collections. Withdrawn or non-consented items never show.
 // AI-training exports require the separate consentAiTraining flag.
 import { entries } from './content.js';
+import { isCleared, medicinalCleared } from './nature.js';
 
+// Land and nature collections (plants, medicine, agriculture, livestock, ecology) also need the Knowledge Council's
+// approval with a reference and settled benefit-sharing (src/lib/nature.js); they carry a councilStatus field.
 export const visible = (list) =>
-  list.filter((e) => e.data.consentPublish && !e.data.withdrawn && e.data.accessLevel !== 'restricted');
+  list.filter((e) => e.data.consentPublish && !e.data.withdrawn && e.data.accessLevel !== 'restricted'
+    && (!('councilStatus' in e.data) || isCleared(e.data))
+    && (!('conditionEn' in e.data) || medicinalCleared(e.data))); // medicine: needs its own Council reference
 
 export const forTraining = (list) =>
   visible(list).filter((e) => e.data.consentAiTraining);

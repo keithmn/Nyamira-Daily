@@ -1,0 +1,83 @@
+---
+// Learn Ekegusii (decision #154; brief 5.1 and 9). A group in Language. A framework: nothing here is Ekegusii text.
+// Lessons will be built only from entries a fluent speaker and the linguists have approved. Entries render on
+// /gusii/language/words/ and /gusii/language/grammar/; this page links to them and does not repeat them.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import ContactForm from '../../../../components/ContactForm.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { languageItems } from '../../../../lib/language.js';
+import { byId } from '../../../../lib/domains.js';
+const approved = await languageItems();
+const domain = byId.language;
+const flow = [
+  ['Submitted', 'A speaker gives a word, a phrase, a proverb, a name or a grammar note, and agrees to how it is used.'],
+  ['Reviewed by a fluent speaker', 'A fluent speaker checks the meaning, the example and the spelling.'],
+  ['Approved by a linguist', 'A Kisii University linguist checks it against the spelling guide. The Knowledge Council also checks it where it touches culture.'],
+  ['Published', 'It appears on the site with its speaker credit. Only then can a lesson use it.'],
+];
+const lesson = [
+  'The entry comes first: the word or phrase as the speaker gave it.',
+  'Audio appears only where the speaker agreed to it.',
+  'The meaning in English, then an example sentence from the same entry.',
+  'The speaker credit, the reviewer and the date it was approved.',
+  'Links to related entries that are already approved, and to no others.',
+];
+---
+<Base title="Learn Ekegusii" description="Lessons for learners and schools, built only from Ekegusii entries that a fluent speaker and the linguists have approved. No lessons yet.">
+  <PageHead eyebrow="Language" title="Learn Ekegusii" lead="Lessons for children, diaspora families and schools. Each lesson will be built only from entries that a fluent speaker and the linguists have approved." crumbs={menuCrumbs('/gusii/language/learn/')} />
+  <div class="stack-lg">
+
+    <section class="fg-sheet stack" aria-labelledby="status">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHERE THIS STANDS</span>
+        <h2 id="status">No lessons yet</h2>
+      </div>
+      <div class="callout" role="status"><span><strong>No approved entries yet.</strong> {approved.length === 0 ? 'Nothing in the Ekegusii database has passed review, so there is nothing to teach from.' : `${approved.length} entries have passed review.`} We do not write lessons ahead of the entries. A lesson appears here only after every entry in it is approved.</span></div>
+      <p>Everything on this page is a plan for how it will work. It holds no Ekegusii words. A fluent speaker and the linguists check every one first, and we do not guess or machine-translate.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="flow">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">FROM A SPEAKER TO A LESSON</span>
+        <h2 id="flow">Four steps before a word can be taught</h2>
+      </div>
+      <ol class="rows">
+        {flow.map(([t, d], i) => (
+          <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">{i + 1}. {t}</span><span class="d">{d}</span></div></li>
+        ))}
+      </ol>
+      <p class="small muted">Spellings follow the spelling guide the linguists agree. Until they agree it, each entry names the guide it follows, and any Ekegusii in the plan is marked to confirm.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="shape">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">WHAT A LESSON WILL SHOW</span>
+        <h2 id="shape">One lesson, built from approved entries</h2>
+      </div>
+      <ul>{lesson.map((l) => <li>{l}</li>)}</ul>
+      <p>The entries themselves are on the <a href="/gusii/language/words/">word list</a> and the <a href="/gusii/language/grammar/">grammar reference</a>. How the record is built is on the <a href="/gusii/language/">Ekegusii language</a> page.</p>
+    </section>
+
+    <section class="fg-sheet stack" aria-labelledby="schools">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">SCHOOLS AND TEACHERS</span>
+        <h2 id="schools">Teachers and schools are partners</h2>
+      </div>
+      <p>We want teachers to shape the lessons and to try them with pupils, not only to receive them. Schools in Kisii County and Nyamira County can ask to take part in the first trial.</p>
+      <ol class="rows">
+        <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">1. Read the licence terms</span><span class="d">Language and culture data is licensed only. The terms are a draft until a lawyer reviews them. <a href="/about/licences/">Data and licences</a> sets out who can use what, and says that language and culture data follows the Knowledge Council's rules.</span></div></li>
+        <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">2. Tell us about your school</span><span class="d">Use the form below, or the contact page. Say which classes, how many pupils and what you would use the lessons for.</span></div></li>
+        <li><div style="padding:12px 0; display:flex; flex-direction:column; gap:2px"><span class="t">3. Agree how the lessons are used</span><span class="d">We reply with the terms for your school. Access is given once lessons exist, and the speakers' consent covers that use.</span></div></li>
+      </ol>
+      <ContactForm topics={['partnership', 'general']} preset="partnership" id="learn-contact" />
+      <div class="fg-cta-row">
+        <a class="fg-cta-btn" href="/about/licences/">Data and licences</a>
+        <a class="fg-outline-btn" href="/about/contact/">Contact us</a>
+        <a class="fg-outline-btn" href="/about/contribute/share/">Share a word or volunteer</a>
+      </div>
+    </section>
+
+    <p class="small muted">{domain.dataControl}.</p>
+  </div>
+</Base>
