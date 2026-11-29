@@ -14,6 +14,7 @@ import leaders from '../data/leaders.json';
 import Icon from './Icon.astro';
 import TownMarks from './TownMarks.astro';
 import { subCounties } from '../nav.js';
+import { attribution } from '../lib/map-layers.js';
 import { categoryIcon } from '../lib/icons.js';
 import { budget2526 } from '../lib/projects.js';
 import { ksh } from '../lib/fmt.js';
@@ -122,7 +123,7 @@ const VB = geo.frame;
       </div>
       <p class="source small"><span class="label official">Official claim</span> Source: County Programme Based Budget 2025/26 (Table 18).</p>
     </div>
-    <p class="source small">Ward boundaries: geoBoundaries (CC BY 4.0). Neighbouring county lines are approximate.</p>
+    <p class="source small">{attribution.boundaries} {attribution.counties} {attribution.osm}</p>
   </div>
   <script is:inline type="application/json" data-at set:html={data}></script>
 </section>

@@ -4,8 +4,8 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 
 ## What exists (29 Nov 2026)
 
-- **Boundaries:** all 65 wards of Kisii and Nyamira in `src/data/geo.json` (geoBoundaries gbOpen KEN ADM3, CC BY 4.0), pre-projected to SVG; neighbouring counties in `neighbours.json`; towns in `towns.json`; OpenStreetMap points (ODbL).
-- **Components:** `HeroMap.astro` (the home hero: county map with a ward picker), `AtlasMap.astro` (one map, four views: wards, facilities, money, alerts), `WardMap.astro` (one ward).
+- **Boundaries:** all 65 wards of Kisii and Nyamira in `src/data/geo.json` (geoBoundaries gbOpen KEN ADM3, CC BY 4.0, confirmed in the M0 audit below), pre-projected to SVG; neighbouring counties in `neighbours.json` (geoBoundaries KEN ADM1, listed as public domain); towns in `towns.json`; OpenStreetMap points (ODbL).
+- **Components:** `map/MapHero.astro` (the map hero, decision #147), `HeroMap.astro` (the home hero: MapHero of both counties, the ward picker and the ward list), `AtlasMap.astro` (`/counties/map/`: four views: wards, facilities, money, alerts), `WardMap.astro` (the county view on `/counties/wards/`).
 - **Approach:** static SVG drawn at build time, no map library and no map tiles: light on cheap phones and works offline. Keep this as the default.
 - **Field data:** Kobo place-visit and road-check forms carry county → constituency → ward (decision #141); places have ids and pages (`/place/<id>/`).
 
@@ -52,9 +52,54 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 
 ## Phases
 
-| Phase | What |
-|---|---|
-| M1 | Spec the `MapHero` component and layer registry; the ward and county heroes from existing boundaries |
-| M2 | Money and population choropleths per county; place points by type |
-| M3 | Place profiles from Kobo, with the photo review queue and photo heroes |
-| M4 | Economy layers (markets, prices, value chains) as data arrives |
+| Phase | What | State |
+|---|---|---|
+| M0 | Licence audit; contrast test of the green ramp | **Done** 29 Nov 2026 (decision #147) |
+| M1 | The `MapHero` component and layer registry; the Home, counties, county and ward heroes from existing boundaries | **Done** 29 Nov 2026 (decision #147) |
+| M2 | Money and population choropleths per county; place points by type | Next |
+| M3 | Place profiles from Kobo, with the photo review queue and photo heroes | |
+| M4 | Economy layers (markets, prices, value chains) as data arrives | |
+
+## M0: licence audit (29 Nov 2026)
+
+Checked against the geoBoundaries metadata API (small JSON lookups, not the data files) and the upstream repository's licence file.
+
+| Layer | Source | Licence | Evidence |
+|---|---|---|---|
+| Ward boundaries (`geo.json`) | geoBoundaries gbOpen KEN ADM3, boundary ID `KEN-ADM3-90231094`, year represented 2020, built 2 Nov 2026 | **CC BY 4.0** | API field `boundaryLicense`: "Creative Commons Attribution 4.0 International (CC BY 4.0)"; `licenseDetail` is empty; `licenseSource` is github.com/benaboki/Kenya-County-Assembly-Boundaries, whose `LICENSE.md` is "Attribution 4.0 International". Our source file `data-src/geoboundaries-ken-adm3-simplified.geojson` carries the same ID (`shapeID` prefix 90231094) |
+| Upstream of the ward boundaries | "Kenya County Assembly Boundaries", digitised by Benedict Aboki Omare and George Omare (2017); the README lists the IEBC 2012 boundary review, KNBS/SID and OpenStreetMap as references | CC BY 4.0 | README citation: "Kenya County Assembly Boundaries. Omare B.D.A. and Omare G.J.M 2017" |
+| Neighbouring counties (`neighbours.json`) | geoBoundaries gbOpen KEN ADM1, `KEN-ADM1-32016919`, from RCMRD GeoPortal / Africa GeoPortal | **Public domain** (as geoBoundaries lists it) | API field `boundaryLicense`: "Public Domain". The repo said CC BY 4.0 for this file; corrected in `docs/DATA.md`. Credit kept anyway |
+| Places (`geo.json` points, `towns.json`) | OpenStreetMap | ODbL 1.0 | Kept as a separate, separately attributed layer; never merged into a downloadable file with licensed data without legal advice (brief 7.6) |
+
+**Attribution lines** (one source of truth: `attribution` in `src/lib/map-layers.js`; every map uses it, including `AtlasMap` and `WardMap`):
+
+- Boundaries: "Ward boundaries: geoBoundaries (CC BY 4.0), digitised by B. A. Omare and G. Omare; simplified. Boundaries as represented in 2020."
+- Neighbouring counties (only where drawn): "Neighbouring county lines: geoBoundaries (public domain, from RCMRD), simplified and approximate."
+- Points (only where drawn): "Points: © OpenStreetMap contributors, ODbL."
+
+Note: the ward geometry is a 2017 digitisation that cites the 2012 IEBC review; it is not an IEBC file, and pages must not call it official IEBC geometry. IEBC says no ward boundaries change before the 2027 election (brief 7.6), so the shapes are stable through launch.
+
+## M0: contrast test and the chosen ramp (29 Nov 2026)
+
+`src/lib/map-layers.test.js` computes these (WCAG 2 contrast). Brand v5 colours only.
+
+| Step | Colour | On Cream `#F4F0EA` | On Seed tint `#F7F2ED` | Against Ink outline | Use |
+|---|---|---|---|---|---|
+| 1 | Green soft `#E2F8EC` | 1.02 | 1.00 | 16.97 | Lowest class; the fill of wards on outline heroes |
+| 2 | Green light `#8EEBBE` | 1.25 | 1.28 | 13.29 | Second class; "this ward", hover and "your ward" |
+| 3 | Signal Green `#1FD07A` | 1.79 | 1.82 | 9.32 | Third class (choropleths only, M2) |
+| 4 | Green Deep `#0E8F50` | 3.65 | 3.73 | 4.55 | Top class (the darker step of O5) |
+| Gap | Ink hatch on Cream | 16.6 (line on ground) | | | "Not yet collected" |
+
+Adjacent steps differ by only 1.28, 1.43 and 2.05 to 1, so **fills alone do not separate classes**: every ward carries a 1 px Ink outline (at least 4.5 to 1 against every step), steps are ordered by lightness (greyscale-safe; a single-hue ramp is also colour-blind safe), and the legend, the "map in words" box and the table carry the values. No information by colour alone.
+
+**O5 (two loud greens):** outline heroes (all of M1) use only steps 1 and 2, the light tints, with Ink outlines, so no hero puts a second loud green under the green header bar. Signal Green and Green Deep appear only as choropleth classes (M2), where a class needs them.
+
+## M1: what was built (29 Nov 2026, decision #147)
+
+- **`src/components/map/MapHero.astro`:** props `extent` (`gusii`, `county`, `constituency`, `ward`, `point`), `county`, `constituency`, `ward`, `point` ({ lon, lat, label }), `layer` (`ward-outline`, `osm-places`), `listHref` and `listLabel` (the list or table one tap away), `markMine` (shows the reader's saved ward), `id`. Static SVG built at build time: no tiles, no panning, no client script. Wards are links with names; on a ward page only the touching wards are keyboard links. The SVG has a title and a description (`aria-labelledby`); a "This map in words" box repeats the description; the attribution line sits under every map. A ward with no mapped places is hatched and labelled "Not yet collected", never zero.
+- **`src/lib/map-hero.js`:** the geometry: view box per extent (padded, never a thin strip), only the wards inside the frame (a ward page ships its ward and the wards around it, not all 65), ward adjacency from shared boundary vertices, county and constituency edges, label positions, and the text alternative in words. Tests: `src/lib/map-hero.test.js`.
+- **`src/lib/map-layers.js`:** the layer registry with the brief 7.7 fields, the colour scales, the gap state, the geometry sources and the attribution lines. Registered: `ward-outline` and `osm-places`. Choropleths are added here in M2.
+- **Heroes now in place:** Home (both counties, with the "Find your ward" picker and the 65-ward list by constituency right under the map, owner decision 8); `/counties/` (both counties); `/counties/kisii/` and `/counties/nyamira/` (that county zoomed, constituency lines, the other county faded); every ward page `/counties/wards/<slug>/` (that ward zoomed, OpenStreetMap places, touching wards faded and named). Place pages keep their hero until M3. `/counties/map/` keeps `AtlasMap` (pan and zoom views; moving it is an M2 job).
+- **Sizes (gzipped, measured on the build):** Home hero about 14 KB, `/counties/` 14 KB, Kisii 13 KB, Nyamira 11 KB, ward heroes 2 to 3 KB. All under the 30 KB budget.
+- **Not done in M1:** places by type (all points use one Ink symbol; M2); constituency pages (the extent works, no page exists yet); a real low-end Android and screen-reader pass (to do before M2 ships).

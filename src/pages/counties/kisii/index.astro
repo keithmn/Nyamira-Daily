@@ -9,6 +9,7 @@ import compare from '../../../data/compare.json';
 import history from '../../../data/counties/kisii/money.json';
 import { countyBySlug } from '../../../county.js';
 import { ksh, num } from '../../../lib/fmt.js';
+import MapHero from '../../../components/map/MapHero.astro';
 
 const kisii = countyBySlug.kisii;
 const reg = register.counties.kisii;
@@ -26,6 +27,7 @@ const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, l
 ---
 <Base chain={countyCrumbs.slice(0, -1)} title="About Kisii County" description="Kisii County in figures: its 45 wards and 9 constituencies, registered voters, population, and Kisii County's budget and spending, each with its source.">
   <PageHead crumbs={countyCrumbs} title="About Kisii County" lead={`${kisii.countyName} in figures: its wards, its voters, its people and its money, with a source for each.`} />
+  <MapHero extent="county" county="kisii" id="kisii-map" listHref="#wards" listLabel={`The ${reg.wards} wards, by constituency`} />
   <!-- Kiswahili: needs native-speaker review -->
   <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Kaunti ya Kisii ina wodi 45 katika majimbo 9, na wapiga kura {num(reg.registeredVoters2022)} waliosajiliwa mwaka 2022. Hapa unapata idadi ya watu, bajeti na matumizi ya kaunti, na orodha ya wodi zote, kila takwimu na chanzo chake.</p></div>
 

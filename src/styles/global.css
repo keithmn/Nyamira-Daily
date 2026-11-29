@@ -3693,6 +3693,8 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 .fg-header .fg-lang button[aria-pressed="true"] { background: var(--gd-ink); color: var(--gd-green); }
 .fg-header .fg-mob-icon { background: transparent; border: 1.5px solid var(--gd-ink); color: var(--gd-ink); }
 .fg-header .fg-mob-icon:hover { background: var(--gd-ink); color: var(--gd-green); }
+/* Icons on the green bar draw their accent in Ink: a green magnifier handle vanished on the bar (decision #147). */
+.fg-header { --ico-acc: var(--gd-ink); }
 .fg-logo { padding: 9px 12px 9px 0; }
 .fg-search-pop { color: var(--gd-ink); }
 

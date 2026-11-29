@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Map hero M0 and M1 (29 Nov 2026, branch feat/r3-map, decision #147)
+
+- **M0:** ward boundaries confirmed CC BY 4.0 from the geoBoundaries metadata (KEN ADM3, upstream Omare and Omare 2017); the neighbouring-county file is listed as public domain, not CC BY (DATA.md corrected). One attribution source: `src/lib/map-layers.js`, used by every map. Contrast of the green ramp computed in `src/lib/map-layers.test.js`; table in `docs/MAP_HERO.md`.
+- **M1:** `src/components/map/MapHero.astro` (static SVG, no script; extents gusii, county, constituency, ward, point; layers ward outline and OSM places), geometry in `src/lib/map-hero.js`, registry in `src/lib/map-layers.js`. Heroes on Home (map, picker and ward list below), `/counties/`, both county pages and all 65 ward pages. Hero sizes 2 to 14 KB gzipped.
+- **Also:** the header search icon is an Ink magnifier (its handle was green on the green bar); icons on the bar now draw their accent in Ink.
+- **Not done:** places by type and choropleths (M2); constituency pages; low-end Android and screen-reader pass; `/counties/map/` still uses `AtlasMap`.
+
 ## Clean addresses and 301 redirects (29 Nov 2026, branch feat/r2-urls, decision #146)
 
 - **New addresses:** `/gusii/` (was `/community/`), `/counties/wards/<slug>/` (+ `sheet/`), `/counties/places/<id>/`, `/counties/map/`, `/counties/government/offices/` and `how-governed/`, `/counties/nyamira/money/...` (budget, spending, revenue, budget-history, contracts, budget-simulator), `/counties/nyamira/economy/` and `farming/`, `/counties/nyamira/health/` and `schools/`, `/stories/videos|explainers|number-of-the-week/`, `/about/licences/`, `/about/contribute/` (+ `share/`, `report/`, `report/clinic/`). Full table in `docs/HIERARCHY.md`. New small pages: `/counties/money/` (county chooser) and `/stories/` (landing, until the menu work replaces it).

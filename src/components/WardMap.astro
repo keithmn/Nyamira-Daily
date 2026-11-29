@@ -5,6 +5,7 @@
 // mode "ward": zoomed to one ward, neighbours faint, OpenStreetMap points shown.
 import geo from '../data/geo.json';
 import register from '../data/ward-register.json';
+import { attribution } from '../lib/map-layers.js';
 interface Props { mode: 'county' | 'ward'; slug?: string }
 const { mode, slug } = Astro.props;
 const sub = Object.fromEntries(register.wards.map((w) => [w.slug, w.constituency]));
@@ -51,12 +52,12 @@ const present = cats.filter((c) => points.some((p) => p.cat === c.key));
       <span class="key"><i class="s3"></i>North Mugirango</span>
       <span class="key"><i class="s4"></i>West Mugirango</span>
       <span class="key"><i class="k"></i>Kisii County (9 constituencies)</span>
-      <span>Ward boundaries: geoBoundaries (CC BY 4.0), checked against the IEBC ward list.</span>
+      <span>{attribution.boundaries} Checked against the IEBC ward list.</span>
     </figcaption>
   ) : (
     <figcaption class="small muted">
       {present.length > 0 ? present.map((c) => <span class="key"><i class={`dot ${c.key}`}></i>{c.label}</span>) : <span>No mapped points yet.</span>}
-      <span>Dots show only the {points.length} named place{points.length === 1 ? '' : 's'} already on OpenStreetMap, not everything in the ward. Boundaries: geoBoundaries (CC BY 4.0). Points: © OpenStreetMap contributors.</span>
+      <span>Dots show only the {points.length} named place{points.length === 1 ? '' : 's'} already on OpenStreetMap, not everything in the ward. {attribution.boundaries} {attribution.osm}</span>
     </figcaption>
   )}
 </figure>

@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../PageHead.astro';
 import EvidenceLabel from '../EvidenceLabel.astro';
-import WardMap from '../WardMap.astro';
+import MapHero from '../map/MapHero.astro';
 import Icon from '../Icon.astro';
 import { categoryIcon } from '../../lib/icons.js';
 import register from '../../data/ward-register.json';
@@ -36,6 +36,9 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
 
   <div class="stack-lg" style="margin-top:8px">
     <div class="ward-top">
+      <section class="ward-map" aria-label="Ward map">
+        <MapHero extent="ward" ward={r.slug} layer="osm-places" id="ward-map" listHref={facilitiesFile ? '#services' : `/counties/${r.county}/#${constAnchor}`} listLabel={facilitiesFile ? `Services listed in ${r.name}` : `Wards of ${r.constituency} Constituency`} />
+      </section>
       <div class="stack">
         <div class="tiles ward-figs">
           <div class="tile"><b>{num(r.registeredVoters2022)}</b><span>registered voters, 2022 ({share}% of the county)</span><span class="label official">Official claim</span></div>
@@ -44,7 +47,6 @@ const share = Math.round((r.registeredVoters2022 * 1000) / register.counties[r.c
         </div>
         <p class="source"><EvidenceLabel kind="official" /> Voters: <a href={iebc.url} rel="noopener">IEBC, {iebc.title}</a> (ward code {r.iebcWardCode}).{mca?.src && <> MCA: <a href={mca.src} rel="noopener">{leaders?.mcaSourceName ?? 'source'}</a>.</>}{mp?.name && <> MP for {r.constituency}: {mp.name}.</>}</p>
       </div>
-      <WardMap mode="ward" slug={r.slug} />
     </div>
 
     {facilitiesFile && (
