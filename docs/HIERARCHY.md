@@ -106,5 +106,5 @@ Clans and villages are **not** directly related (owner, 29 Nov 2026): a village 
 | 1 | Lean footer; the Counties hub (`/counties/`) with Kisii and Nyamira under it; this document and the rewritten project brief | In progress (decision #140) |
 | 2 | Wording sweep: name the county wherever it matters, show both counties the same way, say plainly where Kisii data is missing | Next |
 | 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page; Kobo forms carry the codes | **Done (decision #141):** `src/lib/hierarchy.js` and the chain check in `scripts/data-integrity.test.js` (no record failed); breadcrumbs on ward, place and county pages and in the JSON-LD; the Kobo forms (place visit, road check, market prices, knowledge survey, speech recording) ask county → constituency → ward from the register; `scripts/living/sync.mjs` refuses mismatches and derives the chain for ward-only records (`chain_derived: true`) |
-| 5 | The map as every page's hero: see `MAP_HERO.md` (phases M1-M4) | Planned |
 | 4 | The people structure: clans, sub-clans and families as an empty, council-gated framework, ready for elders' content; levels confirmed by research and elders first | Planned |
+| 5 | The map as every page's hero: see `MAP_HERO.md` (phases M1-M4) | Planned |
