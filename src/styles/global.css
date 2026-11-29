@@ -1288,8 +1288,7 @@ main .glance { gap: var(--sp-4); }
 .ill .il-basket { fill: var(--ch-200); stroke: var(--il-line); stroke-width: 3; stroke-linejoin: round; } .ill .il-leaf { fill: var(--nd-green); stroke: var(--il-line); stroke-width: 3; }
 .ill .il-tank { fill: var(--nd-green-soft); stroke: var(--il-line); stroke-width: 3; }
 
-/* Kiswahili summaries: hidden behind one language switch when JavaScript runs (decision #69) */
-  border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
+/* Kiswahili summaries (decision #69): hidden for now, see below */
 /* Kiswahili summaries stay in the pages, hidden, until a native speaker reviews them and the language choice returns (owner, 29 Nov 2026) */
 main .sw { display: none !important; }
 .row-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
