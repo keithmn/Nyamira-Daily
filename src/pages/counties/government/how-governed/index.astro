@@ -3,12 +3,18 @@
 // cite its items in "Who is responsible". The items are summaries for finding your way; the official text governs.
 import Base from '../../../../layouts/Base.astro';
 import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
 import C from '../../../../data/constitution.json';
+import register from '../../../../data/ward-register.json';
+import { counties } from '../../../../county.js';
 const F = C.fourthSchedule;
+// Both counties, Kisii first (A to Z), read from src/county.js and the IEBC ward register. Never added together.
+const both = [...counties].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ ...c, wardCount: register.wards.filter((w) => w.county === c.slug).length }));
 ---
-<Base title="How Nyamira County is governed" description="Nyamira County government's functions under Kenya's Constitution (Fourth Schedule, Part 2), in plain words.">
-  <PageHead eyebrow="Nyamira County" title="What the county must do" lead={F.summary} crumbs={[{ href: '/counties/map/', label: 'Places' }, { href: '/counties/government/how-governed/', label: 'What the county must do' }]} />
+<Base title="How county government works" description="What every county government in Kenya, including Kisii and Nyamira, must do under the Constitution (Fourth Schedule, Part 2) and the County Governments Act, in plain words.">
+  <PageHead eyebrow="County government" title="How county government works" lead={F.summary} crumbs={[{ href: '/counties/', label: 'Counties' }, { href: '/counties/government/how-governed/', label: 'How county government works' }]} />
   <div class="stack" style="margin-top:16px; max-width:760px">
+    <p>Every county government in Kenya, Kisii and Nyamira included, has the same powers and duties. The Constitution gives each county an elected assembly, whose members (MCAs) are elected one per ward, and a county executive led by the governor. The County Governments Act, 2012 sets out how they work. What differs from county to county is the number of wards and constituencies, the budget and the people.</p>
     <p>When a place page says who is responsible for a clinic, a market or a road, it points to an item on this list. If a service is not on it, it is usually the national government's job: for example primary and secondary schools, and national roads.</p>
     <ol class="rows" style="list-style:none">
       {F.functions.map((f) => (
@@ -18,6 +24,18 @@ const F = C.fourthSchedule;
         </li>
       ))}
     </ol>
+    <section aria-labelledby="two-h">
+      <h2 id="two-h" style="font-size:1.15rem">The two Gusii counties</h2>
+      <ol class="rows" style="list-style:none">
+        {both.map((c) => (
+          <li style="padding:12px 4px; border-bottom:1px solid var(--line)">
+            <span class="t"><strong>{c.countyName}</strong></span>
+            <span class="d" style="display:block; color:var(--muted)">{c.government}; {c.assembly}. {c.wardCount} wards, each electing one MCA, in {c.constituencies.length} constituencies: {c.constituencies.join(', ')}.</span>
+          </li>
+        ))}
+      </ol>
+      <p class="small muted">Source: IEBC, registered voters per county assembly ward for the 2022 General Election; constituencies as listed in the ward register. <EvidenceLabel kind="official" /> The two counties are shown side by side and never added together.</p>
+    </section>
     <p class="small muted">These are short summaries to help you find your way, not the legal text. Read the official text in <a href={C.officialUrl} rel="noopener">the Constitution of Kenya, 2010</a> (Fourth Schedule, Part 2). Something wrong? <a href="/about/rules/#corrections">Tell us</a>.</p>
 
     <!-- Kiswahili: needs native-speaker review -->

@@ -6,11 +6,15 @@
 import { departmentCount } from '../lib/counts.js';
 import MapHero from './map/MapHero.astro';
 import register from '../data/ward-register.json';
-import { places } from '../lib/places.js';
+import { places, kisiiPlaces } from '../lib/places.js';
+import kisiiMoney from '../data/counties/kisii/money.json';
 import money from '../lib/county-money.js';
 
 const facilities = places.filter((p) => p.kind === 'facility');
 const last = money.years[money.years.length - 1];
+const kisiiLast = kisiiMoney[kisiiMoney.length - 1];
+const kisiiBudget = kisiiLast && kisiiLast.fy === last.fy && kisiiLast.budget != null ? kisiiLast : null;
+const kisiiListed = kisiiPlaces.filter((p) => p.kind === 'facility').length;
 const bn = (m) => 'KSh ' + parseFloat((m / 1000).toFixed(2)) + 'B';
 const countyLabel = { kisii: 'Kisii County', nyamira: 'Nyamira County' };
 const byCounty = ['kisii', 'nyamira'].map((c) => ({
@@ -74,14 +78,14 @@ const names = JSON.stringify(Object.fromEntries(register.wards.map((w) => [w.slu
         <p class="fg-sq-sub">Plants, medicine, songs, food and more in <a href="/gusii/">Gusii</a></p>
       </div>
       <div class="fg-sq-item">
-        <b class="fg-sq-num">{facilities.length}</b>
-        <strong class="fg-sq-label">listed public places in Nyamira</strong>
-        <p class="fg-sq-sub">Browse <a href="/counties/nyamira/health/">Health</a>, <a href="/counties/nyamira/schools/">Schools</a> &amp; <a href="/counties/map/">Map</a></p>
+        <strong class="fg-sq-label">Listed public places</strong>
+        <p class="fg-sq-pair"><span><b class="fg-sq-num">{kisiiListed}</b> <span>Kisii County</span></span><span><b class="fg-sq-num">{facilities.length}</b> <span>Nyamira County</span></span></p>
+        <p class="fg-sq-sub">Kisii: 2017 health facility list and OpenStreetMap. Nyamira: OpenStreetMap and official registers. Unverified lists. <a href="/counties/map/">Map</a>, <a href="/counties/nyamira/health/">Nyamira health</a> &amp; <a href="/counties/nyamira/schools/">schools</a></p>
       </div>
       <div class="fg-sq-item">
-        <b class="fg-sq-num">{bn(last.budget)}</b>
-        <strong class="fg-sq-label">Nyamira County budget ({last.fy})</strong>
-        <p class="fg-sq-sub">Follow <a href="/counties/nyamira/money/2025-26/departments/">{departmentCount} departments</a> &amp; <a href="/counties/nyamira/money/spending/">what was spent</a></p>
+        <strong class="fg-sq-label">County budget ({last.fy})</strong>
+        <p class="fg-sq-pair"><span><b class="fg-sq-num">{kisiiBudget ? bn(kisiiBudget.budget) : 'Not yet collected'}</b> <span>Kisii County</span></span><span><b class="fg-sq-num">{bn(last.budget)}</b> <span>Nyamira County</span></span></p>
+        <p class="fg-sq-sub">Controller of Budget report {last.fy}, {last.page}. Official claim. <a href="/counties/kisii/">Kisii</a> &amp; <a href="/counties/nyamira/money/2025-26/departments/">Nyamira's {departmentCount} departments</a></p>
       </div>
     </div>
   </div>
@@ -110,6 +114,9 @@ const names = JSON.stringify(Object.fromEntries(register.wards.map((w) => [w.slu
   .mhh-title h1 { margin: 0; color: var(--gd-ink, #111); font-size: clamp(32px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1.04; }
   .mhh-map { grid-area: map; display: grid; gap: 12px; min-width: 0; }
   .mhh-quad { grid-area: quad; }
+  .fg-sq-pair { display: grid; gap: 2px; margin: 0; }
+  .fg-sq-pair > span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .fg-sq-pair > span > span { font-size: 14px; font-weight: 700; color: var(--ink); }
   @media (max-width: 940px) {
     .mhh-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'map' 'quad'; grid-template-rows: auto; gap: 20px; }
   }

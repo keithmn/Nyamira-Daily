@@ -10,17 +10,17 @@ swSummary: "Bajeti ya maendeleo ni pesa za vitu vinavyodumu kama barabara na zah
 ---
 A county budget has two parts.
 
-**Recurrent money** pays for Nyamira County's running costs: salaries, fuel, rent and supplies.
+**Recurrent money** pays for a county's running costs: salaries, fuel, rent and supplies.
 
 **Development money** pays for things that last: roads, classrooms, dispensaries, water projects and markets.
 
 The Controller of Budget, an independent office, checks how much of each part a county actually spends. The share of development money spent is often called **absorption**.
 
-In 2024/25, Nyamira used **37 per cent** of its development budget: **KSh 1.05 billion**. The rest was planned and approved, but not paid for that year.
+As an example, in 2024/25 Nyamira County used **37 per cent** of its development budget: **KSh 1.05 billion**. The rest was planned and approved, but not paid for that year.
 
 ## Why it can be low
 
-A low share does not on its own prove that money was lost. Money from the national government can arrive late in the year, tenders can take months, or a project may not be ready to pay for. Ask Nyamira County which of these applies.
+A low share does not on its own prove that money was lost. Money from the national government can arrive late in the year, tenders can take months, or a project may not be ready to pay for. Ask your county (Kisii or Nyamira) which of these applies. We have not yet collected the same figure for Kisii County.
 
 ## What you can ask
 
@@ -28,4 +28,4 @@ A low share does not on its own prove that money was lost. Money from the nation
 - When will they be paid for?
 - Will the money be budgeted again next year?
 
-Ask at your ward's budget forum, or write to Nyamira County Government. The [budget calendar](/counties/nyamira/money/2025-26/#key-dates) shows when each step happens.
+Ask at your ward's budget forum, or write to your county government. The [budget calendar](/counties/nyamira/money/2025-26/#key-dates) shows when each step happens.

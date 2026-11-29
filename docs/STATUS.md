@@ -3,6 +3,11 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## County parity on general pages (30 Nov 2026, branch feat/parity-general, decision #162)
+
+- **Built:** the how-governed page made county-neutral ("How county government works"); Home hero quad and figures band show Kisii and Nyamira side by side (budget and spent 2025/26, listed places, wards), each with source and year, never summed; `/counties/map/` titled for both counties; the Nyamira-only wording fixed on Ask, Fact-check, What's working, Number of the week, Glossary (both counties' ward counts), Licences/OpenData, Brand and the development-budget explainer; `scripts/check-county-parity.mjs` + `scripts/county-parity-baseline.json` run by `npm test` (`--dist` checks every built page, `--list` prints what is left).
+- **Left:** `/counties/government/offices/` ("Who runs Nyamira County": the other engineer's); the nav label for how-governed should read "How county government works" (`src/nav.js`); Home still has Nyamira-only lower blocks (budget peek cards, calendar links, contracts) that name Nyamira in their own labels; Kisii has no roads, contracts or on-site checks yet ("Not yet collected").
+
 ## Kisii places and sync fixes (29 Nov 2026, branch feat/r7-kisii, decision #159)
 
 Kisii facilities are places (`kis-` ids, pages under `/counties/places/`, in search and the sitemap); "Not on the list" visits keep their fields with the new place; the sync stores reviewer codes, never Kobo usernames (`REVIEWER_SALT` or `REVIEWER_MAP`); un-approving rejects the pending photo record. See `docs/MAP_HERO.md`, `fieldwork/KOBO_SETUP.md`. Next: the owner sets `REVIEWER_SALT` before the pilot; the facility report API and CSV/API files are still Nyamira only.

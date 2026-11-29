@@ -136,3 +136,10 @@ Decision #71.
 - **Information only, non-partisan.** The Elections page (`/counties/government/elections/`) gives IEBC facts, the Constitution, and registered voters per ward from `ward-register.json` (2022, labelled with source and year). No party, turnout, forecast or ranking.
 - **Dates.** Quote election and campaign dates only from IEBC or Kenya Gazette sources, or press reports of them, cited. If reports differ, write "date to confirm" and cite each.
 - **Freeze rule.** From 29 May to 7 August 2027 (the campaign period), publish no new performance claim about a named incumbent, unless it is labelled as an audit finding (quoted from an Auditor-General or similar report). Facts about who holds a seat and public records already published stay as they are. Every candidate for a seat gets the same questions and space, or none appears (see `ElectionNotice`).
+
+## 18. Both counties (decision #162)
+
+- **The title and h1 of a page never name one county alone**, unless the page's address is explicitly county-specific (under `/counties/nyamira/` or `/counties/kisii/`, or a per-place, per-ward or department page). The meta description follows the same rule. A general page (how county government works, the map, the glossary, licences, explainers) names both counties or neither.
+- **Kisii first**, then Nyamira (A to Z), with equal labels. A figure on a general page says which county it is for and carries its own source, year and label; where one county has no figure the page says "Not yet collected". The two counties are never added together and never compared unless both figures have the same source and year (and then only on a page built for that).
+- An example from one county (for instance "Nyamira County used 37 per cent of its development budget") is fine when it names the county and does not suggest the page covers one county only.
+- `scripts/check-county-parity.mjs` (run by `npm test`; baseline in `scripts/county-parity-baseline.json`) fails on a new page or field that names Nyamira and not Kisii. `--dist` checks every built page.
