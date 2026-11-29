@@ -1,5 +1,6 @@
 ---
-// Field-guide topbar inspired by civictech.guide, using Gusii Daily's exact brand tokens & five sections.
+// Header (decision #145): a Signal Green bar with the kit's black logo, four sections, search and the language switch.
+// Text and icons on the bar are Ink and the active section has an Ink underline (brief 6.2; Seed Brown fails on green).
 import { sections as navSections, sectionFor, stateFor, groupsOf, tabs } from '../nav.js';
 import { planned } from '../config.js';
 import Icon from './Icon.astro';
@@ -8,7 +9,7 @@ import navLabels from '../data/nav-labels.json';
 interface Props { path: string }
 const { path } = Astro.props;
 const active = sectionFor(path);
-const sections = navSections.filter((s) => s.href && !planned.has(s.href));
+const sections = navSections.filter((s) => !planned.has(s.href));
 // The Ekegusii switch appears only when every label is filled in and a fluent speaker has checked them (decision #137).
 const guz = navLabels.guz as Record<string, string>;
 const guzReady = Boolean(navLabels.reviewed_by) && Object.values(guz).every((v) => v && v.trim());
@@ -18,8 +19,8 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
   <div class="fg-hdr-inner">
     <a class="fg-logo" href="/" aria-label="Gusii Daily, home">
       <picture>
-        <source media="(max-width: 359px)" srcset="/brand/v5/gusii-daily_icon_colour.svg" width="36" height="36" />
-        <img src="/brand/v5/gusii-daily_logo-horizontal_colour.svg" alt="Gusii Daily" width="159" height="36" />
+        <source media="(max-width: 359px)" srcset="/brand/v5/gusii-daily_icon_black.svg" width="36" height="36" />
+        <img src="/brand/v5/gusii-daily_logo-horizontal_black.svg" alt="Gusii Daily" width="159" height="36" />
       </picture>
     </a>
 
@@ -53,7 +54,6 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
         {guzReady && <button type="button" data-lang="guz" aria-pressed="false" title="Ekegusii">EKG</button>}
         <button type="button" data-lang="sw" aria-pressed="false" title="Show the Kiswahili summary on this page" hidden>SW</button>
       </div>
-      <a class="fg-cta-btn fg-contribute" href="/contribute/" aria-current={path.startsWith('/contribute/') ? 'page' : undefined} data-l="Contribute">Contribute</a>
       <a class="fg-mob-icon" href="/search/" aria-label="Search">
         <Icon name="search" size={20} />
       </a>
@@ -82,17 +82,17 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <a class="sheet-home" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
       {sections.map((s) => {
         const isCurrent = active === s;
-        const groups = groupsOf(s).map((g) => ({ ...g, items: g.pages.filter((p) => !planned.has(p.href)) })).filter((g) => g.items.length);
+        const groups = groupsOf(s).map((g) => ({ ...g, items: g.pages }));
         return groups.length ? (
           <details class="sheet-sec" open={isCurrent}>
             <summary aria-current={isCurrent ? 'true' : undefined}>
               <span>{s.label}</span>
-              <Icon name="chevron-down" size={18} />
+              <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="sheet-sec-body">
               <a class="sheet-overview" href={s.href} aria-current={path === s.href ? 'page' : undefined}>
                 <span>{s.label} overview</span>
-                <Icon name="arrow-right" size={16} />
+                <span aria-hidden="true">→</span>
               </a>
               {groups.map((g) => (
                 <div class="sheet-group">
@@ -111,8 +111,7 @@ const tabActive = (href: string) => (href === '/' ? path === '/' : path.startsWi
         );
       })}
       <div class="fg-drawer-foot">
-        <a class="fg-cta-btn" href="/contribute/">Contribute</a>
-        <a class="fg-outline-btn" href="/about/data/">Data and licences</a>
+        <a class="fg-outline-btn" href="/about/licences/">Data and licences</a>
       </div>
     </div>
   </div>

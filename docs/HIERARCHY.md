@@ -44,7 +44,7 @@ The home page, search and 404 belong to no domain (`site` in the registry). Hist
 
 The people tree is Abagusii, clan group, clan, lineage or branch, family (homestead), with the levels configurable. The seven clan groups appear as the sources give them (Kitutu, North Mugirango, South Mugirango, Majoge, Wanjare, Bassi, Nyaribari), each with its citation, and a visible note that the names, the count (sources say six or seven) and the spellings are being confirmed with elders and the Kisii University linguists. No details about any group or clan until the Knowledge Council approves. Never rank them; never map them.
 
-### The menu (owner, 29 Nov 2026; generated later from the registry's `nav`)
+### The menu (owner, 29 Nov 2026; built in `src/nav.js`, decision #145)
 
 **Gusii · Counties · Stories · About.** Phone tab bar: Home · Gusii · Counties · Stories · About.
 
@@ -55,7 +55,7 @@ The people tree is Abagusii, clan group, clan, lineage or branch, family (homest
 | **Stories** | The Stories layer |
 | **About** | Gusii Daily and Trust, with Contribute |
 
-`src/nav.js` is still hand-written; a later round replaces it with one generated from `nav` in the registry.
+`src/nav.js` is hand-written with the new addresses. Each group carries its domain, and `src/nav.test.js` fails if a group, its domain or a page label differs from `nav` in the registry, if an address appears twice, or if Counties does not have its six groups. A one-page group is shown without a heading; Stories is flat until People has two pages. The header is a Signal Green bar with Ink text and an Ink underline on the active section; breadcrumbs use the menu's own section and group names (`menuCrumbs` in `src/nav.js`), and the land chain (Counties / County / Constituency / Ward / Place) stays in `src/lib/hierarchy.js`.
 
 ## 1. People: Gusii comes first
 

@@ -1,136 +1,186 @@
-import { wardCount } from './lib/counts.js';
-// Site navigation, used by Base.astro.
-// Five sections (decision #110). On desktop each opens a mega menu of cards; on phones the hamburger sheet lists them all
-// (src/components/SiteHeader.astro). Section pages also get a secondary bar of their pages (SectionTabs.astro).
-// Labels are kept short for the lists; each section's index page keeps the longer titles and descriptions.
-// Add a new page to its section's `pages` here so readers can reach it from the menu.
-import { topics } from './data/topics.js';
-import wards from './data/wards.json' with { type: 'json' };
+// Site navigation (decision #145; brief sections 6.2 to 6.4). Four sections: Gusii, Counties, Stories, About.
+// `navTree` below is the one hand-written description. Every group names the ONE domain from src/lib/domains.js it
+// belongs to, and src/nav.test.js checks that the tree matches the registry's `nav` (groups, domains, page labels)
+// and that no address appears twice. Addresses are the new ones from brief 6.10; old ones redirect (redirects.json).
+// `planned: true` pages are not built: they stay in the tree (so the registry check sees them) and out of the menus.
+// `sections` is the flat shape the header, drawer and sub-navigation read: pages carry their `group` label.
 import { planned } from './config.js';
-import videos from './data/living/videos.json' with { type: 'json' };
-
 import { county } from './county.js';
 
 // The county's constituencies (its sub-county units), from the county kit (decision #74).
 export const subCounties = county.constituencies;
 export const anchorFor = (name) => name.toLowerCase().split(' ').join('-');
 
-const topic = (slug) => topics.find((t) => t.slug === slug);
-
-// Each section: `overview` names its own page, `desc` introduces it in the menu, `icon` is from
-// src/lib/icons.js. Each page has a short `desc` for the menu cards; pages can hold pages of their own.
-// Five sections (decisions #110, #119, #122): the map, the money, the community, the videos, about.
-// `group` puts a page under a heading in the section switcher and side list (SectionNav.astro); `groups` gives their order.
-// `rail: false` keeps a section's pages full width (the switcher only): the Map pages need the whole width.
-// Map pages live under /map/ and /ward/, money pages under /money/ (phase R2b).
-export const sections = [
-  // Gusii language and cultural knowledge — the lead section (decision #110 recast for Gusii Daily rebrand).
-  { href: '/community/', label: 'Gusii', icon: 'community', overview: 'Gusii language & culture', groups: ['Language', 'Heritage'],
-    desc: 'The Ekegusii database, Abagusii cultural knowledge and community heritage — recorded with consent.', pages: [
-    { href: '/community/language/', label: 'Ekegusii language', group: 'Language', icon: 'learn', desc: 'Words, proverbs, names and grammar', also: ['/community/share/', '/community/language/words/', '/community/language/grammar/'] },
-    { href: '/community/language/progress/', label: 'Progress', group: 'Language', icon: 'chart', desc: 'Built in public: what has been recorded so far' },
-    { href: '/community/abagusii/', label: 'The Abagusii', group: 'Heritage', icon: 'people', desc: 'History and culture, with sources' },
-    { href: '/community/archive/', label: 'Culture archive', group: 'Heritage', icon: 'stories', desc: 'Recordings, stories and knowledge' },
+export const navTree = [
+  { id: 'gusii', href: '/gusii/', label: 'Gusii', icon: 'community', overview: 'Gusii language and culture',
+    desc: 'The Ekegusii database and Abagusii cultural knowledge, recorded with consent.', groups: [
+    { label: 'Language', domain: 'language', pages: [
+      { href: '/gusii/language/', label: 'Ekegusii language', icon: 'learn' },
+      { href: '/gusii/language/words/', label: 'Words' },
+      { href: '/gusii/language/grammar/', label: 'Grammar' },
+      { href: '/gusii/language/progress/', label: 'Progress', icon: 'chart' },
+      { label: 'Learn Ekegusii', planned: true }] },
+    { label: 'People and culture', domain: 'people-culture', pages: [
+      { href: '/gusii/abagusii/', label: 'The Abagusii', icon: 'people' },
+      { label: 'Clans', planned: true, hiddenUntilCouncil: true },
+      { label: 'History', planned: true },
+      { href: '/gusii/archive/', label: 'Culture archive', icon: 'stories' }] },
+    { label: 'Land and nature', domain: 'land-nature', pages: [
+      { label: 'Plants', planned: true }, { label: 'Medicine', planned: true, hiddenUntilCouncil: true },
+      { label: 'Seeds and crops', planned: true }, { label: 'Animals', planned: true }] },
   ] },
-  { href: '/map/', label: 'Places', icon: 'map', overview: 'The map of both counties', groups: ['Find a place', 'By sector', 'Offices and leaders', 'The counties', 'Safety'],
-    desc: 'Every ward and every public place: what is there, and how it is doing.', pages: [
-    { href: '/ward/', label: 'Wards', icon: 'ward', group: 'Find a place', desc: `All ${wardCount} wards`, also: ['/place/'], pages: subCounties.map((s) => ({
-      href: `/ward/#${anchorFor(s)}`, label: s,
-      pages: wards.filter((w) => w.subCounty === s).map((w) => ({ href: `/ward/${w.slug}/`, label: w.name })),
-    })) },
-    { href: '/map/#roads', label: 'Roads', icon: 'road', group: 'Find a place', desc: 'Road money and questions to ask' },
-    { href: '/map/health/', label: topic('health').title, icon: 'health', group: 'By sector', desc: 'Clinics, mothers and children' },
-    { href: '/map/education/', label: topic('education').title, icon: 'education', group: 'By sector', desc: 'Schools and learners' },
-    { href: '/money/farming/', label: topic('farming').title, icon: 'farming', group: 'By sector', desc: 'Tea bonuses and farm spending' },
-    // Administration follows the map down to wards (owner, decision #137), so it sits in Places, not About.
-    { href: '/administration/', label: 'Who holds each office', icon: 'people', group: 'Offices and leaders', desc: 'Each seat and its holder, with sources' },
-    { href: '/administration/duties/', label: 'How Nyamira County is governed', icon: 'government', group: 'Offices and leaders', desc: 'What the county must do, and how' },
-    { href: '/counties/', label: 'Counties', group: 'The counties', icon: 'map', desc: 'Kisii and Nyamira, county by county' },
-    { href: '/counties/kisii/', label: 'Kisii County', group: 'The counties', icon: 'map', desc: 'Its 45 wards, voters and money' },
-    { href: '/counties/nyamira/', label: 'Nyamira County', group: 'The counties', icon: 'map', desc: 'Facts, figures and places to know', pages: [
-      { href: '/about/glossary/', label: 'Glossary', icon: 'learn', desc: 'Terms explained' },
-    ] },
-    { href: '/alerts/', label: 'Alerts', icon: 'source', group: 'Safety', desc: 'Incidents and public notices' },
+  { id: 'counties', href: '/counties/', label: 'Counties', icon: 'map', overview: 'Kisii and Nyamira counties',
+    desc: 'Services, government, public money, the economy and the environment, county by county.', groups: [
+    { label: 'The counties', domain: 'governance', pages: [
+      { href: '/counties/kisii/', label: 'Kisii County', icon: 'map' },
+      { href: '/counties/nyamira/', label: 'Nyamira County', icon: 'map' },
+      { href: '/counties/wards/', label: 'Wards', icon: 'ward' },
+      { label: 'Population', planned: true }] },
+    { label: 'Services and places', domain: 'governance', pages: [
+      { href: '/counties/map/', label: 'Map', icon: 'map', also: ['/counties/places/'] },
+      { href: '/counties/health/', label: 'Health', icon: 'health' },
+      { href: '/counties/schools/', label: 'Schools', icon: 'education' },
+      // Roads is a jump link until its own page is built (brief 6.4 item 6).
+      { href: '/counties/map/#roads', label: 'Roads', icon: 'road' },
+      { href: '/counties/services/whats-working/', label: "What's working", icon: 'map' }] },
+    { label: 'Government', domain: 'governance', pages: [
+      { href: '/counties/government/offices/', label: 'Who holds each office', icon: 'people' },
+      { href: '/counties/government/how-governed/', label: 'How the counties are governed', icon: 'government' },
+      { label: 'National government', planned: true }, { label: 'Elections', planned: true },
+      { href: '/counties/government/ask/', label: 'Ask your county', icon: 'question' },
+      { href: '/counties/government/submission/', label: 'Submission helper', icon: 'learn' }] },
+    { label: 'Public money', domain: 'money', pages: [
+      { href: '/counties/nyamira/money/2025-26/', label: 'Budget 2025/26', icon: 'money' },
+      { href: '/counties/nyamira/money/spending/', label: 'Spending' },
+      { href: '/counties/nyamira/money/revenue/', label: 'Revenue' },
+      { href: '/counties/nyamira/money/budget-history/', label: 'Budget since 2013' },
+      { href: '/counties/nyamira/money/contracts/', label: 'Contracts', icon: 'source' },
+      { href: '/counties/money/budget-simulator/', label: 'Budget simulator', icon: 'chart' }] },
+    { label: 'Economy', domain: 'economy', pages: [
+      { href: '/counties/economy/', label: 'The economy', icon: 'chart' },
+      { href: '/counties/economy/farming/', label: 'Farming', icon: 'farming' },
+      { label: 'Prices', planned: true }] },
+    { label: 'Environment and climate', domain: 'environment', pages: [
+      { label: 'Environment and climate', planned: true },
+      { href: '/counties/environment/alerts/', label: 'Alerts', icon: 'alert' },
+      { label: 'Rainfall and forecast', planned: true }, { label: 'Landslides and floods', planned: true }] },
   ] },
-  { href: '/money/', label: 'Money', icon: 'money', overview: 'County money', groups: ['This year', 'Over the years', 'Follow the money'],
-    desc: "County budgets and spending, the contracts signed, and how money moves.", pages: [
-    { href: '/money/2025-26/', label: 'Budget 2025/26', group: 'This year', desc: 'The plan, with its key dates', also: ['/money/2025-26/departments/'] },
-    { href: '/money/track/', label: 'What was spent', group: 'This year' },
-    { href: '/money/revenue/', label: 'Where it comes from', group: 'This year', desc: 'Including the fees you pay' },
-    { href: '/money/history/', label: 'Since 2013', group: 'Over the years' },
-    { href: '/money/contracts/', label: 'Contracts', icon: 'source', group: 'Follow the money', desc: 'Every contract: who, how much, when' },
-    { href: '/money/economy/', label: 'The economy', icon: 'chart', group: 'Follow the money', desc: 'Money coming in, and how it moves' },
+  // Stories: a flat list until People has two pages (owner O13).
+  { id: 'stories', href: '/stories/', label: 'Stories', icon: 'camera', overview: 'All stories',
+    desc: 'Videos and stories from the data, each with the figures behind it.', groups: [
+    { label: 'Stories', domain: 'stories', pages: [
+      { href: '/stories/videos/', label: 'Videos', icon: 'camera' },
+      { href: '/stories/videos/#explainer', label: 'Explainers', icon: 'learn', also: ['/stories/explainers/'] },
+      { href: '/stories/number-of-the-week/', label: 'Number of the week', icon: 'chart' },
+      { href: '/stories/fact-checks/', label: 'Fact checks', icon: 'source' },
+      { href: '/stories/people/', label: 'People', icon: 'people' }] },
   ] },
-  // Stories (decision #127): videos, explainers, fact-checks, what's working, people, heritage and the number of the week.
-  { href: '/watch/', label: 'Stories', icon: 'camera', overview: 'All stories', groups: ['By kind', 'People & places'],
-    desc: 'Videos and stories from the data, each with the figures behind it.', pages: [
-    ...(videos.length ? [{ href: '/watch/#video', label: 'Videos', group: 'By kind', icon: 'camera', desc: 'Field visits and updates' }] : []),
-    { href: '/watch/#explainer', label: 'Explainers', group: 'By kind', icon: 'learn', desc: 'How things work, in plain words', also: ['/explainers/'] },
-    { href: '/watch/#number', label: 'Number of the week', group: 'By kind', icon: 'chart', desc: 'One figure, explained', also: ['/number-of-the-week/'] },
-    { href: '/fact-check/', label: 'Fact check', group: 'By kind', icon: 'source', desc: 'Claims checked against the record' },
-    { href: '/whats-working/', label: "What's working", group: 'People & places', icon: 'map', desc: 'Stories backed by evidence' },
-    { href: '/people/', label: 'People', group: 'People & places', icon: 'people', desc: 'People making a difference, with their consent' },
-    { href: '/heritage/', label: 'Heritage', group: 'People & places', icon: 'community', desc: 'Places and traditions worth knowing' },
-  ] },
-  { href: '/about/', label: 'About', icon: 'source', overview: 'About Gusii Daily', groups: ['Gusii Daily', 'Take part'],
-    desc: 'What Gusii Daily is, and how to reach us.', pages: [
-    { href: '/about/contact/', label: 'Tell us', group: 'Gusii Daily', icon: 'question', desc: 'A place, a tip, a story or a correction', also: ['/report/'] },
-    { href: '/about/careers/', label: 'Careers and volunteering', group: 'Gusii Daily', icon: 'people', desc: 'Ward correspondents and culture volunteers' },
-    { href: '/about/partners/', label: 'Partner with us', group: 'Gusii Daily', icon: 'data', desc: 'Data, research and sponsorship' },
-    { href: '/about/data/', label: 'Data and licences', group: 'Gusii Daily', icon: 'data', desc: 'What is free to read, and how to license downloads and the API' },
-    { href: '/about/rules/', label: 'Rules and legal', group: 'Gusii Daily', icon: 'source', desc: 'How we work, right of reply, terms, privacy' },
-    { href: '/ask/', label: 'Ask your county', group: 'Take part', icon: 'question', desc: 'Request information from the county' },
-    { href: '/take-part/submission/', label: 'Submission helper', group: 'Take part', icon: 'learn', desc: 'Write a submission for a budget hearing' },
-    { href: '/tools/budget-simulator/', label: 'Budget simulator', group: 'Take part', icon: 'chart', desc: 'Move money between sectors' },
+  // About is split (owner O10): Partners here, Data and licences under Trust.
+  { id: 'about', href: '/about/', label: 'About', icon: 'source', overview: 'About Gusii Daily',
+    desc: 'What Gusii Daily is, how it is run, and how to reach us.', groups: [
+    { label: 'Gusii Daily', domain: 'trust', pages: [
+      { href: '/about/', label: 'About Gusii Daily', icon: 'source' },
+      { href: '/about/contact/', label: 'Contact', icon: 'question' },
+      { href: '/about/careers/', label: 'Careers', icon: 'people' },
+      { href: '/about/partners/', label: 'Partners', icon: 'data' },
+      { href: '/about/contribute/', label: 'Contribute', icon: 'takepart', domain: 'contribute' }] },
+    { label: 'Trust', domain: 'trust', pages: [
+      { href: '/about/licences/', label: 'Data and licences', icon: 'data' },
+      { href: '/about/rules/', label: 'Rules and privacy', icon: 'source' },
+      { label: 'Corrections', planned: true },
+      { href: '/about/glossary/', label: 'Glossary', icon: 'learn' },
+      { href: '/about/brand/', label: 'Brand', icon: 'stories' }] },
   ] },
 ];
 
-// A section's pages in their groups, in order, for the switcher and the side list (decision #119).
+const built = (p) => p.href && !p.planned && !planned.has(p.href);
+
+// The flat shape the menus read. Groups with no built page drop out. A section's own landing page is `href`;
+// "About Gusii Daily" shares it, so the drawer and sub-navigation skip that duplicate page.
+export const sections = navTree.map((s) => {
+  const groups = s.groups
+    .map((g) => ({ ...g, pages: g.pages.filter(built).filter((p) => p.href !== s.href) }))
+    .filter((g) => g.pages.length);
+  return {
+    id: s.id, href: s.href, label: s.label, icon: s.icon, overview: s.overview, desc: s.desc,
+    groups: groups.map((g) => g.label),
+    pages: groups.flatMap((g) => g.pages.map((p) => ({ ...p, group: g.label, groupDomain: g.domain }))),
+  };
+});
+
+// A section's pages in their groups, in order. A group with a single built page has no heading (brief 6.3):
+// `label` comes back empty, and `name` keeps the group name for breadcrumbs and the sub-navigation.
 export function groupsOf(section) {
-  const names = section.groups ?? [...new Set(section.pages.map((p) => p.group ?? ''))];
-  return names.map((label) => ({ label, pages: section.pages.filter((p) => (p.group ?? '') === label) })).filter((g) => g.pages.length);
+  return section.groups.map((name) => {
+    const pages = section.pages.filter((p) => p.group === name);
+    return { name, label: pages.length > 1 && section.groups.length > 1 ? name : '', pages };
+  }).filter((g) => g.pages.length);
 }
 
 // Section colours are retired (decision #111): every page reads the same tokens. Kept so pages still build.
 export const sectionTone = {};
 export function toneFor() { return 'deep'; }
 
-// aria-current for a menu entry on this page: "page" if it is this page, "true" if it contains it
-// (a page listed under it, or an address it covers, like the articles under Devolution).
+// The section a page belongs to: the section whose address it starts with, or whose pages list it (`also`).
+export function sectionFor(path) {
+  return sections.find((s) => path.startsWith(s.href))
+    ?? sections.find((s) => s.pages.some((p) => (p.also ?? []).some((h) => path.startsWith(h))));
+}
+
+// The page in a section that `path` belongs to: the exact address, else the listed page whose address or `also`
+// prefix is the longest match. Only that one page is marked, so Nyamira County is not marked on its money pages.
+export function pageFor(section, path) {
+  if (!section) return undefined;
+  const exact = section.pages.find((p) => p.href === path);
+  if (exact) return exact;
+  let best; let len = 0;
+  for (const p of section.pages) {
+    for (const h of [p.href.split('#')[0], ...(p.also ?? [])]) {
+      if (h.endsWith('/') && h !== section.href && path.startsWith(h) && h.length > len) { best = p; len = h.length; }
+    }
+  }
+  return best;
+}
+
+// aria-current for a menu entry on this page: "page" if it is this page, "true" if the page sits inside it.
 export function stateFor(item, path) {
   if (item.href === path) return 'page';
-  if ((item.pages ?? []).some((p) => stateFor(p, path))) return 'true';
-  if ((item.also ?? []).some((href) => path.startsWith(href))) return 'true';
-  // A page under a listed page (a road under Roads, a person under Nyamira's people) is inside it
-  if (item.href !== '/' && item.href.endsWith('/') && path.startsWith(item.href)) return 'true';
-  return undefined;
+  return pageFor(sectionFor(path), path) === item ? 'true' : undefined;
 }
 
-// The section a page belongs to: by its address, or because it is listed in the section
-// (Opportunities and Have your say sit under Today).
-export function sectionFor(path) {
-  // A page listed in a section belongs to it, wherever its address sits (Farming under Places, decision #127);
-  // otherwise the section whose address it starts with.
-  return sections.find((s) => s.pages.some((p) => p.href === path || (p.also ?? []).some((h) => path.startsWith(h))))
-    ?? sections.find((s) => path.startsWith(s.href) || (s.also ?? []).some((h) => path.startsWith(h)) || s.pages.some((p) => stateFor(p, path)));
+// Breadcrumbs that mirror the menu: Section / Group / Page (brief 6.7); the page head adds Home. The labels are
+// the menu's own. `current` names the page when it is not listed. Land-chain crumbs (county, ward, place) stay in
+// src/lib/hierarchy.js.
+export function menuCrumbs(path, { current } = {}) {
+  const s = sectionFor(path);
+  if (!s) return [];
+  const crumbs = [{ href: s.href, label: s.label }];
+  const p = pageFor(s, path);
+  if (p) {
+    const g = groupsOf(s).find((x) => x.name === p.group);
+    if (g?.label) crumbs.push({ href: null, label: g.label });
+    crumbs.push({ href: p.href, label: p.label });
+  }
+  if (current) crumbs.push({ href: null, label: current });
+  return crumbs;
 }
 
-// Contribute (decision #137): the one action in the header. Gusii Daily is built in public with the community,
-// so every way to add to it sits behind one button. Voice recording joins this list only once the consent and
-// data-protection process is complete (voice is biometric data under Kenya's Data Protection Act).
+// Contribute (decision #137): the ways to add to Gusii Daily, listed on the Contribute page. There is no Contribute
+// button in the header for now (brief 6.2); the page sits in About. Voice recording joins this list only once the
+// consent and data-protection process is complete (voice is biometric data under Kenya's Data Protection Act).
 export const contribute = [
-  { href: '/community/share/', label: 'Share what you know', icon: 'community', desc: 'A word, a proverb, a story, a song, or an elder we should record' },
-  { href: '/report/', label: 'Report a place', icon: 'map', desc: 'A clinic, school, water point, market or road, and how it is doing' },
+  { href: '/about/contribute/share/', label: 'Share what you know', icon: 'community', desc: 'A word, a proverb, a story, a song, or an elder we should record' },
+  { href: '/about/contribute/report/', label: 'Report a place', icon: 'map', desc: 'A clinic, school, water point, market or road, and how it is doing' },
   { href: '/about/contact/', label: 'Send a tip or a correction', icon: 'question', desc: 'Something we should look into, or something we got wrong' },
   { href: '/about/careers/', label: 'Volunteer or work with us', icon: 'people', desc: 'Ward correspondents, transcribers and culture volunteers' },
   { href: '/about/partners/', label: 'Partner with us', icon: 'data', desc: 'Universities, schools, organisations and researchers' },
 ];
 
-// The phone tab bar (decision #137): the four places people go most, and Contribute. Everything else is in the menu.
+// The phone tab bar (brief 6.2): Home and the four sections, with text labels.
 export const tabs = [
   { href: '/', label: 'Home', icon: 'today' },
-  { href: '/community/', label: 'Gusii', icon: 'community' },
-  { href: '/map/', label: 'Places', icon: 'map' },
-  { href: '/money/', label: 'Money', icon: 'money' },
-  { href: '/contribute/', label: 'Contribute', icon: 'takepart', action: true },
+  { href: '/gusii/', label: 'Gusii', icon: 'community' },
+  { href: '/counties/', label: 'Counties', icon: 'map' },
+  { href: '/stories/', label: 'Stories', icon: 'camera' },
+  { href: '/about/', label: 'About', icon: 'source' },
 ];

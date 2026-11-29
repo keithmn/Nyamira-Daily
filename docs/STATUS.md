@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Navigation (29 Nov 2026, branch feat/r2-nav, decision #145)
+
+- **Menu:** four sections, green header, no Contribute button, five-tab phone bar, new addresses (brief 6.10), secondary navigation per 6.3 (`src/nav.js`, `SectionNav.astro`, drawer in `SiteHeader.astro`). `src/nav.test.js` ties it to the domain registry. Footer row updated.
+- **Depends on** the page-move round: menu links point at the new addresses and 404 until those pages and redirects merge. The registry's `nav` still lists old paths (labels and domains are what the test compares).
+- **Not done:** `PageHead` crumbs on pages still pass old hand-written labels (Places, Money); switch them to `menuCrumbs(path)` when the pages move. Roads is a jump link (`/counties/map/#roads`) until its page exists. Ekegusii menu labels (`nav-labels.json`) now Home, Gusii, Counties, Stories, About, all empty.
+
 ## Licensing and wording fix (29 Nov 2026, branch feat/b1-licensing, decision #143)
 
 - **Data and licences:** `/about/data/` (address unchanged) now explains free reading, Tier A (free, public interest), Tier B (paid, price on request), quoting, third-party layers and language and culture data. `src/components/DataLicences.astro` plus the file list in `OpenData.astro`. Terms are DRAFT pending legal review.

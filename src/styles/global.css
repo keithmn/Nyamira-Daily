@@ -3668,3 +3668,75 @@ form.card input:not([type="checkbox"]):not([type="radio"]), form.card select, fo
 .gd-3d-hero { margin: 0; display: grid; place-items: center; background: var(--gd-ink); border-radius: var(--gd-radius-card); padding: clamp(24px, 5vw, 56px); }
 .gd-3d-hero img { width: min(100%, 420px); height: auto; }
 .builder input[type="date"]:user-invalid, form.card input[type="date"]:user-invalid { border: 2px solid var(--gd-ink); }
+
+/* ===== Header v3 (decision #145, owner decision 7 and O5) =====
+   A Signal Green bar with the kit's black logo. Text, icons and outlines on the bar are Ink (9.3 to 1 on #1FD07A).
+   The active section is an Ink underline: Seed Brown is 1.8 to 1 on green, so no brown dot or button sits on the bar.
+   Literal Ink (--gd-ink) is used, not --ink, so dark-surface variants never turn the bar's text white.
+   The phone tab bar stays on the light surface with Ink icons and the Seed Brown dot. */
+.fg-header { background: var(--gd-green); border-bottom: 0; color: var(--gd-ink); }
+.fg-header :focus-visible { outline: 3px solid var(--gd-ink) !important; outline-offset: 2px !important; }
+.fg-nav-link, .fg-nav-link:hover, .fg-nav-link[aria-current] { color: var(--gd-ink); }
+.fg-nav-link { padding: 0 12px; }
+.fg-nav-link:hover { text-decoration: underline; text-decoration-color: var(--gd-ink); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.fg-nav-link[aria-current] { font-weight: 600; }
+.fg-nav-link[aria-current]::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; width: auto; height: 2px; margin: 0;
+  border-radius: 0; background: var(--gd-ink); box-shadow: none; transform: none;
+}
+.fg-header .fg-hdr-search { border: 1.5px solid var(--gd-ink); background: var(--gd-seed-04); color: var(--gd-ink); }
+.fg-header .fg-hdr-search input { color: var(--gd-ink); }
+.fg-header .fg-hdr-search input::placeholder { color: #4A4A47; }
+.fg-header .fg-hdr-search:focus-within { box-shadow: 0 0 0 2px var(--gd-ink); color: var(--gd-ink); }
+.fg-header .fg-lang { border: 1.5px solid var(--gd-ink); background: transparent; }
+.fg-header .fg-lang button { color: var(--gd-ink); }
+.fg-header .fg-lang button[aria-pressed="true"] { background: var(--gd-ink); color: var(--gd-green); }
+.fg-header .fg-mob-icon { background: transparent; border: 1.5px solid var(--gd-ink); color: var(--gd-ink); }
+.fg-header .fg-mob-icon:hover { background: var(--gd-ink); color: var(--gd-green); }
+.fg-logo { padding: 9px 12px 9px 0; }
+.fg-search-pop { color: var(--gd-ink); }
+
+/* Under a green bar: cream sub-navigation with an Ink active tab (no second green), then the beta strip. */
+.fg-subnav { background: var(--gd-cream); border-bottom: 1px solid var(--line); box-shadow: none; }
+.fg-subnav-inner { padding-block: 8px; }
+.fg-subnav-pages { padding-top: 0; }
+.fg-subnav .fg-tab { color: var(--gd-ink); font-size: 14px; font-weight: 500; }
+.fg-subnav .fg-tab:hover { background: var(--gd-cream-deep); border-color: transparent; color: var(--gd-ink); }
+.fg-subnav .fg-tab[aria-current] { background: var(--gd-ink); color: #FFFFFF; border: 1px solid var(--gd-ink); box-shadow: none; font-weight: 600; }
+.fg-subnav .fg-tab-group { font-weight: 600; }
+.fg-subnav .fg-tab-group[aria-current] { background: transparent; color: var(--gd-ink); border-color: var(--gd-ink); }
+.fg-subnav .fg-tab-home { margin-right: 4px; }
+.fg-subnav .fg-tab-home[aria-current="page"] { background: var(--gd-ink); color: #FFFFFF; }
+.fg-subnav .fg-tab:focus-visible { outline-offset: 2px; }
+
+/* The tab bar rules belong to the bar only; the sub-navigation keeps its pills on phones too. */
+@media (max-width: 1080px) {
+  .fg-subnav .fg-tab { display: inline-flex; flex-direction: row; min-height: 38px; padding: 6px 14px; gap: 0; font-size: 14px; border-radius: 999px; position: static; }
+  .fg-subnav .fg-tab[aria-current]::before { content: none; }
+  .fg-tabbar .fg-tab { color: var(--gd-ink); }
+  .fg-tabbar .fg-tab[aria-current] { color: var(--gd-ink); }
+}
+
+/* Phone tab bar: the active tab is Ink text with a Seed Brown dot on the light surface (not the sub-navigation pill) */
+.fg-tabbar .fg-tab, .fg-tabbar .fg-tab[aria-current] { background: transparent; border: 0; box-shadow: none; padding: 4px 0; }
+.fg-tabbar .fg-tab:hover { background: transparent; }
+
+/* Menu drawer (phones): full height over the header, its own head with the close button, sections that open one at a time */
+.sheet[hidden] { display: none; }
+.fg-drawer { top: 0; bottom: 0; z-index: 60; padding: 0 0 calc(24px + env(safe-area-inset-bottom)); border-left: 0; border-top: 0; background: var(--gd-cream); }
+.sheet-back { position: fixed; inset: 0; z-index: 59; background: rgb(17 17 17 / 0.4); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px; border-bottom: 1px solid var(--line); }
+.sheet-body { padding: 12px 16px 0; }
+.sheet-home { display: flex; align-items: center; min-height: 56px; padding: 0 4px; color: var(--gd-ink); text-decoration: none; font-weight: 500; font-size: 17px; border-bottom: 1px solid var(--line); }
+.sheet-home[aria-current] { font-weight: 700; }
+details.sheet-sec > summary { color: var(--gd-ink); font-size: 17px; font-weight: 500; cursor: pointer; }
+details.sheet-sec > summary[aria-current] { font-weight: 700; }
+details.sheet-sec > summary .ico { flex: none; transition: transform 0.15s; }
+details.sheet-sec[open] > summary .ico { transform: rotate(180deg); }
+.sheet-sec-body { padding: 0 4px 16px; display: grid; gap: 14px; }
+.sheet-overview { display: flex; align-items: center; justify-content: space-between; min-height: 44px; color: var(--gd-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gd-green-deep); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sheet-group ul { list-style: none; margin: 0; padding: 0; }
+.sheet-group li { max-width: none; }
+.sheet-group li a { display: flex; align-items: center; min-height: 44px; color: var(--gd-ink); text-decoration: none; font-size: 16px; }
+.sheet-group li a[aria-current] { font-weight: 700; box-shadow: inset 3px 0 0 var(--gd-ink); padding-left: 10px; }
+.fg-drawer .fg-mob-icon { border-color: var(--gd-ink); background: transparent; }
