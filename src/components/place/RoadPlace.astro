@@ -13,13 +13,17 @@ import PlaceSummary from '../PlaceSummary.astro';
 import { placeById } from '../../lib/places.js';
 // A road's page (decision #110): rendered by src/pages/place/[id].astro for its place id.
 const place = placeById.get(Astro.props.id);
+import { crumbsFor } from '../../lib/hierarchy.js';
 const road = place.road;
+// Chain follows the road's first named ward; a road with no ward in the documents sits under its county's roads list.
+const placeCrumbs = road.wards.length ? crumbsFor({ ward: road.wards[0], place }) : [{ href: '/counties/', label: 'Counties' }, { href: '/counties/nyamira/', label: 'Nyamira County' }, { href: '/map/#roads', label: 'Roads' }, { href: null, label: road.name }];
 const detail = roadDetail(road);
 const where = road.wards.length ? road.wards.map(wardName).join(' and ') + (road.wards.length > 1 ? ' wards' : ' Ward') : 'Ward not stated in the documents';
 const length = road.lengthKm != null ? ` · ${road.lengthKm} km, as stated in Nyamira County's document` : '';
 const fromAudit = road.projectIds.length === 0;
 ---
 <Base
+  chain={placeCrumbs.slice(0, -1)}
   title={road.name}
   description={`${subtypeLabel[road.subtype]} in ${where}: what Nyamira County's documents and the Auditor-General say, and the questions to ask.`}
 >
@@ -27,7 +31,7 @@ const fromAudit = road.projectIds.length === 0;
     eyebrow={`${subtypeLabel[road.subtype]} · ${road.id}`}
     title={road.name}
     lead={`${where}${length}`}
-    crumbs={[{ href: '/map/#roads', label: 'Roads' }, ...road.wards.map((slug) => ({ href: `/ward/${slug}/#svc-roads`, label: `${wardName(slug)} Ward` }))]}
+    crumbs={placeCrumbs}
   />
   <PlaceSummary place={place} />
 

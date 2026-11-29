@@ -49,7 +49,7 @@ A village belongs to a sub-clan's story and also sits in a ward. Linking the two
 - **Gusii section:** Abagusii → Clans → a clan → its sub-clans → villages (once approved content exists).
 - **Places section:** Counties (`/counties/`) → a county → its constituencies and wards → a ward → its places.
 - **Money section:** per county, down to the ward's allocations and projects.
-- **Breadcrumbs follow the tree**, so a reader always sees where they are: `Counties / Nyamira / West Mugirango / Bogichora Ward / Ensoko Primary School`.
+- **Breadcrumbs follow the tree**, so a reader always sees where they are: `Counties / Nyamira County / West Mugirango / Bogichora Ward / Ensoko Primary School` (built by `chainFor` in `src/lib/hierarchy.js`; the JSON-LD BreadcrumbList uses the same chain).
 - **Field forms** (Kobo) record the county and ward codes on every submission.
 
 ## Phases
@@ -58,5 +58,5 @@ A village belongs to a sub-clan's story and also sits in a ward. Linking the two
 |---|---|---|
 | 1 | Lean footer; the Counties hub (`/counties/`) with Kisii and Nyamira under it; this document and the rewritten project brief | In progress (decision #140) |
 | 2 | Wording sweep: name the county wherever it matters, show both counties the same way, say plainly where Kisii data is missing | Next |
-| 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page; Kobo forms carry the codes | Planned |
+| 3 | The land chain in the data and breadcrumbs: county → constituency → ward → place on every record and page; Kobo forms carry the codes | Data and breadcrumbs done (decision #141): `src/lib/hierarchy.js`, chain check in `scripts/data-integrity.test.js`, breadcrumbs on ward, place and county pages. Kobo codes: with the field-forms work |
 | 4 | The people structure: clans, sub-clans and villages as an empty, council-gated framework, ready for elders' content | Planned |

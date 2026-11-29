@@ -4,7 +4,7 @@ interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
-  crumbs?: { href: string; label: string }[];
+  crumbs?: { href: string | null; label: string }[];
   swSwitch?: boolean;
   // 'ink' for section landing pages (Money, Places, About...), 'cream' (default) for everything else.
   cover?: 'ink' | 'cream' | 'statement';
@@ -36,7 +36,7 @@ const trail = crumbs.length > 1 ? crumbs.slice(0, -1) : [];
         {trail.map((c, i) => (
           <>
             {i > 0 && <span aria-hidden="true">/</span>}
-            <a href={c.href}>{c.label}</a>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
           </>
         ))}
       </nav>

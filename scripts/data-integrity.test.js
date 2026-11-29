@@ -54,3 +54,57 @@ test('every register ward has a map shape', () => {
   const geo = J('src/data/geo.json');
   for (const s of regSlugs) assert.ok(geo.wards[s], `no map shape for ${s}`);
 });
+
+// The land chain (decision #141): every record that names a ward resolves through chainFor to a county and a
+// constituency in the register, and a stored county matches the register. KNOWN_CHAIN_EXCEPTIONS lists existing
+// records that fail, by source and id, so the test still guards every new record. Each needs a TODO to fix the data.
+const { chainFor } = await import('../src/lib/hierarchy.js');
+const { places } = await import('../src/lib/places.js');
+const regWard = new Map(register.wards.map((w) => [w.slug, w]));
+const KNOWN_CHAIN_EXCEPTIONS = {
+  // TODO(owner): none known. Add 'source:id' entries here only for existing records that fail, then fix the data.
+};
+function checkChain(source, id, ward, storedCounty, failures) {
+  if (KNOWN_CHAIN_EXCEPTIONS[`${source}:${id}`]) return;
+  const chain = chainFor({ ward });
+  const county = chain.find((c) => c.level === 'county');
+  const cons = chain.find((c) => c.level === 'constituency');
+  if (!county || !cons) return failures.push(`${source}:${id} ward "${ward}" does not resolve to a county and constituency`);
+  if (storedCounty && storedCounty !== county.key) failures.push(`${source}:${id} county "${storedCounty}" but the register puts ward "${ward}" in ${county.key}`);
+}
+const chainTest = (name, rows) => test(`land chain: ${name}`, () => {
+  const failures = [];
+  for (const [id, ward, county] of rows()) checkChain(name, id, ward, county, failures);
+  assert.deepEqual(failures, []);
+});
+
+chainTest('wards.json', () => J('src/data/wards.json').map((w) => [w.slug, w.slug, w.county]));
+chainTest('facilities', () => [
+  ...nyFacilities.map((f) => [f.id, f.ward, f.county ?? 'nyamira']),
+  ...kiFacilities.map((f) => [f.id, f.ward, f.county ?? 'kisii']),
+]);
+chainTest('ward-places', () => J('src/data/ward-places.json').map((p) => [p.id, p.ward, p.county]));
+chainTest('roads', () => J('src/data/roads.json').roads.flatMap((r) => r.wards.map((w) => [r.id, w, r.county])));
+chainTest('projects', () => J('src/data/wardspend.json').projects.filter((p) => p.ward).map((p) => [p.projectId ?? p.name, p.ward, p.county]));
+chainTest('ward-totals', () => J('src/data/wardspend.json').wardTotals.map((t) => [`${t.ward}-${t.fy}-${t.kind}`, t.ward, t.county]));
+chainTest('road-conditions', () => J('src/data/road-conditions.json').map((r) => [r.id ?? r.road, r.ward, r.county]).filter((r) => r[1]));
+chainTest('facility-observations', () => {
+  const byId = new Map([...nyFacilities, ...kiFacilities].map((f) => [f.id, f]));
+  return J('src/data/facility-observations.json').map((o) => [o.id ?? o.facilityId, byId.get(o.facilityId ?? o.facility)?.ward ?? o.ward, o.county]);
+});
+chainTest('leaders (MCAs)', () => [
+  ...Object.keys(J('src/data/leaders.json').mcas).map((k) => [k, k, 'nyamira']),
+  ...Object.keys(J('src/data/counties/kisii/leaders.json').mcas).map((k) => [k, k, 'kisii']),
+]);
+chainTest('places model', () => places.flatMap((p) => p.wards.map((w) => [p.id, w, null])));
+
+test('land chain: every place with a ward gets a place link in its chain', () => {
+  for (const p of places.filter((x) => x.wards.length)) {
+    const chain = chainFor({ ward: p.wards[0], place: p });
+    assert.equal(chain.at(-1).href, `/place/${p.id}/`, p.id);
+  }
+});
+
+test('land chain: wards.json subCounty is the register constituency', () => {
+  for (const w of J('src/data/wards.json')) assert.equal(w.subCounty, regWard.get(w.slug)?.constituency, `${w.slug} subCounty`);
+});

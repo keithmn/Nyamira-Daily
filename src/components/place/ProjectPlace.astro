@@ -14,6 +14,7 @@ import { forProject } from '../../lib/contracts.js';
 import PlaceSummary from '../PlaceSummary.astro';
 import { placeById } from '../../lib/places.js';
 // A county project's page (decision #110): rendered by src/pages/place/[id].astro for its place id.
+import { crumbsFor } from '../../lib/hierarchy.js';
 const place = placeById.get(Astro.props.id);
 const id = place.code;
 const list = place.records;
@@ -22,10 +23,11 @@ const w = wards.find((x) => x.slug === first.ward);
 const logs = (await entries('projectlogs')).filter((e) => e.data.projectId === id && e.data.consent).sort((a, b) => b.data.date - a.data.date);
 const qs = questions.filter((q) => q.ward === first.ward && list.some((p) => p.name.includes(q.title) || q.title.includes(p.name)));
 const linked = forProject(id);
+const placeCrumbs = w ? crumbsFor({ ward: w.slug, place }) : [{ href: '/counties/', label: 'Counties' }, { href: '/counties/nyamira/', label: 'Nyamira County' }, { href: '/money/#projects', label: 'Projects' }, { href: null, label: first.name }];
 const title = first.name.length > 110 ? first.name.slice(0, 108) + '…' : first.name;
 ---
-<Base title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
-  <PageHead eyebrow={`County project · ${w ? w.name + ' ward' : 'County-wide'} · ${id}`} title={title} crumbs={w ? [{ href: '/ward/', label: 'Wards' }, { href: `/ward/${w.slug}/#projects`, label: w.name }] : [{ href: '/money/#projects', label: 'Projects' }]} />
+<Base chain={placeCrumbs.slice(0, -1)} title={title} description={`A Nyamira County project in ${w ? w.name + ' ward' : 'Nyamira County'}: what Nyamira County's documents say, with sources.`}>
+  <PageHead eyebrow={`County project · ${w ? w.name + ' ward' : 'County-wide'} · ${id}`} title={title} crumbs={placeCrumbs} />
   <PlaceSummary place={place} />
   <div class="stack-lg" style="margin-top:8px">
     {first.name.length > 110 && <p>{first.name}</p>}
