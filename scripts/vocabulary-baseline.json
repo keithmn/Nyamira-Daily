@@ -105,7 +105,7 @@
     "directory": 1
    },
    "src/components/TopicPage.astro": {
-    "open-data": 1
+    "open-data": 2
    },
    "src/components/ward/CountyWard.astro": {
     "the-county-alone": 2
