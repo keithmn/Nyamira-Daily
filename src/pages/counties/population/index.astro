@@ -1,0 +1,111 @@
+---
+// Population and society (decision #151; brief 5.2, domain 4): the 2019 census figures for each county, kept apart.
+// Every figure is from src/data/census.json (Nyamira) or src/data/counties/kisii/census.json (Kisii), which carry the
+// KNBS table and page for each. The census does not publish population by ward, so the ward maps show registered
+// voters (IEBC 2022), clearly labelled as voters and not as people. Nothing is typed in here.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import EvidenceLabel from '../../../components/EvidenceLabel.astro';
+import RateMap from '../../../components/map/RateMap.astro';
+import nyamira from '../../../data/census.json';
+import kisii from '../../../data/counties/kisii/census.json';
+import { num } from '../../../lib/fmt.js';
+
+const counties = [
+  { slug: 'kisii', name: 'Kisii', c: kisii },
+  { slug: 'nyamira', name: 'Nyamira', c: nyamira },
+];
+const ageBands = (c) => c.age.filter((a) => ['0-14', '15-34', '35-64', '65+'].includes(a.band));
+const crumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, label: 'Population' }];
+---
+<Base chain={crumbs.slice(0, -1)} title="Population" description="Population, households and age in Kisii and Nyamira counties from the 2019 census, with a map of registered voters per ward. Each county on its own page section and scale.">
+  <PageHead crumbs={crumbs} eyebrow="The counties" title="Population" lead="How many people live in Kisii and Nyamira, in how many households, and how old they are, from the 2019 census. Each county is shown on its own; the two are never added together or shaded on one scale." />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <p class="callout"><span><strong>Ward figures are not published.</strong> The 2019 census reports people for counties and sub-counties, not for county assembly wards, so no ward is shown with a population here. The maps show <strong>registered voters</strong> (IEBC, 2022), which is the nearest official ward-level count. Voters are adults who registered; they are not the number of people.</span></p>
+    <nav class="small" aria-label="On this page"><a href="#kisii">Kisii County</a> · <a href="#nyamira">Nyamira County</a> · <a href="#source">Source and checks</a></nav>
+
+    {counties.map(({ slug, name, c }) => (
+      <section class="stack-lg" id={slug} aria-labelledby={`${slug}-h`}>
+        <div class="stack">
+          <h2 id={`${slug}-h`}>{name} County</h2>
+          <div class="tiles">
+            <div class="tile"><b>{num(c.county.population)}</b><span>people (2019 census)</span></div>
+            <div class="tile"><b>{num(c.county.households)}</b><span>households, about {c.county.avgHouseholdSize} people each</span></div>
+            <div class="tile"><b>{num(c.county.areaKm2)} km²</b><span>land area</span></div>
+            <div class="tile"><b>{num(c.county.density)}</b><span>people per square kilometre</span></div>
+            <div class="tile"><b>{num(c.county.female)}</b><span>women and girls; {num(c.county.male)} men and boys</span></div>
+            <div class="tile"><b>{num(c.county.urban.population)}</b><span>live in urban areas; {num(c.county.rural.population)} in rural areas</span></div>
+          </div>
+          <p class="source"><EvidenceLabel kind="official" /> Source: <a href={c.county.url} rel="noopener">KNBS, 2019 Population and Housing Census, Volume I</a>, {c.county.page}. Census night 24 to 25 August 2019. Checked {c.checked}.</p>
+        </div>
+
+        <div class="stack">
+          <h3>By age</h3>
+          <div class="table-box">
+            <table>
+              <caption class="pop-cap">{name} County, population by age group, 2019 census</caption>
+              <thead><tr><th scope="col">Age</th><th scope="col" class="pop-n">People</th><th scope="col" class="pop-n">Share of people</th></tr></thead>
+              <tbody>
+                {ageBands(c).map((a) => <tr><th scope="row">{a.band === '65+' ? '65 and over' : a.band.replace('-', ' to ')}</th><td class="pop-n">{num(a.count)}</td><td class="pop-n">{a.share}%</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p class="source"><EvidenceLabel kind="official" /> Source: KNBS 2019 census, Volume III, Table 2.3, {c.age[0].page}. Bands are summed by us from the published five-year groups; shares are of the age-table total (intersex people are counted in the total for {name} County but not in this table).</p>
+        </div>
+
+        <div class="stack">
+          <h3>By sub-county</h3>
+          <div class="table-box">
+            <table class="cards">
+              <caption class="pop-cap">{name} County, population by sub-county, 2019 census</caption>
+              <thead><tr><th scope="col">Sub-county</th><th scope="col" class="pop-n">People</th><th scope="col" class="pop-n">Households</th><th scope="col" class="pop-n">Area (km²)</th><th scope="col" class="pop-n">People per km²</th></tr></thead>
+              <tbody>
+                {c.subCounties.map((s) => (
+                  <tr>
+                    <th scope="row" data-label="Sub-county">{s.name}</th>
+                    <td class="pop-n" data-label="People">{num(s.population)}</td>
+                    <td class="pop-n" data-label="Households">{num(s.households)}</td>
+                    <td class="pop-n" data-label="Area (km²)">{s.areaKm2}</td>
+                    <td class="pop-n" data-label="People per km²">{num(s.density)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">Sub-counties are national-government units. They are not constituencies and they do not line up with wards, so they are not drawn on the ward maps.</p>
+          <p class="source"><EvidenceLabel kind="official" /> Source: KNBS 2019 census, Volume I, Tables 2.5 to 2.7, {c.subCounties[0].page.split(';')[0]}.</p>
+        </div>
+
+        <div class="stack">
+          <h3>Homes and phones</h3>
+          <div class="table-box">
+            <table class="cards">
+              <caption class="pop-cap">{name} County, selected living-standard figures, 2019 census</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col" class="pop-n">Value</th><th scope="col">Of</th></tr></thead>
+              <tbody>
+                {c.indicators.map((i) => <tr><th scope="row" data-label="Measure">{i.name}</th><td class="pop-n" data-label="Value">{i.value}%</td><td data-label="Of">{i.unit.replace(/^%\s*of\s*/, '')}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p class="source"><EvidenceLabel kind="official" /> Source: KNBS 2019 census, Volume IV, Tables 2.15 and following, {c.indicators[0].page}. Each row names its own table in the data file.</p>
+        </div>
+
+        <RateMap layer="voters-share" county={slug} id={`pop-${slug}`} heading={`${name} County: registered voters by ward`} headingLevel={3}>
+          <p class="small muted">Each ward's share of {name} County's registered voters (IEBC, 2022). This shows where voters are, <strong>not</strong> where people live: it leaves out children and unregistered adults. The census has no ward population yet.{slug === 'kisii' ? ' Three Kisii ward names differ between the IEBC register and the boundary data; we use the IEBC spelling.' : ''}</p>
+        </RateMap>
+      </section>
+    ))}
+
+    <section class="stack" id="source" aria-labelledby="source-h">
+      <h2 id="source-h">Source and checks</h2>
+      <p class="source"><EvidenceLabel kind="official" /> All census figures: Kenya National Bureau of Statistics, <em>2019 Kenya Population and Housing Census</em>, Volumes I to IV. Voters: Independent Electoral and Boundaries Commission, registered voters per county assembly ward, 2022 General Election.</p>
+      <p class="small muted">We compared the totals for Kisii County and Nyamira County (Kisii {num(kisii.county.population)}, Nyamira {num(nyamira.county.population)}) with the KNBS 2019 results as reported on 29 Nov 2026, and they match. The ward population fields in our census files are left empty on purpose until a ward-level source exists. Census figures are as of August 2019 and the counties have grown since.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pop-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .pop-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

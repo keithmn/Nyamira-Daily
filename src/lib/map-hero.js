@@ -6,6 +6,10 @@ import nb from '../data/neighbours.json' with { type: 'json' };
 import register from '../data/ward-register.json' with { type: 'json' };
 import { project } from './map-projection.js';
 import { layerById } from './map-layers.js';
+import { choroplethFor, formatValue } from './choropleth-data.js';
+import { classLabel } from './choropleth.js';
+import { places as placeModel } from './places.js';
+import { scales } from './map-layers.js';
 
 const regBySlug = new Map(register.wards.map((w) => [w.slug, w]));
 const countyName = { kisii: 'Kisii County', nyamira: 'Nyamira County' };
@@ -79,7 +83,7 @@ export const EXTENTS = ['gusii', 'county', 'constituency', 'ward', 'point'];
  * heroModel({ extent, county, constituency, ward, point, layer })
  * extent: 'gusii' (both counties) | 'county' | 'constituency' | 'ward' | 'point'
  * point: { lon, lat, label } (with `ward` for the ward it sits in)
- * layer: 'ward-outline' (default) | 'osm-places'
+ * layer: 'ward-outline' (default) | 'osm-places' | a choropleth layer ('voters-share', 'ward-budget-per-voter'; county extent only)
  */
 export function heroModel({ extent = 'gusii', county, constituency, ward, point, layer = 'ward-outline' } = {}) {
   if (!EXTENTS.includes(extent)) throw new Error(`MapHero: unknown extent "${extent}"`);
@@ -107,6 +111,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
   const zoomed = extent === 'ward' || extent === 'point';
   const gap = Boolean(L.missing_state?.all); // an environment layer with no published measure: every ward is hatched
   const decimals = zoomed ? 1 : 0;
+  const ch = L.rate ? choroplethFor(layer, county) : null;
 
   // View box: the focus area padded, then widened or heightened so the map is never a thin strip on a phone.
   const fb = union(focus.map((s) => wardBox[s]));
@@ -145,6 +150,10 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     return { name, x: Number(mean('cx').toFixed(0)), y: Number(mean('cy').toFixed(0)), wards: g.wards.length };
   });
 
+  const chWard = (s) => {
+    const b = ch.result.byWard[s];
+    return { state: b.state, cls: b.class ?? null, value: b.value, valueText: formatValue(layer, b.value) };
+  };
   const ward_ = (s, role) => {
     const r = regBySlug.get(s);
     const gw = geo.wards[s];
@@ -152,6 +161,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
       slug: s, name: r.name, constituency: r.constituency, county: r.county, role,
       d: roundPath(gw.d, decimals), cx: Number(gw.cx), cy: Number(gw.cy),
       href: `/counties/wards/${s}/`,
+      ...(ch && role === 'focus' ? chWard(s) : {}),
     };
   };
 
@@ -160,7 +170,17 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
   if (layer === 'osm-places') {
     const pts = [...new Map(geo.wards[ward].points.map((p) => [`${p.cat}|${p.name}|${Math.round(p.x)}|${Math.round(p.y)}`, p])).values()];
     const counts = L.categories.map((c) => ({ ...c, n: pts.filter((p) => p.cat === c.key).length })).filter((c) => c.n);
-    places = { points: pts.map((p) => ({ x: p.x, y: p.y, name: p.name, cat: p.cat })), counts, missing: pts.length === 0 };
+    // The places model (src/lib/places.js) adds listed places with coordinates that OSM does not carry (water points,
+    // offices, community centres), drawn as "other". A model place already on the map (same name or within 2 map
+    // units of a point) is not drawn twice.
+    const near = (x, y) => pts.some((p) => Math.hypot(p.x - x, p.y - y) < 2);
+    const extra = placeModel.filter((p) => p.coordinates && p.wards.includes(ward) && !pts.some((o) => o.name === p.name)).map((p) => {
+      const [x, y] = project(p.coordinates.lon, p.coordinates.lat);
+      return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), name: p.name, cat: 'place' };
+    }).filter((p) => !near(p.x, p.y));
+    const all_ = [...pts, ...extra];
+    const counts2 = L.categories.map((c) => ({ ...c, shape: L.shapes[c.key], n: all_.filter((p) => p.cat === c.key).length })).filter((c) => c.n);
+    places = { points: all_.map((p) => ({ x: p.x, y: p.y, name: p.name, cat: p.cat, shape: L.shapes[p.cat] ?? 'circle' })), counts: counts2, missing: all_.length === 0 };
   }
 
   let marker = null;
@@ -192,6 +212,27 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     if (marker) alt += ` A marker shows ${marker.label}.`;
   }
 
+  let choro = null;
+  if (ch) {
+    const R = ch.result;
+    const fmt = (v) => formatValue(layer, v);
+    const rows = ch.rows.filter((r) => R.byWard[r.slug].state === 'class').sort((a, b) => b.value - a.value);
+    choro = {
+      id: layer, county, title: L.title, measure: L.measure, unit: L.unit, steps: scales[L.scale_ref].steps,
+      classes: R.classes.map((c, i) => ({ index: i, label: classLabel(c, i === R.classes.length - 1, fmt), n: c.n })),
+      counts: R.counts, collected: R.counts.rated > 0,
+      stateText: L.state_by_county?.[county] ?? 'collected',
+    };
+    const names = (xs) => listWords(xs.map((r) => `${r.name} (${fmt(r.value)})`));
+    alt += ` ${L.measure}, ${countyName[county]}, ${L.year_or_date}. `;
+    if (!rows.length) alt += `No ward figure is held yet, so every ward is hatched as not yet collected. No value is shown or implied.`;
+    else {
+      alt += `Shaded in ${R.classes.length} classes, darker for more; each ward is outlined. Highest: ${names(rows.slice(0, 3))}. Lowest: ${names(rows.slice(-3).reverse())}.`;
+      if (R.counts.tooFew) alt += ` ${R.counts.tooFew} ward${R.counts.tooFew === 1 ? ' is' : 's are'} hatched as too few to rate.`;
+      if (R.counts.notCollected) alt += ` ${R.counts.notCollected} ward${R.counts.notCollected === 1 ? ' is' : 's are'} hatched as not yet collected.`;
+    }
+  }
+
   if (gap) alt += ` ${L.title}: no measure is published yet, so every ward is hatched as not yet collected. No value is shown or implied.`;
 
   return {
@@ -218,6 +259,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     groupLabels,
     nbCounties,
     places,
+    choro,
     marker,
     alt: alt.trim(),
     // Sizes in map units for labels, dots and the hatch, so they read the same at every zoom.

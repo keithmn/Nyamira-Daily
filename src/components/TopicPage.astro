@@ -10,6 +10,7 @@ import Toggle from './Toggle.astro';
 import { topics, topicPath } from '../data/topics.js';
 import MyWard from './MyWard.astro';
 import MoneyOverview from './money/MoneyOverview.astro';
+import RateMap from './map/RateMap.astro';
 import ProjectsPage from './ProjectsPage.astro';
 import ComparePage from './data/ComparePage.astro';
 import TeaMilkPage from './data/TeaMilkPage.astro';
@@ -34,9 +35,15 @@ const hub = ['health', 'education'].includes(t.slug) ? { href: '/counties/map/',
 
     {t.slug === 'money' && (
       <>
+        <div style="margin-top:24px">
+          <RateMap layer="ward-budget-per-voter" county="nyamira" id="money-ward-map" heading="Ward project money, per registered voter" headingLevel={2}>
+            <p class="small muted">Each ward's budgeted project money for FY2025/26 (the ward-coded lines of the Programme Based Budget), divided by its registered voters. A ward with more voters gets a smaller figure for the same amount, so this compares wards fairly; the plain totals are in the table. Flagship and countywide lines are not shared out to wards and are not counted. Nyansiongo and Nyamaiya look low because many of their ward lines are printed at KSh 0 (<a href="/counties/nyamira/money/#projects">see the ward projects</a>); that does not mean nothing was spent there. Voters are from the 2022 register and the money from the 2025/26 budget, so the years differ.</p>
+          </RateMap>
+        </div>
         <MoneyOverview />
         <div class="stack" style="margin-top:32px">
           <Toggle id="projects" title="Ward projects: what each ward was promised" meta="FY2025/26 budget lines, progress, questions to ask"><ProjectsPage /></Toggle>
+          <Toggle id="kisii-ward-money" title="Kisii County: ward project money" meta="Not yet collected"><RateMap layer="ward-budget-per-voter" county="kisii" id="money-kisii-map"><p class="small muted">Kisii County's ward project budgets are not yet collected on Gusii Daily, so every Kisii ward is hatched. Nothing is shown as zero, and Kisii is never shaded on Nyamira's scale.</p></RateMap></Toggle>
           <Toggle id="audit" title="What the Auditor-General found" meta="Audit opinion every year, 354 findings"><AuditPage /></Toggle>
           <Toggle id="compare" title="How Nyamira County compares with its neighbours" meta="Spending per person, development, local revenue"><ComparePage /></Toggle>
         </div>

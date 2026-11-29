@@ -15,7 +15,7 @@ export async function GET() {
   const items = [];
   const add = (t, u, k = '', g = 'Page') => items.push({ t, u, k, g });
   const pages = [
-    ['Home', '/'], ['Map of the Gusii counties', '/counties/map/', 'map wards facilities'], ['Wards', '/counties/wards/'],
+    ['Home', '/'], ['Map of the Gusii counties', '/counties/map/', 'map wards facilities'], ['Wards', '/counties/wards/'], ['Population', '/counties/population/', 'census 2019 knbs people households age sub-county density registered voters ward map'],
     ['Contribute', '/about/contribute/', 'contribute share volunteer teach word story report correction partner'],
     ['Report a place', '/about/contribute/report/', 'report water point borehole dispensary streetlight road bridge market broken'], ['Clinic check', '/about/contribute/report/clinic/', 'health centre dispensary medicines waiting'],
     ['Budget calendar', '/counties/nyamira/money/2025-26/#key-dates', 'cidp adp budget estimates dates hearing'],

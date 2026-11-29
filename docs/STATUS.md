@@ -2,6 +2,13 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Map M2: shaded maps, place shapes, Population page (29 Nov 2026, branch feat/r5-map, decision #151)
+
+- **Built:** choropleth layers `voters-share` and `ward-budget-per-voter` (rates, one county per scale, 4 classes, legend with breaks, hatch states); `RateMap.astro` (map, source, sortable table); heroes on `/counties/nyamira/money/` (Kisii hatched, in a toggle) and `/counties/population/` (new page, Counties, The counties group); place points by type on ward maps; tests in `src/lib/choropleth.test.js` and `map-layers.test.js`.
+- **Sizes (gzipped hero markup):** money overview 12.4 KB (Nyamira) and 13.7 KB (Kisii); population 14.2 KB (Kisii) and 12.3 KB (Nyamira); ward page 3.1 KB.
+- **Not done:** `/counties/map/` (AtlasMap) has no choropleth switch. No ward population (the census does not publish it). Kisii ward budgets are not collected. The 2022 voter register and the 2025/26 budget are different years (stated on the map).
+
+
 ## Copy rewrite of existing pages (29 Nov 2026, branch feat/r4-copy, decision #149)
 
 Build item 7. Pages now follow the brief's copy style sheet (section 8), the vocabulary file and positioning short form A ("Gusii Daily keeps the Gusii language and story, with the community"). Copy-check baseline lowered from **76 to 4**; the 4 left are not copy (the evidence-label value `official` in a content file and a code expression, and the internal topic key `open-data`, which stays because it feeds an address). Wording fixes: bare "the county" named, "directory", "field guide", "knowledge base", "open dataset" and loose "database" gone. Kickers now name the domain (Language, People and culture, Services and places, Government, Public money, Environment and climate, Contribute, About, Stories). Hand-written crumbs that said "Places", "Money" or "Community" now use `menuCrumbs()` or the menu's names. Kiswahili text was not changed. Not touched (other engineer): `src/nav.js`, `src/lib/domains.js`, Counties landing, `counties/environment/**`, `counties/government/**`.

@@ -1,0 +1,91 @@
+---
+// A shaded county map with everything a figure needs (decision #151; brief 7.4): the map, its legend, the unit,
+// source, year and evidence label, and a sortable table of the same numbers. One county, one scale.
+// The only script is the table sort, a progressive enhancement: the table reads fine without it.
+import MapHero from './MapHero.astro';
+import EvidenceLabel from '../EvidenceLabel.astro';
+import { choroplethFor, formatValue } from '../../lib/choropleth-data.js';
+import { num } from '../../lib/fmt.js';
+
+interface Props { layer: 'voters-share' | 'ward-budget-per-voter'; county: 'kisii' | 'nyamira'; id: string; heading?: string; headingLevel?: 2 | 3 }
+const { layer, county, id, heading, headingLevel = 3 } = Astro.props;
+const { layer: L, rows, result } = choroplethFor(layer, county);
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const countyName = county === 'nyamira' ? 'Nyamira' : 'Kisii';
+const budget = layer === 'ward-budget-per-voter';
+const sorted = [...rows].sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || a.name.localeCompare(b.name));
+const cell = (r: any) => formatValue(layer, r.value);
+---
+<section class="rm" aria-labelledby={`${id}-h`}>
+  {heading && <H id={`${id}-h`} class="rm-h">{heading}</H>}
+  <MapHero extent="county" county={county} layer={layer} id={`${id}-map`} listHref={`#${id}-table`} listLabel={`Sortable table of the same numbers, ${countyName} County`} />
+  <p class="source rm-src"><EvidenceLabel kind={L.evidence_label} /> Source: <a href={L.source_url} rel="noopener">{L.source_title}</a>. {L.year_or_date}.{budget && county === 'kisii' ? ' Kisii County ward project budgets are not yet collected on Gusii Daily.' : ''}</p>
+  <slot />
+  <details class="rm-tab" id={`${id}-table`}>
+    <summary>Table: {L.title.toLowerCase()}, {countyName} County ({rows.length} wards)</summary>
+    <div class="table-box">
+      <table class="rm-sort" data-sort-table>
+        <caption class="rm-cap">{L.measure}, {countyName} County. Sorted from the highest ward down; press a heading to sort.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-k="s">Ward</button></th>
+            <th scope="col"><button type="button" data-k="s">Constituency</button></th>
+            {budget ? (<>
+              <th scope="col" class="num"><button type="button" data-k="n">Budgeted FY2025/26 (KSh)</button></th>
+              <th scope="col" class="num"><button type="button" data-k="n">Registered voters (2022)</button></th>
+              <th scope="col" class="num"><button type="button" data-k="n">KSh per registered voter</button></th>
+            </>) : (<>
+              <th scope="col" class="num"><button type="button" data-k="n">Registered voters (2022)</button></th>
+              <th scope="col" class="num"><button type="button" data-k="n">Share of {countyName}'s voters</button></th>
+            </>)}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((r) => (
+            <tr>
+              <th scope="row" data-v={r.name}><a href={`/counties/wards/${r.slug}/`}>{r.name}</a></th>
+              <td data-v={r.constituency}>{r.constituency}</td>
+              {budget ? (<>
+                <td class="num" data-v={r.raw ?? -1}>{r.raw == null ? 'Not yet collected' : num(r.raw)}</td>
+                <td class="num" data-v={r.voters}>{num(r.voters)}</td>
+                <td class="num" data-v={r.value ?? -1}>{cell(r)}</td>
+              </>) : (<>
+                <td class="num" data-v={r.raw}>{num(r.raw)}</td>
+                <td class="num" data-v={r.value}>{cell(r)}</td>
+              </>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  // Sort a table by the heading pressed; numeric columns by data-v. Repeat press reverses.
+  document.querySelectorAll<HTMLTableElement>('[data-sort-table]').forEach((t) => {
+    const body = t.tBodies[0];
+    t.querySelectorAll<HTMLButtonElement>('thead button').forEach((b, col) => {
+      let asc = false;
+      b.addEventListener('click', () => {
+        asc = !asc;
+        const num = b.dataset.k === 'n';
+        const v = (tr: HTMLTableRowElement) => tr.cells[col].dataset.v ?? '';
+        const rows = [...body.rows].sort((x, y) => (num ? Number(v(x)) - Number(v(y)) : v(x).localeCompare(v(y))) * (asc ? 1 : -1));
+        rows.forEach((r) => body.appendChild(r));
+        t.querySelectorAll('thead th').forEach((th, i) => th.setAttribute('aria-sort', i === col ? (asc ? 'ascending' : 'descending') : 'none'));
+      });
+    });
+  });
+</script>
+
+<style>
+  .rm { display: grid; gap: 12px; }
+  .rm-h { margin: 0; }
+  .rm-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rm-src { margin: 0; }
+  .rm-tab summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .rm-sort th button { all: unset; cursor: pointer; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; text-align: left; }
+  .rm-sort th button:focus-visible { outline: 3px solid #111111; outline-offset: 2px; }
+  .rm-sort .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

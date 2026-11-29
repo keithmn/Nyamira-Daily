@@ -13,7 +13,7 @@ interface Props {
   constituency?: string;
   ward?: string;
   point?: { lon: number; lat: number; label?: string };
-  layer?: 'ward-outline' | 'osm-places';
+  layer?: 'ward-outline' | 'osm-places' | 'voters-share' | 'ward-budget-per-voter';
   listHref?: string;
   listLabel?: string;
   id?: string;
@@ -31,6 +31,10 @@ const lines = [...m.layer.attribution.map((k: string) => attribution[k])];
 if (m.nbCounties.length) lines.push(attribution.counties);
 const placesMissing = m.places?.missing ?? false;
 const groupNoun = extent === 'gusii' ? 'County boundary' : 'Constituency boundary';
+const choro = m.choro;
+const wardCls = (w: any) => (choro ? (w.state === 'class' ? `mh-w c${w.cls}` : 'mh-w mh-gap') : m.gap ? 'mh-w mh-gap' : 'mh-w');
+const hatched = (w: any) => (choro ? w.state !== 'class' : m.gap);
+const shapeOf = (key: string) => m.layer.shapes?.[key] ?? 'circle';
 const otherCounty = extent === 'county' && m.context.length > 0;
 ---
 <figure class={`mh mh-${extent}${cls ? ' ' + cls : ''}`}>
@@ -43,6 +47,15 @@ const otherCounty = extent === 'county' && m.context.length > 0;
         <rect width={f(u * 1.4)} height={f(u * 1.4)} fill={missingState.hatch.background} />
         <line x1="0" y1="0" x2="0" y2={f(u * 1.4)} stroke={missingState.hatch.line} stroke-width={f(u * 0.22)} />
       </pattern>
+      {m.places && !placesMissing && (
+        <>
+          <path id={`${id}-s-triangle`} d="M0-1.1L1 .8H-1Z" />
+          <path id={`${id}-s-cross`} d="M-.32-1h.64v.68H1v.64H.32V1H-.32V.32H-1v-.64h.68Z" />
+          <path id={`${id}-s-square`} d="M-.8-.8H.8V.8H-.8Z" />
+          <path id={`${id}-s-diamond`} d="M0-1.1L1.1 0L0 1.1L-1.1 0Z" />
+          <circle id={`${id}-s-circle`} r=".9" />
+        </>
+      )}
     </defs>
 
     {m.nbCounties.length > 0 && <g class="mh-nb" aria-hidden="true">{m.nbCounties.map((c) => <path d={c.d} />)}</g>}
@@ -67,8 +80,8 @@ const otherCounty = extent === 'county' && m.context.length > 0;
     ) : (
       <g class="mh-wards">
         {m.focus.map((w) => (
-          <a href={w.href} aria-label={`${w.name} Ward, ${w.constituency} Constituency`}>
-            <use href={ref(w.slug)} class={m.gap ? 'mh-w mh-gap' : 'mh-w'} style={m.gap ? `fill:url(#${id}-hatch)` : undefined} data-ward-row={markMine ? w.slug : undefined}><title>{w.name} ({w.constituency})</title></use>
+          <a href={w.href} aria-label={choro ? `${w.name} Ward, ${w.constituency} Constituency: ${w.valueText}` : `${w.name} Ward, ${w.constituency} Constituency`}>
+            <use href={ref(w.slug)} class={wardCls(w)} style={hatched(w) ? `fill:url(#${id}-hatch)` : undefined} data-ward-row={markMine ? w.slug : undefined}><title>{choro ? `${w.name} (${w.constituency}): ${w.valueText}` : `${w.name} (${w.constituency})`}</title></use>
           </a>
         ))}
       </g>
@@ -85,7 +98,7 @@ const otherCounty = extent === 'county' && m.context.length > 0;
 
     {m.places && !placesMissing && (
       <g class="mh-pts">
-        {m.places.points.map((p) => <circle cx={p.x} cy={p.y} r={f(u * 1.1)} stroke-width={f(u * 0.4)}><title>{p.name}</title></circle>)}
+        {m.places.points.map((p) => <use href={`#${id}-s-${p.shape}`} transform={`translate(${p.x} ${p.y}) scale(${f(u * 1.5)})`}><title>{p.name}</title></use>)}
       </g>
     )}
 
@@ -99,16 +112,20 @@ const otherCounty = extent === 'county' && m.context.length > 0;
   <figcaption class="mh-cap">
     <ul class="mh-key" aria-label="Key">
       {m.gap && <li><i class="mh-sw gap"></i>{missingState.text}: {m.layer.title.toLowerCase()}, every ward (tap to open)</li>}
-      {!m.gap && extent === 'gusii' && <li><i class="mh-sw ward"></i>Ward (tap to open)</li>}
-      {!m.gap && (extent === 'county' || extent === 'constituency') && <li><i class="mh-sw ward"></i>Ward in {m.label}</li>}
+      {choro && choro.collected && choro.classes.map((c) => <li><i class={`mh-sw k${c.index}`}></i>{c.label} <span class="mh-n">({c.n} {c.n === 1 ? 'ward' : 'wards'})</span></li>)}
+      {choro && choro.counts.tooFew > 0 && <li><i class="mh-sw gap"></i>Too few to rate ({choro.counts.tooFew})</li>}
+      {choro && choro.counts.notCollected > 0 && <li><i class="mh-sw gap"></i>{missingState.text}{choro.collected ? ` (${choro.counts.notCollected})` : `: ${choro.title.toLowerCase()}, every ward`}</li>}
+      {!m.gap && !choro && extent === 'gusii' && <li><i class="mh-sw ward"></i>Ward (tap to open)</li>}
+      {!m.gap && !choro && (extent === 'county' || extent === 'constituency') && <li><i class="mh-sw ward"></i>Ward in {m.label}</li>}
       {m.groups.length > 1 && <li><i class="mh-sw edge"></i>{groupNoun}</li>}
       {otherCounty && <li><i class="mh-sw ctx"></i>Other Gusii county</li>}
       {zoomed && !placesMissing && <li><i class="mh-sw this"></i>This ward</li>}
       {zoomed && m.context.length > 0 && <li><i class="mh-sw ctx"></i>Neighbouring wards</li>}
-      {m.places && !placesMissing && <li><i class="mh-sw pt"></i>Named place on OpenStreetMap ({m.places.points.length})</li>}
+      {m.places && !placesMissing && m.places.counts.map((c) => <li><svg class="mh-sh" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true"><use href={`#${id}-s-${c.shape}`} /></svg>{c.label} ({c.n})</li>)}
       {placesMissing && <li><i class="mh-sw gap"></i>{missingState.text}: places for this ward</li>}
       {m.marker && <li><i class="mh-sw mk"></i>{m.marker.label}</li>}
     </ul>
+    {choro && <p class="mh-unit"><strong>{choro.measure}.</strong> Unit: {choro.unit}. One county, one scale: {choro.county === 'nyamira' ? 'Nyamira' : 'Kisii'} is never shaded on the same scale as the other county. Darker is more; ward outlines are Ink.</p>}
     <details class="mh-words">
       <summary>This map in words</summary>
       <p>{m.alt}</p>
@@ -118,7 +135,7 @@ const otherCounty = extent === 'county' && m.context.length > 0;
   </figcaption>
 </figure>
 
-<style define:vars={{ ink: colours.ink, cream: colours.cream, seed: colours.seedTint, soft: colours.greenSoft, light: colours.greenLight }}>
+<style define:vars={{ ink: colours.ink, cream: colours.cream, seed: colours.seedTint, soft: colours.greenSoft, light: colours.greenLight, signal: colours.signal, deep: colours.greenDeep }}>
   .mh { max-width: 760px; margin: 0; background: var(--seed); border-radius: 16px; padding: 12px; }
   .mh-svg { display: block; width: 100%; height: auto; max-height: min(72vh, 620px); }
   .mh-nb path { fill: none; stroke: var(--ink); stroke-opacity: 0.22; stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -137,7 +154,17 @@ const otherCounty = extent === 'county' && m.context.length > 0;
   .mh-l { font-family: var(--gd-label-font, sans-serif); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--seed); stroke-width: calc(var(--mh-u) * 0.6); stroke-linejoin: round; pointer-events: none; }
   .mh-l.big { letter-spacing: 0.06em; }
   .mh-l.faint { font-weight: 500; fill-opacity: 0.7; }
-  .mh-pts circle { fill: var(--ink); stroke: var(--cream); }
+  .mh-pts use { fill: var(--ink); stroke: var(--cream); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .mh-sh { width: 14px; height: 14px; fill: var(--ink); flex: none; }
+  .mh-w.c0 { fill: var(--soft); } .mh-w.c1 { fill: var(--light); } .mh-w.c2 { fill: var(--signal); } .mh-w.c3 { fill: var(--deep); }
+  .mh-w.c0, .mh-w.c1, .mh-w.c2, .mh-w.c3, .mh-w.mh-gap { stroke-opacity: 1; stroke-width: 1; }
+  .mh-wards a:hover .mh-w.c0, .mh-wards a:focus-visible .mh-w.c0 { fill: var(--soft); stroke-width: 3; }
+  .mh-wards a:hover .mh-w.c1, .mh-wards a:focus-visible .mh-w.c1 { fill: var(--light); stroke-width: 3; }
+  .mh-wards a:hover .mh-w.c2, .mh-wards a:focus-visible .mh-w.c2 { fill: var(--signal); stroke-width: 3; }
+  .mh-wards a:hover .mh-w.c3, .mh-wards a:focus-visible .mh-w.c3 { fill: var(--deep); stroke-width: 3; }
+  .mh-sw.k0 { background: var(--soft); } .mh-sw.k1 { background: var(--light); } .mh-sw.k2 { background: var(--signal); } .mh-sw.k3 { background: var(--deep); }
+  .mh-n { opacity: 0.75; }
+  .mh-unit { margin: 0; }
   .mh-marker circle { fill: var(--cream); stroke: var(--ink); }
   .mh-cap { display: grid; gap: 6px; margin-top: 8px; font-size: 0.875rem; }
   .mh-key { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0; padding: 0; }

@@ -52,8 +52,8 @@ test('every registry layer carries the brief 7.7 fields and a known attribution'
   }
 });
 
-test('M1 registers the outline and places layers and the three environment layers that are not yet collected; choropleths wait for M2', () => {
-  assert.deepEqual(layers.map((l) => l.id).sort(), ['landslide-prone-wards', 'osm-places', 'rainfall-vs-normal', 'river-levels', 'ward-outline']);
+test('registry: outline, places, the three environment layers not yet collected, and the two M2 choropleths', () => {
+  assert.deepEqual(layers.map((l) => l.id).sort(), ['landslide-prone-wards', 'osm-places', 'rainfall-vs-normal', 'river-levels', 'voters-share', 'ward-budget-per-voter', 'ward-outline']);
   for (const l of layers.filter((x) => x.domain.number === 7)) {
     assert.equal(l.state, 'not yet collected'); assert.equal(l.value_type, 'not-collected'); assert.equal(l.missing_state.text, 'Not yet collected');
     assert.ok(l.measure && l.unit && l.source_title && l.evidence_label);
@@ -66,4 +66,25 @@ test('attribution: CC BY only where the geoBoundaries metadata says so; OSM kept
   assert.doesNotMatch(attribution.counties, /CC BY/);
   assert.match(attribution.osm, /OpenStreetMap contributors, ODbL/);
   assert.doesNotMatch(attribution.boundaries, /OpenStreetMap/);
+});
+
+test('M2 choropleth layers are rates on one county at a time, with a source, an evidence label and the green-4 scale', () => {
+  for (const id of ['voters-share', 'ward-budget-per-voter']) {
+    const l = layerById[id];
+    assert.equal(l.value_type, 'rate');
+    assert.ok(l.denominator && l.unit && l.measure && l.source_url && l.year_or_date);
+    assert.deepEqual(l.extent_levels, ['county'], 'never the two-county extent: one county per scale');
+    assert.equal(l.one_county_per_scale, true);
+    assert.equal(l.scale_ref, 'green-4');
+    assert.ok(l.classes >= 4 && l.classes <= scales[l.scale_ref].steps.length);
+    assert.equal(l.missing_state.text, 'Not yet collected');
+  }
+  assert.equal(layerById['voters-share'].evidence_label, 'official');
+  assert.equal(layerById['ward-budget-per-voter'].state_by_county.kisii, 'not yet collected');
+});
+
+test('place shapes: every category has its own shape, and no two share one', () => {
+  const l = layerById['osm-places'];
+  assert.deepEqual(Object.keys(l.shapes).sort(), l.categories.map((c) => c.key).sort());
+  assert.equal(new Set(Object.values(l.shapes)).size, l.categories.length);
 });
