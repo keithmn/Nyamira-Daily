@@ -11,6 +11,7 @@ import { topics, topicPath } from '../data/topics.js';
 import MyWard from './MyWard.astro';
 import MoneyOverview from './money/MoneyOverview.astro';
 import RateMap from './map/RateMap.astro';
+import EconomyCountyMap from './map/EconomyCountyMap.astro';
 import ProjectsPage from './ProjectsPage.astro';
 import ComparePage from './data/ComparePage.astro';
 import TeaMilkPage from './data/TeaMilkPage.astro';
@@ -71,6 +72,7 @@ const hub = ['health', 'education'].includes(t.slug) ? { href: '/counties/map/',
 
     {t.slug === 'farming' && (
       <>
+        <div style="margin-top:24px"><EconomyCountyMap id="farming-map" /></div>
         <TeaMilkPage />
         <div class="stack" style="margin-top:32px">
           <Toggle id="farming-projects" title="Crop and livestock projects in the wards"><SectorProjects match="crop|livestock|agri|fisher|dairy|tea buying" /></Toggle>

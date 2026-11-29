@@ -301,6 +301,38 @@ export const layers = [
     attribution: ['boundaries'],
     rate: { builder: 'ward-budget-per-voter', classes: 4, decimals: 0 },
   },
+  {
+    id: 'market-prices',
+    title: 'Market prices',
+    domain: { number: 6, id: 'economy', label: 'Economy and business' },
+    extent_levels: ['gusii', 'county'], // markers only: prices are never shaded or compared across the two counties
+    geometry_source: { id: 'gb-ken-adm3', licence: 'CC BY 4.0' },
+    data_file: 'src/data/living/prices.json',
+    measure: 'Latest recorded price of each item at each market, per unit',
+    unit: 'KSh per unit (the unit is shown with every price)',
+    denominator: null,
+    value_type: 'markers',
+    year_or_date: 'Each price carries its own observation date',
+    source_title: 'Gusii Daily field reporters, Kobo market-prices form, reviewed before publication',
+    source_url: '/counties/economy/prices/',
+    source_sha256: null,
+    evidence_label: 'unverified', // each row carries its own label: verified when our team recorded it, unverified for a resident report
+    licence_of_data: 'Gusii Daily open civic record (licence terms DRAFT until legal review, owner decision O2)',
+    classes: null,
+    scale_ref: null,
+    min_denominator: null,
+    missing_state: { text: 'Not yet collected', hatch: true }, // every ward is hatched until a market has a price; then wards with none stay hatched
+    state: 'not yet collected', // until the first reviewed price is synced; the page reads the live count
+    one_county_per_scale: true,
+    alt_text_template: 'Market prices: {count} markets have recorded prices ({markets}); wards with no price are hatched as not yet collected.',
+    table_columns: ['Market', 'Ward', 'Item', 'Latest price (KSh)', 'Unit', 'Date', 'Evidence', 'Source'],
+    review_route: 'Field reporter, then reviewer (Kobo Approved), then data steward',
+    checked_by: 'engineer (decision #155)',
+    checked_on: '2026-11-29',
+    next_update: 'Each market day a field reporter submits the form; the living sync publishes approved rows',
+    protected: false,
+    attribution: ['boundaries'],
+  },
 ];
 
 export const layerById = Object.fromEntries(layers.map((l) => [l.id, l]));

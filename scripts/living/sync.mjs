@@ -10,6 +10,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateEvents, placeById } from '../../src/lib/places.js';
+import { validatePrices } from '../../src/lib/prices.js';
 import { validatePhotos } from '../../src/lib/place-photo-rules.js';
 import { parseCsv } from '../fieldwork/build-forms.mjs';
 import register from '../../src/data/ward-register.json' with { type: 'json' };
@@ -194,7 +195,8 @@ if (isMain) {
   validateEvents(events);
   const changed = [];
   if (writeJson(path.join(living, 'events.json'), events)) changed.push(`events.json (${events.length})`);
-  if (get.market && writeJson(path.join(living, 'prices.json'), fromMarketPrices(get.market))) changed.push('prices.json');
+  // Every price needs a market, item, unit, quantity, date, source, evidence label and a ward chain that agrees with the register.
+  if (get.market && writeJson(path.join(living, 'prices.json'), validatePrices(fromMarketPrices(get.market)))) changed.push('prices.json');
   if (get.videos && writeJson(path.join(living, 'videos.json'), fromSheetVideos(get.videos))) changed.push('videos.json');
   const newPlaces = [...(pv?.newPlaces ?? []), ...(rc?.newPlaces ?? [])];
   if ((pv || rc) && writeJson(path.join(living, 'new-places.json'), newPlaces)) changed.push(`new-places.json (${newPlaces.length} to add by hand)`);

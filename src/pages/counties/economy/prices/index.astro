@@ -1,0 +1,138 @@
+---
+// Market prices (decision #155; domain 6; brief 7.2 "prices over time", 7.5, 7.9). Prices by market and item over
+// time, from reviewed field-reporter submissions (Kobo market-prices form -> src/data/living/prices.json). Nothing is
+// typed in: with no observations the page shows the "Not yet collected" state and how prices are collected.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import EvidenceLabel from '../../../../components/EvidenceLabel.astro';
+import MapHero from '../../../../components/map/MapHero.astro';
+import PriceChart from '../../../../components/charts/PriceChart.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { byId } from '../../../../lib/domains.js';
+import { layerById } from '../../../../lib/map-layers.js';
+import { priceRows, unitLabel } from '../../../../lib/prices.js';
+
+const domain = byId.economy;
+const L = layerById['market-prices'];
+const rows = priceRows();
+const countyName = { kisii: 'Kisii', nyamira: 'Nyamira' };
+const sorted = [...rows].sort((a, b) => b.date.localeCompare(a.date) || a.market.localeCompare(b.market) || a.item.localeCompare(b.item));
+// One chart is one county, one item and one unit; its lines are markets with two or more dated prices.
+const groups = new Map();
+for (const r of rows.filter((x) => x.points.length >= 2)) { const k = `${r.county}|${r.item}|${r.unit}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+const charts = [...groups.values()].map((rs) => {
+  const top = [...rs].sort((a, b) => b.points.length - a.points.length || a.market.localeCompare(b.market));
+  return { county: rs[0].county, itemName: rs[0].itemName, unit: unitLabel[rs[0].unit], shown: top.slice(0, 2), more: top.length - 2 };
+});
+const money = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+---
+<Base title="Market prices" description="What produce sold for at markets in Kisii and Nyamira counties, by market and over time, recorded by field reporters. Each price has a date, a unit and a source.">
+  <PageHead eyebrow={domain.kicker} title="Market prices" lead="What maize, beans, milk and other produce sold for at a market, and how it changes over time. Each price has its market, unit, date and source." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/economy/prices/')]} />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <MapHero extent="gusii" layer="market-prices" id="prices-map" listHref="#table" listLabel="The prices in a table" />
+
+    {rows.length === 0 ? (
+      <section class="stack card" id="table" aria-labelledby="nyc">
+        <h2 id="nyc">Not yet collected</h2>
+        <p>No market price has been published yet, in either county. We show a price only after a field reporter has recorded it and a reviewer has approved it. We never copy a price from elsewhere or fill a gap with a guess.</p>
+        <h3>How prices are collected</h3>
+        <ol>
+          <li>On a market day, a field reporter opens the <strong>market prices</strong> form on their phone and picks Kisii County or Nyamira County, then the constituency, ward and market.</li>
+          <li>They record each item, the unit it is sold by, the quantity and the price in shillings, from at least two sellers. They record no names, faces or phone numbers.</li>
+          <li>A reviewer approves the submission. Approved prices appear here with their date, unit, source and an evidence label.</li>
+        </ol>
+        <p>Do you trade or shop at a market in Kisii or Nyamira? <a href="/about/contribute/">Find out how to contribute</a>.</p>
+      </section>
+    ) : (
+      <>
+        <section class="stack" aria-labelledby="table">
+          <h2 id="table">Latest price at each market</h2>
+          <p class="small">The price of one unit: when a record is for several units, the price is divided by the quantity. When several sellers are recorded on one day, we show the middle price. Press a heading to sort.</p>
+          <div class="table-box">
+            <table class="pr-sort cards" data-sort-table>
+              <caption class="pr-cap">Latest recorded price of each item at each market. Press a column heading to sort.</caption>
+              <thead><tr>
+                <th scope="col"><button type="button" data-k="s">Market</button></th>
+                <th scope="col"><button type="button" data-k="s">Ward</button></th>
+                <th scope="col"><button type="button" data-k="s">County</button></th>
+                <th scope="col"><button type="button" data-k="s">Item</button></th>
+                <th scope="col" class="num"><button type="button" data-k="n">Latest price (KSh)</button></th>
+                <th scope="col"><button type="button" data-k="s">Unit</button></th>
+                <th scope="col"><button type="button" data-k="s">Date</button></th>
+                <th scope="col">Evidence</th>
+                <th scope="col">Source</th>
+              </tr></thead>
+              <tbody>
+                {sorted.map((r) => (
+                  <tr>
+                    <th scope="row" data-v={r.market}>{r.market}</th>
+                    <td data-label="Ward" data-v={r.wardName}><a href={`/counties/wards/${r.ward}/`}>{r.wardName}</a></td>
+                    <td data-label="County" data-v={countyName[r.county]}>{countyName[r.county]}</td>
+                    <td data-label="Item" data-v={r.itemName}>{r.itemName}</td>
+                    <td class="num" data-label="Latest price (KSh)" data-v={r.latest}><strong>{money(r.latest)}</strong></td>
+                    <td data-label="Unit" data-v={unitLabel[r.unit]}>per {unitLabel[r.unit]}</td>
+                    <td data-label="Date" data-v={r.date}>{r.date}</td>
+                    <td data-label="Evidence"><EvidenceLabel kind={r.evidence} /></td>
+                    <td data-label="Source">{r.source.startsWith('kobo:') ? 'Field reporter, market prices form' : r.source}{r.n > 1 ? ` (${r.n} records)` : ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stack" aria-labelledby="over-time">
+          <h2 id="over-time">Prices over time</h2>
+          {charts.length === 0 ? (
+            <p>A line needs two dated prices for the same item at the same market. None has two yet; the table above has what we hold.</p>
+          ) : (
+            <>
+              <p class="small">One chart is one county, one item and one unit, so Kisii and Nyamira prices are never drawn together. Each line is one market.</p>
+              <div class="pr-grid">
+                {charts.map((c, i) => (
+                  <div>
+                    <PriceChart id={`pc-${i}`} title={`${c.itemName}, ${countyName[c.county]} County`} unit={c.unit} series={c.shown.map((r) => ({ name: r.market, points: r.points }))} />
+                    {c.more > 0 && <p class="small muted">{c.more} more {c.more === 1 ? 'market has' : 'markets have'} two or more prices; see the table.</p>}
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      </>
+    )}
+
+    <section class="stack" aria-labelledby="about">
+      <h2 id="about">About these prices</h2>
+      <p class="source"><EvidenceLabel kind={L.evidence_label} /> Source: {L.source_title}. Evidence is "verified" when our own team recorded the price and "unverified" for a resident's report. The national KAMIS price system is not open to the public outside Kenya, so we do not use it. Prices from other counties are never added to these.</p>
+      <p class="small"><a href="/counties/nyamira/economy/">Nyamira economy</a> &middot; <a href="/counties/economy/">Economy and business</a> &middot; <a href="/counties/money/">Public money</a> is a separate section.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Sort a table by the heading pressed; numeric columns by data-v. Repeat press reverses.
+  document.querySelectorAll<HTMLTableElement>('[data-sort-table]').forEach((t) => {
+    const body = t.tBodies[0];
+    t.querySelectorAll<HTMLButtonElement>('thead button').forEach((b) => {
+      let asc = false;
+      b.addEventListener('click', () => {
+        asc = !asc;
+        const col = (b.closest('th') as HTMLTableCellElement).cellIndex;
+        const num = b.dataset.k === 'n';
+        const v = (tr: HTMLTableRowElement) => tr.cells[col].dataset.v ?? '';
+        [...body.rows].sort((x, y) => (num ? Number(v(x)) - Number(v(y)) : v(x).localeCompare(v(y))) * (asc ? 1 : -1)).forEach((r) => body.appendChild(r));
+        t.querySelectorAll('thead th').forEach((th, i) => th.setAttribute('aria-sort', i === col ? (asc ? 'ascending' : 'descending') : 'none'));
+      });
+    });
+  });
+</script>
+
+<style>
+  .pr-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pr-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .pr-sort th button { all: unset; cursor: pointer; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; text-align: left; }
+  .pr-sort th button:focus-visible { outline: 3px solid #111111; outline-offset: 2px; }
+  .pr-sort .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

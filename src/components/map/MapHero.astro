@@ -13,7 +13,7 @@ interface Props {
   constituency?: string;
   ward?: string;
   point?: { lon: number; lat: number; label?: string };
-  layer?: 'ward-outline' | 'osm-places' | 'voters-share' | 'ward-budget-per-voter';
+  layer?: 'ward-outline' | 'osm-places' | 'voters-share' | 'ward-budget-per-voter' | 'market-prices' | 'rainfall-vs-normal' | 'river-levels' | 'landslide-prone-wards';
   listHref?: string;
   listLabel?: string;
   id?: string;
@@ -32,8 +32,11 @@ if (m.nbCounties.length) lines.push(attribution.counties);
 const placesMissing = m.places?.missing ?? false;
 const groupNoun = extent === 'gusii' ? 'County boundary' : 'Constituency boundary';
 const choro = m.choro;
-const wardCls = (w: any) => (choro ? (w.state === 'class' ? `mh-w c${w.cls}` : 'mh-w mh-gap') : m.gap ? 'mh-w mh-gap' : 'mh-w');
-const hatched = (w: any) => (choro ? w.state !== 'class' : m.gap);
+const hatched = (w: any) => (choro ? w.state !== 'class' : m.gap || Boolean(w.noData));
+const wardCls = (w: any) => (choro ? (w.state === 'class' ? `mh-w c${w.cls}` : 'mh-w mh-gap') : hatched(w) ? 'mh-w mh-gap' : 'mh-w');
+const pm = m.prices;
+const pmLine = (p: any) => p.rows.map((r: any) => `${r.itemName} ${r.latest} KSh per ${r.unit}, ${r.date}`).join('; ');
+const noPriceWards = pm && !m.gap ? m.focus.filter((w: any) => w.noData).length : 0;
 const shapeOf = (key: string) => m.layer.shapes?.[key] ?? 'circle';
 const otherCounty = extent === 'county' && m.context.length > 0;
 ---
@@ -102,6 +105,12 @@ const otherCounty = extent === 'county' && m.context.length > 0;
       </g>
     )}
 
+    {pm && pm.markers.length > 0 && (
+      <g class="mh-pts mh-mk">
+        {pm.markers.map((p: any) => <circle cx={p.x} cy={p.y} r={f(u * 1.3)}><title>{`${p.name}, ${p.wardName} Ward: ${pmLine(p)}`}</title></circle>)}
+      </g>
+    )}
+
     {m.marker && (
       <g class="mh-marker" aria-hidden="true">
         <circle cx={m.marker.x} cy={m.marker.y} r={f(u * 2.2)} stroke-width={f(u * 0.6)} />
@@ -123,6 +132,8 @@ const otherCounty = extent === 'county' && m.context.length > 0;
       {zoomed && m.context.length > 0 && <li><i class="mh-sw ctx"></i>Neighbouring wards</li>}
       {m.places && !placesMissing && m.places.counts.map((c) => <li><svg class="mh-sh" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true"><use href={`#${id}-s-${c.shape}`} /></svg>{c.label} ({c.n})</li>)}
       {placesMissing && <li><i class="mh-sw gap"></i>{missingState.text}: places for this ward</li>}
+      {pm && pm.markers.length > 0 && <li><i class="mh-sw pt"></i>Market with a recorded price ({pm.markers.length})</li>}
+      {noPriceWards > 0 && <li><i class="mh-sw gap"></i>{missingState.text}: no market price in this ward yet ({noPriceWards})</li>}
       {m.marker && <li><i class="mh-sw mk"></i>{m.marker.label}</li>}
     </ul>
     {choro && <p class="mh-unit"><strong>{choro.measure}.</strong> Unit: {choro.unit}. One county, one scale: {choro.county === 'nyamira' ? 'Nyamira' : 'Kisii'} is never shaded on the same scale as the other county. Darker is more; ward outlines are Ink.</p>}
@@ -154,6 +165,7 @@ const otherCounty = extent === 'county' && m.context.length > 0;
   .mh-l { font-family: var(--gd-label-font, sans-serif); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--seed); stroke-width: calc(var(--mh-u) * 0.6); stroke-linejoin: round; pointer-events: none; }
   .mh-l.big { letter-spacing: 0.06em; }
   .mh-l.faint { font-weight: 500; fill-opacity: 0.7; }
+  .mh-pts circle { fill: var(--ink); stroke: var(--cream); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .mh-pts use { fill: var(--ink); stroke: var(--cream); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .mh-sh { width: 14px; height: 14px; fill: var(--ink); flex: none; }
   .mh-w.c0 { fill: var(--soft); } .mh-w.c1 { fill: var(--light); } .mh-w.c2 { fill: var(--signal); } .mh-w.c3 { fill: var(--deep); }

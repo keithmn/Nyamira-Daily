@@ -1,0 +1,22 @@
+---
+// Hero map for the Nyamira economy and farming pages (decision #155; docs/MAP_HERO.md, M4). The economy measures we
+// hold (tea factories and their bonuses) are not placed in wards by their sources (src/data/teamilk.json has
+// ward: null for every factory), so the map is the county outline with the county figure, not a ward-by-ward shading.
+// A ward map arrives only when a source or a field visit gives a ward for each measure.
+import MapHero from './MapHero.astro';
+import T from '../../data/teamilk.json';
+
+interface Props { id?: string }
+const { id = 'econ-map' } = Astro.props;
+const factories = T.factories.filter((f) => f.county === 'Nyamira');
+const placed = factories.filter((f) => f.ward).length;
+---
+<section class="stack" aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="sr-only">Where the economy figures apply</h2>
+  <MapHero extent="county" county="nyamira" layer="ward-outline" id={id} listHref="/counties/economy/prices/" listLabel="Market prices by market and ward" />
+  <p class="small"><strong>{factories.length} tea factories</strong> are listed for Nyamira County. {placed === 0 ? 'The sources do not place any of them in a ward, so this map shows the outline of Nyamira County and the figures are for the whole of it. Figures by ward are not yet collected.' : `${placed} are placed in a ward by their source.`} Public money is a separate section: <a href="/counties/nyamira/money/">Nyamira County's public money</a>. We do not add the two together.</p>
+</section>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

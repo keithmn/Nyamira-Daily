@@ -2,6 +2,12 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Economy layers and Prices, M4 (29 Nov 2026, branch feat/r6-economy, decision #155)
+
+Build item 18. **Built:** `/counties/economy/` (county chooser, first in the Economy nav group; economy kept apart from public money) and `/counties/economy/prices/` (map hero with market dots, sortable table, static line charts per county, item and unit with 2+ dated prices, "Not yet collected" state with how prices are collected); `src/lib/prices.js` (validation, per-unit price, middle price per day, markers); layer `market-prices` in `map-layers.js`; `PriceChart.astro`; `EconomyCountyMap.astro` on the Nyamira economy and farming pages. The sync now validates price records (chain, unit, item, date, source, label, reviewer); data-integrity test added. Kobo form unchanged.
+- **Data:** `prices.json` is still empty, so the pages show the empty state. Checked with a temporary synthetic file (removed) at 375 and 1440 px: no sideways scroll, no script errors.
+- **Not done:** ward-level economy measures (tea factories have no ward in the sources); value chains; Kisii economy pages.
+
 ## Learn Ekegusii and Land and nature (29 Nov 2026, branch feat/r6-gusii, decision #154)
 
 Build items 15 and 17. **Built:** `/gusii/language/learn/` (framework, schools route, partnership form); `/gusii/nature/` and four kind pages from one template (`[kind]`); `src/lib/nature.js` (Council gate, medicinal gate, no coordinates) with `nature.test.js`; `src/lib/language-status.js` (status flow gate); schema fields on `language` and the five nature collections; menu, registry, search; `docs/LANGUAGE_ENTRIES.md`, `docs/NATURE_ENTRIES.md`. **Not done:** no entries, no lessons collection, no Medicine page (by design); the Ekegusii menu labels and the spelling guide wait for the linguists; the legal summary on `/gusii/nature/` follows the strategy report and has not had a lawyer's review. `/gusii/knowledge/` stays in the planned set (unused).

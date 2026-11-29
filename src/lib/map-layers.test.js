@@ -53,7 +53,7 @@ test('every registry layer carries the brief 7.7 fields and a known attribution'
 });
 
 test('registry: outline, places, the three environment layers not yet collected, and the two M2 choropleths', () => {
-  assert.deepEqual(layers.map((l) => l.id).sort(), ['landslide-prone-wards', 'osm-places', 'rainfall-vs-normal', 'river-levels', 'voters-share', 'ward-budget-per-voter', 'ward-outline']);
+  assert.deepEqual(layers.map((l) => l.id).sort(), ['landslide-prone-wards', 'market-prices', 'osm-places', 'rainfall-vs-normal', 'river-levels', 'voters-share', 'ward-budget-per-voter', 'ward-outline']);
   for (const l of layers.filter((x) => x.domain.number === 7)) {
     assert.equal(l.state, 'not yet collected'); assert.equal(l.value_type, 'not-collected'); assert.equal(l.missing_state.text, 'Not yet collected');
     assert.ok(l.measure && l.unit && l.source_title && l.evidence_label);

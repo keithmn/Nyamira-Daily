@@ -1,0 +1,59 @@
+---
+// A small static line chart of prices over time (decision #155; brief 7.2). Plain SVG drawn at build time, no script.
+// One chart is one item, one unit and one county; each series is one market. Series 1 is Signal Green, series 2
+// Seed Brown (brand v5), told apart also by marker shape and by a label at the end of the line, so colour is never
+// the only cue. Every line has a text alternative and the same numbers sit in the table on the page.
+interface Series { name: string; points: { date: string; price: number }[] }
+interface Props { title: string; unit: string; series: Series[]; id: string }
+const { title, unit, series, id } = Astro.props;
+const W = 640, H = 260, L = 48, R = 130, T = 16, B = 40;
+const all = series.flatMap((s) => s.points);
+const dates = [...new Set(all.map((p) => p.date))].sort();
+const t = (d: string) => Date.parse(d + 'T00:00:00Z');
+const t0 = t(dates[0]), t1 = t(dates.at(-1)!);
+const x = (d: string) => L + (t1 === t0 ? 0 : ((t(d) - t0) / (t1 - t0)) * (W - L - R));
+const max = Math.max(...all.map((p) => p.price));
+const step = (() => { const e = 10 ** Math.floor(Math.log10(max / 4 || 1)); for (const m of [1, 2, 2.5, 5, 10]) if (max / (m * e) <= 5) return m * e; return 10 * e; })();
+const top = Math.ceil(max / step) * step;
+const y = (v: number) => T + (H - T - B) * (1 - v / top);
+const grid = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+const colours = ['#1FD07A', '#B07B47'];
+const f = (n: number) => Number(n.toFixed(1));
+const short = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' });
+const ticks = dates.length <= 4 ? dates : [dates[0], dates[Math.floor((dates.length - 1) / 2)], dates.at(-1)!];
+const words = series.map((s) => `${s.name}: ${s.points.map((p) => `${p.price} on ${short(p.date)}`).join(', ')}`).join('. ');
+---
+<figure class="pc">
+  <figcaption class="pc-t">{title}, KSh per {unit}</figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
+    <title id={`${id}-t`}>{title}, KSh per {unit}, over time</title>
+    <desc id={`${id}-d`}>{words}.</desc>
+    {grid.map((g) => (
+      <g>
+        <line x1={L} x2={W - R} y1={f(y(g))} y2={f(y(g))} class={g === 0 ? 'zero' : 'grid'} />
+        <text x={L - 6} y={f(y(g))} text-anchor="end" dominant-baseline="middle" class="ax">{g}</text>
+      </g>
+    ))}
+    {ticks.map((d) => <text x={f(x(d))} y={H - B + 18} text-anchor={d === dates[0] && dates.length > 1 ? 'start' : d === dates.at(-1) && dates.length > 1 ? 'end' : 'middle'} class="ax">{short(d)}</text>)}
+    {series.map((s, i) => (
+      <g>
+        <polyline points={s.points.map((p) => `${f(x(p.date))},${f(y(p.price))}`).join(' ')} fill="none" stroke={colours[i]} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+        {s.points.map((p) => (i === 0
+          ? <circle cx={f(x(p.date))} cy={f(y(p.price))} r="5" fill={colours[i]} stroke="#111111" stroke-width="1.5"><title>{`${s.name}, ${short(p.date)}: KSh ${p.price} per ${unit}`}</title></circle>
+          : <rect x={f(x(p.date) - 4.5)} y={f(y(p.price) - 4.5)} width="9" height="9" fill={colours[i]} stroke="#111111" stroke-width="1.5"><title>{`${s.name}, ${short(p.date)}: KSh ${p.price} per ${unit}`}</title></rect>))}
+        <text x={f(x(s.points.at(-1)!.date) + 10)} y={f(y(s.points.at(-1)!.price) + (i ? 14 : -4))} class="end">{s.name.length > 16 ? s.name.slice(0, 15) + "…" : s.name}</text>
+        <text x={f(x(s.points.at(-1)!.date) + 10)} y={f(y(s.points.at(-1)!.price) + (i ? 28 : 10))} class="end">{s.points.at(-1)!.price}</text>
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .pc { margin: 0; background: var(--gd-seed-10, #F7F2ED); border-radius: 12px; padding: 10px 12px; }
+  .pc-t { font-weight: 700; font-size: 0.9375rem; margin-bottom: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  .grid { stroke: #111111; stroke-opacity: 0.15; }
+  .zero { stroke: #111111; stroke-width: 1.5; }
+  .ax { font-size: 12px; fill: #111111; font-variant-numeric: tabular-nums; }
+  .end { font-size: 12px; font-weight: 700; fill: #111111; }
+</style>
