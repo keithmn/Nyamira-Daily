@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { validatePrices } from '../../src/lib/prices.js';
 import { photosFromPlaceVisits, mergePhotos, fromPlaceVisits, fromRoadChecks, fromMarketPrices, fromSheetEvents, fromSheetVideos, fromSiteReports, merge, resolveChain } from './sync.mjs';
 import { validateEvents } from '../../src/lib/places.js';
 
@@ -31,6 +32,8 @@ test('road checks and market prices', () => {
     price: [{ 'price/item': 'maize', 'price/unit': 'kg', 'price/quantity': '1', 'price/price_ksh': '60', 'price/seller': 'trader' }] }]);
   assert.equal(prices[0].price_ksh, 60);
   assert.equal(prices[0].name, 'Nyamira market');
+  assert.doesNotThrow(() => validatePrices(prices)); // chain, unit, item, date, source and label are all present
+  assert.throws(() => validatePrices([{ ...prices[0], source: '' }]), /source/);
 });
 
 test('sheet rows count only once reviewed; videos must name real places', () => {

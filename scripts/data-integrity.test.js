@@ -108,3 +108,14 @@ test('land chain: every place with a ward gets a place link in its chain', () =>
 test('land chain: wards.json subCounty is the register constituency', () => {
   for (const w of J('src/data/wards.json')) assert.equal(w.subCounty, regWard.get(w.slug)?.constituency, `${w.slug} subCounty`);
 });
+
+test('every published market price has a source, a date, a unit, an evidence label, a reviewer and a ward chain (decision #155)', async () => {
+  const { validatePrices } = await import('../src/lib/prices.js');
+  const list = J('src/data/living/prices.json');
+  assert.ok(Array.isArray(list));
+  assert.doesNotThrow(() => validatePrices(list));
+  for (const p of list) {
+    assert.ok(p.source && p.observed_on && p.unit && p.reviewed_by, `price without source, date, unit or reviewer: ${JSON.stringify(p).slice(0, 80)}`);
+    assert.equal(regWard.get(p.ward)?.county, p.county, `${p.ward} county`);
+  }
+});

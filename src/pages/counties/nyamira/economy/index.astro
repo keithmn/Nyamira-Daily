@@ -10,7 +10,8 @@ import { fig, shortTitle } from '../../../../lib/county-registry.js';
 import N from '../../../../data/ngcdf.json';
 import T from '../../../../data/teamilk.json';
 import { contracts, groups } from '../../../../lib/contracts.js';
-import prices from '../../../../data/living/prices.json';
+import EconomyCountyMap from '../../../../components/map/EconomyCountyMap.astro';
+import { priceRows, unitLabel } from '../../../../lib/prices.js';
 
 const S = 'ke.fy2025-26.spent.county.nyamira';
 const eqGot = fig(`${S}.equitable-share-received`);
@@ -35,9 +36,11 @@ const latestTea = Object.values(T.tea.reduce((acc, r) => { if (r.measure === 'bo
 const teaSrc = (id) => T.sources.find((s) => s.id === id);
 
 // Market prices from the field form (fieldwork/README.md): the latest price per item and unit
-const latestPrices = Object.values(prices.reduce((acc, p) => { const k = `${p.item}|${p.unit}`; if (!acc[k] || p.observed_on > acc[k].observed_on) acc[k] = p; return acc; }, {}));
+const latestPrices = priceRows().filter((r) => r.county === 'nyamira'); // one row per Nyamira market, item and unit; Kisii prices are never mixed in
 ---
 <MoneyShell title="The Nyamira economy: county and national money" lead="The money that comes into Nyamira, where it comes from, and how it moves. Each figure has its source. County money, national money and what households earn are different things, so we never add them together." crumbs={[{ href: '/counties/nyamira/economy/', label: 'The economy' }]}>
+  <div style="margin-bottom:32px"><EconomyCountyMap id="economy-map" /></div>
+
   <section class="stack" aria-labelledby="in">
     <h2 id="in">Money coming in</h2>
     <div class="table-box"><table class="cards">
@@ -78,10 +81,11 @@ const latestPrices = Object.values(prices.reduce((acc, p) => { const k = `${p.it
       <p>No market prices recorded yet. Our field team records them on market days with the market prices form.</p>
     ) : (
       <div class="table-box"><table class="cards">
-        <thead><tr><th>Item</th><th class="num">Price</th><th>Unit</th><th>Seen</th><th>Label</th></tr></thead>
-        <tbody>{latestPrices.map((p) => <tr><td>{p.item}</td><td class="num" data-label="Price">{ksh(p.price_ksh / (p.quantity || 1))}</td><td data-label="Unit">per {p.unit}</td><td data-label="Seen">{p.observed_on}</td><td data-label="Label"><EvidenceLabel kind={p.evidence} /></td></tr>)}</tbody>
+        <thead><tr><th>Market</th><th>Item</th><th class="num">Price</th><th>Unit</th><th>Seen</th><th>Label</th></tr></thead>
+        <tbody>{latestPrices.map((p) => <tr><td>{p.market}</td><td data-label="Item">{p.itemName}</td><td class="num" data-label="Price">{ksh(p.latest)}</td><td data-label="Unit">per {unitLabel[p.unit]}</td><td data-label="Seen">{p.date}</td><td data-label="Label"><EvidenceLabel kind={p.evidence} /></td></tr>)}</tbody>
       </table></div>
     )}
+    <p class="small"><a href="/counties/economy/prices/">Market prices by market, over time, with the map</a></p>
   </section>
 
   <section class="stack" style="margin-top:32px" aria-labelledby="missing">

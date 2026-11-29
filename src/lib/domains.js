@@ -102,7 +102,7 @@ export const pagePrefixes = {
   '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
   '/counties/environment': 'environment', '/alerts': 'environment', // /alerts is the old address (redirects)
   '/counties/nyamira/money': 'money', '/counties/money': 'money',
-  '/counties/nyamira/economy': 'economy',
+  '/counties/nyamira/economy': 'economy', '/counties/economy': 'economy',
   // Stories layer
   '/stories': 'stories', '/fact-check': 'stories', '/people': 'stories',
   // Contribute layer
@@ -181,7 +181,7 @@ export const nav = [
       { label: 'Revenue', path: '/counties/nyamira/money/revenue/' }, { label: 'Budget since 2013', path: '/counties/nyamira/money/budget-history/' },
       { label: 'Contracts', path: '/counties/nyamira/money/contracts/' }, { label: 'Budget simulator', path: '/counties/nyamira/money/budget-simulator/' }] },
     { label: 'Economy', domain: 'economy', pages: [
-      { label: 'The economy', path: '/counties/nyamira/economy/' }, { label: 'Farming', path: '/counties/nyamira/economy/farming/' }, { label: 'Prices', planned: true }] },
+      { label: 'Economy and business', path: '/counties/economy/' }, { label: 'The economy', path: '/counties/nyamira/economy/' }, { label: 'Farming', path: '/counties/nyamira/economy/farming/' }, { label: 'Market prices', path: '/counties/economy/prices/' }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
       { label: 'Environment and climate', path: '/counties/environment/' }, { label: 'Alerts', path: '/counties/environment/alerts/' },
       { label: 'Rainfall and forecast', planned: true }, { label: 'Landslides and floods', planned: true }] },

@@ -58,7 +58,7 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 | M1 | The `MapHero` component and layer registry; the Home, counties, county and ward heroes from existing boundaries | **Done** 29 Nov 2026 (decision #147) |
 | M2 | Money and population choropleths per county; place points by type | **Done** 29 Nov 2026 (decision #151) |
 | M3 | Place profiles from Kobo, with the photo review queue and photo heroes | **Done** 29 Nov 2026 (decision #153): profile fields in the place-visit form, `photos.json` review file, `npm run photos:process`, photo hero and ward photo strip, `docs/PLACE_PHOTOS.md`. Share images from photos: follow-up |
-| M4 | Economy layers (markets, prices, value chains) as data arrives | |
+| M4 | Economy layers (markets, prices, value chains) as data arrives | **Done as far as data allows** 29 Nov 2026 (decision #155): layer `market-prices` (Ink dots for markets with a reviewed price, wards without one hatched, every ward hatched while none exists); `/counties/economy/prices/`; Nyamira economy and farming pages show the county outline (tea factories carry no ward in `teamilk.json`). Value chains: not started, no data. |
 
 ## M0: licence audit (29 Nov 2026)
 

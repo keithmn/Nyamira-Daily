@@ -10,9 +10,11 @@ import { choroplethFor, formatValue } from './choropleth-data.js';
 import { classLabel } from './choropleth.js';
 import { places as placeModel } from './places.js';
 import { scales } from './map-layers.js';
+import { marketPoints, itemLabel } from './prices.js';
 
 const regBySlug = new Map(register.wards.map((w) => [w.slug, w]));
 const countyName = { kisii: 'Kisii County', nyamira: 'Nyamira County' };
+const itemName = (k) => (itemLabel[k] ?? k).toLowerCase();
 const NUM = /-?\d+(?:\.\d+)?/g;
 
 const coords = (d) => {
@@ -109,7 +111,12 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     label = `${r.name} Ward, ${r.constituency} Constituency, ${countyName[r.county]}`;
   }
   const zoomed = extent === 'ward' || extent === 'point';
-  const gap = Boolean(L.missing_state?.all); // an environment layer with no published measure: every ward is hatched
+  // Market prices (decision #155): Ink dots for markets that have observations; a ward with none is hatched.
+  const pm = layer === 'market-prices' ? (() => {
+    const markers = marketPoints().filter((p) => extent === 'gusii' || p.county === county);
+    return { markers, wards: new Set(markers.map((p) => p.ward)) };
+  })() : null;
+  const gap = Boolean(L.missing_state?.all) || Boolean(pm && pm.markers.length === 0); // no published measure: every ward is hatched
   const decimals = zoomed ? 1 : 0;
   const ch = L.rate ? choroplethFor(layer, county) : null;
 
@@ -162,6 +169,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
       d: roundPath(gw.d, decimals), cx: Number(gw.cx), cy: Number(gw.cy),
       href: `/counties/wards/${s}/`,
       ...(ch && role === 'focus' ? chWard(s) : {}),
+      ...(pm && role === 'focus' ? { noData: !pm.wards.has(s) } : {}),
     };
   };
 
@@ -233,7 +241,12 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     }
   }
 
-  if (gap) alt += ` ${L.title}: no measure is published yet, so every ward is hatched as not yet collected. No value is shown or implied.`;
+  if (pm) {
+    if (!pm.markers.length) alt += ' Market prices: none has been collected yet, so every ward is hatched as not yet collected. No price is shown or implied.';
+    else alt += ` Market prices: ${pm.markers.length} market${pm.markers.length === 1 ? ' has' : 's have'} recorded prices, marked with Ink dots: ${listWords(pm.markers.map((p) => `${p.name} (${p.wardName} Ward; ${itemName(p.rows[0].item)} ${p.rows[0].latest} shillings per ${p.rows[0].unit} on ${p.rows[0].date})`))}. Wards with no market price are hatched as not yet collected.`;
+  }
+
+  if (gap && !pm) alt += ` ${L.title}: no measure is published yet, so every ward is hatched as not yet collected. No value is shown or implied.`;
 
   return {
     extent, layer: L, gap, label, view, decimals,
@@ -259,6 +272,7 @@ export function heroModel({ extent = 'gusii', county, constituency, ward, point,
     groupLabels,
     nbCounties,
     places,
+    prices: pm,
     choro,
     marker,
     alt: alt.trim(),

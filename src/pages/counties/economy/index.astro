@@ -1,0 +1,43 @@
+---
+// Economy and business, county chooser (decision #155; domain 6; brief 5.1, 6.3). Kept apart from public money
+// (domain 5): this is what households, farmers and traders earn and pay, from their own sources; public money is what
+// the county government budgets and spends. The two are never added together (docs/HIERARCHY.md).
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { counties } from '../../../county.js';
+import { menuCrumbs } from '../../../nav.js';
+import { byId } from '../../../lib/domains.js';
+import { priceRows } from '../../../lib/prices.js';
+
+const domain = byId.economy;
+const rows = priceRows();
+const rowsFor = [...counties].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ ...c, loaded: c.slug === 'nyamira', prices: rows.filter((r) => r.county === c.slug).length }));
+---
+<Base title="Economy and business" description="Farm prices, tea, milk and markets in Kisii and Nyamira counties, one county at a time. Nyamira's pages are here; Kisii's are not collected yet.">
+  <PageHead eyebrow={domain.kicker} title="Economy and business" lead="What farmers, traders and households earn and pay in Kisii and Nyamira counties: tea, milk and market prices. Choose a county." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/counties/economy/')]} />
+  <div class="stack-lg" style="margin-top:16px">
+    <ul class="cards-list" style="list-style:none;padding:0;display:grid;gap:12px">
+      {rowsFor.map((c) => (
+        <li class="card">
+          <h2>{c.countyName}</h2>
+          {c.loaded ? (
+            <p><a href={`/counties/${c.slug}/economy/`}>{c.countyName}'s economy</a> (tea, farming and county-level figures) &middot; <a href={`/counties/${c.slug}/economy/farming/`}>Farming</a></p>
+          ) : (
+            <p class="muted">Not yet collected. We do not add one county's figures to another's.</p>
+          )}
+          <p class="small muted">{c.prices ? `${c.prices} market price series recorded.` : 'Market prices: not yet collected.'}</p>
+        </li>
+      ))}
+    </ul>
+
+    <section class="stack" aria-labelledby="prices">
+      <h2 id="prices">Market prices</h2>
+      <p>What maize, beans, milk and other produce sold for at a market, by market and over time. Collected by field reporters with the market prices form. <a href="/counties/economy/prices/">Market prices, with the map</a></p>
+    </section>
+
+    <section class="stack" aria-labelledby="apart">
+      <h2 id="apart">Economy and business, and public money</h2>
+      <p>This section is about <strong>economy and business</strong>: market prices, tea and milk, and what farmers and households earn. <strong>Public money</strong> is a separate section: what a county government budgets, spends and raises. We never add the two together. <a href="/counties/money/">Public money, county by county</a></p>
+    </section>
+  </div>
+</Base>

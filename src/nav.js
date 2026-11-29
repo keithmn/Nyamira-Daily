@@ -61,9 +61,10 @@ export const navTree = [
       { href: '/counties/nyamira/money/contracts/', label: 'Contracts', icon: 'source' },
       { href: '/counties/nyamira/money/budget-simulator/', label: 'Budget simulator', icon: 'chart' }] },
     { label: 'Economy', domain: 'economy', pages: [
-      { href: '/counties/nyamira/economy/', label: 'The economy', icon: 'chart' },
+      { href: '/counties/economy/', label: 'Economy and business', icon: 'chart' },
+      { href: '/counties/nyamira/economy/', label: 'The economy' },
       { href: '/counties/nyamira/economy/farming/', label: 'Farming', icon: 'farming' },
-      { label: 'Prices', planned: true }] },
+      { href: '/counties/economy/prices/', label: 'Market prices', icon: 'money' }] },
     { label: 'Environment and climate', domain: 'environment', pages: [
       { href: '/counties/environment/', label: 'Environment and climate', icon: 'map' },
       { href: '/counties/environment/alerts/', label: 'Alerts', icon: 'alert' },
