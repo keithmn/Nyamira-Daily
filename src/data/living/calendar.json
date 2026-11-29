@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "Market days and approved ceremonies for the Calendar (decision #156). Only real entries with a source: never add a date from memory or hearsay. Each item: id, title, kind (market or ceremony; sittings, participation, budget and election dates come from their own sources), date, or start and end (YYYY-MM-DD), county (kisii or nyamira), ward (optional, a slug from ward-register.json), source, source_url, evidence (official, verified, audit or unverified). A ceremony needs council_approved_ref (the Knowledge Council's approval reference) or it is not shown and the build fails. The rules are in src/lib/calendar.js.",
+  "items": []
+}

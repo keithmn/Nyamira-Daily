@@ -73,7 +73,7 @@ export const dataFileDomains = {
   leaders: 'governance', constitution: 'governance', asks: 'governance', assembly: 'governance',
   census: 'governance', 'census-social': 'governance', // population sits in governance (brief 5.2)
   reports: 'governance', topics: 'governance', counties: 'governance',
-  'living/events': 'governance', 'living/photos': 'governance', 'living/new-places': 'governance', 'living/now': 'governance', 'living/assembly': 'governance',
+  'living/events': 'governance', 'living/photos': 'governance', 'living/new-places': 'governance', 'living/now': 'governance', 'living/assembly': 'governance', 'living/calendar': 'calendar',
   // 5 public money
   money: 'money', 'budget-sectors': 'money', 'budget-steps': 'money', audit: 'money', contracts: 'money',
   wardspend: 'money', 'ward-places': 'money', ngcdf: 'money', // ngcdf is national money, labelled national
@@ -109,7 +109,7 @@ export const pagePrefixes = {
   '/about/contribute': 'contribute',
   // Trust and about
   '/about': 'trust', '/api': 'trust', '/files': 'trust', '/review': 'trust',
-  // Calendar (page not built yet)
+  // Calendar layer (decision #156)
   '/calendar': 'calendar',
 };
 
@@ -196,7 +196,8 @@ export const nav = [
     { label: 'Gusii Daily', domain: 'trust', pages: [
       { label: 'About Gusii Daily', path: '/about/' }, { label: 'Contact', path: '/about/contact/' },
       { label: 'Careers', path: '/about/careers/' }, { label: 'Partners', path: '/about/partners/' },
-      { label: 'Contribute', path: '/about/contribute/', domain: 'contribute' }] },
+      { label: 'Contribute', path: '/about/contribute/', domain: 'contribute' },
+      { label: 'Calendar', path: '/calendar/', domain: 'calendar' }] },
     { label: 'Trust', domain: 'trust', pages: [
       { label: 'Data and licences', path: '/about/licences/' }, { label: 'Rules and privacy', path: '/about/rules/' },
       { label: 'Corrections', path: '/about/corrections/' }, { label: 'Glossary', path: '/about/glossary/' }, { label: 'Brand', path: '/about/brand/' }] },

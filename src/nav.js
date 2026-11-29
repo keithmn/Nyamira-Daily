@@ -88,7 +88,8 @@ export const navTree = [
       { href: '/about/contact/', label: 'Contact', icon: 'question' },
       { href: '/about/careers/', label: 'Careers', icon: 'people' },
       { href: '/about/partners/', label: 'Partners', icon: 'data' },
-      { href: '/about/contribute/', label: 'Contribute', icon: 'takepart', domain: 'contribute' }] },
+      { href: '/about/contribute/', label: 'Contribute', icon: 'takepart', domain: 'contribute' },
+      { href: '/calendar/', label: 'Calendar', icon: 'calendar', domain: 'calendar', also: ['/calendar/'] }] },
     { label: 'Trust', domain: 'trust', pages: [
       { href: '/about/licences/', label: 'Data and licences', icon: 'data' },
       { href: '/about/rules/', label: 'Rules and privacy', icon: 'source' },

@@ -1,0 +1,20 @@
+---
+// "Coming up" block on the Home page (decision #156): the next five dated items from src/lib/calendar.js.
+import CalendarList from './CalendarList.astro';
+import { upcoming } from '../lib/calendar.js';
+const items = upcoming(5);
+---
+<section class="fg-band fg-band-white" aria-labelledby="coming-h">
+  <div class="wrap">
+    <header class="fg-sec-head">
+      <span class="fg-kicker">Calendar</span>
+      <h2 id="coming-h">Coming up in <span class="fg-hl">Kisii and Nyamira counties</span></h2>
+    </header>
+    {items.length > 0
+      ? <CalendarList items={items} />
+      : <p class="callout"><span>Nothing dated yet. Public participation sittings, assembly sessions and budget dates appear here when they are published.</span></p>}
+    <div class="fg-center-actions">
+      <a class="fg-outline-btn" href="/calendar/">See all dates</a>
+    </div>
+  </div>
+</section>

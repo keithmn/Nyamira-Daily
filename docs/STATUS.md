@@ -7,6 +7,9 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 Build item 18. **Built:** `/counties/economy/` (county chooser, first in the Economy nav group; economy kept apart from public money) and `/counties/economy/prices/` (map hero with market dots, sortable table, static line charts per county, item and unit with 2+ dated prices, "Not yet collected" state with how prices are collected); `src/lib/prices.js` (validation, per-unit price, middle price per day, markers); layer `market-prices` in `map-layers.js`; `PriceChart.astro`; `EconomyCountyMap.astro` on the Nyamira economy and farming pages. The sync now validates price records (chain, unit, item, date, source, label, reviewer); data-integrity test added. Kobo form unchanged.
 - **Data:** `prices.json` is still empty, so the pages show the empty state. Checked with a temporary synthetic file (removed) at 375 and 1440 px: no sideways scroll, no script errors.
 - **Not done:** ward-level economy measures (tea factories have no ward in the sources); value chains; Kisii economy pages.
+## Calendar (29 Nov 2026, branch feat/r6-calendar, decision #156)
+
+Build item 19. **Built:** `src/lib/calendar.js` (+ tests), `src/data/living/calendar.json` (empty, validated), Home block `ComingUp.astro`, `/calendar/` page and `/calendar/gusii-daily-dates.ics`, About menu entry, registry and search. **Today it shows:** budget deadlines and the 2027 election dates; no dated assembly notice is on file (all current notices state no date). **Not done:** no market days or ceremonies (no sourced entries); ward-level items wait for entries. Checked at 375 and 1440 px: no sideways scroll, no script errors.
 
 ## Learn Ekegusii and Land and nature (29 Nov 2026, branch feat/r6-gusii, decision #154)
 

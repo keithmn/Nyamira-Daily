@@ -1,0 +1,37 @@
+---
+// One list of dated items (decision #156), used by the Home block and the Calendar page. Static: no script.
+// Each row: date, what, which county (and ward), the domain, the source link and its evidence label.
+import EvidenceLabel from './EvidenceLabel.astro';
+import { dateText, placeLabel } from '../lib/calendar.js';
+interface Props { items: any[] }
+const { items } = Astro.props;
+const external = (u: string) => /^https?:/.test(u);
+---
+<ol class="cal-list">
+  {items.map((it) => (
+    <li class="cal-item">
+      <div class="cal-date">
+        {it.date
+          ? <time datetime={it.date}>{dateText(it).replace(' (date to confirm)', '')}</time>
+          : <span>Date not stated in the listing</span>}
+        {it.toConfirm && <span class="cal-confirm">Date to confirm</span>}
+      </div>
+      <div class="cal-body">
+        <strong class="cal-title">{it.title}</strong>
+        <p class="small muted cal-meta">{placeLabel(it)} · {it.kindLabel} · {it.domainLabel}</p>
+        {it.note && it.note !== 'Date not stated in the listing' && <p class="small cal-note">{it.note}</p>}
+        {it.venue && <p class="small cal-note">Venue: {it.venue}</p>}
+        <p class="small cal-src">Source: <a href={it.sourceUrl} rel={external(it.sourceUrl) ? 'noopener' : undefined}>{it.source}</a> <EvidenceLabel kind={it.evidence} /></p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .cal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cal-item { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 4px 20px; background: var(--nd-white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cal-date { font-weight: 700; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .cal-confirm { font-size: 0.78rem; font-weight: 600; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; }
+  .cal-body p { margin: 4px 0 0; }
+  .cal-title { display: block; overflow-wrap: anywhere; }
+  @media (max-width: 560px) { .cal-item { grid-template-columns: minmax(0, 1fr); } }
+</style>
