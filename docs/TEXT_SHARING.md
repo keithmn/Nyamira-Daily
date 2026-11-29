@@ -16,8 +16,10 @@ Neither page has fields for a word and its meaning, a sensitivity choice or a cr
 The gusii-ai intake (`gusii_ai/text/intake.py`, `gusii-ai text import`) reads one CSV, the same for every channel (build brief, format 3), with exactly these columns:
 
 ```
-submitted_at, channel, kind, text_guz, meaning_en, context, contributor_ref, wants_credit, credit_name, consent_version, sensitivity_hint
+submitted_at, channel, kind, text_guz, meaning_en, context, contributor_ref, wants_credit, credit_name, consent_version, sensitivity_hint, consent_scopes
 ```
+
+`consent_scopes` is the one optional column (the intake accepts files without it). Everything else is required.
 
 | Column | Values |
 |---|---|
@@ -28,16 +30,31 @@ submitted_at, channel, kind, text_guz, meaning_en, context, contributor_ref, wan
 | `wants_credit` / `credit_name` | `credit_name` only when `wants_credit` is `yes`; the intake moves it to a restricted credits file. |
 | `consent_version` | Which consent wording the person agreed to. No consent version, no storage. |
 | `sensitivity_hint` | `public`, `restricted`, `council`, `unsure` |
+| `consent_scopes` | Optional. The person's own choices, semicolon-separated: `keep_review;dictionary_publication;spellcheck;internal_training;research_licence;commercial_licence`. `keep_review` is required (a row with scopes but no `keep_review` is refused). The intake allows a use only if the consent version **and** the row both include it; blank or missing means the version's scopes, as before. See `docs/TEXT_CONSENT.md` in the gusii-ai repo. |
 
 **No phone numbers or emails in this CSV, ever.** Contact details, if a channel has them, stay in that channel's own restricted store. The intake refuses any row that looks like it contains one; our export leaves such rows out first and counts them.
 
 ## Channel 1: the Kobo form (ready)
 
 - Form: **Gusii Daily: share a word, proverb or story**, sources in `fieldwork/kobo/text-share/`, built with `npm run fieldwork:forms -- --only text-share` into `fieldwork/kobo/text-share.xlsx`. Upload it to KoboToolbox like the other forms (`fieldwork/README.md`). It can be shared as a web link (Kobo's Enketo web form), so it works for the public and the field team.
-- It asks: what kind, the Ekegusii text, the meaning in English (optional), when it is used (optional), whether anyone can hear it (sensitivity), a contributor code (field team only), whether to credit by name, the name, the consent and a privacy check. It does not ask for a phone number, email, ward or age. Text fields refuse anything that looks like a phone number or email.
+- It asks: what kind, the Ekegusii text, the meaning in English (optional), when it is used (optional), whether anyone can hear it (sensitivity), a contributor code (field team only), whether to credit by name, the name, then the layered consent (below) and a privacy check. It does not ask for a phone number, email, ward or age. Text fields refuse anything that looks like a phone number or email.
 - Labels are English only. **TODO(guz-reviewer):** add `label::Ekegusii (guz)` columns written by a fluent speaker; **TODO(sw-reviewer):** add `label::Kiswahili (sw)` columns checked by a native speaker. Never machine-translate them.
-- Consent: the `consent_share` wording is version `kobo-text-share-v1` (`CONSENT_VERSION` in `scripts/knowledge/text-share-csv.mjs`). Change both together, and bump the version, if the wording changes. **Needs a lawyer** to check the wording against the privacy notice before the form goes live.
-- Export: `node scripts/knowledge/text-share-csv.mjs --out <path outside this repo>/kobo-YYYYMMDD.csv` with `KOBO_TOKEN` and `KOBO_TEXT_SHARE` (the form's asset id) set, or `--from-file <Kobo JSON export>`. It writes the format above, leaves out submissions marked Not approved in Kobo, without consent, or with contact details, and refuses to write inside this repository (the text is community data, not website code). Then, in gusii-ai: `gusii-ai text import <file.csv>`.
+- Consent, version `kobo-text-share-v2` (`CONSENT_VERSION` in `scripts/knowledge/text-share-csv.mjs`; form version `2026113001`). **DRAFT for counsel: not approved, do not publish the form until the owner and a Kenyan lawyer approve it.** Modelled on the voice consent form: each use is its own choice, none is pre-ticked, a blank means no.
+  1. `adult_18`, required: "I am 18 or older."
+  2. `consent_keep_review`, required (scope `keep_review`): Gusii Daily may keep the entry and have a fluent speaker review it.
+  3. `consent_scopes`, a multiple-choice question, nothing selected to start with:
+
+     | Choice (scope key) | Wording on the form |
+     |---|---|
+     | `dictionary_publication` | Show it in the dictionary and on Gusii Daily, if reviewers say anyone can read it. |
+     | `spellcheck` | Use the word for the spellchecker word list. |
+     | `internal_training` | Use it to train our language models (the Gusii AI). We cannot promise any result. |
+     | `research_licence` | Share it with universities and researchers under a licence. |
+     | `commercial_licence` | Share it with companies under a licence. |
+  4. Notes on the form: the right to withdraw at any time (it stops future use, new dictionary pages, word lists, training and licences; models already trained are not retrained and what is already published or shared cannot be fetched back), and that nothing about clans, medicine or seeds is used before the Gusii Knowledge Council approves it.
+  Change the wording and `CONSENT_VERSION` together, and bump the version, whenever the consent wording changes. Kobo returns the multiple choice as space-separated keys; the export joins them with semicolons and always puts `keep_review` first.
+- **The old v1 form is retired.** Its single tick ("keep this, have it reviewed, publish it in the database") never covered training the AI or licensing, and one `consent_version` could not carry a person's separate choices. Entries collected under `kobo-text-share-v1` (if any) can be used only for what v1 covered; do not reuse the v1 form. The intake still reads old CSVs (no `consent_scopes`).
+- Export: `node scripts/knowledge/text-share-csv.mjs --out <path outside this repo>/kobo-YYYYMMDD.csv` with `KOBO_TOKEN` and `KOBO_TEXT_SHARE` (the form's asset id) set, or `--from-file <Kobo JSON export>`. It writes the format above, leaves out submissions marked Not approved in Kobo, without the 18+ or keep-and-review confirmation, or with contact details, and refuses to write inside this repository (the text is community data, not website code). Then, in gusii-ai: `gusii-ai text import <file.csv>`.
 
 ## Channel 2: a Google Sheet tab (for WhatsApp and field notes)
 

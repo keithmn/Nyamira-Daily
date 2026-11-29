@@ -2,7 +2,8 @@
 // "Gusii Daily: share a word, proverb or story" (fieldwork/kobo/text-share/) into the shared CSV that the gusii-ai
 // text intake reads (build brief, format 3):
 //   submitted_at, channel, kind, text_guz, meaning_en, context, contributor_ref, wants_credit, credit_name,
-//   consent_version, sensitivity_hint
+//   consent_version, sensitivity_hint, consent_scopes
+// (consent_scopes is optional for the intake; this form always writes it. Layered consent, docs/TEXT_SHARING.md.)
 // No phone numbers or emails: a submission with what looks like one in any exported field is left out (it stays in
 // Kobo for a reviewer) and counted. Submissions marked "Not approved" in Kobo are left out. The output holds
 // community Ekegusii text, so it is never written inside this repository: pass --out with a path outside it
@@ -15,9 +16,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const COLUMNS = ['submitted_at', 'channel', 'kind', 'text_guz', 'meaning_en', 'context', 'contributor_ref', 'wants_credit', 'credit_name', 'consent_version', 'sensitivity_hint'];
-// Bump when the consent wording in fieldwork/kobo/text-share/survey.csv (consent_share) changes.
-export const CONSENT_VERSION = 'kobo-text-share-v1';
+export const COLUMNS = ['submitted_at', 'channel', 'kind', 'text_guz', 'meaning_en', 'context', 'contributor_ref', 'wants_credit', 'credit_name', 'consent_version', 'sensitivity_hint', 'consent_scopes'];
+// Bump when the consent wording in fieldwork/kobo/text-share/survey.csv (consent_keep_review, consent_scopes) changes.
+// v1 (one yes/no, no training or licensing) is retired.
+export const CONSENT_VERSION = 'kobo-text-share-v2';
+// The scope keys the form can carry; the same keys gusii-ai reads (docs/TEXT_CONSENT.md there).
+export const SCOPE_KEYS = ['keep_review', 'dictionary_publication', 'spellcheck', 'internal_training', 'research_licence', 'commercial_licence'];
+// Kobo gives a select_multiple as space-separated values; keep_review comes from the required acknowledgement.
+export const scopesFrom = (s) => ['keep_review', ...String(s.consent_scopes ?? '').split(/[\s;,]+/).filter((k) => k && k !== 'keep_review' && SCOPE_KEYS.includes(k))].filter((k, i, a) => a.indexOf(k) === i).join(';');
 const KINDS = new Set(['word', 'proverb', 'name', 'story', 'song', 'saying', 'other']);
 const SENS = new Set(['public', 'restricted', 'council', 'unsure']);
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
@@ -30,13 +36,13 @@ export function toRows(submissions) {
   const rows = []; const skipped = { contact: 0, not_approved: 0, no_consent: 0, bad: 0 };
   for (const s of submissions) {
     if (s?._validation_status?.uid === NOT_APPROVED) { skipped.not_approved++; continue; }
-    if (!agreed(s.consent_share) || !agreed(s.privacy_ok)) { skipped.no_consent++; continue; }
+    if (!agreed(s.adult_18) || !agreed(s.consent_keep_review) || !agreed(s.privacy_ok)) { skipped.no_consent++; continue; }
     const wants = s.wants_credit === 'yes' ? 'yes' : 'no';
     const row = {
       submitted_at: s._submission_time || s.end || s.today || '', channel: 'kobo', kind: s.kind, text_guz: String(s.text_guz ?? '').trim(),
       meaning_en: String(s.meaning_en ?? '').trim(), context: String(s.context ?? '').trim(), contributor_ref: String(s.contributor_ref ?? '').trim(),
       wants_credit: wants, credit_name: wants === 'yes' ? String(s.credit_name ?? '').trim() : '', consent_version: CONSENT_VERSION,
-      sensitivity_hint: SENS.has(s.sensitivity_hint) ? s.sensitivity_hint : 'unsure',
+      sensitivity_hint: SENS.has(s.sensitivity_hint) ? s.sensitivity_hint : 'unsure', consent_scopes: scopesFrom(s),
     };
     if (!KINDS.has(row.kind) || !row.text_guz) { skipped.bad++; continue; }
     if (COLUMNS.some((c) => c !== 'submitted_at' && hasContact(row[c]))) { skipped.contact++; continue; }
@@ -72,7 +78,7 @@ export async function main(argv = process.argv.slice(2)) {
   const { rows, skipped } = toRows(subs);
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, toCsv(rows));
-  console.log(`Wrote ${rows.length} rows to ${out}. Left out: ${skipped.contact} with contact details (still in Kobo for a reviewer), ${skipped.not_approved} not approved, ${skipped.no_consent} without consent, ${skipped.bad} incomplete.`);
+  console.log(`Wrote ${rows.length} rows to ${out}. Left out: ${skipped.contact} with contact details (still in Kobo for a reviewer), ${skipped.not_approved} not approved, ${skipped.no_consent} without the 18+ or keep-and-review confirmation, ${skipped.bad} incomplete.`);
   return 0;
 }
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
