@@ -16,7 +16,7 @@ Owner, 29 Nov 2026. **The map is one of Gusii Daily's critical builds, almost as
 | Home | Both counties, all 65 wards | The headline figure per ward, or the ward picker |
 | Counties hub | Both counties | Kisii and Nyamira outlined, wards inside, constituency lines |
 | A county | That county, zoomed | Its wards; the neighbouring county faded |
-| A constituency | That constituency, zoomed | Its wards |
+| A constituency | That constituency, zoomed (`/counties/<county>/<constituency-slug>/`, decision #160) | Its wards, with registered voters (2022) |
 | A ward | **That ward, zoomed in** | Its boundary, its places by type, neighbouring wards faded; the place profile photo strip below when photos exist |
 | A place (clinic, school, road, market, water point) | **Its profile photo** when one is approved; otherwise the ward map zoomed to the place's point | Status and condition label from the latest field visit |
 | Public money (budget, spending, projects) | **Choropleth of ward figures** | Ward allocations or spending per ward, one county at a time (Kisii and Nyamira never on one shared scale unless the same source and year allow it), with the evidence label |
@@ -102,7 +102,7 @@ Adjacent steps differ by only 1.28, 1.43 and 2.05 to 1, so **fills alone do not 
 - **`src/lib/map-layers.js`:** the layer registry with the brief 7.7 fields, the colour scales, the gap state, the geometry sources and the attribution lines. Registered: `ward-outline` and `osm-places`. Choropleths are added here in M2.
 - **Heroes now in place:** Home (both counties, with the "Find your ward" picker and the 65-ward list by constituency right under the map, owner decision 8); `/counties/` (both counties); `/counties/kisii/` and `/counties/nyamira/` (that county zoomed, constituency lines, the other county faded); every ward page `/counties/wards/<slug>/` (that ward zoomed, OpenStreetMap places, touching wards faded and named). Place pages keep their hero until M3. `/counties/map/` keeps `AtlasMap` (pan and zoom views; moving it is an M2 job).
 - **Sizes (gzipped, measured on the build):** Home hero about 14 KB, `/counties/` 14 KB, Kisii 13 KB, Nyamira 11 KB, ward heroes 2 to 3 KB. All under the 30 KB budget.
-- **Not done in M1:** places by type (all points use one Ink symbol; M2); constituency pages (the extent works, no page exists yet); a real low-end Android and screen-reader pass (to do before M2 ships).
+- **Not done in M1:** places by type (all points use one Ink symbol; M2); constituency pages (built later: decision #160, below); a real low-end Android and screen-reader pass (to do before M2 ships).
 
 ## M2: what was built (29 Nov 2026, decision #151)
 
@@ -110,6 +110,12 @@ Adjacent steps differ by only 1.28, 1.43 and 2.05 to 1, so **fills alone do not 
 - **Layers:** `voters-share` (share of the county's registered voters per ward; IEBC 2022, official) and `ward-budget-per-voter` (Nyamira FY2025/26 ward-coded budget lines per registered voter, minimum 1,000 voters; Kisii is all "Not yet collected"). Both carry the brief 7.7 fields. Data in `src/lib/choropleth-data.js`.
 - **`MapHero`** accepts the choropleth layers with `extent="county"`; the legend, the unit line and the text alternative (highest and lowest three wards) come from the model. **`RateMap.astro`** adds the source line with the evidence label, a note slot and the sortable table (a tiny progressive-enhancement script; the table reads fine without it).
 - **Place points by type:** Ink shapes, never hue (triangle school, cross health, diamond place of worship, square market, circle village, centre or other), each in the legend with its count. Places from the places model with coordinates that OSM lacks are added as "other"; nothing is drawn twice. Roads and projects have no coordinates, so they are not drawn.
-- **Where:** `/counties/nyamira/money/` (hero: Nyamira per voter; Kisii hatched in a toggle), `/counties/population/` (voters by ward per county). Not done: `/counties/map/` stays AtlasMap.
+- **Where:** `/counties/nyamira/money/` (hero: Nyamira per voter; Kisii hatched in a toggle), `/counties/population/` (voters by ward per county). `/counties/map/` got its layer switch later (decision #160, below).
 - **Sizes (gzipped hero markup):** 12.4 to 14.2 KB per county hero; ward heroes 3.1 KB. All under 30 KB.
 - **Population page:** the census has no ward figures, so the ward maps show registered voters and say so; ward population fields stay null.
+
+## Round 7: constituency pages, the layer switch, place share images (29 Nov 2026, decision #160)
+
+- **Constituency pages:** `src/pages/counties/[county]/[constituency].astro` makes 13 pages (`/counties/nyamira/west-mugirango/`, `/counties/kisii/bobasi/`, ...). Each has the constituency map hero (`MapHero extent="constituency"`), its wards with IEBC code, registered voters (2022, IEBC register) and "public places listed" (Nyamira only; Kisii "Not yet collected"), breadcrumbs Counties / County / Constituency, the county named, a "what is not here yet" note and links to the other constituencies of the same county. It never compares the two counties. `constituencyHref` in `src/lib/hierarchy.js` returns the page address, so ward and place breadcrumbs link to it; the county pages link to it too.
+- **Layer switch (`src/components/map/LayerSwitch.astro`, used by `/counties/map/`):** radio buttons and CSS only, so it works without JavaScript; a few lines of script open the layer named in the address (`/counties/map/#voters`). Layers: ward boundaries (both counties, one map), registered voters (one map per county, its own scale), Nyamira budget per voter (Kisii has no map: "Not yet collected"), places by type (one map per county; the `osm-places` layer now also allows the county extent). Each panel shows its key, source, evidence label, "this map in words" and a table (`RateMap` for the two shaded layers). No panning or zoom, one static SVG per layer and county. The old `AtlasMap.astro` (pan, zoom, facilities-per-ward and ward-money views) is no longer used on the page; the file stays in the repository until the owner agrees to delete it.
+- **Place share images:** see `docs/PLACE_PHOTOS.md` ("Share images"). `npm run share:places`; place pages use the card as `og:image` only when it exists.

@@ -1,0 +1,89 @@
+---
+// One page per constituency of both counties (decision #160): /counties/<county>/<constituency-slug>/, 13 pages.
+// Built from the IEBC ward register; nothing is typed in. A constituency page names its county, shows that constituency's
+// wards and never compares the two counties. Where nothing else has been collected, it says "Not yet collected".
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import EvidenceLabel from '../../../components/EvidenceLabel.astro';
+import MapHero from '../../../components/map/MapHero.astro';
+import register from '../../../data/ward-register.json';
+import civicWards from '../../../data/wards.js';
+import { countyBySlug } from '../../../county.js';
+import { num } from '../../../lib/fmt.js';
+import { constituencies, constituencyHref, constituencySlug, wards as wardsIn } from '../../../lib/hierarchy.js';
+
+export function getStaticPaths() {
+  return constituencies().map((c) => ({ params: { county: c.county, constituency: constituencySlug(c.name) }, props: { name: c.name, county: c.county } }));
+}
+const { name, county } = Astro.props;
+const c = countyBySlug[county];
+const con = register.constituencies.find((k) => k.county === county && k.name === name);
+const wards = wardsIn({ county, constituency: name }).sort((a, b) => a.name.localeCompare(b.name));
+const iebc = register.source;
+const civic = new Map(civicWards.map((w) => [w.slug, w]));
+// Listed public places come from the Gusii Daily places list, which exists for Nyamira only so far.
+const hasPlaces = county === 'nyamira';
+const siblings = constituencies(county).filter((k) => k.name !== name).sort((a, b) => a.name.localeCompare(b.name));
+const crumbs = [{ href: '/counties/', label: 'Counties' }, { href: `/counties/${county}/`, label: c.countyName }, { href: null, label: `${name} Constituency` }];
+const title = `${name} Constituency, ${c.countyName}`;
+---
+<Base chain={crumbs.slice(0, -1)} title={title} description={`${name} Constituency in ${c.countyName}: its ${wards.length} wards with registered voters (IEBC register, 2022), a map and links to each ward page.`}>
+  <PageHead eyebrow={c.countyName} title={`${name} Constituency`} crumbs={crumbs} lead={`${name} Constituency is in ${c.countyName}. It has ${wards.length} wards and ${num(con.registeredVoters2022)} registered voters (IEBC register, 2022).`} />
+  <MapHero extent="constituency" county={county} constituency={name} id="con-map" listHref="#wards" listLabel={`The ${wards.length} wards, with registered voters`} />
+
+  <div class="stack-lg" style="margin-top:16px">
+    <section class="stack" aria-labelledby="facts">
+      <h2 id="facts">Facts and figures</h2>
+      <div class="tiles">
+        <div class="tile"><b>{wards.length}</b><span>wards, in {c.countyName}</span></div>
+        <div class="tile"><b>{num(con.registeredVoters2022)}</b><span>registered voters (2022)</span></div>
+        <div class="tile"><b>{con.code}</b><span>IEBC constituency code</span></div>
+      </div>
+      <p class="source"><EvidenceLabel kind="official" /> Source: <a href={iebc.url} rel="noopener">IEBC, {iebc.title}</a>, 2022.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="wards">
+      <h2 id="wards">The {wards.length} wards of {name} Constituency</h2>
+      <p>Each ward elects one Member of the {c.countyName.replace(' County', '')} County Assembly. Open a ward for its map, its voters and its listed public services.</p>
+      <div class="table-box">
+        <table class="cards" aria-label={`Wards of ${name} Constituency, ${c.countyName}, with registered voters in 2022`}>
+          <thead>
+            <tr>
+              <th scope="col">Ward</th>
+              <th scope="col">IEBC ward code</th>
+              <th scope="col">Registered voters, 2022</th>
+              <th scope="col">Public places listed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {wards.map((w) => (
+              <tr>
+                <td data-label="Ward"><a href={`/counties/wards/${w.slug}/`}>{w.name} Ward</a></td>
+                <td data-label="IEBC ward code">{w.iebcWardCode}</td>
+                <td data-label="Registered voters, 2022">{num(w.registeredVoters2022)}</td>
+                <td data-label="Public places listed">{hasPlaces && civic.get(w.slug) ? num(civic.get(w.slug).facilities.length) : 'Not yet collected'}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">All {wards.length} wards</th><td data-label="Registered voters, 2022">{num(con.registeredVoters2022)}</td><td data-label="Public places listed"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="source"><EvidenceLabel kind="official" /> Source: <a href={iebc.url} rel="noopener">IEBC, {iebc.title}</a>, 2022. {iebc.note}{hasPlaces ? ' Public places: the Gusii Daily list of public places in Nyamira County; many are not yet checked on site.' : ''}</p>
+    </section>
+
+    <section class="stack" aria-labelledby="more">
+      <h2 id="more">What is not here yet</h2>
+      <p>Constituency budgets, projects and field-checked places: <strong>Not yet collected</strong> for {name} Constituency. When they are, each figure will show its source, its year and its evidence label.</p>
+    </section>
+
+    <nav class="stack" aria-label={`Other constituencies in ${c.countyName}`}>
+      <h2>Other constituencies in {c.countyName}</h2>
+      <ul>
+        {siblings.map((k) => <li><a href={constituencyHref(county, k.name)}>{k.name} Constituency</a></li>)}
+      </ul>
+      <p><a href={`/counties/${county}/`}>Back to {c.countyName}</a></p>
+    </nav>
+  </div>
+</Base>

@@ -10,6 +10,7 @@ import history from '../../../data/counties/kisii/money.json';
 import { countyBySlug } from '../../../county.js';
 import { ksh, num } from '../../../lib/fmt.js';
 import MapHero from '../../../components/map/MapHero.astro';
+import { constituencyHref } from '../../../lib/hierarchy.js';
 
 const kisii = countyBySlug.kisii;
 const reg = register.counties.kisii;
@@ -81,6 +82,7 @@ const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, l
       {groups.map((g) => (
         <details id={anchor(g.name)}>
           <summary>{g.name} Constituency · {g.wards.length} wards · {num(g.registeredVoters2022)} voters</summary>
+          <p><a href={constituencyHref('kisii', g.name)}>Open the {g.name} Constituency page</a></p>
           <table class="cards">
             <thead><tr><th scope="col">Ward</th><th scope="col">IEBC code</th><th scope="col">Registered voters, 2022</th></tr></thead>
             <tbody>

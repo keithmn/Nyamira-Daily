@@ -2,7 +2,7 @@
 import { wardCount } from '../../../lib/counts.js';
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
-import AtlasMap from '../../../components/AtlasMap.astro';
+import LayerSwitch from '../../../components/map/LayerSwitch.astro';
 import EvidenceLabel from '../../../components/EvidenceLabel.astro';
 import Roads from '../../../components/folded/Roads.astro';
 import { places, currentState } from '../../../lib/places.js';
@@ -26,7 +26,7 @@ const sectorPills = [
     figure={{ value: String(facilities.length), source: `Gusii Daily list of public places in Nyamira; ${checked} checked on site so far` }}
     eyebrow="Services and places"
     title="Map"
-    lead="Find a place in Nyamira County. Tap a ward, or switch to facilities and ward money, to see schools, clinics, water points, markets and roads. Each listing shows its source and whether it was checked."
+    lead="Choose what the map shows: ward boundaries, registered voters, Nyamira budget per voter, or places by type. Tap a ward to open its page. Each layer shows its source and how sure we are of it."
   />
   <CountyScope covered={['Nyamira']} missing={['Kisii']} what="places" />
 
@@ -51,7 +51,7 @@ const sectorPills = [
     </ul>
 
     <div class="fg-solid-sheet fg-atlas-frame">
-      <AtlasMap />
+      <LayerSwitch />
     </div>
 
     <section class="fg-dashed-sheet stack" aria-labelledby="sec-browse">

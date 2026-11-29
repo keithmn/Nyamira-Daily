@@ -77,3 +77,12 @@ test('hero geometry stays well under the 30 KB gzipped budget', () => {
     assert.ok(gzipSync(svg).length < 20000, `${JSON.stringify(a)}: ${gzipSync(svg).length} bytes`);
   }
 });
+
+test('places by type works for a whole county and every point carries its ward (decision #160)', () => {
+  for (const county of ['nyamira', 'kisii']) {
+    const m = heroModel({ extent: 'county', county, layer: 'osm-places' });
+    assert.ok(m.places.points.length > 0);
+    const slugs = new Set(m.focus.map((w) => w.slug));
+    assert.ok(m.places.points.every((p) => slugs.has(p.ward)), 'points belong to wards of this county only');
+  }
+});

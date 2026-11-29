@@ -1,6 +1,7 @@
 // Ward share cards (decision #80): one 1200x630 PNG per ward, used as the WhatsApp/Facebook/X preview of each ward
 // page. Output: public/brand/share/ward-<slug>.png. Run after the ward data changes:
 //   node scripts/build-share-cards.mjs
+// Set CHROME_PATH to use a local Chrome. Place cards: scripts/build-place-cards.mjs.
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium); it is not a site
 // dependency, and the PNGs are committed so the site build does not need it. The headline figure is the ward's
 // FY2025/26 budgeted project total, exactly as the ward page computes it, with its evidence label and source.
@@ -65,7 +66,7 @@ async function main() {
   const { chromium } = await import('playwright');
   const out = `${root}public/brand/share`;
   mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const w of wards) {
     await page.setContent(html(w), { waitUntil: 'load' });
