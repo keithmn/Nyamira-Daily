@@ -1,0 +1,67 @@
+---
+// Corrections (decision #148): the public log of every published correction, how they are handled, and how to report a wrong figure.
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import corrections from '../../../data/corrections.json';
+import { date } from '../../../lib/fmt.js';
+const items = [...corrections.items].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Corrections" description="Every correction Gusii Daily has published: what was wrong, what it is now, when, and how to report a wrong figure.">
+  <PageHead eyebrow="About · Trust" title="Corrections" lead="When we get a figure wrong, we say so here: what was wrong, what it is now, and when we changed it." crumbs={[{ href: '/about/', label: 'About' }]} />
+  <!-- Kiswahili: needs native-speaker review -->
+  <div class="sw" lang="sw"><span class="eyebrow">Muhtasari kwa Kiswahili</span><p>Tukikosea namba au taarifa, tunaandika hapa kilichokuwa kibaya, kilivyo sasa na tarehe tuliyobadilisha. Ukiona namba isiyo sahihi, tuambie kupitia fomu iliyo chini. Taarifa yako ni kidokezo cha kukaguliwa, si ukweli uliothibitishwa.</p></div>
+
+  <div class="stack-lg">
+    <section class="stack" id="log">
+      <h2>Published corrections</h2>
+      {items.length ? (
+        <ol class="stack">
+          {items.map((c) => (
+            <li class="card stack">
+              <strong>{date(c.date)} · {c.page}</strong>
+              <p><strong>What it is now:</strong> {c.changed}</p>
+              <p><strong>What was wrong:</strong> {c.reason}</p>
+              {c.sourceDate && <p><strong>Source date:</strong> {date(c.sourceDate)}</p>}
+              {c.source && <p><a href={c.source} rel="noopener">Source for the correction</a></p>}
+            </li>
+          ))}
+        </ol>
+      ) : <p class="muted">No corrections published yet.</p>}
+    </section>
+
+    <section class="stack" id="how">
+      <h2>How we handle corrections</h2>
+      <ul>
+        <li>A report from a reader is a lead for us to check, not a verified fact. It does not change the site by itself.</li>
+        <li>We check the source. If the report is right, we fix the page and add the correction to this list, with the date and a source.</li>
+        <li>Only corrections that have been checked and published appear here. Reports we are still checking, or have not accepted, are not listed.</li>
+        <li>We have not set a fixed time for a fix, and a report does not promise a reply. Each correction here shows the date it was made.</li>
+        <li>We never publish private details about the person who reported.</li>
+      </ul>
+      <p>The full rules are on <a href="/about/rules/#corrections">Rules and privacy</a>.</p>
+    </section>
+
+    <section class="stack" id="right-of-reply">
+      <h2>Right of reply</h2>
+      <p>Anyone we name on the site can send a reply, a document or a correction at any time. We add replies to the page with the date we received them. <a href="/about/rules/#right-of-reply">Read how right of reply works</a>.</p>
+    </section>
+
+    <section class="stack" id="report">
+      <h2>Report a wrong figure</h2>
+      <p id="report-page" class="callout" hidden><span>You are reporting a figure on <strong data-page></strong>. The address is already in your message.</span></p>
+      <p>Tell us the page, the figure you think is wrong, and a public source if you have one. You can leave your name out.</p>
+      <div id="correction-report"><ContactForm preset="correction" /></div>
+    </section>
+  </div>
+</Base>
+<script is:inline>
+(function () {
+  var q = new URLSearchParams(location.search).get('page');
+  if (!q || q.charAt(0) !== '/' || q.charAt(1) === '/' || q.length > 300) return;
+  var box = document.getElementById('report-page');
+  box.querySelector('[data-page]').textContent = q; box.hidden = false;
+  var t = document.querySelector('#correction-report textarea[name="message"]');
+  if (t && !t.value) t.value = 'Page: ' + q + '\nWhat looks wrong: ';
+})();
+</script>

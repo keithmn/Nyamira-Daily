@@ -8,6 +8,10 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 - **M1:** `src/components/map/MapHero.astro` (static SVG, no script; extents gusii, county, constituency, ward, point; layers ward outline and OSM places), geometry in `src/lib/map-hero.js`, registry in `src/lib/map-layers.js`. Heroes on Home (map, picker and ward list below), `/counties/`, both county pages and all 65 ward pages. Hero sizes 2 to 14 KB gzipped.
 - **Also:** the header search icon is an Ink magnifier (its handle was green on the green bar); icons on the bar now draw their accent in Ink.
 - **Not done:** places by type and choropleths (M2); constituency pages; low-end Android and screen-reader pass; `/counties/map/` still uses `AtlasMap`.
+## Corrections page (29 Nov 2026, branch feat/r3-corrections, decision #148)
+
+- `/about/corrections/` (log from `corrections.json`, handling, right of reply, report form with the correction topic preselected, Kiswahili summary to review). "Report a wrong figure" link in `PageTools` (not on `/about/` or `/review/`), pre-filling the page address. Nav, domain registry and search updated.
+- **Not done:** the existing correction intake (D1, Turnstile) stays disabled until an owner and cadence are assigned; the page uses the contact form meanwhile.
 
 ## Clean addresses and 301 redirects (29 Nov 2026, branch feat/r2-urls, decision #146)
 
