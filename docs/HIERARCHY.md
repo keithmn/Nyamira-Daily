@@ -25,7 +25,7 @@ Seven domains and four layers (research-led brief, 29 Nov 2026; owner decisions 
 | **Stories** | `/stories/videos/`, `/stories/explainers/`, `/fact-check/`, `/stories/number-of-the-week/`, `/people/`; collections `stories`, `explainers`, `factchecks`, `numbers`, `people`; living `videos` | Every item is tagged with the one domain it is about and links to that domain's pages |
 | **Contribute** | `/about/contribute/`, `/about/contribute/share/`, `/about/contribute/report/` | Each contribution routes to its domain and that domain's consent and review rules |
 | **Trust and about** | `/about/*`, `/api/`, `/files/`, `/review/` (internal, noindex); `corrections`, `funders`, `impact`, `nav-labels`, `illustrations`, `vocabulary` data | Says plainly which data is free to read and which is licensed |
-| **Calendar** | Public participation sittings, assembly sessions, market days; ceremonies only with Council approval. Ships as a Home block first | Each item is tagged with its one domain |
+| **Calendar** | Public participation sittings, assembly sessions, market days; ceremonies only with Council approval. Built: Home block "Coming up" and `/calendar/` (decision #156) | Each item is tagged with its one domain |
 
 The home page, search and 404 belong to no domain (`site` in the registry). History is a group in domain 2 (not a domain); Learn Ekegusii is a group in domain 1 (built: `/gusii/language/learn/`); Land and nature is a group in domain 3 (built: `/gusii/nature/`, never mapped, entries only with Council approval, `docs/NATURE_ENTRIES.md`); Population is a group in domain 4; National government and Elections are pages in Government.
 

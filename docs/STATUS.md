@@ -2,6 +2,10 @@
 
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
+## Calendar (29 Nov 2026, branch feat/r6-calendar, decision #156)
+
+Build item 19. **Built:** `src/lib/calendar.js` (+ tests), `src/data/living/calendar.json` (empty, validated), Home block `ComingUp.astro`, `/calendar/` page and `/calendar/gusii-daily-dates.ics`, About menu entry, registry and search. **Today it shows:** budget deadlines and the 2027 election dates; no dated assembly notice is on file (all current notices state no date). **Not done:** no market days or ceremonies (no sourced entries); ward-level items wait for entries. Checked at 375 and 1440 px: no sideways scroll, no script errors.
+
 ## Learn Ekegusii and Land and nature (29 Nov 2026, branch feat/r6-gusii, decision #154)
 
 Build items 15 and 17. **Built:** `/gusii/language/learn/` (framework, schools route, partnership form); `/gusii/nature/` and four kind pages from one template (`[kind]`); `src/lib/nature.js` (Council gate, medicinal gate, no coordinates) with `nature.test.js`; `src/lib/language-status.js` (status flow gate); schema fields on `language` and the five nature collections; menu, registry, search; `docs/LANGUAGE_ENTRIES.md`, `docs/NATURE_ENTRIES.md`. **Not done:** no entries, no lessons collection, no Medicine page (by design); the Ekegusii menu labels and the spelling guide wait for the linguists; the legal summary on `/gusii/nature/` follows the strategy report and has not had a lawyer's review. `/gusii/knowledge/` stays in the planned set (unused).

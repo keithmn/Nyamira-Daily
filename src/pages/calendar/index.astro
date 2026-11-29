@@ -1,0 +1,38 @@
+---
+// Calendar (decision #156; brief 5.1, build item 19): the full list of upcoming dated items, by month, with an
+// iCal export built at build time from the same list. Dates only: no performance claims (election-period rule,
+// docs/EDITORIAL_RULES.md section 17). Every item names its county, domain, source and evidence label.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CalendarList from '../../components/CalendarList.astro';
+import { menuCrumbs } from '../../nav.js';
+import { buildCalendar, groupByMonth } from '../../lib/calendar.js';
+const items = buildCalendar();
+const groups = groupByMonth(items);
+const dated = items.filter((i) => i.date).length;
+---
+<Base title="Calendar" description="Dates to know in Kisii and Nyamira counties: assembly sittings, public participation, budget deadlines and the 2027 election dates, each with its source.">
+  <PageHead eyebrow="About · Calendar" title="Calendar" lead="Dates to know in Kisii and Nyamira counties, each with where it comes from. We list a date only when a source states it." crumbs={[{ href: '/', label: 'Home' }, ...menuCrumbs('/calendar/')]} />
+  <div class="stack-lg">
+    {dated > 0 && (
+      <p><a class="fg-cta-btn" href="/calendar/gusii-daily-dates.ics" download>Add these dates to your phone calendar (.ics)</a></p>
+    )}
+    {groups.length === 0 && <p class="callout"><span>Nothing dated yet. Public participation sittings, assembly sessions and budget dates appear here when they are published.</span></p>}
+    {groups.map((g) => (
+      <section class="stack" aria-labelledby={`m-${g.key}`}>
+        <h2 id={`m-${g.key}`}>{g.label}</h2>
+        <CalendarList items={g.items} />
+      </section>
+    ))}
+    <section class="stack">
+      <h2>How this list is made</h2>
+      <ul>
+        <li>County assembly sittings and public participation notices come from the assemblies' own websites, and only where the notice states a date. Where it does not, we say "Date not stated in the listing". We never work out a date or a venue.</li>
+        <li>Budget deadlines are the dates in the Public Finance Management Act, 2012, which apply to every county. They are legal deadlines, not the days a county published anything.</li>
+        <li>The 2027 election dates are as the press reports the IEBC's gazette notice, so they are marked "date to confirm". Check <a href="https://www.iebc.or.ke/" rel="noopener">iebc.or.ke</a>. This page lists dates only: no claim about how anyone has performed.</li>
+        <li>Market days and ceremonies appear only when we hold a sourced entry. A ceremony needs the Knowledge Council's approval first. None is listed yet.</li>
+      </ul>
+      <p class="small muted">Spotted a wrong or missing date? See <a href="/about/corrections/">corrections</a>.</p>
+    </section>
+  </div>
+</Base>

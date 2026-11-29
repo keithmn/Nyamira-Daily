@@ -5,6 +5,7 @@ import { wardCount, departmentCount } from '../lib/counts.js';
 import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
 import HomeFigures from '../components/HomeFigures.astro';
+import ComingUp from '../components/ComingUp.astro';
 import CountyScope from '../components/CountyScope.astro';
 import EvidenceLabel from '../components/EvidenceLabel.astro';
 import Icon from '../components/Icon.astro';
@@ -247,6 +248,9 @@ const wardRows = wards.map((w) => ({
       </div>
     </div>
   </section>
+
+  <!-- COMING UP: the next five dated items (decision #156) -->
+  <ComingUp />
 
   <!-- BAND 2: INSIDE THE RECORDS — full-bleed soft-mint topographic showcase with 4 visual preview cards -->
   <section class="fg-band fg-band-mint" aria-labelledby="peek-h">
