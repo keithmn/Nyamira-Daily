@@ -3,7 +3,9 @@ start,start,,,,,,,,
 end,end,,,,,,,,
 today,today,,,,,,,,
 note,intro,"Record today's prices at one market, from at least two sellers per item. Do not record anyone's name, face or phone number.",,,,,,,
-select_one ward,ward,Ward,,yes,,,,minimal,
+select_one county,county,County,Choose the county first,yes,,,,minimal,
+select_one constituency,constituency,Constituency,,yes,,,,minimal,county=${county}
+select_one ward,ward,Ward,,yes,,,,minimal,constituency=${constituency}
 select_one market,market,Market,,yes,,,,minimal autocomplete,"selected(wards, ${ward}) or wards='any'"
 text,new_market_name,Name of the market,,yes,${market}='new',,,,
 begin_repeat,price,A price,,,,,,,

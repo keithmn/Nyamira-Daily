@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateEvents, placeById } from '../../src/lib/places.js';
 import { parseCsv } from '../fieldwork/build-forms.mjs';
+import register from '../../src/data/ward-register.json' with { type: 'json' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const living = path.join(root, 'src', 'data', 'living');
@@ -20,12 +21,37 @@ const reviewerOf = (s) => s._validation_status?.by_whom || 'kobo-approved';
 const approved = (list) => list.filter((s) => s?._validation_status?.uid === APPROVED && s.privacy_ok);
 const words = (v) => String(v ?? '').split(' ').filter(Boolean);
 
+// --- the land chain (decision #140): county -> constituency -> ward, checked against the IEBC ward register --------
+// A record's county, constituency and ward must agree with the register. An older record with only a ward gets its
+// county and constituency from the register (the register is the source, so this is not a guess) and is marked
+// chain_derived. A record that disagrees with the register is refused with a clear message.
+const slugOf = (s) => String(s ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join('-');
+const wardBySlug = new Map(register.wards.map((w) => [w.slug, w]));
+const constituencyKey = (v) => { // accepts the slug, the name or the IEBC code
+  const s = slugOf(v); return register.constituencies.find((c) => slugOf(c.name) === s || c.code === String(v).trim())?.name ?? null;
+};
+export function resolveChain(s, label) {
+  const at = `${label}: `;
+  const ward = wardBySlug.get(slugOf(s.ward));
+  if (!s.ward) throw new Error(at + 'ward is missing; every record needs its ward');
+  if (!ward) throw new Error(at + `ward "${s.ward}" is not in the ward register`);
+  if (s.county && slugOf(s.county) !== ward.county) throw new Error(at + `ward ${ward.name} is in ${register.counties[ward.county].name} County, not "${s.county}"`);
+  if (s.constituency) {
+    const c = constituencyKey(s.constituency);
+    if (!c) throw new Error(at + `constituency "${s.constituency}" is not in the register`);
+    if (c !== ward.constituency) throw new Error(at + `ward ${ward.name} is in ${ward.constituency} constituency, not "${s.constituency}"`);
+  }
+  const derived = !s.county || !s.constituency;
+  return { county: ward.county, constituency: slugOf(ward.constituency), ward: ward.slug, ...(derived ? { chain_derived: true } : {}) };
+}
+
 // --- Kobo forms -> events ---------------------------------------------------------------------------
 export function fromPlaceVisits(subs) {
   const events = []; const newPlaces = [];
   for (const s of approved(subs)) {
-    const base = { observed_on: dateOf(s), method: s.method, source: `kobo:place-visit:${s._id}`, via: 'kobo-place-visit', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
-    if (s.place === 'new') { newPlaces.push({ name: s.new_place_name, type: s.new_place_type, ward: s.ward, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
+    const chain = resolveChain(s, `place visit ${s._id}`);
+    const base = { ...chain, observed_on: dateOf(s), method: s.method, source: `kobo:place-visit:${s._id}`, via: 'kobo-place-visit', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
+    if (s.place === 'new') { newPlaces.push({ name: s.new_place_name, type: s.new_place_type, ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
     const place = String(s.place).toLowerCase();
     if (s.status) events.push({ place, field: 'status', value: s.status, ...base });
     if (s.condition) events.push({ place, field: 'condition', value: s.condition, ...base });
@@ -39,8 +65,9 @@ export function fromPlaceVisits(subs) {
 export function fromRoadChecks(subs) {
   const events = []; const newPlaces = [];
   for (const s of approved(subs)) {
-    const base = { observed_on: dateOf(s), method: s.method, source: `kobo:road-check:${s._id}`, via: 'kobo-road-check', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
-    if (s.road === 'new') { newPlaces.push({ name: s.new_road_name, type: 'Road', ward: s.ward, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
+    const chain = resolveChain(s, `road check ${s._id}`);
+    const base = { ...chain, observed_on: dateOf(s), method: s.method, source: `kobo:road-check:${s._id}`, via: 'kobo-road-check', evidence: evidenceFor(s.method), reviewed_by: reviewerOf(s), ...(s.video_id ? { video: s.video_id } : {}) };
+    if (s.road === 'new') { newPlaces.push({ name: s.new_road_name, type: 'Road', ...chain, location: s.location ?? null, observed_on: base.observed_on, source: base.source }); continue; }
     const place = String(s.road).toLowerCase();
     if (s.condition) events.push({ place, field: 'condition', value: s.condition, ...base });
     for (const mode of words(s.passable_by)) events.push({ place, field: `service:passable-by-${mode}`, value: 'yes', ...base });
@@ -52,10 +79,11 @@ export function fromRoadChecks(subs) {
 export function fromMarketPrices(subs) {
   const prices = [];
   for (const s of approved(subs)) {
+    const chain = resolveChain(s, `market prices ${s._id}`);
     const market = s.market === 'new' ? { name: s.new_market_name } : { place: String(s.market).toLowerCase() };
     for (const p of s.price ?? []) {
       const g = (k) => p[`price/${k}`] ?? p[k];
-      prices.push({ ...market, ward: s.ward, item: g('item'), unit: g('unit'), quantity: Number(g('quantity')), price_ksh: Number(g('price_ksh')), seller: g('seller') ?? 'unknown',
+      prices.push({ ...market, ...chain, item: g('item'), unit: g('unit'), quantity: Number(g('quantity')), price_ksh: Number(g('price_ksh')), seller: g('seller') ?? 'unknown',
         observed_on: dateOf(s), method: s.method, evidence: evidenceFor(s.method), source: `kobo:market-prices:${s._id}`, reviewed_by: reviewerOf(s) });
     }
   }

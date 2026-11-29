@@ -4,7 +4,9 @@ end,end,,,,,,,,
 today,today,,,,,,,,
 note,intro,"Record Ekegusii speech. Each recording builds the dataset that will teach an AI to hear and speak Ekegusii.",,,,,,field-list,
 select_one mode,mode,What are you recording?,,yes,,,,,
-select_one ward,ward,Ward,,yes,,,,minimal,
+select_one county,county,County,Choose the county first,yes,,,,minimal,
+select_one constituency,constituency,Constituency,,yes,,,,minimal,county=${county}
+select_one ward,ward,Ward,,yes,,,,minimal,constituency=${constituency}
 begin_group,speaker_group,About the speaker,,,,,,field-list,
 select_one gender,speaker_gender,Speaker's gender,,yes,,,,,
 select_one age_range,speaker_age,Speaker's age range,,yes,,,,,

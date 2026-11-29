@@ -9,6 +9,12 @@ For any assistant or developer picking this up (Codex, Claude Code, a person). R
 - **Breadcrumbs:** ward, place (facility, road, project) and county pages show `Counties / <County> / <Constituency> / <Ward>`; `Base` takes an optional `chain` for the JSON-LD BreadcrumbList. Roads in several wards follow their first ward.
 - **Checks:** `npm test` 389 pass; build 921 pages; two ward, a facility, a road and a county page at 375 px: no sideways scroll.
 
+## Forms and sync carry the land chain (29 Nov 2026, branch feat/chain-forms, decision #140 phase 3)
+
+- **Forms:** place visit, road check, market prices, knowledge survey and speech recording now ask County, then Constituency, then Ward as cascading selects (`choice_filter`), generated from `ward-register.json` for Kisii and Nyamira (alphabetical). Submitted values are codes: county key, constituency slug, ward slug. Text sharing asks nothing about place, so it is unchanged. Rebuilt `.xlsx` at version 2026112901. English labels only; these forms have no Ekegusii or Kiswahili columns, none added.
+- **Sync:** `scripts/living/sync.mjs` checks every Kobo record's county, constituency and ward against the register and refuses a mismatch with a clear message. Older records with only a ward get county and constituency from the register and carry `chain_derived: true`. Events, new places and prices now carry the chain.
+- **Not verified:** the new forms are not uploaded to KoboToolbox (replace the form in each project, keeping the project). Old submissions without county or constituency are still accepted (derived).
+
 ## Lean footer and the Counties hub (28 Nov 2026, branch feat/hierarchy-footer, decision #140)
 
 - **Footer:** logo, one line, one row of eight links (Gusii, Places, Money, Counties, About, Contact, Open data, Rules and privacy), social accounts and the legal line. The multi-column directory and the footer search box are gone.

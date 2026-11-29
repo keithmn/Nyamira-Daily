@@ -4,7 +4,9 @@ end,end,,,,,,,,
 today,today,,,,,,,,
 note,intro,"Record a piece of Abagusii cultural knowledge. Take your time. Record the name in Ekegusii first, then in English.",,,,,,,
 select_one domain,domain,What kind of knowledge is this?,,yes,,,,,
-select_one ward,ward,Ward where this knowledge comes from,,yes,,,,minimal,
+select_one county,county,County,Choose the county first,yes,,,,minimal,
+select_one constituency,constituency,Constituency,,yes,,,,minimal,county=${county}
+select_one ward,ward,Ward where this knowledge comes from,,yes,,,,minimal,constituency=${constituency}
 text,name_guz,Name in Ekegusii,"The Ekegusii word or name. Spell it as you would write it.",yes,,,,,
 text,name_en,Name in English,The English translation or description,yes,,,,,
 text,name_sw,Name in Kiswahili,,no,,,,,

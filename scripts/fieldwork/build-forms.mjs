@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import wards from '../../src/data/wards.json' with { type: 'json' };
+import register from '../../src/data/ward-register.json' with { type: 'json' };
 import { places } from '../../src/lib/places.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -28,18 +28,29 @@ export function parseCsv(text) {
   return rows.filter((r) => r.some((x) => x !== ''));
 }
 
-const wardRows = wards.map((w) => ['ward', w.slug, `${w.name} (${w.subCounty})`, '']);
+// The land chain (decision #140): county -> constituency -> ward, from the IEBC ward register, both counties, alphabetical.
+// Submitted values are codes: county key, constituency slug, ward slug. Cascading via choice_filter (county / constituency columns).
+const byName = (a, b) => a.name.localeCompare(b.name);
+const slugOf = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join('-');
+export const constituencySlug = slugOf;
+const countyList = Object.entries(register.counties).map(([key, c]) => ({ key, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
+const chainRows = [
+  ...countyList.map((c) => ({ list_name: 'county', name: c.key, label: c.name })),
+  ...[...register.constituencies].sort((a, b) => register.counties[a.county].name.localeCompare(register.counties[b.county].name) || byName(a, b))
+    .map((c) => ({ list_name: 'constituency', name: slugOf(c.name), label: c.name, county: c.county })),
+  ...[...register.wards].sort(byName).map((w) => ({ list_name: 'ward', name: w.slug, label: w.name, constituency: slugOf(w.constituency), county: w.county })),
+];
 const short = (s) => (s.length > 90 ? s.slice(0, 88) + '…' : s);
 const list = (name, items, newLabel) => [
   ...items.map((p) => [name, p.id, short(`${p.name} · ${p.code}`), p.wards.join(' ') || 'any']),
   [name, 'new', newLabel, 'any'],
 ];
 const generated = {
-  'place-visit': [...wardRows, ...list('place', places.filter((p) => p.kind !== 'road'), 'Not on the list')],
-  'road-check': [...wardRows, ...list('road', places.filter((p) => p.kind === 'road'), 'Not on the list')],
-  'market-prices': [...wardRows, ...list('market', places.filter((p) => p.type === 'Market'), 'Not on the list')],
-  'knowledge-survey': [...wardRows],
-  'speech-recording': [...wardRows],
+  'place-visit': [...list('place', places.filter((p) => p.kind !== 'road'), 'Not on the list')],
+  'road-check': [...list('road', places.filter((p) => p.kind === 'road'), 'Not on the list')],
+  'market-prices': [...list('market', places.filter((p) => p.type === 'Market'), 'Not on the list')],
+  'knowledge-survey': [],
+  'speech-recording': [],
   // Written words, proverbs and stories (decision #138, docs/TEXT_SHARING.md). Gusii-wide, so no Nyamira ward list;
   // the form asks nothing about where the person lives. English labels only for now: TODO(guz-reviewer) add
   // label::Ekegusii (guz) and TODO(sw-reviewer) label::Kiswahili (sw) columns once a fluent speaker has written them.
@@ -93,7 +104,13 @@ if (isMain) {
     const choices = parseCsv(fs.readFileSync(path.join(dir, 'choices.csv'), 'utf8'));
     const settings = [['form_title', 'form_id', 'version', 'default_language'], [titles[form], `nd_${form.split('-').join('_')}`, version, 'English (en)']];
     const out = path.join(root, 'fieldwork', 'kobo', `${form}.xlsx`);
-    fs.writeFileSync(out, xlsx({ survey, choices: [...choices, ...generated[form]], settings }));
-    console.log(`${path.relative(root, out)}: ${survey.length - 1} questions, ${choices.length - 1 + generated[form].length} choices, version ${version}`);
+    const extra = generated[form];
+    const chain = parseCsv(fs.readFileSync(path.join(dir, 'survey.csv'), 'utf8')).some((r) => r[0] === 'select_one county') ? chainRows : [];
+    const [head, ...body] = choices;
+    const header = [...head, ...['county', 'constituency'].filter((c) => chain.length && !head.includes(c))];
+    const merged = [...body, ...extra.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))), ...chain].map((r) => (Array.isArray(r) ? Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])) : r));
+    const choiceRows = [header, ...merged.map((r) => header.map((h) => r[h] ?? ''))];
+    fs.writeFileSync(out, xlsx({ survey, choices: choiceRows, settings }));
+    console.log(`${path.relative(root, out)}: ${survey.length - 1} questions, ${choiceRows.length - 1} choices, version ${version}`);
   }
 }
