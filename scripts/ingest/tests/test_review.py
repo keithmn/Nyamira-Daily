@@ -143,3 +143,19 @@ def test_assist_is_off_by_default_and_never_changes_fields(monkeypatch, tmp_path
     suggest(rows, 'local', log=messages.append)
     assert rows[0]['assist_suggestions'] == {'ward': 'esise'}
     assert rows[0]['fields']['ward'] is None and rows[0]['confidence']['ward'] == 'failed'
+
+
+def test_project_ids_match_scripts_project_ids_py():
+    """merge-approved.mjs gives new ward lines the same project ids scripts/project-ids.py would."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('project_ids', REPO / 'scripts' / 'project-ids.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    samples = [{'ward': 'esise', 'name': 'Construction of Esise ECDE & toilets'},
+               {'ward': None, 'name': 'Road routine maintenance: Nyamira - Kebirigo (2.0 km)'},
+               {'ward': 'magwagwa', 'name': 'Purchase of Avocados'}, {'ward': 'itibo', 'name': "Rehabilitation of St. Mary's Itibo"}]
+    script = ("import('./scripts/ingest/merge-approved.mjs').then(m => console.log(JSON.stringify("
+              + json.dumps(samples) + ".map(p => m.generatedProjectId(m.projectKey(p))))))")
+    out = subprocess.run(['node', '-e', script], capture_output=True, text=True, cwd=str(REPO))
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [mod.generated_id(mod.identity_key(p)) for p in samples]

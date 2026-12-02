@@ -121,7 +121,7 @@ def cmd_templates(_args):
         print(f'{"":<22} {t["description"]}')
         params = ', '.join(f'{k}{"*" if v.get("required") else ""}' for k, v in t.get('params', {}).items())
         if params:
-            print(f'{"":<22} params: {params}   (* required)')
+            print(f'{"":<22} params: {params}' + ('   (* required)' if '*' in params else ''))
 
 
 def cmd_extract(args):

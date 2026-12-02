@@ -99,3 +99,13 @@ test('appending keeps the file text and number formats as they are', () => {
   const arr = appendRecords('[\n  {\n    "fy": "2013/14"\n  }\n]\n', [[null, [{ fy: '2030/31' }]]]);
   assert.deepEqual(JSON.parse(arr), [{ fy: '2013/14' }, { fy: '2030/31' }]);
 });
+
+test('new ward lines get project ids: an existing id for the same ward and name is reused, else a generated one', () => {
+  const ws = wardspend();
+  ws.projects[0].projectId = 'P-1234567';
+  const same = row({ fields: { ...row().fields, name: 'Construction of Old line' } }); // normalises to the same key as 'Old line'
+  const fresh = row({ row_id: 'r0002', fields: { ...row().fields, name: 'Brand new dispensary' } });
+  const [p] = planMerge({ rows: [same, fresh] }, opts({ 'src/data/wardspend.json': ws })).plans;
+  assert.equal(p.added[0].projectId, 'P-1234567');
+  assert.match(p.added[1].projectId, /^P-[0-9a-f]{7}$/);
+});

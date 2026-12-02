@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { createHash } from 'node:crypto';
 import { mergeReviewed } from '../import-reviewed.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -50,6 +51,44 @@ export function checkApprovedRow(row) {
 }
 
 const sourceId = (sd) => `ingest-${sd.doc_id}`;
+
+// Project ids, the same rule as scripts/project-ids.py: an existing id for the same ward and normalised
+// name is reused, then a reviewed alias, else 'P-' + the first 7 hex digits of sha1(ward|name).
+const DROP = new Set(['construction', 'completion', 'renovation', 'renovations', 'rehabilitation', 'upgrading', 'equipping',
+  'purchase', 'repair', 'repairs', 'fencing', 'of', 'and', 'the']);
+export function normaliseProjectName(name) {
+  const text = name.toLowerCase().replaceAll('&', ' and ').replaceAll('road routine maintenance:', ' ');
+  const words = [...text].map((ch) => (/[\p{L}\p{N}]/u.test(ch) || /\s/.test(ch) ? ch : ' ')).join('').split(/\s+/).filter(Boolean);
+  while (words.length && DROP.has(words[0])) words.shift();
+  return words.join(' ');
+}
+export const projectKey = (p) => `${p.ward || 'county'}|${normaliseProjectName(p.name)}`;
+export const generatedProjectId = (key) => `P-${createHash('sha1').update(key, 'utf8').digest('hex').slice(0, 7)}`;
+
+export function assignProjectIds(existing, added, aliases = {}) {
+  const idsByKey = new Map();
+  const keysById = new Map();
+  for (const p of existing) {
+    if (!p.projectId) continue;
+    const k = projectKey(p);
+    (idsByKey.get(k) ?? idsByKey.set(k, new Set()).get(k)).add(p.projectId);
+    (keysById.get(p.projectId) ?? keysById.set(p.projectId, new Set()).get(p.projectId)).add(k);
+  }
+  for (const p of added) {
+    const k = projectKey(p);
+    const ids = idsByKey.get(k);
+    if (ids?.size > 1) throw new Error(`wardspend: ${k} has more than one existing project id`);
+    let id = ids ? [...ids][0] : aliases[k]?.projectId;
+    if (!id) {
+      id = generatedProjectId(k);
+      const holders = keysById.get(id);
+      if (holders && !holders.has(k)) throw new Error(`wardspend: project id collision for ${k} (${id}); add a reviewed alias`);
+    }
+    p.projectId = id;
+    (idsByKey.get(k) ?? idsByKey.set(k, new Set()).get(k)).add(id);
+    (keysById.get(id) ?? keysById.set(id, new Set()).get(id)).add(k);
+  }
+}
 
 /** Same rule as mergeReviewed, for records with no id of their own: match on a key, compare the listed fields. */
 export function mergeByKey({ existing, items, key, compare, publishedAt, validate }) {
@@ -94,7 +133,7 @@ const MERGERS = {
     const sd = rows[0].source_document;
     const sid = sourceId(sd);
     const items = rows.map((r) => ({
-      ward: r.fields.ward, location: r.raw?.ward ?? null, fy: r.fields.fy, name: r.fields.name, department: r.fields.department ?? null,
+      ward: r.fields.ward, location: r.confidence?.ward === 'exact' ? r.raw?.ward || null : null, fy: r.fields.fy, name: r.fields.name, department: r.fields.department ?? null,
       amount: r.fields.amount, kind: r.fields.kind ?? 'budgeted', status: null, sourceId: sid, page: `p.${r.page}`, reviewedAt: r.reviewed_on,
     }));
     const sources = [...data.sources];
@@ -118,7 +157,8 @@ const MERGERS = {
         }
       },
     });
-    return { next: { ...data, sources, projects: res.merged }, ...res, newSource, appends: [['sources', newSource ? [sources.at(-1)] : []], ['projects', res.added]], after: 'Then run python scripts/project-ids.py to give the new lines project ids.' };
+    assignProjectIds(data.projects, res.added, ctx.aliases ?? {});
+    return { next: { ...data, sources, projects: res.merged }, ...res, newSource, appends: [['sources', newSource ? [sources.at(-1)] : []], ['projects', res.added]] };
   },
 
   'money.years'(data, rows, ctx) {
@@ -268,7 +308,7 @@ export function appendRecords(text, appends) {
  * Plans the merge of one approved batch. Pure apart from reading the given data loader.
  * Returns { plans: [{ file, county, target, added, skipped, next, after }], refused: [{ row_id, reason }] }.
  */
-export function planMerge(batch, { load, register, publishedAt }) {
+export function planMerge(batch, { load, register, publishedAt, aliases = {} }) {
   const refused = [];
   const groups = new Map();
   for (const row of batch.rows) {
@@ -294,7 +334,7 @@ export function planMerge(batch, { load, register, publishedAt }) {
   }
   const plans = [];
   for (const g of groups.values()) {
-    const res = MERGERS[g.key](load(g.file), g.rows, { register, publishedAt, county: g.county });
+    const res = MERGERS[g.key](load(g.file), g.rows, { register, publishedAt, aliases, county: g.county });
     plans.push({ file: g.file, county: g.county, target: g.key, rows: g.rows.map((r) => r.row_id), added: res.added, skipped: res.skipped, next: res.next, appends: res.appends, newSource: res.newSource, after: res.after });
   }
   return { plans, refused };
@@ -307,7 +347,8 @@ function main() {
   const batch = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
   const register = readJson('src/data/ward-register.json');
   const publishedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const { plans, refused } = planMerge(batch, { load: readJson, register, publishedAt });
+  const aliases = readJson('data-src/project-id-overrides.json').aliases ?? {};
+  const { plans, refused } = planMerge(batch, { load: readJson, register, publishedAt, aliases });
   console.log(`${write ? 'Merging' : 'Dry run for'} ${batch.batch_id}`);
   for (const r of refused) console.warn(`Not merged ${r.row_id}: ${r.reason}`);
   for (const p of plans) {
