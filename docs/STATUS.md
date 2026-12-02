@@ -3,6 +3,12 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## Civic database: schema, loader and export (2 Dec 2026, branch feat/civic-db)
+
+Postgres + PostGIS schema for Neon's free tier (`db/migrations/0001` to `0007`, optional pgvector in `db/migrations-optional/`), a loader from `src/data` (`scripts/db/load.mjs`, idempotent upsert by the site's ids, `--dry-run` without a connection), an export back to the site's JSON shapes (`scripts/db/export.mjs`, into `dist-db-export/`, never into `src/`), example hybrid-search queries and the citation-object query (`db/queries/`). Tables, rules and the evidence-label mapping: `db/README.md`. Owner steps: `docs/CIVIC_DB.md`. Tests: `scripts/db/civic-db.test.mjs` (pure, round trip) and `scripts/db/civic-db-pglite.test.mjs` (every migration, full load, reload, export and every query in PGlite with PostGIS; about a minute).
+- **Not loaded by rule:** office holders, the people tree, assembly records, statistics tables, derived totals, living files; no NGAAF data yet. The site does not read the database at request time.
+- **Next:** the owner runs the migrations and the load against Neon (commands in `docs/CIVIC_DB.md`); road lines, county outlines and road authority classification wait for sources.
+
 ## Text-share consent v2: layered choices (30 Nov 2026, branch feat/text-consent, decision #163)
 
 The text-share Kobo form's old consent did not cover AI training or licensing. Rebuilt as `kobo-text-share-v2` (form version 2026113001): adults-only confirmation, required keep-and-review acknowledgement, and a multiple-choice `consent_scopes` question (none pre-selected) with withdrawal and Knowledge Council notes. `scripts/knowledge/text-share-csv.mjs` writes the new optional `consent_scopes` column and leaves out rows missing the 18+ or keep-and-review confirmation; the sheet template and `docs/TEXT_SHARING.md` are updated. The gusii-ai repo (same branch name) reads the column and narrows each contribution to what the person ticked.

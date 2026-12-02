@@ -1,0 +1,148 @@
+# Civic database (Postgres + PostGIS)
+
+The civic database holds the public civic and geographic data the site already publishes: wards, places, roads, county budget lines, NG-CDF, contracts and Auditor-General findings. It runs on Neon's free tier (Postgres 18, PostGIS; the schema also works on Postgres 16 and 17). The public site never reads it at request time: it stays a static build on Cloudflare Pages, and `scripts/db/export.mjs` writes the site's JSON files back out of the database when we want to build from it.
+
+Owner steps (create the project, set the URL, run migrations, load, check counts) are in `docs/CIVIC_DB.md`.
+
+## Never in this database
+
+Consent records, contributor identities, voice recordings, payouts, reporter names or phone numbers, raw form submissions, photos with faces or number plates, and the exact location of sensitive cultural sites. Those live in the restricted store on the encrypted laptop. Neon has no Africa region, so nothing personal goes there.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `db/migrations/0001_postgis.sql` ... `0007_public_views.sql` | Numbered migrations, applied in order by `scripts/db/migrate.mjs` and recorded in `schema_migrations` with a checksum. Never edit an applied migration; add the next number. |
+| `db/migrations-optional/0101_pgvector.sql` | The `vector` extension and `text_chunk` table, applied only with `--with-vector`. |
+| `db/queries/*.sql` | Example parameterised queries (hybrid search, step 1: structured filters). |
+| `db/queries/optional/text_chunks_hybrid.sql` | Hybrid search, step 2: vector search over text, after filters. Needs the optional migration. |
+| `scripts/db/load.mjs` | Loader: src/data JSON to rows, idempotent upsert. |
+| `scripts/db/export.mjs` | Export: database to the site's JSON shapes in `dist-db-export/`. |
+| `scripts/db/lib/map.mjs`, `shapes.mjs` | Pure mapping both ways (tested without a database). |
+| `scripts/db/civic-db.test.mjs`, `civic-db-pglite.test.mjs` | Tests. The second runs every migration, a full load, a reload, the export and every example query in PGlite with PostGIS. |
+
+## Rules built into the schema
+
+- **Names** are snake_case. Ids are the site's own ids and slugs (ward slugs, `NYM-F0001`, `KSI-H0001`, `NYM-R0001`, contract ids `C-...`, audit finding ids). Records the files give no id get a content hash id (`ws-...`, `ngcdf-proj-...`); identical duplicates are numbered `-2`, `-3` in file order.
+- **Hierarchy**: `county` -> `constituency` (IEBC code) -> `ward` (slug) -> `place`. Names and codes come from the IEBC register (`src/data/ward-register.json`).
+- **Verification level** on every row, the `verification_status` enum: `UNVERIFIED`, `OFFICIAL_RECORD`, `AUDIT_FINDING`, `GROUND_VERIFIED`, `ELDER_OR_ACADEMIC_VERIFIED`.
+- **Location precision** on places: `exact`, `ward_only` or `withheld`. Check constraints mean only `exact` rows hold coordinates, and a row marked `is_sensitive` can never be `exact`. Public reads go through the `public_place` view, which drops the point for `ward_only` and the ward as well for `withheld`.
+- **Money** is `amount_kes bigint`, whole shillings. Where a source prints cents, `amount_kes` is rounded to the shilling and `amount_recorded numeric(20,2)` keeps the exact figure. Controller of Budget figures printed in KSh million are converted exactly (726.1 million is 726,100,000). A figure the source does not print stays NULL.
+- **Money streams** never mix: county money in `budget_line` (checked to be `county`), NG-CDF in `ngcdf_allocation` and `ngcdf_project`, NGAAF in `ngaaf_line`, contracts and audit rows carry `money_stream`. `public_money_by_stream` groups by stream, county, year, measure and source document, so Kisii and Nyamira are never added together, and nor are two documents.
+- **Financial years** are checked as `YYYY/YY`. A period that is not a financial year (for example "as at 30 Jun 2025") goes in `budget_line.period_text`, never guessed into a year.
+
+## The provenance column set (on every table)
+
+| Column | Meaning |
+|---|---|
+| `source_document_id` | The document the row comes from (`source_document.id`). |
+| `source_page` | Page, table or record reference inside that document, as recorded. |
+| `source_ref` | Outside id where there is one: OSM node, KMHFL code, Google listing. |
+| `retrieved_on` | Date the data was checked or retrieved, when the file records it. |
+| `entered_by`, `reviewed_by` | Pseudonymous ids of who entered and who reviewed the row (NULL for rows loaded from the site files). |
+| `origin_file` | The repo data file the row was loaded from. A load removes rows from that file that are no longer in it; rows with any other origin are never touched. |
+| `source_order` | Position in that file, so exports keep the site's order. |
+| `verification_status`, `verification_note` | Level and the site's evidence note. |
+| `attributes` | jsonb: fields the site keeps that have no column of their own, so exports are exact. |
+| `created_at`, `updated_at` | Timestamps; a trigger sets `updated_at`, and unchanged rows are not rewritten on reload. |
+
+## Site evidence labels and the verification levels
+
+| Site label (`EvidenceLabel`) | `verification_status` |
+|---|---|
+| verified | `GROUND_VERIFIED` |
+| audit | `AUDIT_FINDING` |
+| official (shown as "Official claim") | `OFFICIAL_RECORD` |
+| unverified | `UNVERIFIED` |
+| (none yet) | `ELDER_OR_ACADEMIC_VERIFIED`, for cultural and language records |
+
+Where a file has no label per row, the loader uses the label the site shows for that dataset: ward budget lines, roads, Controller of Budget totals, the departmental budget and contracts are official claims; town and ward-place listings are unverified; Auditor-General opinions and findings are audit findings; NG-CDF rows follow their source (`kind: official` is an official claim, `media` is unverified).
+
+## Tables
+
+Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 2 December 2026.
+
+| Table | Rows | From | Holds |
+|---|---|---|---|
+| `source_document` | 130 | every file | Title, issuer, date (`published_on` when a full date, else `date_text`), URL, page notes, SHA-256 where recorded, kind (official, listing, media, boundary). |
+| `county` | 2 | ward-register.json | Kisii and Nyamira, IEBC code, 2022 registered voters. `geom` reserved for county outlines (not loaded yet). |
+| `constituency` | 13 | ward-register.json | IEBC code (id), county, name, voters. |
+| `ward` | 65 | ward-register.json, wards.json, geo.json | Slug (id), IEBC ward code, constituency, boundary spelling, sub-county (Nyamira civic records), voters, `geom` MultiPolygon 4326. |
+| `place` | 620 | facilities.json, counties/kisii/facilities.json, ward-places.json, towns.json | Facilities (health, schools, water, markets, offices, worship, agriculture), trading centres and towns. `dataset`, `category` as published, `subtype`, `level`, `owner`, `lon`/`lat`, generated `geom` Point 4326, `location_precision`, `is_sensitive`. |
+| `road` | 90 | roads.json | Road identities, wards (`ward_ids`), linked projects and audit ids, length. `classification` (KeNHA, KURA, KeRRA, county) is NULL until a source says; `geom` MultiLineString reserved (no road lines in the repo yet). |
+| `road_condition_observation` | 0 | road-conditions.json | Reviewed road grades with up to three checks, photo reference only after face and plate checks. |
+| `budget_line` | 737 | money.json, counties/kisii/money.json, budget-sectors.json, wardspend.json | County money only. County, ward, financial year or `period_text`, department, programme, item, `measure`, stage, `amount_kes`, `project_ref`. |
+| `ngcdf_allocation` | 71 | ngcdf.json | NG-CDF allocations and bursary totals per constituency and year. |
+| `ngcdf_project` | 511 | ngcdf.json | NG-CDF project lines (budget execution statements, projects named in audit reports). |
+| `ngaaf_line` | 0 | (none yet) | NGAAF, kept apart from county money and NG-CDF. |
+| `contract` | 1628 | contracts.json | Awards and allocations: stream, group, agency, road authority `classification`, contractor (NULL where the site withholds it), amount, dates, wards. |
+| `audit_opinion` | 47 | audit.json, ngcdf.json | Auditor-General opinion per entity and year (county executive, county assembly, each NG-CDF constituency). |
+| `audit_finding` | 584 | audit.json, ngcdf.json | Findings with amount, summary, ward and project where given. Shown as questions to ask, never as proof of wrongdoing. |
+| `observation` | 0 | facility-observations.json | Reviewed ground observations of a place or road: date, status, scope, photo reference without faces. |
+| `schema_migrations` | | migrate.mjs | Applied migration names and checksums. |
+| `text_chunk` (optional) | | 0101_pgvector.sql | Text chunks with `vector(384)` embeddings and an HNSW index, each tied to a row and its source document. |
+
+Views: `public_place`, `public_observation`, `public_money_by_stream` (see `0007_public_views.sql`).
+
+Indexes: GIST on every geometry (`ward.geom`, `county.geom`, `place.geom`, `road.geom`); btree on ward, county and financial year for every money table; GIN on the `ward_ids` arrays.
+
+Ward outlines are the site's simplified display outlines (geoBoundaries ADM3, thinned to about 0.6 px in the site projection, roughly 30 m), converted back to longitude and latitude. Good for "which ward is this point in" away from boundaries; not a survey boundary.
+
+## Not loaded, and why
+
+The loader prints this list each time it runs.
+
+- `leaders.json`, `counties/kisii/leaders.json`: public office holders. The site publishes them, but this schema has no people table and the files carry contested notes; left for a later, reviewed round.
+- `people-tree.json`: governed by the knowledge council and consent rules; never loaded to a hosted database.
+- `assembly.json`, `living/assembly.json`: no table yet.
+- `schools.json`, `health.json`, `census*.json`, `sublocations.json`: county and sub-location statistics, not places; no table yet.
+- `wardspend.json` `wardTotals`, `budget-sectors.json` `wageBill` and `economicClassification_T10`: derived totals or a second classification of the same money; storing them would invite double counting.
+- `living/*`: empty, or programme counters.
+- NGAAF: no data in the repo yet.
+
+## Hybrid search
+
+Questions are answered in two steps. First, structured filters in SQL and PostGIS (county, constituency, ward, category, financial year, distance), using the queries in `db/queries/`. Only then, and only for unstructured text (budget notes, audit summaries, later proverbs and transcripts), vector search over `text_chunk` within the filtered set. Facts (amounts, statuses, places) always come from rows, never from a model.
+
+| Query | Parameters |
+|---|---|
+| `places_by_area.sql` | county, constituency, ward, category, limit |
+| `places_near_point.sql` | longitude, latitude, radius in metres, category, limit |
+| `ward_at_point.sql` | longitude, latitude |
+| `budget_lines_by_area_fy.sql` | county, constituency, ward, financial year, measure, limit |
+| `money_by_stream.sql` | county, financial year |
+| `ngcdf_by_constituency_fy.sql` | constituency, financial year |
+| `contracts_by_area_fy.sql` | county, constituency, ward, financial year, money stream, limit |
+| `audit_findings_by_area_fy.sql` | county, ward, financial year, money stream |
+| `citation_object.sql` | arrays of place, budget line, NG-CDF project, contract and audit finding ids |
+| `optional/text_chunks_hybrid.sql` | county, financial year, table name, query embedding, limit |
+
+Any filter parameter may be NULL, meaning "any". Every query returns `source_document_id` (and the page) with each row.
+
+## Citation objects
+
+Every answer, from any later tool, carries one citation object. `citation_object.sql` builds it from the ids of the rows the answer used:
+
+```json
+{
+  "map_pin_ids": ["NYM-F0003"],
+  "ward_ids": ["esise"],
+  "source_documents": [
+    {
+      "source_document_id": "nyamira-pbb2526",
+      "title": "County Government of Nyamira - Programme Based Budget 2025/2026 (July 2025), Table 18 ...",
+      "issuer": null,
+      "url": "https://nyamira.go.ke/static/documents/...",
+      "page": "p.43 (Table 18)",
+      "verification_status": "OFFICIAL_RECORD",
+      "row_ids": ["budget_line:ws-0123456789ab"]
+    }
+  ]
+}
+```
+
+- `map_pin_ids`: place ids with a public point (from `public_place`), for the map to pan to.
+- `ward_ids`: wards to highlight for places that are ward-level only. A sensitive place gives a ward, never a pin.
+- `source_documents`: one entry per document, page and verification level, with the rows that cite it. The front end shows the title, page and level beside the answer.
+
+No chat endpoint is built here; chat is internal and comes later.
