@@ -12,7 +12,7 @@ Consent records, contributor identities, voice recordings, payouts, reporter nam
 
 | Path | What it is |
 |---|---|
-| `db/migrations/0001_postgis.sql` ... `0007_public_views.sql` | Numbered migrations, applied in order by `scripts/db/migrate.mjs` and recorded in `schema_migrations` with a checksum. Never edit an applied migration; add the next number. |
+| `db/migrations/0001_postgis.sql` ... `0008_ground_verification.sql` | Numbered migrations, applied in order by `scripts/db/migrate.mjs` and recorded in `schema_migrations` with a checksum. Never edit an applied migration; add the next number. |
 | `db/migrations-optional/0101_pgvector.sql` | The `vector` extension and `text_chunk` table, applied only with `--with-vector`. |
 | `db/queries/*.sql` | Example parameterised queries (hybrid search, step 1: structured filters). |
 | `db/queries/optional/text_chunks_hybrid.sql` | Hybrid search, step 2: vector search over text, after filters. Needs the optional migration. |
@@ -70,7 +70,7 @@ Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 2 December 2026.
 | `ward` | 65 | ward-register.json, wards.json, geo.json | Slug (id), IEBC ward code, constituency, boundary spelling, sub-county (Nyamira civic records), voters, `geom` MultiPolygon 4326. |
 | `place` | 620 | facilities.json, counties/kisii/facilities.json, ward-places.json, towns.json | Facilities (health, schools, water, markets, offices, worship, agriculture), trading centres and towns. `dataset`, `category` as published, `subtype`, `level`, `owner`, `lon`/`lat`, generated `geom` Point 4326, `location_precision`, `is_sensitive`. |
 | `road` | 90 | roads.json | Road identities, wards (`ward_ids`), linked projects and audit ids, length. `classification` (KeNHA, KURA, KeRRA, county) is NULL until a source says; `geom` MultiLineString reserved (no road lines in the repo yet). |
-| `road_condition_observation` | 0 | road-conditions.json | Reviewed road grades with up to three checks, photo reference only after face and plate checks. |
+| `road_condition_observation` | 0 | road-conditions.json | Reviewed road grades with up to three checks, photo reference only after face and plate checks. Field visits add the ward from the GPS point, `observed_at`, `location_precision` and `photo_ids` (0008). |
 | `budget_line` | 737 | money.json, counties/kisii/money.json, budget-sectors.json, wardspend.json | County money only. County, ward, financial year or `period_text`, department, programme, item, `measure`, stage, `amount_kes`, `project_ref`. |
 | `ngcdf_allocation` | 71 | ngcdf.json | NG-CDF allocations and bursary totals per constituency and year. |
 | `ngcdf_project` | 511 | ngcdf.json | NG-CDF project lines (budget execution statements, projects named in audit reports). |
@@ -78,11 +78,11 @@ Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 2 December 2026.
 | `contract` | 1628 | contracts.json | Awards and allocations: stream, group, agency, road authority `classification`, contractor (NULL where the site withholds it), amount, dates, wards. |
 | `audit_opinion` | 47 | audit.json, ngcdf.json | Auditor-General opinion per entity and year (county executive, county assembly, each NG-CDF constituency). |
 | `audit_finding` | 584 | audit.json, ngcdf.json | Findings with amount, summary, ward and project where given. Shown as questions to ask, never as proof of wrongdoing. |
-| `observation` | 0 | facility-observations.json | Reviewed ground observations of a place or road: date, status, scope, photo reference without faces. |
+| `observation` | 0 | facility-observations.json | Reviewed ground observations of a place or road: date, status, scope, photo reference without faces. Field visits (`docs/FIELD_TO_DATABASE.md`) add `observed_at`, `location_precision`, `is_sensitive`, the point when exact, `photo_ids` of checked photos, the place status and condition in `attributes`, and the mapper and reviewer codes in `entered_by` and `reviewed_by`. |
 | `schema_migrations` | | migrate.mjs | Applied migration names and checksums. |
 | `text_chunk` (optional) | | 0101_pgvector.sql | Text chunks with `vector(384)` embeddings and an HNSW index, each tied to a row and its source document. |
 
-Views: `public_place`, `public_observation`, `public_money_by_stream` (see `0007_public_views.sql`).
+Views: `public_place`, `public_observation`, `public_money_by_stream` (see `0007_public_views.sql`), and `public_road_condition_observation` (0008). Since 0008 the observation views hide the point and the photos of a sensitive record or a sensitive or withheld place.
 
 Indexes: GIST on every geometry (`ward.geom`, `county.geom`, `place.geom`, `road.geom`); btree on ward, county and financial year for every money table; GIN on the `ward_ids` arrays.
 
@@ -115,6 +115,7 @@ Questions are answered in two steps. First, structured filters in SQL and PostGI
 | `contracts_by_area_fy.sql` | county, constituency, ward, financial year, money stream, limit |
 | `audit_findings_by_area_fy.sql` | county, ward, financial year, money stream |
 | `citation_object.sql` | arrays of place, budget line, NG-CDF project, contract and audit finding ids |
+| `budget_vs_ground.sql` | place id or road id, array of editor-confirmed links (`table:id`) |
 | `optional/text_chunks_hybrid.sql` | county, financial year, table name, query embedding, limit |
 
 Any filter parameter may be NULL, meaning "any". Every query returns `source_document_id` (and the page) with each row.
@@ -144,5 +145,42 @@ Every answer, from any later tool, carries one citation object. `citation_object
 - `map_pin_ids`: place ids with a public point (from `public_place`), for the map to pan to.
 - `ward_ids`: wards to highlight for places that are ward-level only. A sensitive place gives a ward, never a pin.
 - `source_documents`: one entry per document, page and verification level, with the rows that cite it. The front end shows the title, page and level beside the answer.
+
+## Budget beside the ground
+
+`budget_vs_ground.sql` returns one JSON object for a place or a road: the official records next to the latest reviewed ground observation. Nothing is summed (never across counties, streams or documents), compared or scored, and no blame is computed; the reader sees the facts side by side. A road links to money through its project ids (`road.project_refs`); places have no project ids in the data yet, so their official records come only from links an editor has confirmed, passed as `$3` (`budget_line:ws-...`, `ngcdf_project:ngcdf-proj-...`, `contract:C-...`, `audit_finding:...`).
+
+```json
+{
+  "subject": { "kind": "road", "id": "NYM-R0001", "name": "...", "county_id": "nyamira", "ward_ids": ["kiabonyoru"], "location_precision": "ward_only" },
+  "official_records": [
+    {
+      "row_id": "budget_line:ws-0123456789ab", "table": "budget_line", "money_stream": "county", "county_id": "nyamira",
+      "ward_id": "kiabonyoru", "financial_year": "2024/25", "period_text": null, "title": "...", "measure": "budgeted",
+      "amount_kes": 2500000, "verification_status": "OFFICIAL_RECORD",
+      "source_document_id": "nyamira-...", "source_title": "...", "source_url": "https://...", "page": "p.12"
+    }
+  ],
+  "latest_ground_observation": {
+    "row_id": "road_condition_observation:rc-kobo-...", "table": "road_condition_observation",
+    "observed_on": "2026-11-30", "observed_at": "2026-11-30T07:00:00+00:00", "status": null, "place_status": null, "condition": null,
+    "grade": "poor", "scope": "Seen on a Gusii Daily field visit on 2026-11-30; that day only",
+    "photo_ids": ["ph-0123456789ab"], "verification_status": "GROUND_VERIFIED", "ward_id": "kiabonyoru", "location_precision": "ward_only"
+  },
+  "ground_observation_count": 2,
+  "citation": {
+    "map_pin_ids": [],
+    "ward_ids": ["kiabonyoru"],
+    "observation_ids": ["road_condition_observation:rc-kobo-..."],
+    "source_documents": [
+      { "source_document_id": "nyamira-...", "title": "...", "issuer": null, "url": "https://...", "page": "p.12", "verification_status": "OFFICIAL_RECORD", "row_ids": ["budget_line:ws-0123456789ab", "road:NYM-R0001"] }
+    ]
+  }
+}
+```
+
+- `official_records`: one entry per row with its own amount, county, stream, year and source document, ordered by county, stream and year. Two rows can describe the same money in two documents (a budget and a progress report), so they are listed, never added.
+- `latest_ground_observation`: the newest reviewed observation (by date, then time), or `null` when nobody has been there. For a place, `status` is the published capability status and `place_status` the visit's own status (`open`, `closed`, `under-construction`, `stalled`, `unknown`); for a road, `grade`. Photo ids only for photos that passed the face and number-plate check; none for sensitive records.
+- `citation`: the same shape as `citation_object.sql`, plus `observation_ids`. A place with a public point gives a map pin; a ward-level place or a road gives ward ids.
 
 No chat endpoint is built here; chat is internal and comes later.

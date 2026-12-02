@@ -10,7 +10,9 @@ import { registerWard } from '../../lib/gusii.js';
 import observationRecords from '../../data/facility-observations.json';
 import { latestFacilityCapabilities, observationsForFacility, validateFacilityObservations } from '../../lib/facility-observations.js';
 
-const reviewedObservations = validateFacilityObservations(observationRecords, facilities);
+import kisiiFacilities from '../../data/counties/kisii/facilities.json';
+// Observations can be about a facility in either county (field visits, docs/FIELD_TO_DATABASE.md).
+const reviewedObservations = validateFacilityObservations(observationRecords, [...facilities, ...kisiiFacilities]);
 
 import PlaceSummary from '../PlaceSummary.astro';
 import PlaceHero from './PlaceHero.astro';

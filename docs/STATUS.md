@@ -3,6 +3,11 @@
 For any assistant or developer picking this up (Codex, Claude Code, a person). Read `AGENTS.md`, then this page, then `docs/DECISIONS.md`. Older handover notes, with the history of each feature, are in `docs/STATUS_ARCHIVE.md`.
 
 
+## Field visit to ground-verified record (2 Dec 2026, branch feat/ground-verify)
+
+KoboToolbox place visits and road checks now reach the site and the civic database as `GROUND_VERIFIED` records: `scripts/fieldwork/kobo-to-review.mjs` (export or Kobo API to review candidates; ward from the GPS point with a mismatch flag; outside-county and no-GPS records refused; usernames and devices become a mapper code; notes never copied; photos by id with a blur-check status; `--accept` for the editor), the import scripts take accepted items only (both counties' facilities), migration `0008_ground_verification.sql` adds `observed_at`, `location_precision`, the point and `photo_ids` to the observation tables, and `db/queries/budget_vs_ground.sql` sets the official records beside the latest ground observation (never summed). Route, offline steps and owner commands: `docs/FIELD_TO_DATABASE.md`. Tests: `scripts/fieldwork/kobo-to-review.test.mjs` and the PGlite test.
+- **Next:** owner applies 0008 on Neon; county projects (P- ids) need an observation file before project visits can be imported (refused for now); places need confirmed project links before `budget_vs_ground` shows their money.
+
 ## Civic database: schema, loader and export (2 Dec 2026, branch feat/civic-db)
 
 Postgres + PostGIS schema for Neon's free tier (`db/migrations/0001` to `0007`, optional pgvector in `db/migrations-optional/`), a loader from `src/data` (`scripts/db/load.mjs`, idempotent upsert by the site's ids, `--dry-run` without a connection), an export back to the site's JSON shapes (`scripts/db/export.mjs`, into `dist-db-export/`, never into `src/`), example hybrid-search queries and the citation-object query (`db/queries/`). Tables, rules and the evidence-label mapping: `db/README.md`. Owner steps: `docs/CIVIC_DB.md`. Tests: `scripts/db/civic-db.test.mjs` (pure, round trip) and `scripts/db/civic-db-pglite.test.mjs` (every migration, full load, reload, export and every query in PGlite with PostGIS; about a minute).

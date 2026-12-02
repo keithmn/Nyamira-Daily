@@ -36,7 +36,9 @@ export function evidenceFromStatus(status) {
 // every public table and export. None are in the site data today; the rule is here so that a
 // later dataset cannot slip exact points in.
 
-export const SENSITIVE_CATEGORIES = new Set(['sacred site', 'shrine', 'cultural site', 'heritage site', 'burial site', 'grave', 'ritual site', 'cave']);
+export const SENSITIVE_CATEGORIES = new Set(['sacred site', 'shrine', 'cultural site', 'heritage site', 'burial site', 'grave', 'ritual site', 'cave',
+  // Platform brief, Part B rule 4: medicinal plant habitats and elders' homes are ward-level only too.
+  'medicinal plant habitat', "elders' home", 'elder home']);
 
 export function isSensitiveCategory(category, subtype) {
   return [category, subtype].some((v) => v && SENSITIVE_CATEGORIES.has(String(v).trim().toLowerCase()));
@@ -591,21 +593,30 @@ export function buildRows(data) {
   // --- observations (reviewed, published only) ---------------------------------------------
   const placeIds = new Set(tables.place.map((p) => p.id));
   const roadIds = new Set(tables.road.map((r) => r.id));
+  const placeById = new Map(tables.place.map((p) => [p.id, p]));
+  const wardIds = new Set(tables.ward.map((w) => w.id));
   (data.facilityObservations ?? []).forEach((o, i) => {
     if (!placeIds.has(o.facilityId)) throw new Error(`${F.facilityObservations} ${o.id}: unknown facility ${o.facilityId}`);
+    const ground = groundColumns(o, { place: placeById.get(o.facilityId), wardIds, where: `${F.facilityObservations} ${o.id}` });
     tables.observation.push({
-      id: o.id, kind: 'facility_capability', place_id: o.facilityId, road_id: null, ward_id: null, observed_on: o.observedOn,
+      id: o.id, kind: 'facility_capability', place_id: o.facilityId, road_id: null, ward_id: ground.ward_id, observed_on: o.observedOn,
       capability: o.capability, status: o.status, scope: o.scope ?? null, source_category: o.sourceCategory ?? null,
-      photo_ref: null, photo_faces_checked: false, photo_plates_checked: false, reviewed_at: o.reviewedAt ?? null, published_at: o.publishedAt ?? null,
-      ...provenance({ origin_file: F.facilityObservations, source_order: i, source_ref: o.sourceRef ?? null, verification_status: statusFromEvidence(o.evidence, o.id), attributes: { source: o.source ?? null, category: o.category ?? null } }),
+      photo_ref: ground.photo_ref, photo_faces_checked: ground.photos_checked, photo_plates_checked: ground.photos_checked, reviewed_at: o.reviewedAt ?? null, published_at: o.publishedAt ?? null,
+      observed_at: ground.observed_at, location_precision: ground.location_precision, is_sensitive: ground.is_sensitive, lon: ground.lon, lat: ground.lat, photo_ids: ground.photo_ids,
+      ...provenance({ origin_file: F.facilityObservations, source_order: i, source_ref: o.sourceRef ?? null, verification_status: statusFromEvidence(o.evidence, o.id),
+        attributes: { source: o.source ?? null, category: o.category ?? null, ...(o.placeStatus ? { place_status: o.placeStatus, condition: o.condition ?? null } : {}) } }),
+      entered_by: ground.entered_by, reviewed_by: ground.reviewed_by,
     });
   });
   (data.roadConditions ?? []).forEach((r, i) => {
     if (!roadIds.has(r.roadId)) throw new Error(`${F.roadConditions} ${r.id}: unknown road ${r.roadId}`);
+    const ground = groundColumns(r, { place: null, wardIds, where: `${F.roadConditions} ${r.id}` });
     tables.road_condition_observation.push({
       id: r.id, road_id: r.roadId, grade: r.grade, observed_on: r.observedOn, scope: r.scope ?? null, source_category: r.sourceCategory ?? null,
-      checks: r.checks ?? [], photo_ref: null, photo_faces_checked: false, photo_plates_checked: false, reviewed_at: r.reviewedAt ?? null, published_at: r.publishedAt ?? null,
+      checks: r.checks ?? [], photo_ref: ground.photo_ref, photo_faces_checked: ground.photos_checked, photo_plates_checked: ground.photos_checked, reviewed_at: r.reviewedAt ?? null, published_at: r.publishedAt ?? null,
+      ward_id: ground.ward_id, observed_at: ground.observed_at, location_precision: ground.location_precision, lon: ground.lon, lat: ground.lat, photo_ids: ground.photo_ids,
       ...provenance({ origin_file: F.roadConditions, source_order: i, source_ref: r.sourceRef ?? null, verification_status: statusFromEvidence(r.evidence, r.id), attributes: { source: r.source ?? null } }),
+      entered_by: ground.entered_by, reviewed_by: ground.reviewed_by,
     });
   });
 
@@ -629,6 +640,39 @@ export function buildRows(data) {
   return { tables, warnings };
 }
 
+/**
+ * Ground-verification columns of a reviewed observation (db/migrations/0008, docs/FIELD_TO_DATABASE.md). Records from
+ * the website report form have none of the fields and get the defaults (ward level, no point, no photos). A sensitive
+ * place, or a sensitive category, is never exact: its point is dropped here whatever the file says.
+ */
+export function groundColumns(o, { place = null, wardIds = null, where = o.id } = {}) {
+  const photoIds = Array.isArray(o.photoIds) ? o.photoIds : [];
+  const ward = o.wardId ?? null;
+  if (ward && wardIds && !wardIds.has(ward)) throw new Error(`${where}: unknown ward ${ward}`);
+  if (o.verificationStatus !== undefined && statusFromEvidence(o.evidence, where) !== o.verificationStatus) {
+    throw new Error(`${where}: verificationStatus ${o.verificationStatus} does not match evidence ${o.evidence}`);
+  }
+  const sensitive = Boolean(place?.is_sensitive) || isSensitiveCategory(o.category ?? place?.category, place?.subtype);
+  let precision = o.locationPrecision ?? 'ward_only';
+  const has = typeof o.lon === 'number' && typeof o.lat === 'number';
+  if (sensitive && precision === 'exact') precision = 'ward_only';
+  if (precision === 'exact' && !has) precision = 'ward_only';
+  return {
+    ward_id: ward,
+    observed_at: o.observedAt ?? null,
+    location_precision: precision,
+    is_sensitive: sensitive,
+    lon: precision === 'exact' ? o.lon : null,
+    lat: precision === 'exact' ? o.lat : null,
+    // A photo id reaches the data only after the face and number-plate check (docs/PLACE_PHOTOS.md).
+    photo_ids: photoIds,
+    photo_ref: photoIds[0] ?? null,
+    photos_checked: photoIds.length > 0,
+    entered_by: o.mapper ?? null,
+    reviewed_by: o.reviewer ?? null,
+  };
+}
+
 /** Checks that hold for every row before anything is written. */
 export function checkRows(tables) {
   const docIds = new Set(tables.source_document.map((d) => d.id));
@@ -643,6 +687,8 @@ export function checkRows(tables) {
       for (const k of ['amount_kes', 'actual_kes']) {
         if (k in r && r[k] !== null && !Number.isSafeInteger(r[k])) throw new Error(`${t} ${r.id}: ${k} is not an integer`);
       }
+      if (t === 'observation' && r.is_sensitive && r.location_precision === 'exact') throw new Error(`observation ${r.id}: sensitive and exact`);
+      if ((t === 'observation' || t === 'road_condition_observation') && r.location_precision !== 'exact' && r.lon !== null) throw new Error(`${t} ${r.id}: coordinates on a ${r.location_precision} row`);
       if (t === 'place') {
         if (r.is_sensitive && r.location_precision === 'exact') throw new Error(`place ${r.id}: sensitive and exact`);
         if (r.location_precision !== 'exact' && r.lon !== null) throw new Error(`place ${r.id}: coordinates on a ${r.location_precision} row`);

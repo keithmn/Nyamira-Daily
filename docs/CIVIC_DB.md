@@ -60,6 +60,8 @@ Counts on 2 December 2026: source_document 130, county 2, constituency 13, ward 
 
 To look at the data, use the SQL Editor in the Neon console, for example `SELECT * FROM public_place LIMIT 20;`. Read places through `public_place`, never the `place` table, when anything is meant for the public.
 
+Field visits (ground-verified observations) reach the database through the same load, after an editor has accepted and imported them: the route and the mapper's offline steps are in `docs/FIELD_TO_DATABASE.md`. After pulling that work, run the migration command in step 3 again (it applies `0008_ground_verification.sql` only), then the load. Read observations through `public_observation` and `public_road_condition_observation`.
+
 ## 5. Optional: vector search
 
 Only when text search is needed (budget notes, audit summaries):
