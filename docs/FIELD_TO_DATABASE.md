@@ -92,7 +92,7 @@ node scripts/import-road-conditions.js D:/gusii-review/rc-2026-12.json --write
 npm test
 ```
 
-The import takes only accepted items and copies only public fields: the observation itself, `verificationStatus`, `observedAt`, the mapper and reviewer codes, `wardId`, `locationPrecision` (with the point only when exact), and `photoIds` (only photos that passed the check). A sensitive category is forced back to `ward_only` whatever the review file says. Re-importing the same file adds nothing; a changed record is refused. Commit `src/data/facility-observations.json` or `road-conditions.json`; the site shows the new observation with its evidence label after the next deploy. The public facility API leaves out the mapper and reviewer codes.
+The import takes only accepted items and copies only public fields: the observation itself, `verificationStatus`, `observedAt`, `wardId`, `locationPrecision` (with the point only when exact), and `photoIds` (only photos that passed the check). A sensitive category is forced back to `ward_only` whatever the review file says. Re-importing the same file adds nothing; a changed record is refused. Commit `src/data/facility-observations.json` or `road-conditions.json`; the site shows the new observation with its evidence label after the next deploy. Mapper and reviewer codes are never published (owner decision, 2 Dec 2026): they stay in the review file outside the repo, so no one can trace one mapper's visits through the public data.
 
 ## 5. The owner: load into Neon
 
@@ -105,7 +105,7 @@ node scripts/db/load.mjs --production --env-file C:\Users\Master_007\Projects\gu
 node scripts/db/load.mjs --check --production --env-file C:\Users\Master_007\Projects\gusii-neon\.env.local
 ```
 
-The load is idempotent: run it again and unchanged rows are not rewritten. Facility observations go to `observation`, road reports to `road_condition_observation`, with `observed_at`, `location_precision`, `photo_ids`, the mapper code in `entered_by` and the reviewer code in `reviewed_by`. Public reads go through `public_observation` and `public_road_condition_observation`, which hide the point and the photos of a sensitive record.
+The load is idempotent: run it again and unchanged rows are not rewritten. Facility observations go to `observation`, road reports to `road_condition_observation`, with `observed_at`, `location_precision`, `photo_ids`; `entered_by` and `reviewed_by` stay empty because the codes are never published. Public reads go through `public_observation` and `public_road_condition_observation`, which hide the point and the photos of a sensitive record.
 
 If Neon is asleep or the laptop is offline, nothing is lost: the site data in the repo is the record, and the next load catches up.
 

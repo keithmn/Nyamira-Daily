@@ -5,7 +5,8 @@
 // Optional fields on a published observation, all written by the Kobo route only:
 //   verificationStatus  GROUND_VERIFIED (evidence "verified") or UNVERIFIED (evidence "unverified")
 //   observedAt          UTC timestamp the visit started (Kobo "start")
-//   mapper, reviewer    pseudonymous codes (mp-..., rv-...), never a username, name or phone number
+//   (mapper and reviewer codes are NOT published: owner decision 2 Dec 2026. They stay in the review files outside
+//    the repo, so no one can trace one mapper's visits through the public data.)
 //   wardId              the ward that contains the GPS point (never the ward the mapper picked)
 //   locationPrecision   exact | ward_only | withheld; sensitive categories are always ward_only or withheld
 //   lon, lat            the GPS point, only when locationPrecision is exact
@@ -62,7 +63,7 @@ export function prepareGroundItem(item, { category } = {}) {
   const loc = locationRule({ category: category ?? item.category, lon: item.lon, lat: item.lat, requested: item.locationPrecision });
   out.locationPrecision = loc.locationPrecision;
   out.lon = loc.lon; out.lat = loc.lat;
-  if (item.review?.reviewer) out.reviewer = item.review.reviewer;
+  delete out.mapper; delete out.reviewer; // kept in the review file outside the repo, never published
   return out;
 }
 
@@ -77,8 +78,7 @@ export function validateGroundFields(records, { categoryOf = (r) => r.category, 
     if (EVIDENCE_TO_STATUS[r.evidence] !== r.verificationStatus) throw new Error(`${at}: verificationStatus ${r.verificationStatus} does not match evidence ${r.evidence}.`);
     if (!['GROUND_VERIFIED', 'UNVERIFIED'].includes(r.verificationStatus)) throw new Error(`${at}: a field record is GROUND_VERIFIED or UNVERIFIED.`);
     if (!isUtcTimestamp(r.observedAt) || r.observedAt.slice(0, 10) > r.publishedAt?.slice(0, 10)) throw new Error(`${at} needs a UTC observedAt no later than publication.`);
-    if (!CODE.test(r.mapper ?? '') || !r.mapper.startsWith('mp-')) throw new Error(`${at} needs a pseudonymous mapper code (mp-...).`);
-    if (r.reviewer !== undefined && (!CODE.test(r.reviewer) || !r.reviewer.startsWith('rv-'))) throw new Error(`${at}: reviewer must be a pseudonymous code (rv-...).`);
+    if (r.mapper !== undefined || r.reviewer !== undefined) throw new Error(`${at} must not carry mapper or reviewer codes; they stay in the review file outside the repo.`);
     if (typeof r.wardId !== 'string' || !r.wardId) throw new Error(`${at} needs the wardId from its GPS point.`);
     if (!PRECISIONS.has(r.locationPrecision)) throw new Error(`${at} has an unsupported locationPrecision.`);
     const hasPoint = r.lon !== undefined || r.lat !== undefined;

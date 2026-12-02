@@ -188,8 +188,10 @@ test('accept, import (dry run) and load mapping: GROUND_VERIFIED with observed_a
   const rec = added[0];
   assert.equal(rec.verificationStatus, 'GROUND_VERIFIED');
   assert.equal(rec.observedAt, '2026-11-30T07:00:00Z');
-  assert.match(rec.mapper, /^mp-/);
-  assert.equal(rec.reviewer, 'rv-ab12');
+  // Owner decision 2 Dec 2026: mapper and reviewer codes stay in the review file, never in published data.
+  assert.equal('mapper' in rec, false);
+  assert.equal('reviewer' in rec, false);
+  assert.match(file.items.find((i) => i.id === rec.id)?.mapper ?? '', /^mp-/, 'the code is still kept in the review file');
   assert.equal(rec.locationPrecision, 'exact');
   assert.equal(rec.photoIds.length, 1);
   for (const k of ['review', 'flags', 'photos', 'picked', 'gps', 'koboRef']) assert.equal(k in rec, false, k);
@@ -214,8 +216,8 @@ test('accept, import (dry run) and load mapping: GROUND_VERIFIED with observed_a
   const o = tables.observation.find((x) => x.id === rec.id);
   assert.equal(o.verification_status, 'GROUND_VERIFIED');
   assert.equal(o.observed_at, '2026-11-30T07:00:00Z');
-  assert.equal(o.entered_by, rec.mapper);
-  assert.equal(o.reviewed_by, 'rv-ab12');
+  assert.equal(o.entered_by, null);
+  assert.equal(o.reviewed_by, null);
   assert.equal(o.ward_id, nyFacility.wards[0]);
   assert.equal(o.location_precision, 'exact');
   assert.deepEqual(o.photo_ids, rec.photoIds);
