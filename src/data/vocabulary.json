@@ -382,6 +382,12 @@
   ],
   "checks": [
     {
+      "id": "tribe",
+      "pattern": "\\btrib(?:e|es|al|alism|esman|esmen)\\b",
+      "flags": "i",
+      "message": "Say \"nation\" (the Gusii nation, Abagusii as a nation), never \"tribe\" or \"tribal\" (owner, 2 Dec 2026). Quote a source's own words only inside quotation marks with the source named"
+    },
+    {
       "id": "nyamira-daily",
       "pattern": "Nyamira Daily",
       "flags": "i",
