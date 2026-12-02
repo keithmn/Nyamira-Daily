@@ -18,6 +18,9 @@
     "pages:dev": "wrangler pages dev dist",
     "db:migrate:local": "wrangler d1 migrations apply nyamira-corrections --local",
     "db:migrate:remote": "wrangler d1 migrations apply nyamira-corrections --remote",
+    "civic:migrate": "node scripts/db/migrate.mjs",
+    "civic:load": "node scripts/db/load.mjs",
+    "civic:export": "node scripts/db/export.mjs",
     "test": "node --test --test-concurrency=3",
     "preview:phone": "node scripts/preview-phone.mjs",
     "check:launch": "node scripts/check-launch.mjs",
@@ -60,6 +63,9 @@
     "qrcode": "1.5.4"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "@electric-sql/pglite-postgis": "0.2.16",
+    "pg": "8.23.1",
     "wrangler": "4.156.1"
   }
 }

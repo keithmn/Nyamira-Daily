@@ -8,6 +8,8 @@ playwright-report/
 .env
 .env.local
 .env.*.local
+# Any dotenv file (database URLs and other secrets stay out of Git; see docs/CIVIC_DB.md)
+.env*
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
@@ -27,3 +29,6 @@ dist-training/
 # with scripts/assembly/watch.mjs --digest-only and scripts/publish/episode-pack.mjs; they are not kept in Git.
 drafts/assembly/*.md
 drafts/episodes/*/
+
+# Civic database exports (scripts/db/export.mjs); compare with src/data before copying anything across.
+dist-db-export/
