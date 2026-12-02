@@ -1,0 +1,22 @@
+{
+  "name": "pbb-ward-projects",
+  "aliases": ["budget-table-18"],
+  "description": "County Programme Based Budget, ward projects table (Nyamira PBB Table 18 layout): sub-county, ward, project, budget in KSh. One county and one financial year per batch.",
+  "target": { "table": "budget_line", "file": "src/data/wardspend.json", "part": "projects" },
+  "verification_status": "OFFICIAL_RECORD",
+  "params": {
+    "county": { "required": true, "help": "kisii or nyamira (the document's county; counties are never mixed)" },
+    "fy": { "required": true, "type": "fy", "help": "financial year of the budget, YYYY/YY" },
+    "department": { "required": false, "help": "department as printed in the section heading" },
+    "kind": { "required": false, "default": "budgeted" }
+  },
+  "min_cells": 4,
+  "header_pattern": "^(sub[ -]*county|ward|project( name| description)?|budget|amount|estimates?.*)$",
+  "columns": [
+    { "index": 0, "field": "subCounty", "type": "text" },
+    { "index": 1, "field": "ward", "type": "ward", "required": true },
+    { "index": 2, "field": "name", "type": "text", "required": true },
+    { "index": 3, "field": "amount", "type": "money", "unit": 1, "required": true }
+  ],
+  "carry_down": ["subCounty", "ward"]
+}

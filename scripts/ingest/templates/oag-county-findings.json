@@ -1,0 +1,21 @@
+{
+  "name": "oag-county-findings",
+  "description": "Auditor-General report on a county entity: list of findings (paragraph, title, amount, summary, ward). Rows are audit findings: questions to ask, never proof of wrongdoing.",
+  "target": { "table": "audit_finding", "file": "src/data/audit.json", "part": "findings" },
+  "verification_status": "AUDIT_FINDING",
+  "params": {
+    "county": { "required": true, "help": "kisii or nyamira" },
+    "fy": { "required": true, "type": "fy" },
+    "entity": { "required": true, "help": "County Executive or County Assembly, as on the report cover" },
+    "section": { "required": false, "default": "other", "help": "basis, lawfulness or other (the report part)" }
+  },
+  "min_cells": 3,
+  "header_pattern": "^(para(graph)?[.]?( no[.]?)?|ref[.]?|no[.]?|finding|issue|title|amount.*|summary|details|ward)$",
+  "columns": [
+    { "index": 0, "field": "ref", "type": "text", "required": true },
+    { "index": 1, "field": "title", "type": "text", "required": true },
+    { "index": 2, "field": "amountKsh", "type": "money", "unit": 1 },
+    { "index": 3, "field": "summary", "type": "text" },
+    { "index": 4, "field": "ward", "type": "ward", "optional_cell": true }
+  ]
+}

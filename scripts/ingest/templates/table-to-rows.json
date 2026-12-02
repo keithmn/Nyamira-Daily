@@ -1,0 +1,13 @@
+{
+  "name": "table-to-rows",
+  "description": "Generic: any table to rows. Column names come from the first row of each table. Every cell is kept as text; columns named in --param money_columns=2,3 are also parsed to KSh. No target file: approved rows stay in review/approved for an editor to use by hand.",
+  "target": null,
+  "verification_status": "OFFICIAL_RECORD",
+  "params": {
+    "money_columns": { "required": false, "help": "comma-separated zero-based column numbers to parse as KSh" },
+    "money_unit": { "required": false, "default": "shillings" }
+  },
+  "min_cells": 2,
+  "generic": true,
+  "columns": []
+}

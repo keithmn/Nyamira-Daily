@@ -1,0 +1,20 @@
+{
+  "name": "cob-county-summary",
+  "aliases": ["cob-table-2.1"],
+  "description": "Controller of Budget, County Governments Budget Implementation Review Report: county summary table (county, budget allocation, actual expenditure, absorption rate). Figures printed in KSh million by default. Only the Kisii and Nyamira rows are kept, each on its own; they are never added together.",
+  "target": { "table": "budget_line", "file": "src/data/money.json", "part": "years", "per_county_file": { "nyamira": "src/data/money.json", "kisii": "src/data/counties/kisii/money.json" } },
+  "verification_status": "OFFICIAL_RECORD",
+  "params": {
+    "fy": { "required": true, "type": "fy", "help": "financial year the report covers, YYYY/YY" },
+    "money_unit": { "required": false, "default": "million", "help": "million (KSh million, the usual CoB unit) or shillings" }
+  },
+  "min_cells": 4,
+  "header_pattern": "^(county|s/?no[.]?|budget.*|allocation.*|expenditure.*|absorption.*|actual.*)$",
+  "row_filter": { "field": "county", "keep_if_matched": true, "near_miss_score": 0.7 },
+  "columns": [
+    { "index": 0, "field": "county", "type": "county", "required": true },
+    { "index": 1, "field": "budget", "type": "money", "unit": 1000000, "required": true, "label": "allocation" },
+    { "index": 2, "field": "spent", "type": "money", "unit": 1000000, "required": true, "label": "expenditure" },
+    { "index": 3, "field": "absorption", "type": "percent", "label": "absorption rate" }
+  ]
+}
