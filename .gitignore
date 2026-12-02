@@ -17,6 +17,7 @@ playwright-report/
 dist-drafts/
 *.bundle
 __pycache__/
+.pytest_cache/
 check-launch.log
 
 # Source PDFs for the national product: listed with checksums in data/national/sources.json, not stored in Git (decision #27)
@@ -32,3 +33,10 @@ drafts/episodes/*/
 
 # Civic database exports (scripts/db/export.mjs); compare with src/data before copying anything across.
 dist-db-export/
+
+# Ingestion review queue (scripts/ingest, docs/INGEST.md): candidate, approved and rejected rows stay on this
+# computer until merged into src/data by a reviewer. Only the README and .gitkeep are kept in Git.
+# Source PDFs live outside the repo (INGEST_PDF_DIR), never here.
+review/*
+!review/README.md
+!review/.gitkeep
