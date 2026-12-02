@@ -29,6 +29,9 @@ test('civic database in PGlite: migrations, load, reload, export, views and quer
   const db = wrapPglite(pg);
   const data = readSiteData();
   const { tables } = buildRows(data);
+  const json = (v) => (typeof v === 'string' ? JSON.parse(v) : v);
+  // A road whose project ids appear in the money tables (for budget_vs_ground).
+  const linkedRoad = tables.road.find((r) => r.project_refs.some((ref) => tables.budget_line.some((b) => b.project_ref === ref)));
   try {
     await t.test('migrations apply in order and record themselves', async () => {
       const applied = await migrate(db);
@@ -110,6 +113,7 @@ test('civic database in PGlite: migrations, load, reload, export, views and quer
         'ngcdf_by_constituency_fy.sql': [[borabu, null], (r) => r.length > 0 && r.every((x) => x.constituency_id === borabu)],
         'contracts_by_area_fy.sql': [['nyamira', null, null, null, 'national', 20], (r) => r.length > 0 && r.every((x) => x.money_stream === 'national')],
         'audit_findings_by_area_fy.sql': [['nyamira', null, '2022/23', 'county'], (r) => r.length > 0 && r.every((x) => x.verification_status === 'AUDIT_FINDING')],
+        'budget_vs_ground.sql': [[null, linkedRoad.id, []], (r) => r.length === 1 && json(r[0].budget_vs_ground).official_records.length > 0],
       };
       const files = fs.readdirSync(path.join(repoRoot, 'db', 'queries')).filter((f) => f.endsWith('.sql') && f !== 'citation_object.sql');
       assert.deepEqual(files.sort(), Object.keys(cases).sort(), 'every example query has a test case');
@@ -135,6 +139,78 @@ test('civic database in PGlite: migrations, load, reload, export, views and quer
         assert.ok('page' in d);
       }
       assert.ok(c.source_documents.some((d) => d.verification_status === 'AUDIT_FINDING'));
+    });
+    await t.test('ground observations load (GROUND_VERIFIED, observed_at, mapper, photo ids, precision) and budget_vs_ground sets them beside the money', async () => {
+      const exact = tables.place.find((p) => p.location_precision === 'exact' && p.dataset === 'facility');
+      const base = { observedOn: '2026-11-30', source: 'Gusii Daily field reporter', sourceRef: 'Gusii Daily field visit (KoboToolbox), reviewed by an editor', evidence: 'verified', reviewedAt: '2026-12-01T08:00:00Z', publishedAt: '2026-12-01T09:00:00Z', verificationStatus: 'GROUND_VERIFIED', mapper: 'mp-0a1b2c3d', reviewer: 'rv-ab12' };
+      const facilityObservations = [
+        { ...base, id: 'fo-kobo-test-open', facilityId: exact.id, category: exact.category, capability: 'Open to the public', scope: 'Seen on a visit; that day only', status: 'reported-available', placeStatus: 'stalled', condition: 'poor', observedAt: '2026-11-30T07:00:00Z', wardId: exact.ward_id, locationPrecision: 'exact', lon: exact.lon, lat: exact.lat, photoIds: ['ph-0123456789ab'] },
+      ];
+      const roadConditions = [
+        { ...base, id: 'rc-kobo-old', roadId: linkedRoad.id, grade: 'fair', scope: 'Seen on a visit; that day only', observedOn: '2026-10-01', observedAt: '2026-10-01T07:00:00Z', checks: [], wardId: linkedRoad.ward_ids[0], locationPrecision: 'ward_only', photoIds: [] },
+        { ...base, id: 'rc-kobo-new', roadId: linkedRoad.id, grade: 'impassable', scope: 'Seen on a visit; that day only', observedAt: '2026-11-30T07:00:00Z', checks: [{ label: 'A car or matatu can pass', status: 'reported-no' }], wardId: linkedRoad.ward_ids[0], locationPrecision: 'ward_only', photoIds: ['ph-ba9876543210'] },
+      ];
+      const withObs = buildRows({ ...data, facilityObservations, roadConditions }).tables;
+      await loadTables(db, withObs);
+      const again = await loadTables(db, withObs);
+      assert.equal(again.observation.removed + again.road_condition_observation.removed, 0, 'a reload is idempotent');
+      const o = (await db.query(`SELECT * FROM observation WHERE id = 'fo-kobo-test-open'`)).rows[0];
+      assert.equal(o.verification_status, 'GROUND_VERIFIED');
+      assert.equal(new Date(o.observed_at).toISOString(), '2026-11-30T07:00:00.000Z');
+      assert.equal(o.entered_by, 'mp-0a1b2c3d');
+      assert.equal(o.reviewed_by, 'rv-ab12');
+      assert.deepEqual(o.photo_ids, ['ph-0123456789ab']);
+      assert.equal(o.location_precision, 'exact');
+      const pub = (await db.query(`SELECT * FROM public_observation WHERE id = 'fo-kobo-test-open'`)).rows[0];
+      assert.equal(pub.place_status, 'stalled');
+      assert.equal(pub.lon, exact.lon);
+
+      // The place: the latest ground observation, a map pin, and no official records unless an editor confirms a link.
+      const sql = fs.readFileSync(path.join(repoRoot, 'db', 'queries', 'budget_vs_ground.sql'), 'utf8');
+      const line = tables.budget_line.find((b) => b.ward_id === exact.ward_id && b.source_document_id) ?? tables.budget_line.find((b) => b.source_document_id);
+      const place = json((await db.query(sql, [exact.id, null, [`budget_line:${line.id}`]])).rows[0].budget_vs_ground);
+      assert.equal(place.subject.kind, 'place');
+      assert.equal(place.latest_ground_observation.place_status, 'stalled');
+      assert.deepEqual(place.latest_ground_observation.photo_ids, ['ph-0123456789ab']);
+      assert.equal(place.latest_ground_observation.verification_status, 'GROUND_VERIFIED');
+      assert.deepEqual(place.official_records.map((r) => r.row_id), [`budget_line:${line.id}`]);
+      assert.deepEqual(place.citation.map_pin_ids, [exact.id]);
+      assert.ok(place.citation.source_documents.some((d) => d.row_ids.includes(`budget_line:${line.id}`)));
+      assert.deepEqual(json((await db.query(sql, [exact.id, null, []])).rows[0].budget_vs_ground).official_records, []);
+
+      // The road: money through its project ids, every row with its own amount and document, never a total.
+      const r = json((await db.query(sql, [null, linkedRoad.id, []])).rows[0].budget_vs_ground);
+      assert.equal(r.subject.id, linkedRoad.id);
+      assert.ok(r.official_records.length > 0);
+      for (const rec of r.official_records) {
+        assert.ok(rec.source_document_id && rec.verification_status && 'amount_kes' in rec && rec.county_id === linkedRoad.county_id, rec.row_id);
+      }
+      assert.ok(!JSON.stringify(r).match(/"(total|sum|blame|score)[a-z_]*"/i), 'nothing is summed or scored');
+      assert.equal(r.latest_ground_observation.row_id, 'road_condition_observation:rc-kobo-new');
+      assert.equal(r.latest_ground_observation.grade, 'impassable');
+      assert.equal(r.ground_observation_count, 2);
+      assert.deepEqual(r.citation.map_pin_ids, []);
+      assert.deepEqual(r.citation.ward_ids, [...linkedRoad.ward_ids].sort());
+      assert.deepEqual(r.citation.observation_ids, ['road_condition_observation:rc-kobo-new']);
+
+      // Sensitive places: never exact, and their observations show no photo.
+      await db.query(`INSERT INTO place (id, dataset, county_id, ward_id, name, category, location_precision, is_sensitive)
+        VALUES ('t-sacred', 'facility', 'nyamira', 'esise', 'Test', 'Sacred site', 'ward_only', true)`);
+      await assert.rejects(db.query(`INSERT INTO observation (id, kind, place_id, observed_on, status, is_sensitive, location_precision, lon, lat)
+        VALUES ('t-o1', 'facility_capability', 't-sacred', '2026-11-30', 'unknown', true, 'exact', 34.9, -0.6)`));
+      await assert.rejects(db.query(`INSERT INTO observation (id, kind, place_id, observed_on, status, photo_ids)
+        VALUES ('t-o2', 'facility_capability', 't-sacred', '2026-11-30', 'unknown', '{ph-000000000000}')`), 'photo ids need the face and plate checks');
+      await db.query(`INSERT INTO observation (id, kind, place_id, observed_on, status, is_sensitive, photo_ids, photo_ref, photo_faces_checked, photo_plates_checked)
+        VALUES ('t-o3', 'facility_capability', 't-sacred', '2026-11-30', 'unknown', true, '{ph-000000000000}', 'ph-000000000000', true, true)`);
+      const hidden = (await db.query(`SELECT photo_ids, photo_ref, lon, location_precision FROM public_observation WHERE id = 't-o3'`)).rows[0];
+      assert.deepEqual([hidden.photo_ids, hidden.photo_ref, hidden.lon, hidden.location_precision], [[], null, null, 'ward_only']);
+      await db.query(`DELETE FROM observation WHERE id = 't-o3'`);
+      await db.query(`DELETE FROM place WHERE id = 't-sacred'`);
+
+      // Back to the site files: the synthetic observations leave the database again.
+      const back = await loadTables(db, tables);
+      assert.equal(back.observation.removed, 1);
+      assert.equal(back.road_condition_observation.removed, 2);
     });
   } finally {
     await db.close();

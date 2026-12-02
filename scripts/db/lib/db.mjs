@@ -50,7 +50,7 @@ const GEOM_EXPR = {
   road: { from: 'geom_wkt', to: 'geom', expr: (p) => `ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText(${p}::text, 4326)), 2))` },
 };
 const JSONB = new Set(['attributes', 'checks']);
-const TEXT_ARRAY = new Set(['ward_ids', 'project_refs', 'audit_refs']);
+const TEXT_ARRAY = new Set(['ward_ids', 'project_refs', 'audit_refs', 'photo_ids']);
 
 function columnsOf(rows) {
   const cols = [];
