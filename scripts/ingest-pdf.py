@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED by scripts/ingest/ingest.py (pdfplumber templates, review queue, merge; see docs/INGEST.md).
+Kept only for reference; its templates are ported as pbb-ward-projects and cob-county-summary.
+
 ingest-pdf.py — Extract tables from county budget PDFs into candidate registry rows.
 
 Usage:
