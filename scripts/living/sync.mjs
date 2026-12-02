@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { validateEvents, placeById, statusLabel, conditionLabel } from '../../src/lib/places.js';
+import { validateEvents, placeById, statusLabel, conditionLabel, kisiiPlaceId } from '../../src/lib/places.js';
 import { validatePrices } from '../../src/lib/prices.js';
 import { validatePhotos } from '../../src/lib/place-photo-rules.js';
 import { reviewerCode } from '../lib/reviewer-code.mjs';
@@ -212,7 +212,8 @@ export function fromSheetVideos(csv) {
 // --- the site's own report forms (decision #49) -> events ------------------------------------------
 const slug = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join('-');
 export function fromSiteReports(facilityObs, roadReports) {
-  const fac = facilityObs.map((o) => ({ place: o.facilityId.toLowerCase(), field: `service:${slug(o.capability)}`, value: { 'reported-available': 'yes', 'reported-unavailable': 'no' }[o.status] ?? 'unknown',
+  // Kisii facility ids (KSI-H0001) have kis- place ids (src/lib/places.js kisiiPlaceId).
+  const fac = facilityObs.map((o) => ({ place: kisiiPlaceId(o.facilityId), field: `service:${slug(o.capability)}`, value: { 'reported-available': 'yes', 'reported-unavailable': 'no' }[o.status] ?? 'unknown',
     observed_on: o.observedOn, method: 'resident-report', source: `site-report:${o.id}`, via: 'site-report', evidence: o.evidence, reviewed_by: 'site-review' }));
   const road = roadReports.map((r) => ({ place: r.roadId.toLowerCase(), field: 'condition', value: r.grade, observed_on: r.observedOn,
     method: 'resident-report', source: `site-report:${r.id}`, via: 'site-report', evidence: r.evidence, reviewed_by: 'site-review' }));

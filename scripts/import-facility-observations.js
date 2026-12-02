@@ -7,18 +7,35 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { validateFacilityObservations } from '../src/lib/facility-observations.js';
 import { mergeReviewed, runImport } from './import-reviewed.js';
+import { GROUND_FIELDS, prepareGroundItem, validateGroundFields } from './fieldwork/lib/ground-fields.mjs';
 
 const dataPath = fileURLToPath(new URL('../src/data/facility-observations.json', import.meta.url));
 const require = createRequire(import.meta.url);
-const facilities = require('../src/data/facilities.json');
+// Both counties: a field visit to a Kisii facility is imported the same way as one in Nyamira.
+const facilities = [...require('../src/data/facilities.json'), ...require('../src/data/counties/kisii/facilities.json')];
 const exportFields = [
   'id', 'facilityId', 'category', 'capability', 'scope', 'status',
   'observedOn', 'source', 'sourceRef', 'evidence', 'reviewedAt',
+  // Field visits only (scripts/fieldwork/kobo-to-review.mjs, docs/FIELD_TO_DATABASE.md).
+  'placeStatus', 'condition', ...GROUND_FIELDS,
 ];
+const PLACE_STATUSES = new Set(['open', 'closed', 'under-construction', 'stalled', 'unknown']);
+const CONDITIONS = new Set(['good', 'fair', 'poor', 'unknown']);
 
-export function mergeFacilityObservations(existing, exported, publishedAt) {
+export function validateFieldFacilityObservations(records, list = facilities) {
+  validateFacilityObservations(records, list);
+  for (const r of records) {
+    if (r.placeStatus !== undefined && !PLACE_STATUSES.has(r.placeStatus)) throw new Error(`Facility observation ${r.id} has an unsupported placeStatus.`);
+    if (r.condition !== undefined && !CONDITIONS.has(r.condition)) throw new Error(`Facility observation ${r.id} has an unsupported condition.`);
+  }
+  return validateGroundFields(records, { label: 'Facility observation' });
+}
+
+export function mergeFacilityObservations(existing, exported, publishedAt, list = facilities) {
+  const byId = new Map(list.map((f) => [f.id, f]));
   return mergeReviewed({ existing, exported, publishedAt, fields: exportFields,
-    validate: (records) => validateFacilityObservations(records, facilities) });
+    prepare: (item) => prepareGroundItem(item, { category: byId.get(item?.facilityId)?.category }),
+    validate: (records) => validateFieldFacilityObservations(records, list) });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
