@@ -4,6 +4,7 @@
 // Values are copied, never estimated; a figure the file does not give stays NULL.
 import { createHash } from 'node:crypto';
 import { DATA_FILES } from './read-data.mjs';
+import { buildAssemblyRows, buildStatisticRows } from './map-records.mjs';
 
 // ---------------------------------------------------------------------------------------------
 // Verification levels
@@ -250,6 +251,7 @@ export const TABLE_ORDER = [
   'source_document', 'county', 'constituency', 'ward', 'place', 'road',
   'budget_line', 'ngcdf_allocation', 'ngcdf_project', 'ngaaf_line', 'contract',
   'audit_opinion', 'audit_finding', 'observation', 'road_condition_observation',
+  'assembly_record', 'statistic',
 ];
 
 // Data files each table is loaded from. A load removes rows from these files that are no longer
@@ -265,6 +267,8 @@ export const TABLE_FILES = {
   contract: [D.contracts],
   audit_opinion: [D.audit, D.ngcdf], audit_finding: [D.audit, D.ngcdf],
   observation: [D.facilityObservations], road_condition_observation: [D.roadConditions],
+  assembly_record: [D.assembly, D.livingAssembly],
+  statistic: [D.census, D.kisiiCensus, D.censusSocial, D.sublocations, D.schools, D.health],
 };
 
 export function buildRows(data) {
@@ -619,6 +623,10 @@ export function buildRows(data) {
       entered_by: ground.entered_by, reviewed_by: ground.reviewed_by,
     });
   });
+
+  // --- assembly records and statistics (migration 0009) --------------------------------------
+  tables.assembly_record = buildAssemblyRows(data, { reg, provenance, slugify, statusFromEvidence, F });
+  tables.statistic = buildStatisticRows(data, { reg, provenance, slugify, makeIdFactory, wardOk, constId, F });
 
   // --- source documents last (they are collected along the way) -----------------------------
   // A listing (a facility list, OSM, a discovery search) takes the level of the rows that cite it

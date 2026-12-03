@@ -62,6 +62,32 @@ test('civic database in PGlite: migrations, load, reload, export, views and quer
       await db.query(`DELETE FROM source_document WHERE id = 'manual-test'`);
     });
 
+    await t.test('0009: assembly records and statistics load, reload unchanged, and refuse rows without a source', async () => {
+      const n = async (tbl) => (await db.query(`SELECT count(*)::int AS n FROM ${tbl}`)).rows[0].n;
+      assert.equal(await n('assembly_record'), tables.assembly_record.length);
+      assert.equal(await n('statistic'), tables.statistic.length);
+      const before = (await db.query('SELECT max(updated_at) AS m FROM statistic')).rows[0].m;
+      const again = await loadTables(db, tables);
+      assert.equal(again.statistic.removed + again.assembly_record.removed, 0);
+      assert.equal(String((await db.query('SELECT max(updated_at) AS m FROM statistic')).rows[0].m), String(before), 'unchanged statistics are not rewritten');
+      const s = (await db.query(`SELECT county_id, value::float8 AS v FROM statistic WHERE dataset = 'census' AND area_level = 'county' AND measure = 'population' AND category IS NULL ORDER BY county_id`)).rows;
+      assert.deepEqual(s.map((r) => [r.county_id, r.v]), [['kisii', data.kisiiCensus.county.population], ['nyamira', data.census.county.population]]);
+      const items = (await db.query(`SELECT items FROM assembly_record WHERE record_kind = 'sitting' LIMIT 1`)).rows[0].items;
+      assert.ok(Array.isArray(json(items)));
+      // A statistic that leaves its file leaves the database.
+      const fewer = { ...tables, statistic: tables.statistic.slice(1), assembly_record: tables.assembly_record.slice(1) };
+      const out = await loadTables(db, fewer);
+      assert.equal(out.statistic.removed, 1);
+      assert.equal(out.assembly_record.removed, 1);
+      await loadTables(db, tables);
+      await assert.rejects(db.query(`INSERT INTO statistic (id, dataset, county_id, area_level, area_name, year, measure, value, unit, source_page)
+        VALUES ('t-s1', 'census', 'nyamira', 'county', 'Nyamira', 2019, 'x', 1, 'persons', 'p.1')`), 'a source document is required');
+      await assert.rejects(db.query(`INSERT INTO statistic (id, dataset, county_id, area_level, area_name, measure, value, unit, source_document_id, source_page)
+        VALUES ('t-s2', 'census', 'nyamira', 'county', 'Nyamira', 'x', 1, 'persons', 'knbs-kphc-2019-vol-i', 'p.1')`), 'a year or a period is required');
+      await assert.rejects(db.query(`INSERT INTO assembly_record (id, county_id, record_kind, title, year, source_document_id)
+        VALUES ('t-a1', 'kisii', 'act', 'x', 2020, 'knbs-kphc-2019-vol-i')`), 'a page is required');
+    });
+
     await t.test('export from the database gives back the site files exactly', async () => {
       const back = await readTables(db);
       const byFile = Object.fromEntries(Object.entries(DATA_FILES).map(([k, v]) => [v, data[k]]));

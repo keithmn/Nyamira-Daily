@@ -24,17 +24,27 @@ export const DATA_FILES = {
   ngcdf: 'src/data/ngcdf.json',
   contracts: 'src/data/contracts.json',
   audit: 'src/data/audit.json',
+  // Migration 0009: assembly records and statistics.
+  assembly: 'src/data/assembly.json',
+  livingAssembly: 'src/data/living/assembly.json',
+  census: 'src/data/census.json',
+  kisiiCensus: 'src/data/counties/kisii/census.json',
+  censusSocial: 'src/data/census-social.json',
+  sublocations: 'src/data/sublocations.json',
+  schools: 'src/data/schools.json',
+  health: 'src/data/health.json',
 };
 
 // Files deliberately not loaded, with the reason printed by the loader.
 export const SKIPPED_FILES = [
   ['src/data/leaders.json, src/data/counties/kisii/leaders.json', 'Public office holders. The site publishes them (Government, offices), but this schema has no people table and the files carry contested notes; left for a later, reviewed round.'],
   ['src/data/people-tree.json', 'Cultural people tree; governed by the knowledge council and consent rules. Never loaded to a hosted database.'],
-  ['src/data/assembly.json, src/data/living/assembly.json', 'Assembly acts, bills and sittings; no table in this schema yet.'],
-  ['src/data/schools.json, src/data/health.json, src/data/census*.json, src/data/sublocations.json, src/data/counties/kisii/census.json', 'County and sub-location statistics, not places; no table in this schema yet.'],
+  ['src/data/assembly.json committees and petitionsMotions', 'Committee chairs and motions name people; only acts, bills and sittings are loaded (names after an honorific are withheld).'],
+  ['src/data/census*.json censusUnitsWithSameName', 'Administrative units that share a ward name, not ward figures; the file says never to publish them as ward population.'],
+  ['src/data/sublocations.json subCountyTotals, divisionTotals, locationTotals', 'Sums used to check the sub-location rows; the printed sub-county figures are loaded from census.json.'],
   ['src/data/wardspend.json wardTotals', 'Sums of ward lines, recomputable from budget_line; storing them would invite double counting.'],
   ['src/data/budget-sectors.json wageBill and economicClassification_T10', 'Derived totals and a second classification of the same money; kept in the file, not loaded as lines.'],
-  ['src/data/living/*', 'Empty, or counters for the language programme; photos and events come only through reviewed observations.'],
+  ['src/data/living/* (except living/assembly.json)', 'Empty, or counters for the language programme; photos and events come only through reviewed observations.'],
   ['NGAAF', 'No NGAAF data in the repo yet; the ngaaf_line table is created empty.'],
 ];
 

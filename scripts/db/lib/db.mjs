@@ -49,7 +49,7 @@ const GEOM_EXPR = {
   ward: { from: 'geom_wkt', to: 'geom', expr: (p) => `ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText(${p}::text, 4326)), 3))` },
   road: { from: 'geom_wkt', to: 'geom', expr: (p) => `ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText(${p}::text, 4326)), 2))` },
 };
-const JSONB = new Set(['attributes', 'checks']);
+const JSONB = new Set(['attributes', 'checks', 'items']);
 const TEXT_ARRAY = new Set(['ward_ids', 'project_refs', 'audit_refs', 'photo_ids']);
 
 function columnsOf(rows) {
@@ -68,7 +68,7 @@ export function upsertStatement(table, rows) {
   const tuples = rows.map((r) => {
     const parts = cols.map((c) => {
       let v = r[c] === undefined ? null : r[c];
-      if (JSONB.has(c)) v = JSON.stringify(v ?? (c === 'checks' ? [] : {}));
+      if (JSONB.has(c)) v = JSON.stringify(v ?? (c === 'checks' || c === 'items' ? [] : {}));
       params.push(v);
       const p = `$${params.length}`;
       if (geom && c === geom.from) return geom.expr(p);
