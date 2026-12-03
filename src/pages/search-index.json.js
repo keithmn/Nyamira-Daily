@@ -96,6 +96,10 @@ export async function GET() {
   const { languageItems } = await import('../lib/language.js');
   // Clan groups, in alphabetical order: the name only, as the sources give it (decision #152)
   for (const g of clanGroups()) add(`${g.name} clan group`, `/gusii/clans/${g.slug}/`, 'clan group to confirm', 'Clan group');
+  // The Ekegusii dictionary (docs/DICTIONARY_PAGES.md): the page, and each checked entry by its headword and meanings
+  const { dictionaryEntries, entryPath } = await import('../lib/dictionary.js');
+  add('Ekegusii dictionary', '/gusii/language/dictionary/', 'dictionary words meanings english kiswahili ekegusii checked fluent speakers', 'Page');
+  for (const e of dictionaryEntries()) add(`${e.headword.as_written}: ${e.meaning_en}`, entryPath(e), `${e.headword.spelling} ${e.meaning_sw ?? ''}`.trim(), 'Ekegusii dictionary');
   for (const e of await languageItems()) add(`${e.data.term} — ${e.data.translationEn}`, `/gusii/language/words/#cat-${e.data.category}`, `${e.data.translationSw ?? ''} ${e.data.usageExample ?? ''} ${e.data.category}`.trim(), 'Ekegusii');
   // Tool pages
   if (live('/ask/')) add('Ask Nyamira', '/ask/', 'right to information article 35 access to information request county government', 'Tool');

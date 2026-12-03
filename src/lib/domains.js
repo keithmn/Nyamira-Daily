@@ -63,7 +63,7 @@ export const collectionDomains = {
 // Data files in src/data and src/data/living (name without .json/.js; living files are "living/<name>"; a directory covers its files).
 export const dataFileDomains = {
   // 1 language
-  'language-meta': 'language', 'living/progress': 'language',
+  'language-meta': 'language', 'living/progress': 'language', dictionary: 'language',
   // 2 people and culture
   'people-tree': 'people-culture',
   // 4 governance and public services
