@@ -119,3 +119,12 @@ test('every published market price has a source, a date, a unit, an evidence lab
     assert.equal(regWard.get(p.ward)?.county, p.county, `${p.ward} county`);
   }
 });
+
+// The Ekegusii dictionary (docs/DICTIONARY_PAGES.md): the committed file must pass the strict check, so an unreviewed
+// or wrongly shaped file can never reach a page. Only scripts/knowledge/import-dictionary.mjs writes it.
+test('the dictionary file passes the dictionary check', async () => {
+  const { validateDictionary } = await import('../src/lib/dictionary.js');
+  const doc = J('src/data/dictionary.json');
+  assert.deepEqual(validateDictionary(doc), []);
+  assert.ok(Array.isArray(doc.entries));
+});
