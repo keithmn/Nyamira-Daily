@@ -1,0 +1,17 @@
+list_name,name,label
+part,1,Part 1 (prompts 1 to 10)
+part,2,Part 2 (prompts 11 to 20)
+part,3,Part 3 (prompts 21 to 30)
+dialect,rogoro,"Rogoro (northern, as in most books)"
+dialect,maate,"Maate (southern, for example Tabaka or Bogirango)"
+dialect,not_sure,I am not sure
+dialect,other,Another way
+can_translate,yes,"Yes, I will write it"
+can_translate,prompt_unclear,No: the prompt is unclear
+can_translate,no_ekegusii_way,No: there is no Ekegusii way to say it
+can_translate,culturally_odd,No: it would be odd in our culture
+read_from,en,English
+read_from,sw,Kiswahili
+confidence,sure,Sure
+confidence,fairly_sure,Fairly sure
+confidence,not_sure,Not sure

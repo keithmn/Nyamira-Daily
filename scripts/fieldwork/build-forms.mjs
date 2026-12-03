@@ -55,13 +55,59 @@ const generated = {
   // the form asks nothing about where the person lives. English labels only for now: TODO(guz-reviewer) add
   // label::Ekegusii (guz) and TODO(sw-reviewer) label::Kiswahili (sw) columns once a fluent speaker has written them.
   'text-share': [],
+  // Kobo v3 helper forms (docs/KOBO_V3.md): registration and consent once (M0), translate a prompt (M4), free
+  // sentences (M5). Only pseudonymous GU- codes and consent choices go to Kobo; names and phone numbers stay in the
+  // encrypted register on the laptop (gusii-ai helpers add). helper-register gets the county and ward lists (chain).
+  'helper-register': [],
+  'translate-prompt': [],
+  'free-sentences': [],
 };
 const titles = {
   'place-visit': 'Gusii Daily: place visit', 'road-check': 'Gusii Daily: road check',
   'market-prices': 'Gusii Daily: market prices', 'knowledge-survey': 'Gusii Daily: knowledge survey',
   'speech-recording': 'Gusii Daily: Ekegusii speech recording',
   'text-share': 'Gusii Daily: share a word, proverb or story',
+  'helper-register': 'Gusii Daily helpers: register and consent',
+  'translate-prompt': 'Gusii Daily helpers: translate a prompt',
+  'free-sentences': 'Gusii Daily helpers: free sentences',
 };
+export const FORMS = Object.keys(generated);
+
+// Slots: rows between `begin slots` (count in the name column) and `end slots` are written out once per slot, with
+// {n} replaced by the slot number in every cell. Used by translate-prompt (10 prompts) and free-sentences (5 sentences),
+// so each sitting is one flat submission (no repeat group): see docs/KOBO_V3.md, "Why fixed slots".
+export function expandSlots(survey) {
+  const out = []; let i = 0;
+  while (i < survey.length) {
+    const r = survey[i];
+    if (r[0] !== 'begin slots') { if (r[0] === 'end slots') throw new Error('end slots without begin slots'); out.push(r); i++; continue; }
+    const count = Number(r[1]);
+    if (!Number.isInteger(count) || count < 1 || count > 30) throw new Error(`begin slots needs a count from 1 to 30, got ${r[1]}`);
+    const end = survey.findIndex((x, j) => j > i && x[0] === 'end slots');
+    if (end < 0) throw new Error('begin slots without end slots');
+    const body = survey.slice(i + 1, end);
+    for (let n = 1; n <= count; n++) out.push(...body.map((row) => row.map((c) => c.split('{n}').join(String(n)))));
+    i = end + 1;
+  }
+  return out;
+}
+
+// One form as XLSForm sheets plus the .xlsx bytes. Pure apart from reading the CSV sources.
+export function buildForm(form, formVersion = version) {
+  if (!(form in generated)) throw new Error(`unknown form ${form}`);
+  const dir = path.join(root, 'fieldwork', 'kobo', form);
+  const survey = expandSlots(parseCsv(fs.readFileSync(path.join(dir, 'survey.csv'), 'utf8')));
+  const choices = parseCsv(fs.readFileSync(path.join(dir, 'choices.csv'), 'utf8'));
+  const settings = [['form_title', 'form_id', 'version', 'default_language'], [titles[form], `nd_${form.split('-').join('_')}`, formVersion, 'English (en)']];
+  const extra = generated[form];
+  const chain = survey.some((r) => r[0] === 'select_one county') ? chainRows : [];
+  const [head, ...body] = choices;
+  const header = [...head, ...['county', 'constituency'].filter((c) => chain.length && !head.includes(c))];
+  const merged = [...body, ...extra.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))), ...chain].map((r) => (Array.isArray(r) ? Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])) : r));
+  const choiceRows = [header, ...merged.map((r) => header.map((h) => r[h] ?? ''))];
+  const sheets = { survey, choices: choiceRows, settings };
+  return { sheets, bytes: xlsx(sheets) };
+}
 
 // --- minimal XLSX writer -------------------------------------------------------------------------
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
@@ -98,19 +144,11 @@ function xlsx(sheets) {
 // --- build ---------------------------------------------------------------------------------------
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  for (const form of Object.keys(generated).filter((f) => !only || f === only)) {
-    const dir = path.join(root, 'fieldwork', 'kobo', form);
-    const survey = parseCsv(fs.readFileSync(path.join(dir, 'survey.csv'), 'utf8'));
-    const choices = parseCsv(fs.readFileSync(path.join(dir, 'choices.csv'), 'utf8'));
-    const settings = [['form_title', 'form_id', 'version', 'default_language'], [titles[form], `nd_${form.split('-').join('_')}`, version, 'English (en)']];
+  if (only && !(only in generated)) { console.error(`Unknown form ${only}. Forms: ${FORMS.join(', ')}`); process.exit(2); }
+  for (const form of FORMS.filter((f) => !only || f === only)) {
     const out = path.join(root, 'fieldwork', 'kobo', `${form}.xlsx`);
-    const extra = generated[form];
-    const chain = parseCsv(fs.readFileSync(path.join(dir, 'survey.csv'), 'utf8')).some((r) => r[0] === 'select_one county') ? chainRows : [];
-    const [head, ...body] = choices;
-    const header = [...head, ...['county', 'constituency'].filter((c) => chain.length && !head.includes(c))];
-    const merged = [...body, ...extra.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))), ...chain].map((r) => (Array.isArray(r) ? Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])) : r));
-    const choiceRows = [header, ...merged.map((r) => header.map((h) => r[h] ?? ''))];
-    fs.writeFileSync(out, xlsx({ survey, choices: choiceRows, settings }));
-    console.log(`${path.relative(root, out)}: ${survey.length - 1} questions, ${choiceRows.length - 1} choices, version ${version}`);
+    const { sheets, bytes } = buildForm(form, version);
+    fs.writeFileSync(out, bytes);
+    console.log(`${path.relative(root, out)}: ${sheets.survey.length - 1} questions, ${sheets.choices.length - 1} choices, version ${version}`);
   }
 }

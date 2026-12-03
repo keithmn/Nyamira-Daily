@@ -1,0 +1,36 @@
+type,name,label,hint,required,relevant,constraint,constraint_message,appearance,choice_filter,calculation
+start,start,,,,,,,,,
+end,end,,,,,,,,,
+today,today,,,,,,,,,
+calculate,form_kind,,,,,,,,,'translate_prompt'
+calculate,consent_version,,,,,,,,,'kobo-text-share-v2'
+note,intro,"Translate a prompt. You will see up to 10 short sentences in English (sometimes Swahili too). Write each one in Ekegusii the way you would say it at home. About 10 to 15 minutes.",,,,,,,,
+note,rule_own_words,"Write it yourself. Never paste from Google Translate, an AI tool or the Bible. If you are not sure, say so: that is useful too. Every way of speaking Ekegusii is welcome.",,,,,,,,
+begin_group,sitting,This sitting,,,,,,field-list,,
+text,contributor_code,Your contributor code,"Like GU-0123. Never a name or phone number.",yes,,"regex(., '^GU-[A-Z0-9]{4,6}$')","A code like GU-0123: GU, a dash, then 4 to 6 capital letters or digits.",,,
+acknowledge,consent_confirm,I agree my answers are used as I agreed when I registered.,,yes,,,,,,
+integer,batch,Batch number (from the field lead),,yes,,. >= 1 and . <= 999,A batch number from 1 to 999.,,,
+select_one part,part,Which part of the batch?,"Each batch has up to 30 prompts, in parts of 10.",yes,,,,,,
+select_one dialect,dialect,Your way of speaking for these answers,,yes,,,,,,
+end_group,,,,,,,,,,
+calculate,bank_version,,,,,,,,,"pulldata('prompts', 'bank_version', 'key', concat(${batch}, '-', (${part} - 1) * 10 + 1))"
+note,no_prompts,"No prompts were found for this batch and part. Check the numbers with the field lead. If they are right, update the form on your phone (Get Blank Form) while you have internet.",,,${prompt_id_1} = '',,,,,
+begin slots,10,,,,,,,,,
+calculate,key_{n},,,,,,,,,"concat(${batch}, '-', (${part} - 1) * 10 + {n})"
+calculate,prompt_id_{n},,,,,,,,,"pulldata('prompts', 'prompt_id', 'key', ${key_{n}})"
+calculate,prompt_en_{n},,,,,,,,,"pulldata('prompts', 'prompt_en', 'key', ${key_{n}})"
+calculate,prompt_sw_{n},,,,,,,,,"pulldata('prompts', 'prompt_sw', 'key', ${key_{n}})"
+calculate,domain_{n},,,,,,,,,"pulldata('prompts', 'domain', 'key', ${key_{n}})"
+begin_group,p{n},Prompt {n},,,${prompt_id_{n}} != '',,,field-list,,
+note,show_en_{n},English: ${prompt_en_{n}},,,,,,,,
+note,show_sw_{n},Kiswahili: ${prompt_sw_{n}},,,${prompt_sw_{n}} != '',,,,,
+select_one can_translate,can_{n},Can you write this one in Ekegusii?,,yes,,,,,,
+text,text_guz_{n},"Say it the way you would at home, in Ekegusii",Write it yourself. Spell it the way you would write it.,yes,${can_{n}} = 'yes',"string-length(.) >= 2 and string-length(.) <= 300 and not(regex(., '@')) and not(regex(., '[0-9][0-9 .-]{8,}')) and (${domain_{n}} = 'numbers and time' or not(regex(., '[0-9]{4,}')))","2 to 300 characters, with no phone numbers, emails or long numbers.",multiline,,
+text,alt_text_guz_{n},Another natural way to say it (optional),,no,${can_{n}} = 'yes',"string-length(.) <= 300 and not(regex(., '@')) and not(regex(., '[0-9][0-9 .-]{8,}')) and (${domain_{n}} = 'numbers and time' or not(regex(., '[0-9]{4,}')))","Up to 300 characters, with no phone numbers, emails or long numbers.",multiline,,
+text,borrowed_words_{n},Words you had to borrow from Swahili or English (optional),,no,${can_{n}} = 'yes',"string-length(.) <= 100 and not(regex(., '@')) and not(regex(., '[0-9]'))","Up to 100 characters, words only.",,,
+select_one read_from,read_from_{n},Which did you read when you wrote it?,,yes,${can_{n}} = 'yes' and ${prompt_sw_{n}} != '',,,,,
+select_one confidence,confidence_{n},How sure are you?,,yes,${can_{n}} = 'yes',,,,,
+select_one dialect,dialect_{n},A different way of speaking for this one? (optional),Leave empty if it is the same as above.,no,${can_{n}} = 'yes',,,,,
+end_group,,,,,,,,,,
+end slots,,,,,,,,,,
+acknowledge,own_words_ok,"I wrote these myself, without a translator, an AI tool or the Bible, and I did not write anyone's phone number or private details.",,yes,,,,,,

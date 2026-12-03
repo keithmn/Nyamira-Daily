@@ -1,0 +1,19 @@
+list_name,name,label
+yesno,yes,Yes
+yesno,no,No
+dialect,rogoro,"Rogoro (northern, as in most books)"
+dialect,maate,"Maate (southern, for example Tabaka or Bogirango)"
+dialect,not_sure,I am not sure
+dialect,other,Another way
+age_band,18_29,18 to 29
+age_band,30_44,30 to 44
+age_band,45_59,45 to 59
+age_band,60_plus,60 or older
+gender,woman,Woman
+gender,man,Man
+gender,prefer_not_to_say,I prefer not to say
+scopes,dictionary_publication,"Show it in the dictionary and on Gusii Daily, if reviewers say anyone can read it."
+scopes,spellcheck,Use the word for the spellchecker word list.
+scopes,internal_training,Use it to train our language models (the Gusii AI). We cannot promise any result.
+scopes,research_licence,Share it with universities and researchers under a licence.
+scopes,commercial_licence,Share it with companies under a licence.
