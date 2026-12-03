@@ -276,3 +276,28 @@ test('without ASK_AI_MODEL no text model is called (templates only); embeddings 
   assert.equal(ai.calls.length, 0);
   assert.match(res.answer, /KES 4,500,000/);
 });
+
+test('Access: a correctly signed token passes only with the internal audience and an allowlisted email', async () => {
+  const keys = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const jwk = await crypto.subtle.exportKey('jwk', keys.publicKey);
+  const now = Math.floor(Date.now() / 1000);
+  const sign = async (claims) => {
+    const enc = (v) => Buffer.from(JSON.stringify(v)).toString('base64url');
+    const input = `${enc({ alg: 'RS256', kid: 'k1' })}.${enc(claims)}`;
+    const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keys.privateKey, new TextEncoder().encode(input));
+    return `${input}.${Buffer.from(sig).toString('base64url')}`;
+  };
+  const env = { CF_ACCESS_TEAM_DOMAIN: 'nyamira.cloudflareaccess.com', CF_ACCESS_AUD: 'review-app', INTERNAL_ASK_ACCESS_AUD: 'ask-app', INTERNAL_ASK_EMAILS: 'editor@example.org' };
+  const base = { iss: 'https://nyamira.cloudflareaccess.com', exp: now + 60, nbf: now - 5 };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ keys: [{ ...jwk, kid: 'k1', use: 'sig' }] });
+  try {
+    const call = async (claims) => (await handleAsk(post({ question: 'health budget for Esise ward 2025/26' }, { 'cf-access-jwt-assertion': await sign(claims) }), env, { db: mockDb(), limiter: createRateLimiter() })).status;
+    assert.equal(await call({ ...base, aud: ['ask-app'], email: 'editor@example.org' }), 200);
+    assert.equal(await call({ ...base, aud: ['ask-app'], email: 'someone@example.org' }), 401);
+    assert.equal(await call({ ...base, aud: ['review-app'], email: 'editor@example.org' }), 401);
+    assert.equal(await call({ ...base, aud: ['ask-app'], email: 'editor@example.org', exp: now - 1 }), 401);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

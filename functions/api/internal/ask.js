@@ -1,7 +1,7 @@
 // POST /api/internal/ask: the team-only civic Q&A assistant (docs/INTERNAL_CHAT.md).
 // Protected by the same Cloudflare Access check as the reviewer routes (authorizeReviewer: signed Access JWT, team
 // domain, audience and an allowlisted email). The allowlist is INTERNAL_ASK_EMAILS, or CORRECTION_REVIEWER_EMAILS
-// when that is not set. Never public. Body: {"question": "...", "lang": "en"}.
+// when that is not set; the Access audience is INTERNAL_ASK_ACCESS_AUD, or CF_ACCESS_AUD. Never public. Body: {"question": "...", "lang": "en"}.
 import { authorizeReviewer, isJsonRequest, jsonResponse, readBoundedText } from '../../_shared/corrections.js';
 import { askQuestion, MAX_QUESTION_CHARS } from '../../_shared/ask/pipeline.js';
 import { neonClient } from '../../_shared/ask/queries.js';
@@ -11,7 +11,9 @@ const limiter = createRateLimiter();
 
 export function authorizeInternal(request, env) {
   const allow = env.INTERNAL_ASK_EMAILS ?? env.CORRECTION_REVIEWER_EMAILS;
-  return authorizeReviewer(request, { ...env, CORRECTION_REVIEWER_EMAILS: allow });
+  // Same Access application as the reviewer routes by default; a separate one sets INTERNAL_ASK_ACCESS_AUD.
+  const aud = env.INTERNAL_ASK_ACCESS_AUD || env.CF_ACCESS_AUD;
+  return authorizeReviewer(request, { ...env, CF_ACCESS_AUD: aud, CORRECTION_REVIEWER_EMAILS: allow });
 }
 
 /** Testable core. deps: { authorize, limiter, db } (db overrides the Neon client). */
