@@ -1,0 +1,64 @@
+---
+// One dictionary entry (docs/DICTIONARY_PAGES.md). Built only for entries in src/data/dictionary.json, so an empty file
+// builds no entry pages. Shows only the checked fields the file holds; no contributor or reviewer is named.
+import Base from '../../../../../layouts/Base.astro';
+import PageHead from '../../../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../../../nav.js';
+import { dictionaryEntries, entryPath, correctionPath } from '../../../../../lib/dictionary.js';
+
+export function getStaticPaths() {
+  return dictionaryEntries().map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props;
+const differs = e.headword.as_written !== e.headword.spelling;
+---
+<Base title={`${e.headword.as_written} (Ekegusii)`} description={`${e.headword.as_written}: ${e.meaning_en}. Ekegusii dictionary, checked by fluent speakers.`}>
+  <PageHead eyebrow="Ekegusii dictionary" title={e.headword.as_written} lead={e.meaning_en} crumbs={menuCrumbs(entryPath(e), { current: 'Dictionary' })} />
+
+  <div class="stack-lg">
+    <section class="fg-sheet stack" aria-labelledby="word">
+      <p lang="guz" style="font-size:2.5rem; line-height:1.1; font-weight:700; margin:0" id="word">{e.headword.as_written}</p>
+      {differs && <p class="small muted">Standard spelling: <span lang="guz">{e.headword.spelling}</span></p>}
+      <table class="cards">
+        <tbody>
+          <tr><td data-label="English">{e.meaning_en}</td></tr>
+          {e.meaning_sw && <tr><td data-label="Kiswahili" lang="sw">{e.meaning_sw}</td></tr>}
+          {e.part_of_speech && <tr><td data-label="Kind of word">{e.part_of_speech}</td></tr>}
+          {e.forms?.singular && <tr><td data-label="One (singular)" lang="guz">{e.forms.singular}</td></tr>}
+          {e.forms?.plural && <tr><td data-label="Many (plural)" lang="guz">{e.forms.plural}</td></tr>}
+          <tr><td data-label="Dialect">{e.dialect ?? 'Not recorded'}</td></tr>
+          <tr><td data-label="Checked">{e.verification.label}</td></tr>
+          <tr><td data-label="Spelling">{e.spelling_status === 'to confirm' ? 'To confirm with linguists' : 'Confirmed by linguists'}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    {e.examples.length > 0 && (
+      <section class="fg-sheet stack" aria-labelledby="examples">
+        <div class="fg-sec-head is-compact"><span class="fg-kicker">In a sentence</span><h2 id="examples">Examples</h2></div>
+        <ul class="rows">
+          {e.examples.map((x) => (
+            <li><div style="padding:10px 0; display:flex; flex-direction:column; gap:2px">
+              <span class="t" lang="guz">{x.text}</span>
+              {x.translation_en && <span class="d">{x.translation_en}</span>}
+              {x.translation_sw && <span class="d" lang="sw">{x.translation_sw}</span>}
+              <span class="small muted">Credit: {x.credit}</span>
+            </div></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="fg-solid-sheet stack" aria-labelledby="about-entry">
+      <div class="fg-sec-head is-compact"><span class="fg-kicker">About this entry</span><h2 id="about-entry">Credit and reuse</h2></div>
+      <p>Credit: {e.credit}.</p>
+      <p>{e.licence}. Written and checked by fluent speakers; nothing here is machine translated.</p>
+      <p><a href={correctionPath(e)}>Suggest a correction</a> to this word, its meaning or its spelling.</p>
+    </section>
+
+    <div class="fg-cta-row">
+      <a class="fg-cta-btn" href="/gusii/language/dictionary/">All words, A to Z</a>
+      <a class="fg-outline-btn" href="/about/contribute/">How to contribute</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,104 @@
+---
+// The Ekegusii dictionary (docs/DICTIONARY_PAGES.md). Entries come only from src/data/dictionary.json, which holds only
+// entries checked by two fluent speakers with the contributor's consent to publish. Empty file: a coming-soon state.
+import Base from '../../../../layouts/Base.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import { menuCrumbs } from '../../../../nav.js';
+import { dictionaryEntries, byLetter, entryPath, LICENCE_LINE } from '../../../../lib/dictionary.js';
+
+const entries = dictionaryEntries();
+const groups = byLetter(entries);
+const checks = [
+  ['Written by a fluent speaker', 'Each word and its meaning is written by a person who speaks Ekegusii. Nothing is machine translated.'],
+  ['Checked by a second fluent speaker', 'A second fluent speaker, not the writer, reviews every entry and every example before it can appear.'],
+  ['Consent to publish', 'Only words whose contributor agreed to publication in the dictionary are shown. Anyone can withdraw, and their words leave the dictionary.'],
+  ['Spelling to confirm', 'Spellings are marked "to confirm" until our partner linguists sign off the spelling rules.'],
+  ['Knowledge Council', 'Words about clans, medicine and seed knowledge wait for the Gusii Knowledge Council before they appear.'],
+];
+---
+<Base title="Ekegusii dictionary" description="Ekegusii words with their meanings, checked by two fluent speakers. Free to read, reuse by licence.">
+  <PageHead
+    eyebrow="Language"
+    title="Ekegusii dictionary"
+    lead="Ekegusii words with their meanings in English and Kiswahili, written and checked by fluent speakers. Free to read, reuse by licence."
+    crumbs={menuCrumbs('/gusii/language/dictionary/', { current: 'Dictionary' })}
+  />
+
+  <div class="stack-lg">
+    {entries.length === 0 ? (
+      <section class="fg-sheet stack" aria-labelledby="soon">
+        <div class="fg-sec-head is-compact">
+          <span class="fg-kicker">Coming soon</span>
+          <h2 id="soon">The first words are being checked</h2>
+        </div>
+        <p class="callout"><span><strong>Coming soon: the first words are being checked.</strong> Each word appears here only after two fluent speakers have checked it and its contributor has agreed to publication.</span></p>
+        <p>Know Ekegusii? <a href="/about/contribute/">Find out how to contribute</a>.</p>
+      </section>
+    ) : (
+      <>
+        <section class="fg-sheet stack" aria-labelledby="find">
+          <div class="fg-sec-head is-compact">
+            <span class="fg-kicker">Find a word</span>
+            <h2 id="find">{entries.length} {entries.length === 1 ? 'word' : 'words'}, A to Z</h2>
+          </div>
+          <label for="dict-q" class="small">Search Ekegusii, English or Kiswahili</label>
+          <input id="dict-q" type="search" autocomplete="off" placeholder="Type a word" style="width:100%; max-width:28rem; padding:10px; font-size:1rem" />
+          <p id="dict-none" class="small muted" hidden>No word matches. Try another spelling.</p>
+          <nav aria-label="Letters" class="fg-search-starters" style="margin-top:8px">
+            {groups.map((g) => <a class="fg-pop-tag" href={`#letter-${g.letter === '#' ? 'other' : g.letter}`}>{g.letter}</a>)}
+          </nav>
+        </section>
+
+        {groups.map((g) => (
+          <section class="fg-sheet stack" id={`letter-${g.letter === '#' ? 'other' : g.letter}`} data-letter aria-label={`Words under ${g.letter}`}>
+            <h2>{g.letter}</h2>
+            <ul class="rows">
+              {g.items.map((e) => (
+                <li data-entry data-search={`${e.headword.spelling} ${e.headword.as_written} ${e.meaning_en} ${e.meaning_sw ?? ''}`.toLowerCase()}>
+                  <a href={entryPath(e)} style="display:flex; flex-direction:column; gap:2px; padding:10px 0">
+                    <span class="t" lang="guz"><strong>{e.headword.as_written}</strong></span>
+                    <span class="d">{e.meaning_en}{e.meaning_sw && <span lang="sw"> · {e.meaning_sw}</span>}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </>
+    )}
+
+    <section class="fg-solid-sheet stack" aria-labelledby="checked">
+      <div class="fg-sec-head is-compact">
+        <span class="fg-kicker">How entries are checked</span>
+        <h2 id="checked">Every word is checked by people</h2>
+      </div>
+      <ul class="rows">
+        {checks.map(([head, body]) => (
+          <li><div style="padding:10px 0; display:flex; flex-direction:column; gap:2px"><span class="t">{head}</span><span class="d">{body}</span></div></li>
+        ))}
+      </ul>
+      <p class="small muted">Found a mistake? Each word has a "suggest a correction" link. {LICENCE_LINE}. See <a href="/about/licences/">Data and licences</a>.</p>
+    </section>
+
+    <div class="fg-cta-row">
+      <a class="fg-cta-btn" href="/about/contribute/">How to contribute</a>
+      <a class="fg-outline-btn" href="/gusii/language/">Ekegusii language</a>
+    </div>
+  </div>
+</Base>
+<script is:inline>
+(function () {
+  var q = document.getElementById('dict-q');
+  if (!q) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-entry]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-letter]'));
+  var none = document.getElementById('dict-none');
+  q.addEventListener('input', function () {
+    var s = q.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (li) { var hit = !s || li.getAttribute('data-search').indexOf(s) !== -1; li.hidden = !hit; if (hit) shown++; });
+    sections.forEach(function (sec) { sec.hidden = !sec.querySelector('[data-entry]:not([hidden])'); });
+    none.hidden = shown !== 0;
+  });
+})();
+</script>
