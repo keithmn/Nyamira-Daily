@@ -23,6 +23,8 @@ Built from the CSV sources in `fieldwork/kobo/<form>/` by `npm run fieldwork:for
 
 **Text sharing (decision #138).** A fourth language form, `kobo/text-share.xlsx` ("share a word, proverb or story"), feeds the gusii-ai text intake rather than the site: see `docs/TEXT_SHARING.md`. Build it alone with `npm run fieldwork:forms -- --only text-share`.
 
+**Helper forms (Kobo v3).** Three more language forms for the volunteer helpers: `kobo/helper-register.xlsx` (registration and consent, once), `kobo/translate-prompt.xlsx` (with the `prompts.csv` media file from gusii-ai) and `kobo/free-sentences.xlsx`. Codes and consent choices only, never names or phone numbers. Field lead's steps: `docs/KOBO_V3.md`.
+
 **Privacy.** Every form ends with a box the recorder must tick: no names, faces or phone numbers. The notes field is for the reviewer and is never published. The sync copies only the fields listed in `scripts/living/sync.mjs`; notes stay in Kobo. Photo files stay in Kobo too: the sync adds a `pending` reference to `src/data/living/photos.json` (pseudonymous reporter code, never approved by the sync) and only if the reporter ticked both photo confirmations. Review and publishing: `docs/PLACE_PHOTOS.md`.
 
 **Profile fields (decision #153).** Opening hours, the institution's contact (only if the reporter confirmed it is the institution's own) and accessibility become `profile:opening-hours`, `profile:contact` and `profile:accessibility` events in `events.json`, with the same chain checks, review and evidence labels as other fields; the place page shows them, or "Not yet collected".
