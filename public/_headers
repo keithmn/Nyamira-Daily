@@ -14,6 +14,17 @@
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
+# Team-only tools (docs/INTERNAL_CHAT.md): never indexed, never cached, never readable cross-origin.
+# Cloudflare Access protects these paths; the API also checks the Access token itself.
+/internal/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/api/internal/*
+  ! Access-Control-Allow-Origin
+  ! Cross-Origin-Resource-Policy
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
 # RSS and XML feeds: same cross-origin access.
 /counties/environment/alerts/rss.xml
   Access-Control-Allow-Origin: *

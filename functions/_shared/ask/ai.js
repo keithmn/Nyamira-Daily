@@ -3,12 +3,14 @@
 // same threshold as the parser) and may rephrase an answer already built from rows (checked by guardPhrasing).
 import { CATEGORIES, COUNTIES, INTENTS, isFinancialYear, matchAreas } from './parse.js';
 
-export const DEFAULT_TEXT_MODEL = '@cf/meta/llama-3.2-3b-instruct';
+// No default text model: Workers AI retires models (llama-3.2-3b-instruct was marked deprecated on 20 Nov 2026),
+// so the owner sets ASK_AI_MODEL to a current, non-deprecated small instruct model from the catalog. Without it the
+// assistant uses no text model at all (templates only).
 export const EMBEDDING_MODEL = '@cf/baai/bge-small-en-v1.5'; // 384 dimensions, matches text_chunk.embedding
 
 export function textModel(env) {
   const m = env?.ASK_AI_MODEL;
-  return typeof m === 'string' && /^@cf\/[a-z0-9._-]+\/[a-z0-9._-]+$/i.test(m) ? m : DEFAULT_TEXT_MODEL;
+  return typeof m === 'string' && /^@cf\/[a-z0-9._-]+\/[a-z0-9._-]+$/i.test(m) ? m : null;
 }
 
 function firstJsonObject(text) {
@@ -54,7 +56,7 @@ export function validateModelFilters(raw) {
 
 /** Asks the model to fill missing filters. Returns validated filters (possibly empty). Never throws. */
 export async function modelFilters(env, question) {
-  if (!env?.AI || env.ASK_AI_INTENT !== 'on') return { filters: {}, rejected: [], used: false };
+  if (!env?.AI || env.ASK_AI_INTENT !== 'on' || !textModel(env)) return { filters: {}, rejected: [], used: false };
   const system = [
     'You turn a question about public money and places in Kisii and Nyamira counties, Kenya, into JSON filters.',
     'Reply with one JSON object only. Keys (all optional): county ("kisii" or "nyamira"), constituency (name),',
@@ -76,7 +78,7 @@ export async function modelFilters(env, question) {
 
 /** Asks the model to rephrase an answer built from rows. The caller must pass the result through guardPhrasing. */
 export async function modelPhrasing(env, template) {
-  if (!env?.AI || env.ASK_AI_PHRASING !== 'on') return null;
+  if (!env?.AI || env.ASK_AI_PHRASING !== 'on' || !textModel(env)) return null;
   const system = [
     'Rewrite the answer below in plain, short English for a newsroom colleague.',
     'Keep every fact, figure, date, source and verification label exactly as written. Add no numbers, no opinions,',

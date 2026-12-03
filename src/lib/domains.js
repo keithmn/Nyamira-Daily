@@ -109,7 +109,7 @@ export const pagePrefixes = {
   // Contribute layer
   '/about/contribute': 'contribute',
   // Trust and about
-  '/about': 'trust', '/api': 'trust', '/files': 'trust', '/review': 'trust',
+  '/about': 'trust', '/api': 'trust', '/files': 'trust', '/review': 'trust', '/internal': 'trust', // /internal: team-only tools (noindex, behind Cloudflare Access)
   // Calendar layer (decision #156)
   '/calendar': 'calendar',
 };

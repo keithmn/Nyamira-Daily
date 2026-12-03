@@ -109,7 +109,7 @@ test('model-suggested filters are validated; unknown keys, values and SQL are dr
 
 test('a model that suggests SQL still only reaches whitelisted queries', async () => {
   const db = mockDb();
-  const env = { AI: mockAI({ filters: { intent: "budget'; DROP TABLE budget_line; --", ward: 'Esise', sql: 'DELETE FROM ward' } }), ASK_AI_INTENT: 'on' };
+  const env = { AI: mockAI({ filters: { intent: "budget'; DROP TABLE budget_line; --", ward: 'Esise', sql: 'DELETE FROM ward' } }), ASK_AI_INTENT: 'on', ASK_AI_MODEL: '@cf/test/mock-instruct' };
   const res = await askQuestion({ question: 'what about money there?' }, { db, env });
   const known = new Set(Object.keys(civicQueries));
   for (const call of db.calls) assert.ok(known.has(call.name));
@@ -141,7 +141,7 @@ test('number guard: model wording with a number not in the rows falls back to th
 });
 
 test('pipeline uses the template when the model adds a number', async () => {
-  const env = { AI: mockAI({ phrase: (t) => `${t}\nThat is about 12 percent of the county total.` }), ASK_AI_PHRASING: 'on' };
+  const env = { AI: mockAI({ phrase: (t) => `${t}\nThat is about 12 percent of the county total.` }), ASK_AI_PHRASING: 'on', ASK_AI_MODEL: '@cf/test/mock-instruct' };
   const res = await askQuestion({ question: 'health budget for Esise ward 2025/26' }, { db: mockDb(), env });
   assert.doesNotMatch(res.answer, /12 percent/);
   assert.ok(res.notes.some((n) => /rejected/.test(n)));
@@ -268,4 +268,11 @@ test('rate limit: 10 per 10 minutes and 100 per day per user', async () => {
   const second = await handleAsk(post({ question: 'budget for Esise ward' }), {}, { authorize: allow, db: mockDb(), limiter: shared });
   assert.equal(second.status, 429);
   assert.ok(Number(second.headers.get('retry-after')) > 0);
+});
+
+test('without ASK_AI_MODEL no text model is called (templates only); embeddings still work for vector search', async () => {
+  const ai = mockAI({ phrase: () => 'changed' });
+  const res = await askQuestion({ question: 'health budget for Esise ward 2025/26' }, { db: mockDb(), env: { AI: ai, ASK_AI_PHRASING: 'on', ASK_AI_INTENT: 'on' } });
+  assert.equal(ai.calls.length, 0);
+  assert.match(res.answer, /KES 4,500,000/);
 });

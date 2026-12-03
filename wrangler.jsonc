@@ -12,5 +12,14 @@
       "database_id": "1dc6105c-ebe4-4cee-bae7-a6313905d98e",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // Workers AI for the internal, team-only assistant (functions/api/internal/ask.js, docs/INTERNAL_CHAT.md):
+  // question embeddings (@cf/baai/bge-small-en-v1.5) and, only when ASK_AI_MODEL is set, optional filter hints and
+  // rewording. Free allowance only; no billing is set up.
+  "ai": { "binding": "AI" }
+  // Secrets and settings for the assistant are set in the Pages project, never in this file:
+  //   DATABASE_URL          (secret) Neon connection string for a READ-ONLY role, with sslmode=require
+  //   INTERNAL_ASK_EMAILS   allowlisted team emails, comma-separated (falls back to CORRECTION_REVIEWER_EMAILS)
+  //   CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD   the same Access values the reviewer routes use
+  //   ASK_AI_MODEL, ASK_AI_INTENT=on, ASK_AI_PHRASING=on   optional; off unless set
 }

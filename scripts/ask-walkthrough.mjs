@@ -11,7 +11,7 @@ const questions = [
   'Which Nyamira MCA is the best performing?',
 ];
 
-const env = { AI: mockAI(), ASK_AI_PHRASING: 'on' };
+const env = { AI: mockAI(), ASK_AI_PHRASING: 'on', ASK_AI_MODEL: '@cf/test/mock-instruct' };
 for (const question of questions) {
   const request = new Request('https://gusiidaily.org/api/internal/ask', {
     method: 'POST',

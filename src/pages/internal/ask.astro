@@ -1,0 +1,98 @@
+---
+// Internal, team-only civic Q&A (docs/INTERNAL_CHAT.md). Not in the menu, the sitemap or the search index, and
+// marked noindex. The page itself holds no data: every answer comes from POST /api/internal/ask, which Cloudflare
+// Access protects and which refuses anyone without a valid Access token and an allowlisted email.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="Team civic assistant" noindex tools={false}>
+  <PageHead title="Team civic assistant" lead="Internal tool for the Gusii Daily team. Answers come from the civic database, with sources." tools={false} />
+  <div class="stack" style="margin-top:16px">
+    <section class="card stack">
+      <p>Ask about a ward, constituency or county: county budget, NG-CDF, NGAAF, contracts, audit findings, places, or budget beside the ground for one place or road. Every fact shows its source and verification level. Nothing here is for publishing without an editor's check.</p>
+      <form id="ask-form" class="stack">
+        <label>Question
+          <textarea id="ask-q" name="question" rows="3" maxlength="500" required placeholder="Example: health budget for Esise ward 2025/26"></textarea>
+        </label>
+        <label>Answer language
+          <select id="ask-lang" name="lang">
+            <option value="en">English</option>
+            <option value="sw">Kiswahili (not yet available; answers in English)</option>
+          </select>
+        </label>
+        <button class="btn" type="submit" id="ask-go">Ask</button>
+      </form>
+      <p id="ask-status" class="muted" role="status" aria-live="polite"></p>
+    </section>
+    <section id="ask-result" class="card stack" hidden aria-label="Answer">
+      <h2>Answer</h2>
+      <p id="ask-answer" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+      <h3>Sources</h3>
+      <ul id="ask-sources"></ul>
+      <h3>Notes</h3>
+      <ul id="ask-notes"></ul>
+      <details>
+        <summary>Filters and query used</summary>
+        <pre id="ask-debug" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.85em"></pre>
+      </details>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector('#ask-form');
+  const status = document.querySelector('#ask-status');
+  const result = document.querySelector('#ask-result');
+  const go = document.querySelector('#ask-go');
+
+  function item(list, text, href) {
+    const li = document.createElement('li');
+    if (href && /^https:\/\//.test(href)) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.rel = 'noopener noreferrer';
+      a.textContent = text;
+      li.append(a);
+    } else li.textContent = text;
+    list.append(li);
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const question = document.querySelector('#ask-q').value.trim();
+    const lang = document.querySelector('#ask-lang').value;
+    if (!question) return;
+    go.disabled = true;
+    status.textContent = 'Asking (the database may take a few seconds to wake up)…';
+    try {
+      const res = await fetch('/api/internal/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question, lang }),
+        credentials: 'same-origin',
+      });
+      const type = res.headers.get('content-type') || '';
+      if (!type.includes('application/json')) throw new Error('Your team sign-in may have expired. Reload this page to sign in again.');
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || `The assistant answered with HTTP ${res.status}.`);
+      document.querySelector('#ask-answer').textContent = body.answer;
+      const sources = document.querySelector('#ask-sources');
+      const notes = document.querySelector('#ask-notes');
+      sources.replaceChildren();
+      notes.replaceChildren();
+      for (const s of body.source_documents || []) {
+        item(sources, `${s.title || s.id}${s.page ? `, ${s.page}` : ''} [${s.verification_status || 'UNVERIFIED'}]`, s.url);
+      }
+      if (!sources.children.length) item(sources, 'No source documents (no record was used).');
+      if ((body.map_pin_ids || []).length) item(notes, `Map points: ${body.map_pin_ids.join(', ')}`);
+      for (const n of body.notes || []) item(notes, n);
+      document.querySelector('#ask-debug').textContent = JSON.stringify({ filters: body.filters, query_used: body.query_used }, null, 2);
+      result.hidden = false;
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'The question could not be sent.';
+    } finally {
+      go.disabled = false;
+    }
+  });
+</script>
