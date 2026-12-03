@@ -1,0 +1,27 @@
+list_name,name,label
+yesno,yes,Yes
+yesno,no,No
+dialect,rogoro,"Rogoro (northern, as in most books)"
+dialect,maate,"Maate (southern, for example Tabaka or Bogirango)"
+dialect,not_sure,I am not sure
+dialect,other,Another way
+topic,greetings,Greetings
+topic,family_and_kinship,Family and relatives
+topic,market_and_money,Market and money
+topic,farming,"Farming (tea, bananas, maize, cattle)"
+topic,health,Health and the clinic
+topic,school,School
+topic,church,Church
+topic,weather,Weather
+topic,numbers_and_time,Numbers and time
+topic,transport,"Transport (matatu, boda boda)"
+topic,home_and_food,Home and food
+topic,county_services_and_budgets,County services and budgets
+register,everyday,"Everyday, as with friends"
+register,formal,"Formal, as in a meeting"
+register,proverb_or_saying,As a proverb or saying
+register,religious,"Religious, as in church"
+register,talking_to_children,As when talking to children
+confidence,sure,Sure
+confidence,fairly_sure,Fairly sure
+confidence,not_sure,Not sure
