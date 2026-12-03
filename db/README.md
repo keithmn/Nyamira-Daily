@@ -12,14 +12,15 @@ Consent records, contributor identities, voice recordings, payouts, reporter nam
 
 | Path | What it is |
 |---|---|
-| `db/migrations/0001_postgis.sql` ... `0008_ground_verification.sql` | Numbered migrations, applied in order by `scripts/db/migrate.mjs` and recorded in `schema_migrations` with a checksum. Never edit an applied migration; add the next number. |
+| `db/migrations/0001_postgis.sql` ... `0009_assembly_and_statistics.sql` | Numbered migrations, applied in order by `scripts/db/migrate.mjs` and recorded in `schema_migrations` with a checksum. Never edit an applied migration; add the next number. |
 | `db/migrations-optional/0101_pgvector.sql` | The `vector` extension and `text_chunk` table, applied only with `--with-vector`. |
 | `db/queries/*.sql` | Example parameterised queries (hybrid search, step 1: structured filters). |
 | `db/queries/optional/text_chunks_hybrid.sql` | Hybrid search, step 2: vector search over text, after filters. Needs the optional migration. |
 | `scripts/db/load.mjs` | Loader: src/data JSON to rows, idempotent upsert. |
 | `scripts/db/export.mjs` | Export: database to the site's JSON shapes in `dist-db-export/`. |
-| `scripts/db/lib/map.mjs`, `shapes.mjs` | Pure mapping both ways (tested without a database). |
-| `scripts/db/civic-db.test.mjs`, `civic-db-pglite.test.mjs` | Tests. The second runs every migration, a full load, a reload, the export and every example query in PGlite with PostGIS. |
+| `scripts/db/lib/map.mjs`, `map-records.mjs`, `shapes.mjs` | Pure mapping both ways (tested without a database). `map-records.mjs` maps the assembly and statistics files (0009). |
+| `scripts/db/episode-sheet.mjs`, `lib/episode.mjs` | Episode data sheets for the video editor, from the files or the database (`docs/EPISODE_SHEETS.md`). |
+| `scripts/db/civic-db.test.mjs`, `civic-records.test.mjs`, `civic-db-pglite.test.mjs`, `episode-sheet.test.mjs` | Tests. The PGlite one runs every migration, a full load, a reload, the export and every example query in PGlite with PostGIS. |
 
 ## Rules built into the schema
 
@@ -29,6 +30,7 @@ Consent records, contributor identities, voice recordings, payouts, reporter nam
 - **Location precision** on places: `exact`, `ward_only` or `withheld`. Check constraints mean only `exact` rows hold coordinates, and a row marked `is_sensitive` can never be `exact`. Public reads go through the `public_place` view, which drops the point for `ward_only` and the ward as well for `withheld`.
 - **Money** is `amount_kes bigint`, whole shillings. Where a source prints cents, `amount_kes` is rounded to the shilling and `amount_recorded numeric(20,2)` keeps the exact figure. Controller of Budget figures printed in KSh million are converted exactly (726.1 million is 726,100,000). A figure the source does not print stays NULL.
 - **Money streams** never mix: county money in `budget_line` (checked to be `county`), NG-CDF in `ngcdf_allocation` and `ngcdf_project`, NGAAF in `ngaaf_line`, contracts and audit rows carry `money_stream`. `public_money_by_stream` groups by stream, county, year, measure and source document, so Kisii and Nyamira are never added together, and nor are two documents.
+- **Source required** on `assembly_record` and `statistic` (0009): `source_document_id` and `source_page` are NOT NULL, and the loader stops on a row without them.
 - **Financial years** are checked as `YYYY/YY`. A period that is not a financial year (for example "as at 30 Jun 2025") goes in `budget_line.period_text`, never guessed into a year.
 
 ## The provenance column set (on every table)
@@ -60,11 +62,11 @@ Where a file has no label per row, the loader uses the label the site shows for 
 
 ## Tables
 
-Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 2 December 2026.
+Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 3 December 2026.
 
 | Table | Rows | From | Holds |
 |---|---|---|---|
-| `source_document` | 130 | every file | Title, issuer, date (`published_on` when a full date, else `date_text`), URL, page notes, SHA-256 where recorded, kind (official, listing, media, boundary). |
+| `source_document` | 157 | every file | Title, issuer, date (`published_on` when a full date, else `date_text`), URL, page notes, SHA-256 where recorded, kind (official, listing, media, boundary). |
 | `county` | 2 | ward-register.json | Kisii and Nyamira, IEBC code, 2022 registered voters. `geom` reserved for county outlines (not loaded yet). |
 | `constituency` | 13 | ward-register.json | IEBC code (id), county, name, voters. |
 | `ward` | 65 | ward-register.json, wards.json, geo.json | Slug (id), IEBC ward code, constituency, boundary spelling, sub-county (Nyamira civic records), voters, `geom` MultiPolygon 4326. |
@@ -79,6 +81,8 @@ Dry-run counts are from `node scripts/db/load.mjs --dry-run` on 2 December 2026.
 | `audit_opinion` | 47 | audit.json, ngcdf.json | Auditor-General opinion per entity and year (county executive, county assembly, each NG-CDF constituency). |
 | `audit_finding` | 584 | audit.json, ngcdf.json | Findings with amount, summary, ward and project where given. Shown as questions to ask, never as proof of wrongdoing. |
 | `observation` | 0 | facility-observations.json | Reviewed ground observations of a place or road: date, status, scope, photo reference without faces. Field visits (`docs/FIELD_TO_DATABASE.md`) add `observed_at`, `location_precision`, `is_sensitive`, the point when exact, `photo_ids` of checked photos, the place status and condition in `attributes`, and the mapper and reviewer codes in `entered_by` and `reviewed_by`. |
+| `assembly_record` | 299 | assembly.json, living/assembly.json | County assembly acts, bills and sittings (Nyamira) and the documents both assemblies list on their websites (Kisii 66 rows, Nyamira 233). `record_kind` (act, bill, sitting, document), `record_date` or `date_text` or `year`, `stage`, `document_type`, `summary`, `items` (a sitting's business), `url`. Names after an honorific (Hon., Mr, Ms, Dr ...) or after "Governor" or "Speaker" become "[name withheld]"; offices and wards stay. Committee chairs and petitions and motions are not loaded. (0009) |
+| `statistic` | 1819 | census.json, counties/kisii/census.json, census-social.json, sublocations.json, schools.json, health.json | One printed figure per row: `dataset`, county, `constituency_id`, `ward_id`, `area_level` (county, sub_county, constituency, ward, sub_location, zone), `area_name` as printed, `area_path` for sub-locations, `year` (or `period_text` "No year given in the source", never a guessed year), `measure`, `category`, `value`, `unit`, `value_printed`. The table named in the source is in `attributes.table`. Kisii 153 rows (census), Nyamira 1666 (census, census tables, sub-locations, schools, health). (0009) |
 | `schema_migrations` | | migrate.mjs | Applied migration names and checksums. |
 | `text_chunk` (optional) | | 0101_pgvector.sql | Text chunks with `vector(384)` embeddings and an HNSW index, each tied to a row and its source document. |
 
@@ -94,10 +98,11 @@ The loader prints this list each time it runs.
 
 - `leaders.json`, `counties/kisii/leaders.json`: public office holders. The site publishes them, but this schema has no people table and the files carry contested notes; left for a later, reviewed round.
 - `people-tree.json`: governed by the knowledge council and consent rules; never loaded to a hosted database.
-- `assembly.json`, `living/assembly.json`: no table yet.
-- `schools.json`, `health.json`, `census*.json`, `sublocations.json`: county and sub-location statistics, not places; no table yet.
+- `assembly.json` `committees` and `petitionsMotions`: committee chairs and motions name people; acts, bills and sittings are loaded (0009) with names withheld.
+- `census*.json` `censusUnitsWithSameName`: administrative units that share a ward's name, not ward figures; the files say never to publish them as ward population.
+- `sublocations.json` `subCountyTotals`, `divisionTotals`, `locationTotals`: sums used to check the rows; the printed sub-county figures load from `census.json`.
 - `wardspend.json` `wardTotals`, `budget-sectors.json` `wageBill` and `economicClassification_T10`: derived totals or a second classification of the same money; storing them would invite double counting.
-- `living/*`: empty, or programme counters.
+- `living/*` except `living/assembly.json`: empty, or programme counters.
 - NGAAF: no data in the repo yet.
 
 ## Hybrid search

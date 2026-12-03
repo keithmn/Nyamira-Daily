@@ -56,11 +56,38 @@ node scripts/db/load.mjs --check --production --env-file C:\Users\Master_007\Pro
 - The second line writes everything in one transaction. It is safe to run again: rows are matched by their ids, unchanged rows are left alone, and rows that have left a data file are removed (rows entered any other way are never touched).
 - `--check` compares the counts in the database with the counts from the files and exits with an error if any differ.
 
-Counts on 2 December 2026: source_document 130, county 2, constituency 13, ward 65, place 620, road 90, budget_line 737, ngcdf_allocation 71, ngcdf_project 511, ngaaf_line 0, contract 1628, audit_opinion 47, audit_finding 584, observation 0, road_condition_observation 0.
+Counts on 3 December 2026: source_document 157, county 2, constituency 13, ward 65, place 620, road 90, budget_line 737, ngcdf_allocation 71, ngcdf_project 511, ngaaf_line 0, contract 1628, audit_opinion 47, audit_finding 584, observation 0, road_condition_observation 0, assembly_record 299, statistic 1819.
 
 To look at the data, use the SQL Editor in the Neon console, for example `SELECT * FROM public_place LIMIT 20;`. Read places through `public_place`, never the `place` table, when anything is meant for the public.
 
 Field visits (ground-verified observations) reach the database through the same load, after an editor has accepted and imported them: the route and the mapper's offline steps are in `docs/FIELD_TO_DATABASE.md`. After pulling that work, run the migration command in step 3 again (it applies `0008_ground_verification.sql` only), then the load. Read observations through `public_observation` and `public_road_condition_observation`.
+
+### Assembly records and statistics (migration 0009)
+
+After pulling the branch with `0009_assembly_and_statistics.sql`, run the migrations again (only 0009 is applied), then the load and the check:
+
+```
+node scripts/db/migrate.mjs --dry-run
+node scripts/db/migrate.mjs --production --env-file C:\Users\Master_007\Projects\gusii-neon\.env.local
+node scripts/db/load.mjs --dry-run
+node scripts/db/load.mjs --production --env-file C:\Users\Master_007\Projects\gusii-neon\.env.local
+node scripts/db/load.mjs --check --production --env-file C:\Users\Master_007\Projects\gusii-neon\.env.local
+```
+
+This adds two tables:
+
+- `assembly_record`: acts, bills and sittings of the Nyamira County Assembly, and the documents both assemblies list on their own websites. Names after "Hon.", "Mr", "Ms", "Dr", "Governor", "Speaker" and similar are replaced with "[name withheld]"; offices and wards stay. Committee chairs and motions are not loaded.
+- `statistic`: census, census tables, sub-location, schools and health figures, each with area, year (or "No year given in the source"), measure, value, unit, source and page.
+
+Leaders and the people tree are still never loaded.
+
+## Episode data sheets
+
+The video editor's data sheets come from the same rows, offline from the files or from Neon (read only, nothing written). Commands, files and rules: `docs/EPISODE_SHEETS.md`. For example:
+
+```
+node scripts/db/episode-sheet.mjs --ward township --topic budget --production --env-file C:\Users\Master_007\Projects\gusii-neon\.env.local
+```
 
 ## 5. Optional: vector search
 
