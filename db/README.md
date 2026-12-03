@@ -117,6 +117,7 @@ Questions are answered in two steps. First, structured filters in SQL and PostGI
 | `citation_object.sql` | arrays of place, budget line, NG-CDF project, contract and audit finding ids |
 | `budget_vs_ground.sql` | place id or road id, array of editor-confirmed links (`table:id`) |
 | `optional/text_chunks_hybrid.sql` | county, financial year, table name, query embedding, limit |
+| `optional/text_chunk_ready.sql` | none (1 when `text_chunk` has an embedded row; fails when the optional migration was never applied) |
 
 Any filter parameter may be NULL, meaning "any". Every query returns `source_document_id` (and the page) with each row.
 
@@ -183,4 +184,4 @@ Every answer, from any later tool, carries one citation object. `citation_object
 - `latest_ground_observation`: the newest reviewed observation (by date, then time), or `null` when nobody has been there. For a place, `status` is the published capability status and `place_status` the visit's own status (`open`, `closed`, `under-construction`, `stalled`, `unknown`); for a road, `grade`. Photo ids only for photos that passed the face and number-plate check; none for sensitive records.
 - `citation`: the same shape as `citation_object.sql`, plus `observation_ids`. A place with a public point gives a map pin; a ward-level place or a road gives ward ids.
 
-No chat endpoint is built here; chat is internal and comes later.
+The internal, team-only assistant (`functions/api/internal/ask.js`, see `docs/INTERNAL_CHAT.md`) runs only these queries, through a whitelist, with validated parameters.
