@@ -262,10 +262,10 @@ export const TABLE_FILES = {
   county: [D.register], constituency: [D.register], ward: [D.register],
   place: [D.facilities, D.kisiiFacilities, D.wardPlaces, D.towns],
   road: [D.roads],
-  budget_line: [D.money, D.kisiiMoney, D.budgetSectors, D.wardspend],
-  ngcdf_allocation: [D.ngcdf], ngcdf_project: [D.ngcdf], ngaaf_line: [],
-  contract: [D.contracts],
-  audit_opinion: [D.audit, D.ngcdf], audit_finding: [D.audit, D.ngcdf],
+  budget_line: [D.money, D.kisiiMoney, D.budgetSectors, D.wardspend, D.kisiiWardspend],
+  ngcdf_allocation: [D.ngcdf, D.kisiiNgcdf], ngcdf_project: [D.ngcdf, D.kisiiNgcdf], ngaaf_line: [],
+  contract: [D.contracts, D.kisiiContracts],
+  audit_opinion: [D.audit, D.kisiiAudit, D.ngcdf, D.kisiiNgcdf], audit_finding: [D.audit, D.kisiiAudit, D.ngcdf, D.kisiiNgcdf],
   observation: [D.facilityObservations], road_condition_observation: [D.roadConditions],
   assembly_record: [D.assembly, D.livingAssembly],
   statistic: [D.census, D.kisiiCensus, D.censusSocial, D.sublocations, D.schools, D.health],
@@ -465,134 +465,140 @@ export function buildRows(data) {
   }
 
   // --- budget lines: ward projects (wardspend.json) -----------------------------------------
-  const ws = data.wardspend;
-  const wsDocs = new Map();
-  for (const s of ws.sources) wsDocs.set(s.id, reg.add({ id: `nyamira-${s.id}`, title: s.title, titleGiven: true, url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: F.wardspend, attributes: { file_source_id: s.id, ...omit(s, ['id', 'title', 'url', 'date']) } }));
   const wsId = makeIdFactory();
-  ws.projects.forEach((p, i) => {
-    const doc = wsDocs.get(p.sourceId);
-    if (!doc) throw new Error(`${F.wardspend}: unknown sourceId ${p.sourceId}`);
-    tables.budget_line.push({
-      id: wsId('ws-', p), county_id: p.ward ? wardCounty.get(p.ward) : 'nyamira', ward_id: wardOk(p.ward, `${F.wardspend} project ${i}`),
-      financial_year: FY.test(p.fy) ? p.fy : null, period_text: FY.test(p.fy) ? null : p.fy,
-      department: p.department ?? null, programme: null, item: p.name, measure: p.kind, stage: null,
-      ...kes(p.amount), project_ref: p.projectId ?? null,
-      // The site labels ward budget lines as official claims (src/lib/ward.js).
-      ...provenance({
-        origin_file: F.wardspend, source_order: i, source_document_id: doc, source_page: p.page ?? null, retrieved_on: ws.checked,
-        verification_status: 'OFFICIAL_RECORD', attributes: { keys: Object.keys(p), extra: omit(p, ['ward', 'fy', 'name', 'department', 'amount', 'kind', 'sourceId', 'page', 'projectId']) },
-      }),
+  for (const { county, ws, file } of [{ county: 'nyamira', ws: data.wardspend, file: F.wardspend }, { county: 'kisii', ws: data.kisiiWardspend, file: F.kisiiWardspend }]) {
+    const wsDocs = new Map();
+    for (const s of ws.sources) wsDocs.set(s.id, reg.add({ id: `${county}-${s.id}`, title: s.title, titleGiven: true, url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: file, attributes: { file_source_id: s.id, ...omit(s, ['id', 'title', 'url', 'date']) } }));
+    ws.projects.forEach((p, i) => {
+      const doc = wsDocs.get(p.sourceId);
+      if (!doc) throw new Error(`${file}: unknown sourceId ${p.sourceId}`);
+      tables.budget_line.push({
+        id: wsId('ws-', p), county_id: p.ward ? wardCounty.get(p.ward) : county, ward_id: wardOk(p.ward, `${file} project ${i}`),
+        financial_year: FY.test(p.fy) ? p.fy : null, period_text: FY.test(p.fy) ? null : p.fy,
+        department: p.department ?? null, programme: null, item: p.name, measure: p.kind, stage: null,
+        ...kes(p.amount), project_ref: p.projectId ?? null,
+        // The site labels ward budget lines as official claims (src/lib/ward.js).
+        ...provenance({
+          origin_file: file, source_order: i, source_document_id: doc, source_page: p.page ?? null, retrieved_on: ws.checked,
+          verification_status: 'OFFICIAL_RECORD', attributes: { keys: Object.keys(p), extra: omit(p, ['ward', 'fy', 'name', 'department', 'amount', 'kind', 'sourceId', 'page', 'projectId']) },
+        }),
+      });
     });
-  });
+  }
 
   // --- NG-CDF (national money, kept apart) ---------------------------------------------------
-  const ng = data.ngcdf;
-  const ngDocs = new Map();
-  for (const s of ng.sources) {
-    ngDocs.set(s.id, { id: reg.add({ id: `ngcdf-${s.id}`, title: s.title, titleGiven: true, issuer: s.publisher ?? null, url: s.url ?? null, date: s.date ?? null, kind: s.kind ?? null, origin_file: F.ngcdf, attributes: pick(s, ['note']) }), kind: s.kind });
-  }
-  const ngStatus = (sourceId, where) => {
-    const d = ngDocs.get(sourceId);
-    if (!d) throw new Error(`${where}: unknown NG-CDF sourceId ${sourceId}`);
-    return { doc: d.id, status: d.kind === 'official' ? 'OFFICIAL_RECORD' : 'UNVERIFIED' };
-  };
   const constId = (county, name, where) => {
     const id = constByName.get(`${county}|${name}`) ?? constByName.get(`${county}|${slugify(name)}`);
     if (!id) throw new Error(`${where}: unknown constituency ${name}`);
     return id;
   };
   const ngId = makeIdFactory();
-  ng.allocations.forEach((a, i) => {
-    const s = ngStatus(a.sourceId, `${F.ngcdf} allocation ${i}`);
-    tables.ngcdf_allocation.push({
-      id: ngId('ngcdf-alloc-', a), county_id: 'nyamira', constituency_id: constId('nyamira', a.constituency, F.ngcdf), financial_year: a.fy,
-      kind: 'allocation', category: null, ...kes(a.amountKsh),
-      ...provenance({ origin_file: F.ngcdf, source_order: i, source_document_id: s.doc, source_page: a.page ?? null, retrieved_on: ng.checked, verification_status: s.status, attributes: omit(a, ['constituency', 'fy', 'amountKsh', 'sourceId', 'page']) }),
-    });
-  });
-  ng.bursaries.forEach((b, i) => {
-    const s = ngStatus(b.sourceId, `${F.ngcdf} bursary ${i}`);
-    tables.ngcdf_allocation.push({
-      id: ngId('ngcdf-bursary-', b), county_id: 'nyamira', constituency_id: constId('nyamira', b.constituency, F.ngcdf), financial_year: b.fy,
-      kind: 'bursary', category: b.category ?? null, ...kes(b.amountKsh),
-      ...provenance({ origin_file: F.ngcdf, source_order: i, source_document_id: s.doc, source_page: b.page ?? null, retrieved_on: ng.checked, verification_status: s.status, verification_note: b.note ?? null, attributes: omit(b, ['constituency', 'fy', 'category', 'amountKsh', 'sourceId', 'page', 'note']) }),
-    });
-  });
-  ng.projects.forEach((p, i) => {
-    const s = ngStatus(p.sourceId, `${F.ngcdf} project ${i}`);
-    const actual = kes(p.actualKsh ?? null);
-    tables.ngcdf_project.push({
-      id: ngId('ngcdf-proj-', p), county_id: 'nyamira', constituency_id: constId('nyamira', p.constituency, F.ngcdf), ward_id: null, financial_year: p.fy,
-      name: p.name, sector: p.sector ?? null, record_kind: p.kind ?? null, ...kes(p.amountKsh ?? null),
-      actual_kes: actual.amount_kes, actual_recorded: actual.amount_recorded, status_text: p.status ?? null,
-      ...provenance({ origin_file: F.ngcdf, source_order: i, source_document_id: s.doc, source_page: p.page ?? null, retrieved_on: ng.checked, verification_status: s.status, attributes: omit(p, ['constituency', 'fy', 'name', 'sector', 'amountKsh', 'actualKsh', 'status', 'sourceId', 'page', 'kind']) }),
-    });
-  });
-  ng.audit.forEach((a, i) => {
-    const s = ngStatus(a.sourceId, `${F.ngcdf} audit ${i}`);
-    const cid = constId('nyamira', a.constituency, F.ngcdf);
-    const base = `ngcdf-${slugify(a.constituency)}-${a.fy.replace('/', '-')}`;
-    tables.audit_opinion.push({
-      id: `${base}-opinion`, money_stream: 'ngcdf', county_id: 'nyamira', constituency_id: cid, entity: `NG-CDF ${a.constituency}`, financial_year: a.fy, opinion: a.opinion,
-      ...provenance({ origin_file: F.ngcdf, source_order: i, source_document_id: s.doc, source_page: a.page ?? null, retrieved_on: ng.checked, verification_status: 'AUDIT_FINDING' }),
-    });
-    (a.findings ?? []).forEach((f, j) => {
-      tables.audit_finding.push({
-        id: `${base}-finding-${j + 1}`, money_stream: 'ngcdf', county_id: 'nyamira', constituency_id: cid, ward_id: null, entity: `NG-CDF ${a.constituency}`,
-        financial_year: a.fy, section: null, title: f.title, summary: f.summary ?? null, ...kes(f.amountKsh ?? null), project_ref: null, status_later: null,
-        ...provenance({ origin_file: F.ngcdf, source_order: i * 1000 + j, source_document_id: s.doc, source_page: f.page ?? null, retrieved_on: ng.checked, verification_status: 'AUDIT_FINDING', attributes: omit(f, ['title', 'summary', 'amountKsh', 'page']) }),
+  for (const { county, ng, file } of [{ county: 'nyamira', ng: data.ngcdf, file: F.ngcdf }, { county: 'kisii', ng: data.kisiiNgcdf, file: F.kisiiNgcdf }]) {
+    const ngDocs = new Map();
+    for (const s of ng.sources) {
+      ngDocs.set(s.id, { id: reg.add({ id: `${county === 'kisii' ? 'ngcdf-kisii-' : 'ngcdf-'}${s.id}`, title: s.title, titleGiven: true, issuer: s.publisher ?? null, url: s.url ?? null, date: s.date ?? null, kind: s.kind ?? null, origin_file: file, attributes: pick(s, ['note']) }), kind: s.kind });
+    }
+    const ngStatus = (sourceId, where) => {
+      const d = ngDocs.get(sourceId);
+      if (!d) throw new Error(`${where}: unknown NG-CDF sourceId ${sourceId}`);
+      return { doc: d.id, status: d.kind === 'official' ? 'OFFICIAL_RECORD' : 'UNVERIFIED' };
+    };
+    ng.allocations.forEach((a, i) => {
+      const s = ngStatus(a.sourceId, `${file} allocation ${i}`);
+      tables.ngcdf_allocation.push({
+        id: ngId('ngcdf-alloc-', a), county_id: county, constituency_id: constId(county, a.constituency, F.ngcdf), financial_year: a.fy,
+        kind: 'allocation', category: null, ...kes(a.amountKsh),
+        ...provenance({ origin_file: file, source_order: i, source_document_id: s.doc, source_page: a.page ?? null, retrieved_on: ng.checked, verification_status: s.status, attributes: omit(a, ['constituency', 'fy', 'amountKsh', 'sourceId', 'page']) }),
       });
     });
-  });
+    ng.bursaries.forEach((b, i) => {
+      const s = ngStatus(b.sourceId, `${file} bursary ${i}`);
+      tables.ngcdf_allocation.push({
+        id: ngId('ngcdf-bursary-', b), county_id: county, constituency_id: constId(county, b.constituency, F.ngcdf), financial_year: b.fy,
+        kind: 'bursary', category: b.category ?? null, ...kes(b.amountKsh),
+        ...provenance({ origin_file: file, source_order: i, source_document_id: s.doc, source_page: b.page ?? null, retrieved_on: ng.checked, verification_status: s.status, verification_note: b.note ?? null, attributes: omit(b, ['constituency', 'fy', 'category', 'amountKsh', 'sourceId', 'page', 'note']) }),
+      });
+    });
+    ng.projects.forEach((p, i) => {
+      const s = ngStatus(p.sourceId, `${file} project ${i}`);
+      const actual = kes(p.actualKsh ?? null);
+      tables.ngcdf_project.push({
+        id: ngId('ngcdf-proj-', p), county_id: county, constituency_id: constId(county, p.constituency, F.ngcdf), ward_id: null, financial_year: p.fy,
+        name: p.name, sector: p.sector ?? null, record_kind: p.kind ?? null, ...kes(p.amountKsh ?? null),
+        actual_kes: actual.amount_kes, actual_recorded: actual.amount_recorded, status_text: p.status ?? null,
+        ...provenance({ origin_file: file, source_order: i, source_document_id: s.doc, source_page: p.page ?? null, retrieved_on: ng.checked, verification_status: s.status, attributes: omit(p, ['constituency', 'fy', 'name', 'sector', 'amountKsh', 'actualKsh', 'status', 'sourceId', 'page', 'kind']) }),
+      });
+    });
+    ng.audit.forEach((a, i) => {
+      const s = ngStatus(a.sourceId, `${file} audit ${i}`);
+      const cid = constId(county, a.constituency, F.ngcdf);
+      const base = `${county === 'kisii' ? 'ngcdf-kisii-' : 'ngcdf-'}${slugify(a.constituency)}-${a.fy.replace('/', '-')}`;
+      tables.audit_opinion.push({
+        id: `${base}-opinion`, money_stream: 'ngcdf', county_id: county, constituency_id: cid, entity: `NG-CDF ${a.constituency}`, financial_year: a.fy, opinion: a.opinion,
+        ...provenance({ origin_file: file, source_order: i, source_document_id: s.doc, source_page: a.page ?? null, retrieved_on: ng.checked, verification_status: 'AUDIT_FINDING' }),
+      });
+      (a.findings ?? []).forEach((f, j) => {
+        tables.audit_finding.push({
+          id: `${base}-finding-${j + 1}`, money_stream: 'ngcdf', county_id: county, constituency_id: cid, ward_id: null, entity: `NG-CDF ${a.constituency}`,
+          financial_year: a.fy, section: null, title: f.title, summary: f.summary ?? null, ...kes(f.amountKsh ?? null), project_ref: null, status_later: null,
+          ...provenance({ origin_file: file, source_order: i * 1000 + j, source_document_id: s.doc, source_page: f.page ?? null, retrieved_on: ng.checked, verification_status: 'AUDIT_FINDING', attributes: omit(f, ['title', 'summary', 'amountKsh', 'page']) }),
+        });
+      });
+    });
+  }
 
   // --- contracts -----------------------------------------------------------------------------
-  const ct = data.contracts;
-  for (const [key, s] of Object.entries(ct.sources)) {
-    reg.add({ id: `contracts-${slugify(key)}`, title: s.title, titleGiven: true, issuer: s.publisher ?? null, url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: F.contracts, attributes: { contracts_key: key, ...omit(s, ['title', 'publisher', 'url', 'date']) } });
-  }
   const streamFor = (group) => (group === 'county' || group === 'assembly' ? 'county' : group === 'ng-cdf' ? 'ngcdf' : 'national');
   const roadAuthority = (agency) => (/^KeRRA\b/.test(agency ?? '') ? 'KeRRA' : /^KURA\b/.test(agency ?? '') ? 'KURA' : /^KeNHA\b/.test(agency ?? '') ? 'KeNHA' : null);
-  ct.contracts.forEach((c, i) => {
-    if (!ct.sources[c.source]) throw new Error(`${F.contracts} ${c.id}: unknown source ${c.source}`);
-    for (const w of c.wards ?? []) wardOk(w, `${F.contracts} ${c.id}`);
-    const fy = c.fy && FY.test(c.fy) ? c.fy : null;
-    tables.contract.push({
-      id: c.id, money_stream: streamFor(c.group), group_key: c.group, kind: c.kind, county_id: 'nyamira',
-      constituency_id: c.constituency ? constId('nyamira', c.constituency, `${F.contracts} ${c.id}`) : null, ward_ids: c.wards ?? [],
-      title: c.title, agency: c.agency ?? null, classification: roadAuthority(c.agency), tender_no: c.tenderNo ?? null,
-      contractor: c.contractorWithheld ? null : c.contractor ?? null, contractor_withheld: Boolean(c.contractorWithheld),
-      ...kes(c.amount ?? null), amount_label: c.amountLabel ?? null, amount_printed: c.amountPrinted ?? null,
-      award_date: isoDateOrNull(c.awardDate), start_date: isoDateOrNull(c.startDate), end_date: isoDateOrNull(c.endDate),
-      financial_year: fy, location: c.location ?? null, road_name: c.road ?? null, department: c.department ?? null, project_refs: c.projectIds ?? [],
-      // The site labels the contracts tracker as official claims (contracts page).
-      ...provenance({
-        origin_file: F.contracts, source_order: i, source_document_id: `contracts-${slugify(c.source)}`, source_page: c.page ?? null, verification_status: 'OFFICIAL_RECORD',
-        attributes: omit(c, ['id', 'group', 'national', 'kind', 'title', 'agency', 'tenderNo', 'contractor', 'contractorWithheld', 'amount', 'amountLabel', 'amountPrinted', 'awardDate', 'startDate', 'endDate', 'wards', 'constituency', 'location', 'road', 'department', 'source', 'page', 'projectIds', ...(fy || c.fy == null ? ['fy'] : [])]),
-      }),
+  for (const { county, ct, file } of [{ county: 'nyamira', ct: data.contracts, file: F.contracts }, { county: 'kisii', ct: data.kisiiContracts, file: F.kisiiContracts }]) {
+    const cp = county === 'kisii' ? 'contracts-kisii-' : 'contracts-';
+    for (const [key, s] of Object.entries(ct.sources)) {
+      reg.add({ id: `${cp}${slugify(key)}`, title: s.title, titleGiven: true, issuer: s.publisher ?? null, url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: file, attributes: { contracts_key: key, ...omit(s, ['title', 'publisher', 'url', 'date']) } });
+    }
+    ct.contracts.forEach((c, i) => {
+      if (!ct.sources[c.source]) throw new Error(`${file} ${c.id}: unknown source ${c.source}`);
+      for (const w of c.wards ?? []) wardOk(w, `${file} ${c.id}`);
+      const fy = c.fy && FY.test(c.fy) ? c.fy : null;
+      tables.contract.push({
+        id: c.id, money_stream: streamFor(c.group), group_key: c.group, kind: c.kind, county_id: county,
+        constituency_id: c.constituency ? constId(county, c.constituency, `${file} ${c.id}`) : null, ward_ids: c.wards ?? [],
+        title: c.title, agency: c.agency ?? null, classification: roadAuthority(c.agency), tender_no: c.tenderNo ?? null,
+        contractor: c.contractorWithheld ? null : c.contractor ?? null, contractor_withheld: Boolean(c.contractorWithheld),
+        ...kes(c.amount ?? null), amount_label: c.amountLabel ?? null, amount_printed: c.amountPrinted ?? null,
+        award_date: isoDateOrNull(c.awardDate), start_date: isoDateOrNull(c.startDate), end_date: isoDateOrNull(c.endDate),
+        financial_year: fy, location: c.location ?? null, road_name: c.road ?? null, department: c.department ?? null, project_refs: c.projectIds ?? [],
+        // The site labels the contracts tracker as official claims (contracts page).
+        ...provenance({
+          origin_file: file, source_order: i, source_document_id: `${cp}${slugify(c.source)}`, source_page: c.page ?? null, verification_status: 'OFFICIAL_RECORD',
+          attributes: omit(c, ['id', 'group', 'national', 'kind', 'title', 'agency', 'tenderNo', 'contractor', 'contractorWithheld', 'amount', 'amountLabel', 'amountPrinted', 'awardDate', 'startDate', 'endDate', 'wards', 'constituency', 'location', 'road', 'department', 'source', 'page', 'projectIds', ...(fy || c.fy == null ? ['fy'] : [])]),
+        }),
+      });
     });
-  });
+  }
 
   // --- county audit (Auditor-General) -------------------------------------------------------
-  const au = data.audit;
-  for (const s of au.sources) reg.add({ id: `oag-${s.id}`, title: s.title, titleGiven: true, issuer: 'Office of the Auditor-General', url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: F.audit, attributes: omit(s, ['id', 'title', 'url', 'date']) });
-  const auDoc = (id, where) => {
-    if (!au.sources.some((s) => s.id === id)) throw new Error(`${where}: unknown audit source ${id}`);
-    return `oag-${id}`;
-  };
-  au.opinions.forEach((o, i) => {
-    tables.audit_opinion.push({
-      id: `oag-${slugify(o.entity)}-${o.fy.replace('/', '-')}-opinion`, money_stream: 'county', county_id: 'nyamira', constituency_id: null, entity: o.entity, financial_year: o.fy, opinion: o.opinion,
-      ...provenance({ origin_file: F.audit, source_order: i, source_document_id: auDoc(o.sourceId, F.audit), source_page: o.page ?? null, retrieved_on: au.checked, verification_status: 'AUDIT_FINDING' }),
+  for (const { county, au, file } of [{ county: 'nyamira', au: data.audit, file: F.audit }, { county: 'kisii', au: data.kisiiAudit, file: F.kisiiAudit }]) {
+    const ap = county === 'kisii' ? 'oag-kisii-' : 'oag-';
+    for (const s of au.sources) reg.add({ id: `${ap}${s.id}`, title: s.title, titleGiven: true, issuer: 'Office of the Auditor-General', url: s.url ?? null, date: s.date ?? null, kind: 'official', origin_file: file, attributes: omit(s, ['id', 'title', 'url', 'date']) });
+    const auDoc = (id, where) => {
+      if (!au.sources.some((s) => s.id === id)) throw new Error(`${where}: unknown audit source ${id}`);
+      return `${ap}${id}`;
+    };
+    au.opinions.forEach((o, i) => {
+      tables.audit_opinion.push({
+        id: `${ap}${slugify(o.entity)}-${o.fy.replace('/', '-')}-opinion`, money_stream: 'county', county_id: county, constituency_id: null, entity: o.entity, financial_year: o.fy, opinion: o.opinion,
+        ...provenance({ origin_file: file, source_order: i, source_document_id: auDoc(o.sourceId, F.audit), source_page: o.page ?? null, retrieved_on: au.checked, verification_status: 'AUDIT_FINDING' }),
+      });
     });
-  });
-  au.findings.forEach((f, i) => {
-    tables.audit_finding.push({
-      id: `oag-${f.id}`, money_stream: 'county', county_id: 'nyamira', constituency_id: null, ward_id: wardOk(f.ward, `${F.audit} ${f.id}`),
-      entity: f.entity, financial_year: f.fy, section: f.section ?? null, title: f.title, summary: f.summary ?? null, ...kes(f.amountKsh ?? null),
-      project_ref: f.project ?? null, status_later: f.statusLater ?? null,
-      ...provenance({ origin_file: F.audit, source_order: i, source_document_id: auDoc(f.sourceId, F.audit), source_page: f.page ?? null, retrieved_on: au.checked, verification_status: 'AUDIT_FINDING', attributes: omit(f, ['id', 'entity', 'fy', 'section', 'title', 'summary', 'amountKsh', 'ward', 'project', 'sourceId', 'page', 'statusLater']) }),
+    au.findings.forEach((f, i) => {
+      tables.audit_finding.push({
+        id: `${ap}${f.id}`, money_stream: 'county', county_id: county, constituency_id: null, ward_id: wardOk(f.ward, `${file} ${f.id}`),
+        entity: f.entity, financial_year: f.fy, section: f.section ?? null, title: f.title, summary: f.summary ?? null, ...kes(f.amountKsh ?? null),
+        project_ref: f.project ?? null, status_later: f.statusLater ?? null,
+        ...provenance({ origin_file: file, source_order: i, source_document_id: auDoc(f.sourceId, F.audit), source_page: f.page ?? null, retrieved_on: au.checked, verification_status: 'AUDIT_FINDING', attributes: omit(f, ['id', 'entity', 'fy', 'section', 'title', 'summary', 'amountKsh', 'ward', 'project', 'sourceId', 'page', 'statusLater']) }),
+      });
     });
-  });
+  }
 
   // --- observations (reviewed, published only) ---------------------------------------------
   const placeIds = new Set(tables.place.map((p) => p.id));

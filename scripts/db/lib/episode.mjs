@@ -400,14 +400,15 @@ export function buildEpisodeSheet(tables, opts = {}, { siteData = null } = {}) {
   const totalsByKey = new Map();
 
   function printedTotalChecks(lines) {
-    const ws = siteData?.wardspend;
-    if (ws?.wardTotals && !scope.twoCounty) {
+    // Each county's printed ward totals are checked against its own lines only (never across counties).
+    for (const [county, ws] of [['nyamira', siteData?.wardspend], ['kisii', siteData?.kisiiWardspend]]) {
+      if (!ws?.wardTotals?.length || scope.twoCounty) continue;
       for (const t of ws.wardTotals) {
         if (wardSet && !wardSet.has(t.ward)) continue;
-        if (scope.county && scope.county !== 'nyamira') continue;
+        if (scope.county && scope.county !== county) continue;
         if (scope.fy && t.fy !== scope.fy) continue;
-        const got = totalsByKey.get(`budget_line|${t.ward}|${t.fy}|${t.kind}|nyamira-${t.sourceId}`);
-        const single = lines.filter((r) => r.ward_id === t.ward && period(r) === t.fy && r.measure === t.kind && r.source_document_id === `nyamira-${t.sourceId}`);
+        const got = totalsByKey.get(`budget_line|${t.ward}|${t.fy}|${t.kind}|${county}-${t.sourceId}`);
+        const single = lines.filter((r) => r.ward_id === t.ward && period(r) === t.fy && r.measure === t.kind && r.source_document_id === `${county}-${t.sourceId}`);
         const computed = got ?? (single.length === 1 ? moneyValue(single[0]).value : single.length ? sumMoney(single.map((r) => moneyValue(r).value)) : null);
         if (computed === null) continue;
         checks.push(`${computed === t.amount ? 'MATCH' : 'MISMATCH'} ${wardName.get(t.ward) ?? t.ward} ${t.fy} ${t.kind}: lines in the sheet add to ${computed}; the site's ward total file says ${t.amount} (${t.page})`);

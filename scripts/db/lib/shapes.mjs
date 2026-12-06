@@ -75,10 +75,10 @@ export function exportTowns(tables) {
     });
 }
 
-export function exportWardspendProjects(tables) {
+export function exportWardspendProjects(tables, originFile = F.wardspend) {
   const docs = index(tables.source_document);
   return tables.budget_line
-    .filter((b) => b.origin_file === F.wardspend)
+    .filter((b) => b.origin_file === originFile)
     .sort(byOrder)
     .map((b) => {
       const val = {
@@ -119,6 +119,7 @@ export const EXPORTS = [
   { file: F.wardPlaces, build: exportWardPlaces },
   { file: F.towns, part: 'places', build: exportTowns },
   { file: F.wardspend, part: 'projects', build: exportWardspendProjects },
+  { file: F.kisiiWardspend, part: 'projects', build: (t) => exportWardspendProjects(t, F.kisiiWardspend) },
   { file: F.money, part: 'years', build: (t) => exportCountyYears(t, F.money) },
   { file: F.kisiiMoney, build: (t) => exportCountyYears(t, F.kisiiMoney) },
 ];

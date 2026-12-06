@@ -21,9 +21,13 @@ export const DATA_FILES = {
   kisiiMoney: 'src/data/counties/kisii/money.json',
   budgetSectors: 'src/data/budget-sectors.json',
   wardspend: 'src/data/wardspend.json',
+  kisiiWardspend: 'src/data/counties/kisii/wardspend.json',
   ngcdf: 'src/data/ngcdf.json',
+  kisiiNgcdf: 'src/data/counties/kisii/ngcdf.json',
   contracts: 'src/data/contracts.json',
+  kisiiContracts: 'src/data/counties/kisii/contracts.json',
   audit: 'src/data/audit.json',
+  kisiiAudit: 'src/data/counties/kisii/audit.json',
   // Migration 0009: assembly records and statistics.
   assembly: 'src/data/assembly.json',
   livingAssembly: 'src/data/living/assembly.json',

@@ -1,0 +1,12 @@
+{
+  "built": null,
+  "groups": {
+    "county": { "label": "County Government", "national": false },
+    "assembly": { "label": "County Assembly", "national": false },
+    "roads": { "label": "National roads", "national": true },
+    "ng-cdf": { "label": "NG-CDF", "national": true },
+    "national": { "label": "Other national projects", "national": true }
+  },
+  "sources": {},
+  "contracts": []
+}
