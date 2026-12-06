@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "note": "Written by scripts/alerts/build-alerts.mjs. Drafts until an editor approves them with scripts/alerts/import-alerts.mjs. Only approved alerts are public. No personal data.",
+  "generated": "2026-12-06",
+  "alerts": [
+    {
+      "id": "al-wr-2026-11-30",
+      "kind": "weekly-roundup",
+      "county": "both",
+      "title": "Assembly roundup, week of 30 November to 6 December 2026",
+      "summary": "Week of 30 November to 6 December 2026. Kisii: No sitting recorded. Nyamira: No sitting recorded. Counts come from the documents each assembly posted on its own website.",
+      "date": "2026-12-06",
+      "sections": [
+        {
+          "county": "kisii",
+          "text": "No sitting recorded."
+        },
+        {
+          "county": "nyamira",
+          "text": "No sitting recorded."
+        }
+      ],
+      "source_document": {
+        "title": "County Assembly of Kisii website (and County Assembly of Nyamira website)",
+        "url": "https://kisiiassembly.go.ke"
+      },
+      "sources": [
+        {
+          "title": "County Assembly of Kisii website",
+          "url": "https://kisiiassembly.go.ke"
+        },
+        {
+          "title": "County Assembly of Nyamira website",
+          "url": "https://nyamiraassembly.go.ke"
+        }
+      ],
+      "verification_status": "OFFICIAL_RECORD",
+      "status": "draft",
+      "approved_by": "none",
+      "drafted_by": "generator",
+      "created": "2026-12-06",
+      "content_hash": "e705a584d230c9cb"
+    },
+    {
+      "id": "al-pn-kisii-9f82fb74c7",
+      "kind": "participation-notice",
+      "county": "kisii",
+      "title": "Public participation notice, Kisii",
+      "summary": "The County Assembly of Kisii posted a notice titled \"COUNTY BUDGET REVIEW AND OUTLOOK PAPER CBROP-2025-26\" under Public participation on its website on 27 November 2026. The listing does not give a date, so open the notice to see if it names one. The listing does not name a venue. Public participation is when members of the public give their views to the assembly.",
+      "date": "2026-11-27",
+      "event_date": null,
+      "when": null,
+      "where": null,
+      "source_document": {
+        "title": "COUNTY BUDGET REVIEW AND OUTLOOK PAPER CBROP-2025-26",
+        "url": "https://kisiiassembly.go.ke/wp-content/uploads/2026/11/COUNTY-BUDGET-REVIEW-AND-OUTLOOK-PAPER-CBROP-2025-26.pdf",
+        "page": "https://kisiiassembly.go.ke/county-budget-review-and-outlook-paper-cbrop-2025-26/"
+      },
+      "verification_status": "OFFICIAL_RECORD",
+      "status": "draft",
+      "approved_by": "none",
+      "drafted_by": "generator",
+      "created": "2026-12-06",
+      "content_hash": "a9bcca431b663680"
+    },
+    {
+      "id": "al-pn-kisii-b54fe7eff7",
+      "kind": "participation-notice",
+      "county": "kisii",
+      "title": "Public participation notice, Kisii",
+      "summary": "The County Assembly of Kisii posted a notice titled \"APPROVED ANNUAL DEVELOPMENT PLAN – FY-2027-28\" under Public participation on its website on 27 November 2026. The listing does not give a date, so open the notice to see if it names one. The listing does not name a venue. Public participation is when members of the public give their views to the assembly.",
+      "date": "2026-11-27",
+      "event_date": null,
+      "when": null,
+      "where": null,
+      "source_document": {
+        "title": "APPROVED ANNUAL DEVELOPMENT PLAN – FY-2027-28",
+        "url": "https://kisiiassembly.go.ke/wp-content/uploads/2026/11/APPROVED-ANNUAL-DEVELOPMENT-PLAN-FY-2027-28.pdf",
+        "page": "https://kisiiassembly.go.ke/approved-annual-development-plan-fy-2027-28/"
+      },
+      "verification_status": "OFFICIAL_RECORD",
+      "status": "draft",
+      "approved_by": "none",
+      "drafted_by": "generator",
+      "created": "2026-12-06",
+      "content_hash": "def6d02d5c7ab171"
+    },
+    {
+      "id": "al-pn-kisii-dbe5a8caef",
+      "kind": "participation-notice",
+      "county": "kisii",
+      "title": "Public participation notice, Kisii",
+      "summary": "The County Assembly of Kisii posted a notice titled \"COUNTY BUDGET REVIEW AND OUTLOOK PAPER CBROP-2025-26\" under Public participation on its website on 27 November 2026. The listing does not give a date, so open the notice to see if it names one. The listing does not name a venue. Public participation is when members of the public give their views to the assembly.",
+      "date": "2026-11-27",
+      "event_date": null,
+      "when": null,
+      "where": null,
+      "source_document": {
+        "title": "COUNTY BUDGET REVIEW AND OUTLOOK PAPER CBROP-2025-26",
+        "url": "https://kisiiassembly.go.ke/wp-content/uploads/2026/11/ADP2027-28-ADVERT-NATION.pdf",
+        "page": "https://kisiiassembly.go.ke/county-budget-review-and-outlook-paper-cbrop-2025-26-2/"
+      },
+      "verification_status": "OFFICIAL_RECORD",
+      "status": "draft",
+      "approved_by": "none",
+      "drafted_by": "generator",
+      "created": "2026-12-06",
+      "content_hash": "707c64171809431b"
+    }
+  ]
+}

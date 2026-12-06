@@ -70,7 +70,7 @@ export const dataFileDomains = {
   'ward-register': 'governance', wards: 'governance', facilities: 'governance', 'facility-observations': 'governance',
   health: 'governance', schools: 'governance', roads: 'governance', 'road-conditions': 'governance',
   towns: 'governance', geo: 'governance', sublocations: 'governance', neighbours: 'governance',
-  leaders: 'governance', constitution: 'governance', asks: 'governance', assembly: 'governance',
+  leaders: 'governance', constitution: 'governance', asks: 'governance', assembly: 'governance', alerts: 'governance', // alerts.json: county assembly alerts (draft until approved)
   census: 'governance', 'census-social': 'governance', // population sits in governance (brief 5.2)
   reports: 'governance', topics: 'governance', counties: 'governance',
   'living/events': 'governance', 'living/photos': 'governance', 'living/new-places': 'governance', 'living/now': 'governance', 'living/assembly': 'governance', 'living/calendar': 'calendar',
@@ -101,7 +101,7 @@ export const pagePrefixes = {
   '/counties': 'governance', '/counties/kisii': 'governance', '/counties/nyamira': 'governance', // county pages and the 13 constituency pages (decision #160)
   '/counties/wards': 'governance', '/counties/places': 'governance', '/counties/map': 'governance',
   '/counties/government': 'governance', '/ask': 'governance', '/take-part': 'governance', '/whats-working': 'governance',
-  '/counties/environment': 'environment', '/alerts': 'environment', // /alerts is the old address (redirects)
+  '/counties/environment': 'environment', '/alerts': 'governance', '/alerts.json': 'governance', '/alerts.xml': 'governance', // county assembly alerts; environment alerts are at /counties/environment/alerts
   '/counties/nyamira/money': 'money', '/counties/kisii/money': 'money', '/counties/money': 'money', // Kisii's money pages sit under its own county path (decision #161)
   '/counties/nyamira/economy': 'economy', '/counties/economy': 'economy',
   // Stories layer
