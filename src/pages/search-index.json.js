@@ -35,6 +35,7 @@ export async function GET() {
     ['Environment alerts', '/counties/environment/alerts/', 'alert flood landslide storm weather advisory emergency notice'],
     ['National government', '/counties/government/national/', 'chief assistant chief police court ng-cdf national not county administration'],
     ['Elections', '/counties/government/elections/', 'iebc 2027 election date campaign period registered voters register vote ward constituency'],
+    ['Assembly alerts', '/alerts/', 'alerts public participation notice sitting assembly breakdown weekly roundup deadline rss feed ics calendar kisii nyamira free'],
     ['Calendar', '/calendar/', 'dates calendar upcoming public participation assembly sitting budget deadline election ical ics phone'],
     ['Fact check', '/fact-check/', 'claims true false misleading verified'],
     ["What's working", '/whats-working/', 'stories evidence water road school health working'],

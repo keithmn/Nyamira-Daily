@@ -1,0 +1,6 @@
+---
+import AssemblyAlertsPage from '../../components/AssemblyAlertsPage.astro';
+export function getStaticPaths() { return [{ params: { county: 'kisii' } }, { params: { county: 'nyamira' } }]; }
+const { county } = Astro.params;
+---
+<AssemblyAlertsPage county={county} />

@@ -62,7 +62,7 @@ export const planned = new Set([
   // Phase 1 scaffolding (docs/EXPANSION_SPEC.md 1.7): planned until real entries exist
   '/whats-working/', '/people/', '/heritage/', '/fact-check/',
   // Built once as pages but cut in the refocus (decision #110): redirects.json sends them elsewhere, so nothing may link or search to them
-  '/alerts/', '/ask/', '/take-part/submission/',
+  '/ask/', '/take-part/submission/',
   // Their new addresses (decision #146): built when their round comes (brief section 13)
   '/counties/services/whats-working/', '/counties/government/ask/', '/counties/government/submission/',
   '/stories/fact-checks/', '/stories/people/',
