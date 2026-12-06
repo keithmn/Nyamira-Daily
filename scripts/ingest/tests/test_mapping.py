@@ -147,3 +147,51 @@ def test_ocr_values_always_need_checking(register):
     table = dict(PBB_TABLE, method='ocr')
     rows = map_pbb(register, [table])['rows']
     assert rows[0]['confidence']['amount'] == AMBIGUOUS and rows[0]['confidence']['ward'] == AMBIGUOUS
+
+
+def test_cob_table_2_5_reads_the_ten_column_layout(register):
+    # Layout of Table 2.5 in the CoB FY 2024/25 report (PDF page 53): rec, dev, total for budget and expenditure, then three rates.
+    t = get_template('cob-county-table-2-5')
+    assert get_template('cob-table-2.5')['name'] == 'cob-county-table-2-5'
+    params = resolve_params(t, {'fy': '2024/25'})
+    table = {'page': 53, 'table_index': 0, 'method': 'table', 'rows': [
+        ['County', 'Budget Estimates (Kshs.Million', None, None, 'Expenditure (Kshs.Million)', None, None, 'Rec.', 'Dev.', 'Overall'],
+        [None, 'Rec', 'Dev', 'Total', 'Rec', 'Dev', 'Total', None, None, None],
+        [None, 'A', 'B', 'C=A+B', 'D', 'E', 'F=D+E', 'G=D/A 100', 'H=E/B 100', 'I=F/C 100'],
+        ['Garissa', '7,343.73', '4,662.07', '12,005.81', '6,774.24', '3,130.21', '9,904.45', '92', '67', '82'],
+        ['Kisii', '9,009.24', '6,146.12', '15,155.35', '7,506.99', '2,456.17', '9,963.15', '83', '40', '66'],
+        ['Nyamira', '5,232.29', '2,870.61', '8,102.90', '4,604.62', '1,052.12', '5,656.74', '88', '37', '70'],
+    ]}
+    rows = map_tables([table], t, params, register, SOURCE)['rows']
+    by = {r['fields']['county']: r for r in rows}
+    assert set(by) == {'kisii', 'nyamira'}
+    assert by['kisii']['fields']['budget'] == 15_155_350_000 and by['kisii']['fields']['spent'] == 9_963_150_000
+    assert by['kisii']['fields']['absorption'] == 66
+    assert by['kisii']['target_file'] == 'src/data/counties/kisii/money.json'
+    assert by['nyamira']['target_file'] == 'src/data/money.json'
+    totals = control_totals(rows)
+    assert not any(v == 15_155_350_000 + 8_102_900_000 for v in totals.values()), 'never summed across counties'
+
+
+def test_kisii_targets_for_ward_projects_ngcdf_and_audit(register):
+    for name, file in [('pbb-ward-projects', 'src/data/counties/kisii/wardspend.json'),
+                       ('ngcdf-allocations', 'src/data/counties/kisii/ngcdf.json'),
+                       ('oag-county-findings', 'src/data/counties/kisii/audit.json')]:
+        t = get_template(name)
+        assert t['target']['per_county_file']['kisii'] == file
+        assert t['target']['per_county_file']['nyamira'] == t['target']['file']
+
+
+def test_ngcdf_board_feed_json_is_read_as_a_table(tmp_path, register):
+    import json
+    from ingestlib.extract import extract_tables
+    feed = {'PAYLOAD': [{'Allocations': 'BONCHARI'}, {'Amount': '182,982,585.00', 'FY': '2025/2026'}, {'Amount': '109,040,875.50', 'FY': '2018/2019'}]}
+    path = tmp_path / 'NGCDF_allocations_Bonchari_constid261.json'
+    path.write_text(json.dumps(feed), encoding='utf8')
+    tables, _ = extract_tables(path, '1')
+    t = get_template('ngcdf-allocations')
+    rows = map_tables(tables, t, resolve_params(t, {'county': 'kisii'}), register, SOURCE)['rows']
+    assert [r['fields']['fy'] for r in rows] == ['2025/26', '2018/19']
+    assert rows[0]['fields'] == {'constituency': 'Bonchari', 'fy': '2025/26', 'amountKsh': 182982585, 'county': 'kisii'}
+    assert rows[1]['amount_recorded'] == {'amountKsh': '109040875.5'}
+    assert rows[0]['extraction_method'] == 'api-json' and rows[0]['target_file'] == 'src/data/counties/kisii/ngcdf.json'

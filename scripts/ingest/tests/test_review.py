@@ -105,7 +105,7 @@ def test_approve_then_merge_dry_run(tmp_path, review_tmp):
     assert (REPO / 'src' / 'data' / 'wardspend.json').read_bytes() == before
 
 
-def test_kisii_ward_projects_have_no_target_yet(tmp_path, review_tmp):
+def test_kisii_ward_projects_merge_to_the_kisii_file_dry_run(tmp_path, review_tmp):
     rows = [['Sub-County', 'Ward', 'Project', 'Budget'], ['Bonchari', 'Bomariba', 'Test Kisii project', '100,000']]
     batch_id = extract(tmp_path, rows=rows, county='kisii')
     decide(batch_id, 'approve', 'rv2')
@@ -113,8 +113,9 @@ def test_kisii_ward_projects_have_no_target_yet(tmp_path, review_tmp):
     path = review_tmp / 'approved' / approved['doc_id'] / (batch_id.split('/', 1)[1] + '.json')
     out = subprocess.run(['node', str(REPO / 'scripts' / 'ingest' / 'merge-approved.mjs'), str(path)],
                          capture_output=True, text=True, cwd=str(REPO))
-    assert out.returncode == 0
-    assert 'no public wardspend.projects file for kisii' in out.stderr
+    assert out.returncode == 0, out.stderr
+    assert 'src/data/counties/kisii/wardspend.json (kisii, wardspend.projects): would add 1' in out.stdout
+    assert 'Nothing written' in out.stdout
 
 
 def test_pdf_inside_repo_is_refused(review_tmp):

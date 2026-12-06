@@ -24,10 +24,10 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8
 
 // The data files each target writes to, by county. A county missing here has no public file of that kind yet.
 export const TARGET_FILES = {
-  'wardspend.projects': { nyamira: 'src/data/wardspend.json' },
+  'wardspend.projects': { nyamira: 'src/data/wardspend.json', kisii: 'src/data/counties/kisii/wardspend.json' },
   'money.years': { nyamira: 'src/data/money.json', kisii: 'src/data/counties/kisii/money.json' },
-  'ngcdf.allocations': { nyamira: 'src/data/ngcdf.json' },
-  'audit.findings': { nyamira: 'src/data/audit.json' },
+  'ngcdf.allocations': { nyamira: 'src/data/ngcdf.json', kisii: 'src/data/counties/kisii/ngcdf.json' },
+  'audit.findings': { nyamira: 'src/data/audit.json', kisii: 'src/data/counties/kisii/audit.json' },
 };
 
 function targetKey(row) {
@@ -126,10 +126,11 @@ function ensureSource(sources, entry) {
 function wardSet(register, county) {
   return new Set(register.wards.filter((w) => w.county === county).map((w) => w.slug));
 }
+const countyName = (county) => (county === 'kisii' ? 'Kisii' : 'Nyamira');
 
 const MERGERS = {
   'wardspend.projects'(data, rows, ctx) {
-    const nyWards = wardSet(ctx.register, 'nyamira');
+    const nyWards = wardSet(ctx.register, ctx.county);
     const sd = rows[0].source_document;
     const sid = sourceId(sd);
     const items = rows.map((r) => ({
@@ -145,7 +146,7 @@ const MERGERS = {
       validate: (merged) => {
         const ids = new Set(sources.map((s) => s.id));
         for (const p of merged) {
-          if (p.ward && !nyWards.has(p.ward)) throw new Error(`wardspend: ${p.ward} is not a Nyamira ward in the register`);
+          if (p.ward && !nyWards.has(p.ward)) throw new Error(`wardspend: ${p.ward} is not a ${countyName(ctx.county)} ward in the register`);
           if (!ids.has(p.sourceId)) throw new Error(`wardspend: unknown sourceId ${p.sourceId}`);
         }
         for (const p of merged.slice(data.projects.length)) {
@@ -189,17 +190,17 @@ const MERGERS = {
   },
 
   'ngcdf.allocations'(data, rows, ctx) {
-    const names = new Set(ctx.register.constituencies.filter((c) => c.county === 'nyamira').map((c) => c.name));
+    const names = new Set(ctx.register.constituencies.filter((c) => c.county === ctx.county).map((c) => c.name));
     const sd = rows[0].source_document;
     const sid = sourceId(sd);
     const sources = [...data.sources];
     const newSource = ensureSource(sources, { id: sid, title: sd.title, publisher: sd.issuer ?? null, url: sd.url ?? null, date: sd.date ?? null, kind: 'official' });
-    const items = rows.map((r) => ({ constituency: r.fields.constituency, fy: r.fields.fy, amountKsh: r.fields.amountKsh, sourceId: sid, page: `p.${r.page}`, reviewedAt: r.reviewed_on }));
+    const items = rows.map((r) => ({ constituency: r.fields.constituency, fy: r.fields.fy, amountKsh: r.amount_recorded?.amountKsh != null ? Number(r.amount_recorded.amountKsh) : r.fields.amountKsh, sourceId: sid, page: r.extraction_method === 'api-json' ? `API row FY ${r.raw?.fy ?? r.fields.fy} (Allocations feed, ngcdf.go.ke/allocations/)` : `p.${r.page}`, reviewedAt: r.reviewed_on }));
     const res = mergeByKey({
       existing: data.allocations, items, publishedAt: ctx.publishedAt, key: (a) => `${a.constituency}|${a.fy}`, compare: ['amountKsh'],
       validate: (merged) => {
         for (const a of merged.slice(data.allocations.length)) {
-          if (!names.has(a.constituency)) throw new Error(`ngcdf: ${a.constituency} is not a Nyamira constituency`);
+          if (!names.has(a.constituency)) throw new Error(`ngcdf: ${a.constituency} is not a ${countyName(ctx.county)} constituency`);
           if (!validFy(a.fy)) throw new Error(`ngcdf: bad financial year ${a.fy}`);
           if (!Number.isFinite(a.amountKsh) || a.amountKsh < 0) throw new Error(`ngcdf: bad amount for ${a.constituency} ${a.fy}`);
         }
@@ -209,7 +210,7 @@ const MERGERS = {
   },
 
   'audit.findings'(data, rows, ctx) {
-    const nyWards = wardSet(ctx.register, 'nyamira');
+    const nyWards = wardSet(ctx.register, ctx.county);
     const sd = rows[0].source_document;
     const sid = sourceId(sd);
     const first = rows[0].fields;
@@ -235,7 +236,7 @@ const MERGERS = {
           if (ids.has(f.id)) throw new Error(`audit: duplicate finding id ${f.id}`);
           ids.add(f.id);
           if (!known.has(f.sourceId)) throw new Error(`audit: unknown sourceId ${f.sourceId}`);
-          if (f.ward && !nyWards.has(f.ward)) throw new Error(`audit: ${f.ward} is not a Nyamira ward`);
+          if (f.ward && !nyWards.has(f.ward)) throw new Error(`audit: ${f.ward} is not a ${countyName(ctx.county)} ward`);
         }
         for (const f of list.slice(before)) if (!validFy(f.fy)) throw new Error(`audit: bad financial year ${f.fy}`);
       },

@@ -1,7 +1,7 @@
 {
   "name": "ngcdf-allocations",
   "description": "NG-CDF Board allocation list: constituency, financial year, amount in KSh. NG-CDF is national money, kept apart from county money.",
-  "target": { "table": "ngcdf_allocation", "file": "src/data/ngcdf.json", "part": "allocations" },
+  "target": { "table": "ngcdf_allocation", "file": "src/data/ngcdf.json", "part": "allocations", "per_county_file": { "nyamira": "src/data/ngcdf.json", "kisii": "src/data/counties/kisii/ngcdf.json" } },
   "verification_status": "OFFICIAL_RECORD",
   "params": {
     "county": { "required": false, "help": "limit constituency matching to one county (recommended)" },

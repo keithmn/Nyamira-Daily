@@ -1,0 +1,24 @@
+{
+  "name": "cob-county-table-2-5",
+  "aliases": ["cob-table-2.5"],
+  "description": "Controller of Budget, County Governments Budget Implementation Review Report, Table 2.5 'County Budget Allocation, Expenditure, and Absorption Rate' (recurrent, development and total, in KSh million). Same output as cob-county-summary, for the real ten-column layout: county, budget (rec, dev, total), expenditure (rec, dev, total), absorption (rec, dev, overall). Total budget and total expenditure are read, not added up here. Only the Kisii and Nyamira rows are kept, each on its own; they are never added together.",
+  "tested_on": [
+    "CoB County Governments Budget Implementation Review Report FY 2024/25 (cob.go.ke, wpdmdl=16263), PDF page 53; ten columns, indexes 0, 3, 6, 9 (Kisii row: 15,155.35 / 9,963.15 / 66).",
+    "CoB County Governments Budget Implementation Review Report FY 2025/26 (cob.go.ke, wpdmdl=16482), PDF page 43; same ten columns (Kisii row: 20,160.90 / 12,765.24 / 63.32). One figure there is printed without a thousands comma (3170.50), which the parser reads."
+  ],
+  "target": { "table": "budget_line", "file": "src/data/money.json", "part": "years", "per_county_file": { "nyamira": "src/data/money.json", "kisii": "src/data/counties/kisii/money.json" } },
+  "verification_status": "OFFICIAL_RECORD",
+  "params": {
+    "fy": { "required": true, "type": "fy", "help": "financial year the report covers, YYYY/YY" },
+    "money_unit": { "required": false, "default": "million", "help": "million (KSh million, the usual CoB unit) or shillings" }
+  },
+  "min_cells": 7,
+  "header_pattern": "^(county|s/?no[.]?|budget.*|allocation.*|expenditure.*|absorption.*|actual.*|rec[.]?|dev[.]?|total|[a-i]|[a-i]=.*)$",
+  "row_filter": { "field": "county", "keep_if_matched": true, "near_miss_score": 0.7 },
+  "columns": [
+    { "index": 0, "field": "county", "type": "county", "required": true },
+    { "index": 3, "field": "budget", "type": "money", "unit": 1000000, "required": true, "label": "total budget estimates" },
+    { "index": 6, "field": "spent", "type": "money", "unit": 1000000, "required": true, "label": "total expenditure" },
+    { "index": 9, "field": "absorption", "type": "percent", "label": "overall absorption rate" }
+  ]
+}

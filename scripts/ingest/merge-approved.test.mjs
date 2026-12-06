@@ -66,9 +66,68 @@ test('Kisii and Nyamira are never mixed: each county goes to its own file, or is
   const wrong = planMerge({ rows: [cob('kisii', 'src/data/money.json', 1e9)] }, opts(data));
   assert.equal(wrong.plans.length, 0);
   assert.match(wrong.refused[0].reason, /belong in src\/data\/counties\/kisii\/money.json/);
-  // Kisii ward projects have no public file yet: refused, never folded into Nyamira's.
-  const kisii = planMerge({ rows: [row({ fields: { ...row().fields, ward: 'bomariba', county: 'kisii' } })] }, opts({ 'src/data/wardspend.json': wardspend() }));
-  assert.match(kisii.refused[0].reason, /no public wardspend.projects file for kisii/);
+  // A county with no public file of this kind is refused and the row stays approved, never folded into another county's file.
+  const nowhere = planMerge({ rows: [row({ fields: { ...row().fields, county: 'nakuru' } })] }, { ...opts({}), load: () => { throw new Error('should not load'); } });
+  assert.equal(nowhere.plans.length, 0);
+  assert.match(nowhere.refused[0].reason, /no public wardspend.projects file for nakuru yet/);
+});
+
+const emptyKisii = {
+  wardspend: () => ({ checked: null, sources: [], projects: [], wardTotals: [], notes: [] }),
+  ngcdf: () => ({ checked: null, sources: [], about: [], allocations: [], projects: [], bursaries: [], audit: [] }),
+  audit: () => ({ checked: null, sources: [], opinions: [], findings: [] }),
+};
+
+test('Kisii is accepted for every merge target, into its own file, from empty files', () => {
+  const data = {
+    'src/data/counties/kisii/wardspend.json': emptyKisii.wardspend(),
+    'src/data/counties/kisii/ngcdf.json': emptyKisii.ngcdf(),
+    'src/data/counties/kisii/audit.json': emptyKisii.audit(),
+    'src/data/counties/kisii/money.json': [],
+  };
+  const ward = row({ row_id: 'k1', target_file: 'src/data/counties/kisii/wardspend.json', fields: { ...row().fields, ward: 'bomariba', county: 'kisii', fy: '2025/26' } });
+  const ng = row({
+    row_id: 'k2', target_table: 'ngcdf_allocation', target_file: 'src/data/counties/kisii/ngcdf.json', target_part: 'allocations',
+    fields: { constituency: 'Bonchari', fy: '2025/26', amountKsh: 182982585, county: 'kisii' },
+  });
+  const au = row({
+    row_id: 'k3', target_table: 'audit_finding', target_file: 'src/data/counties/kisii/audit.json', target_part: 'findings', verification_status: 'AUDIT_FINDING',
+    fields: { ref: '1.1', title: 'Unexplained voided transactions', amountKsh: 232358841, summary: 'Voided after approval.', ward: null, county: 'kisii', fy: '2023/24', entity: 'County Executive', section: 'basis' },
+  });
+  const cob = row({
+    row_id: 'k4', target_file: 'src/data/counties/kisii/money.json', target_part: 'years', source_document: { ...SD, url: 'https://cob.go.ke/test.pdf' },
+    fields: { county: 'kisii', fy: '2030/31', budget: 12e9, spent: 6e9, absorption: 50 },
+  });
+  const { plans, refused } = planMerge({ rows: [ward, ng, au, cob] }, opts(data));
+  assert.deepEqual(refused, []);
+  assert.deepEqual(plans.map((p) => p.file).sort(), [
+    'src/data/counties/kisii/audit.json', 'src/data/counties/kisii/money.json', 'src/data/counties/kisii/ngcdf.json', 'src/data/counties/kisii/wardspend.json',
+  ]);
+  const by = Object.fromEntries(plans.map((p) => [p.target, p]));
+  assert.equal(by['wardspend.projects'].added[0].ward, 'bomariba');
+  assert.match(by['wardspend.projects'].added[0].projectId, /^P-[0-9a-f]{7}$/);
+  assert.equal(by['ngcdf.allocations'].added[0].constituency, 'Bonchari');
+  assert.equal(by['audit.findings'].added[0].id, 'exec-202324-ref-1-1');
+  assert.equal(by['money.years'].added[0].page, 'Kisii row, p.43');
+  for (const p of plans) assert.ok(p.county === 'kisii' && p.file.includes('/kisii/'), 'nothing leaks into a Nyamira file');
+});
+
+test('Kisii files refuse Nyamira names, and Nyamira files refuse Kisii names', () => {
+  const kisiiWard = row({ row_id: 'x1', target_file: 'src/data/counties/kisii/wardspend.json', fields: { ...row().fields, ward: 'esise', county: 'kisii' } });
+  assert.throws(() => planMerge({ rows: [kisiiWard] }, opts({ 'src/data/counties/kisii/wardspend.json': emptyKisii.wardspend() })), /not a Kisii ward/);
+  const ngRow = (constituency, county, file) => row({ row_id: 'x2', target_table: 'ngcdf_allocation', target_file: file, target_part: 'allocations', fields: { constituency, fy: '2025/26', amountKsh: 1, county } });
+  assert.throws(() => planMerge({ rows: [ngRow('Borabu', 'kisii', 'src/data/counties/kisii/ngcdf.json')] }, opts({ 'src/data/counties/kisii/ngcdf.json': emptyKisii.ngcdf() })), /not a Kisii constituency/);
+  assert.throws(() => planMerge({ rows: [ngRow('Bonchari', 'nyamira', 'src/data/ngcdf.json')] }, opts({ 'src/data/ngcdf.json': { ...emptyKisii.ngcdf() } })), /not a Nyamira constituency/);
+});
+
+test('an NG-CDF row read from the Board feed keeps its cents and cites the feed row', () => {
+  const r = row({
+    row_id: 'k5', target_table: 'ngcdf_allocation', target_file: 'src/data/counties/kisii/ngcdf.json', target_part: 'allocations', extraction_method: 'api-json',
+    fields: { constituency: 'Bonchari', fy: '2018/19', amountKsh: 109040876, county: 'kisii' }, raw: { fy: '2018/2019' }, amount_recorded: { amountKsh: '109040875.50' },
+  });
+  const [p] = planMerge({ rows: [r] }, opts({ 'src/data/counties/kisii/ngcdf.json': emptyKisii.ngcdf() })).plans;
+  assert.equal(p.added[0].amountKsh, 109040875.5);
+  assert.match(p.added[0].page, /^API row FY 2018\/2019/);
 });
 
 test('audit findings go through mergeReviewed with ids and stay AUDIT_FINDING', () => {

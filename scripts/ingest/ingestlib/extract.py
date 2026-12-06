@@ -72,7 +72,22 @@ def ocr_page(page, resolution=300):
         return out.stdout
 
 
+def ngcdf_feed_tables(json_path):
+    """Table of [constituency, financial year, amount] rows from a saved NG-CDF Board allocations feed
+    (the JSON behind the Allocations table on ngcdf.go.ke/allocations/). The file is hashed like a PDF.
+    Every row is read from the feed's own text; page 1 stands for the whole feed."""
+    import json
+    payload = json.loads(Path(json_path).read_text(encoding='utf8'))['PAYLOAD']
+    name = next((item['Allocations'] for item in payload if 'Allocations' in item), None)
+    if not name:
+        raise SystemExit(f'{json_path}: not an NG-CDF allocations feed (no "Allocations" name)')
+    rows = [[name, item['FY'], item['Amount']] for item in payload if 'FY' in item and 'Amount' in item]
+    return [{'page': 1, 'table_index': 0, 'method': 'api-json', 'rows': rows}], []
+
+
 def extract_tables(pdf_path, pages_spec, min_cells=2, log=print):
+    if str(pdf_path).lower().endswith('.json'):
+        return ngcdf_feed_tables(pdf_path)
     try:
         import pdfplumber
     except ImportError as exc:  # pragma: no cover

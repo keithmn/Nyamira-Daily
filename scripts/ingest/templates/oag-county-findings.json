@@ -1,7 +1,7 @@
 {
   "name": "oag-county-findings",
   "description": "Auditor-General report on a county entity: list of findings (paragraph, title, amount, summary, ward). Rows are audit findings: questions to ask, never proof of wrongdoing.",
-  "target": { "table": "audit_finding", "file": "src/data/audit.json", "part": "findings" },
+  "target": { "table": "audit_finding", "file": "src/data/audit.json", "part": "findings", "per_county_file": { "nyamira": "src/data/audit.json", "kisii": "src/data/counties/kisii/audit.json" } },
   "verification_status": "AUDIT_FINDING",
   "params": {
     "county": { "required": true, "help": "kisii or nyamira" },
