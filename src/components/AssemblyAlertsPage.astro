@@ -1,0 +1,39 @@
+---
+// The shared body of /alerts/, /alerts/kisii/ and /alerts/nyamira/: county filter by plain links, subscribe options, the list.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import AssemblyAlertList from './AssemblyAlertList.astro';
+import data from '../data/alerts.json' with { type: 'json' };
+import { approvedAlerts, forCounty, COUNTY_NAME } from '../lib/assembly-alerts.js';
+interface Props { county?: 'kisii' | 'nyamira' }
+const { county } = Astro.props;
+const all = approvedAlerts(data.alerts);
+const shown = county ? forCounty(all, county) : all;
+const where = county ? `${COUNTY_NAME[county]} County` : 'Kisii and Nyamira counties';
+const filters = [{ href: '/alerts/', label: 'Both counties', on: !county }, { href: '/alerts/kisii/', label: 'Kisii', on: county === 'kisii' }, { href: '/alerts/nyamira/', label: 'Nyamira', on: county === 'nyamira' }];
+---
+<Base title={county ? `Assembly alerts: ${COUNTY_NAME[county]}` : 'Assembly alerts: Kisii and Nyamira'} description="Checked notices about public participation sittings and county assembly sessions in Kisii and Nyamira counties. Free to read. Each cites its official source.">
+  <PageHead eyebrow="Counties · Alerts" title={county ? `Assembly alerts: ${COUNTY_NAME[county]}` : 'Assembly alerts: Kisii and Nyamira'} lead={`Notices about public participation sittings and plain breakdowns of county assembly sessions for ${where}. Free to read. We publish only checked notices, each with its official source.`} crumbs={[{ href: '/', label: 'Home' }, { href: '/counties/', label: 'Counties' }, { href: null, label: 'Assembly alerts' }]} />
+  <div class="stack-lg">
+    <nav aria-label="Filter by county"><p class="al-filter">
+      {filters.map((f) => <a href={f.href} aria-current={f.on ? 'page' : undefined} class={f.on ? 'is-on' : ''}>{f.label}</a>)}
+    </p></nav>
+    <AssemblyAlertList alerts={shown} />
+    <section class="stack" aria-labelledby="follow-h">
+      <h2 id="follow-h">Follow these alerts, free</h2>
+      <p>We do not ask for your phone number or email, and we keep no sign-up list. Pick the way that suits you.</p>
+      <ul>
+        <li><a href="/alerts.xml">News feed (RSS)</a> for a feed reader.</li>
+        <li><a href="/alerts/participation.ics" download>Calendar file (.ics)</a> with upcoming public participation notices that state a date.</li>
+        <li><a href="/alerts.json">Data file (JSON)</a> for developers and newsrooms.</li>
+        <li>WhatsApp Channel: link coming soon.</li>
+      </ul>
+      <p class="small muted">Environment alerts (floods, landslides, storms) are on <a href="/counties/environment/alerts/">their own page</a>. Spotted an error? See <a href="/about/corrections/">corrections</a>.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .al-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .al-filter a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+  .al-filter a.is-on { font-weight: 700; border-width: 2px; }
+</style>

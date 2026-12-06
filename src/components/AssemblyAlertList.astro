@@ -1,0 +1,37 @@
+---
+// Approved assembly alerts, latest first (docs/ALERTS.md). Static, no script, no sign-up form. Each alert has an anchor
+// (#id), its county, the plain-English text, a date, and the official source it comes from.
+import EvidenceLabel from './EvidenceLabel.astro';
+import { COUNTY_NAME, KIND_LABEL, EMPTY_STATE, longDate } from '../lib/assembly-alerts.js';
+interface Props { alerts: any[] }
+const { alerts } = Astro.props;
+---
+{alerts.length === 0
+  ? <p class="callout"><span>{EMPTY_STATE}</span></p>
+  : (
+    <ol class="al-list">
+      {alerts.map((a) => (
+        <li class="al-item" id={a.id}>
+          <p class="small muted al-meta">{COUNTY_NAME[a.county]} · {KIND_LABEL[a.kind]} · <time datetime={a.date}>{longDate(a.date)}</time></p>
+          <h2 class="al-title"><a href={`#${a.id}`}>{a.title}</a></h2>
+          <p>{a.summary}</p>
+          {a.sections && (
+            <ul class="al-sections">{a.sections.map((s: any) => <li><strong>{COUNTY_NAME[s.county]}:</strong> {s.text}</li>)}</ul>
+          )}
+          {a.when && <p class="small">When: {a.when}</p>}
+          {a.where && <p class="small">Where: {a.where}</p>}
+          <p class="small al-src">Source: <a href={a.source_document.url} rel="noopener">{a.source_document.title}</a> <EvidenceLabel kind="official" /></p>
+          <p class="small muted">Spotted an error? <a href="/about/corrections/">Tell us</a>.</p>
+        </li>
+      ))}
+    </ol>
+  )}
+<style>
+  .al-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .al-item { background: var(--nd-white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-wrap: anywhere; }
+  .al-item:target { outline: 2px solid currentColor; }
+  .al-title { font-size: 1.1rem; margin: 2px 0 6px; }
+  .al-title a { text-decoration: none; }
+  .al-item p { margin: 6px 0 0; }
+  .al-sections { margin: 6px 0 0; padding-left: 18px; }
+</style>

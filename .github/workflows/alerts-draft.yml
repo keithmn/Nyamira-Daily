@@ -1,0 +1,45 @@
+name: Assembly alerts draft
+
+# Builds DRAFT alerts (scripts/alerts/build-alerts.mjs) from the assembly record on the same daily schedule as the
+# assembly watch. It never commits, pushes or publishes: it uploads src/data/alerts.json as a workflow artefact for an
+# editor to download, review (scripts/alerts/review-alerts.mjs) and import by hand. Permissions are read-only on purpose.
+# It runs when the daily "County assembly watch" run finishes (same schedule) and uses that run's fresh assembly.json;
+# a manual run uses the assembly.json committed in the repo. It makes no network calls of its own.
+
+on:
+  workflow_run:
+    workflows: ['County assembly watch']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read # only to download the watcher's artefact
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the watcher's fresh assembly record
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: assembly-watch-*
+          merge-multiple: true
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: .
+      - name: Build the draft alerts
+        run: node scripts/alerts/build-alerts.mjs
+      - name: Upload the drafts for an editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: alerts-draft-${{ github.run_id }}
+          path: src/data/alerts.json
+          retention-days: 14

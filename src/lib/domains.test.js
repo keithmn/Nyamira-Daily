@@ -66,7 +66,7 @@ test('domainFor follows the longest prefix and the brief', () => {
   assert.equal(domainFor('/counties/nyamira/economy/farming/'), 'economy');
   assert.equal(domainFor('/counties/nyamira/economy/'), 'economy');
   assert.equal(domainFor('/gusii/language/words/'), 'language');
-  assert.equal(domainFor('/alerts/abc/'), 'environment');
+  assert.equal(domainFor('/alerts/abc/'), 'governance');
   assert.equal(domainFor('/counties/places/nym-f0001/'), 'governance');
   assert.equal(domainFor('/unknown/'), null);
   assert.equal(domainFor('/moneyx/'), null);
