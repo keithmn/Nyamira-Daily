@@ -9,7 +9,7 @@ The flow: **PDF folder -> extract -> review queue -> approve -> merge into `src/
 - **Publish a row nobody reviewed.** Extraction writes only to `review/inbox`, which is on this computer and not in Git. Rows reach `src/data` only through `merge --write` after approval, and Neon only through `scripts/db/load.mjs`.
 - **Let the extractor approve their own rows.** The person who ran `extract` is recorded as `extracted_by` and cannot approve or reject the batch. While the founder works alone, `--solo-founder` allows it, and that is written on every row and in `review/log.jsonl`.
 - **Guess a name.** Ward, constituency and county names are matched against `src/data/ward-register.json`. An exact match (ignoring case, punctuation and words like "Ward") is accepted. A close spelling (similarity 0.88 or more, clearly ahead of the next name) is filled in but marked `ambiguous` for the reviewer to confirm. Anything else stays empty and is marked `failed`, with the closest names listed. Matching is limited to the document's county, so a Kisii ward can never be read into a Nyamira document.
-- **Add Kisii and Nyamira together.** Every row carries its county. Check sums are worked out per county and year only. Controller of Budget rows go to each county's own file. Rows for a county that has no public file of that kind yet (for example Kisii ward projects) are refused at merge and stay in `review/approved`.
+- **Add Kisii and Nyamira together.** Every row carries its county. Check sums are worked out per county and year only. Controller of Budget rows go to each county's own file. Both counties have their own public file for every kind of row (Kisii's under `src/data/counties/kisii/`, empty until a reviewed batch is merged). Rows for a county with no file of that kind are refused at merge and stay in `review/approved`.
 - **Import a total.** Total and subtotal lines are skipped and shown separately with their printed amounts, so the reviewer can check the rows add up to them.
 - **Write to the database from extraction**, or keep a source PDF in the repo.
 
@@ -84,10 +84,10 @@ The first prints what would be added and what is already published, and changes 
 
 | Template | File | Notes |
 |---|---|---|
-| `pbb-ward-projects` | `src/data/wardspend.json` `projects` | Nyamira only for now. New lines get project ids by the rule in `scripts/project-ids.py`. Refused if the ward, year and kind already has a published ward total. |
-| `cob-county-summary` | `src/data/money.json` (Nyamira), `src/data/counties/kisii/money.json` (Kisii) | Each county to its own file; budget and spending in KSh million; the PDF's SHA-256 and page are kept. |
-| `ngcdf-allocations` | `src/data/ngcdf.json` `allocations` | Nyamira constituencies only for now. National money, kept apart from county money. |
-| `oag-county-findings` | `src/data/audit.json` `findings` | Nyamira only for now. Audit findings are questions to ask, never proof of wrongdoing. |
+| `pbb-ward-projects` | `src/data/wardspend.json` `projects` (Nyamira), `src/data/counties/kisii/wardspend.json` `projects` (Kisii) | Each county to its own file; a ward must be in the document's county. New lines get project ids by the rule in `scripts/project-ids.py`. Refused if the ward, year and kind already has a published ward total. |
+| `cob-county-summary`, `cob-county-table-2-5` | `src/data/money.json` (Nyamira), `src/data/counties/kisii/money.json` (Kisii) | Each county to its own file; budget and spending in KSh million; the PDF's SHA-256 and page are kept. |
+| `ngcdf-allocations` | `src/data/ngcdf.json` (Nyamira), `src/data/counties/kisii/ngcdf.json` (Kisii) `allocations` | The constituency must be in the county. National money, kept apart from county money. A saved NG-CDF Board allocations feed (`.json`) is read like a PDF (page 1 stands for the feed; the merged row cites the feed row and keeps the cents). |
+| `oag-county-findings` | `src/data/audit.json` (Nyamira), `src/data/counties/kisii/audit.json` (Kisii) `findings` | Audit findings are questions to ask, never proof of wrongdoing. The template reads tables; the Kisii reports are prose (see below). |
 | `table-to-rows` | none | Approved rows stay in `review/approved` for an editor to use by hand. |
 
 Then:
@@ -116,6 +116,7 @@ Templates are JSON files in `scripts/ingest/templates/`. `PY scripts/ingest/inge
 |---|---|---|
 | `pbb-ward-projects` (alias `budget-table-18`) | County Programme Based Budget ward projects table: sub-county, ward, project, budget (KSh). Blank ward cells under a merged cell are carried down and flagged. | `county`, `fy`; optional `department`, `kind` (default `budgeted`) |
 | `cob-county-summary` (alias `cob-table-2.1`) | Controller of Budget county summary: county, allocation, expenditure, absorption. KSh million by default (`money_unit=shillings` to change). Only Kisii and Nyamira rows are kept; a near miss of either name is kept for review. | `fy` |
+| `cob-county-table-2-5` | Controller of Budget Table 2.5, the real ten-column layout (county, budget rec/dev/total, expenditure rec/dev/total, three rates): reads county, total budget, total expenditure, overall absorption. Tested on the FY 2024/25 report (PDF p.53) and FY 2025/26 (p.43). | `fy` |
 | `ngcdf-allocations` | NG-CDF allocation list: constituency, year, amount. | none (`county` recommended; `fy` when the table has no year column) |
 | `oag-county-findings` | Auditor-General findings list: paragraph, title, amount, summary, ward (optional). Rows are `AUDIT_FINDING`. | `county`, `fy`, `entity`; optional `section` |
 | `table-to-rows` | Any table: column names from the first row, every cell kept as text; `money_columns=2,3` also parses those columns to KSh. | none |
@@ -129,6 +130,15 @@ How money is read: commas, decimals, "Kshs", "KES", "/=" and brackets or a minus
 3. Set `verification_status` (`OFFICIAL_RECORD`, or `AUDIT_FINDING` for audit reports), `params` (with `required` and `help`), `header_pattern` (a regular expression for header cells), and `carry_down` for columns the PDF merges across rows.
 4. Set `target` to `null` until there is a merger for it in `scripts/ingest/merge-approved.mjs`. A new target needs its own merger and tests there, using the file's own validation rules.
 5. Add a test in `scripts/ingest/tests/` with a small table in the new layout, then run the tests below.
+
+### Kisii documents (6 Dec 2026)
+
+The source register is `docs/KISII_SOURCES.md`; the PDFs are in `C:\Users\Master_007\GusiiData\civic-pdfs\kisii` (set `INGEST_PDF_DIR` to it). What the real layouts needed:
+
+- **Controller of Budget:** the default `cob-county-summary` assumes four columns; the real Table 2.5 has ten, so `cob-county-table-2-5` takes columns 0, 3, 6 and 9. Its file records the two reports it was tested on.
+- **Kisii PBB:** no ward project table exists in the 2024/25 or 2025/26 documents, so `pbb-ward-projects` has nothing to read there. The department summaries (PBB pp.3-4 for 2025/26, pp.8-9 for 2024/25) were read with `table-to-rows` for use by hand.
+- **Auditor-General reports on Kisii:** prose in numbered paragraphs, no findings table, so `oag-county-findings` reads page headings and sentence fragments as rows. Do not approve those batches; read the findings by hand or build a prose extractor first. The FY 2024/25 reports are scans with no text layer and need Tesseract OCR.
+- **NG-CDF:** the Board's allocation feed for each constituency is the one machine-readable source; it reads cleanly (all fields exact).
 
 ## Optional local model assist (off by default)
 

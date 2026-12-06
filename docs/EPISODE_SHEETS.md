@@ -101,7 +101,7 @@ Name a person or contractor on screen only when a document in the sheet supports
 
 ## Known gaps (December 2026)
 
-- Kisii has no NG-CDF, contracts, roads or audit rows in the data yet. A Kisii sheet for those topics is empty, and `checks.txt` says "Not yet collected". Do not fill it from memory or from Nyamira's figures.
+- Kisii has its own NG-CDF, contracts, audit and ward-project files (`src/data/counties/kisii/ngcdf.json`, `contracts.json`, `audit.json`, `wardspend.json`), read by the same code as Nyamira's and loaded to the same tables with `county_id = kisii`. They are empty until a reviewed batch is merged (`docs/INGEST.md`, `docs/KISII_SOURCES.md`). While a file is empty, a Kisii sheet for that topic has no rows and `checks.txt` says "Not yet collected". Do not fill it from memory or from Nyamira's figures. Roads are one shared file (`roads.json`) with Kisii ids starting `KSI-`; there are none yet. Printed ward totals are checked against each county's own lines only.
 - No reviewed ground visits are in the data yet, so budget-beside-the-ground sheets show the money and the places but no status.
 - Places have no confirmed project links, so a place row shows no budget. Roads link to money through their project ids.
 - Some departmental budget lines differ by one shilling from the printed recurrent total (Nyamira 2025/26, Medical Services and the county total). `checks.txt` reports them as mismatches; ask the owner which figure to show.
