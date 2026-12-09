@@ -1,0 +1,45 @@
+{
+ "checked": "2026-12-09",
+ "sources": [
+  {
+   "id": "MOE-BESB-2020",
+   "title": "The Basic Education Statistical Booklet 2020",
+   "publisher": "Ministry of Education, Republic of Kenya",
+   "url": "https://www.education.go.ke/sites/default/files/Docs/The%20Basic%20Education%20Statistical%20Booklet%202020%20(1).pdf",
+   "sha256": "353f9b99c1360aac902f95bda10f3fd2c915efb5ccb2f632daf586a3c135fefb",
+   "pageNote": "Printed page numbers; Table I.1 (p.84) holds county school counts for Nyamira."
+  }
+ ],
+ "items": [
+  {
+   "id": "schools-public",
+   "label": "Public schools, Kisii",
+   "value": null,
+   "reason": "Kisii's row is in the booklet's county tables, but the text extraction does not keep the county columns together reliably. Not estimated; needs the table read by hand or from the printed PDF."
+  },
+  {
+   "id": "schools-private",
+   "label": "Private schools, Kisii",
+   "value": null,
+   "reason": "As above."
+  },
+  {
+   "id": "schools-total",
+   "label": "Total schools, Kisii",
+   "value": null,
+   "reason": "As above."
+  },
+  {
+   "id": "learners",
+   "label": "Learners by level, Kisii",
+   "value": null,
+   "reason": "Tables I.2 onward; same extraction problem."
+  },
+  {
+   "id": "kcse-candidates",
+   "label": "KCSE candidates, Kisii",
+   "value": null,
+   "reason": "2025 KCSE county results not located in this pass."
+  }
+ ]
+}

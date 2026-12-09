@@ -1,0 +1,1097 @@
+{
+ "checked": "2026-12-09",
+ "note": "NG-CDF is national money. Kept separate from county totals; never add these figures to county budgets. Figures copied from the NG-CDF Board feed as published (the feed reports allocations by financial year).",
+ "sources": [
+  {
+   "id": "ngcdf-alloc-261",
+   "title": "NG-CDF Board allocations data: Bonchari constituency (constid=261)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=261",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-261.json; constituency name as printed: BONCHARI"
+  },
+  {
+   "id": "ngcdf-alloc-262",
+   "title": "NG-CDF Board allocations data: South Mugirango constituency (constid=262)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=262",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-262.json; constituency name as printed: SOUTH MUGIRANGO"
+  },
+  {
+   "id": "ngcdf-alloc-263",
+   "title": "NG-CDF Board allocations data: Bomachoge Borabu constituency (constid=263)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=263",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-263.json; constituency name as printed: BOMACHOGE BORABU"
+  },
+  {
+   "id": "ngcdf-alloc-264",
+   "title": "NG-CDF Board allocations data: Bobasi constituency (constid=264)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=264",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-264.json; constituency name as printed: BOBASI"
+  },
+  {
+   "id": "ngcdf-alloc-265",
+   "title": "NG-CDF Board allocations data: Bomachoge Chache constituency (constid=265)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=265",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-265.json; constituency name as printed: BOMACHOGE CHACHE"
+  },
+  {
+   "id": "ngcdf-alloc-266",
+   "title": "NG-CDF Board allocations data: Nyaribari Masaba constituency (constid=266)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=266",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-266.json; constituency name as printed: NYARIBARI MASABA"
+  },
+  {
+   "id": "ngcdf-alloc-267",
+   "title": "NG-CDF Board allocations data: Nyaribari Chache constituency (constid=267)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=267",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-267.json; constituency name as printed: NYARIBARI CHACHE"
+  },
+  {
+   "id": "ngcdf-alloc-268",
+   "title": "NG-CDF Board allocations data: Kitutu Chache North constituency (constid=268)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=268",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-268.json; constituency name as printed: KITUTU CHACHE NORTH"
+  },
+  {
+   "id": "ngcdf-alloc-269",
+   "title": "NG-CDF Board allocations data: Kitutu Chache South constituency (constid=269)",
+   "publisher": "National Government Constituencies Development Fund Board",
+   "url": "https://crm.ngcdf.go.ke/api/bootstrap?n=mobile-allocations&constid=269",
+   "date": "2026-12-09",
+   "kind": "official",
+   "note": "JSON feed behind the Allocations table at https://ngcdf.go.ke/allocations/; retrieved 2026-12-09; raw response saved in data-src/kisii/ngcdf-feed/constid-269.json; constituency name as printed: KITUTU CHACHE SOUTH"
+  }
+ ],
+ "allocations": [
+  {
+   "constituency": "Bobasi",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 88552495,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 128205784,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 136032885,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 165705316,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 201666082,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 206358247.64,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 221505235,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bobasi",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 221505235,
+   "sourceId": "ngcdf-alloc-264",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 76430298,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 109840338,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 116418009,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137112879.31,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 138215033,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 166593720,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 170469856.74,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Borabu",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-263",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 72710357,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 104204529,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 110398787,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 131342462,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 157825629,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 161497759.02,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 173351923,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bomachoge Chache",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 173351923,
+   "sourceId": "ngcdf-alloc-265",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 74868981,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 107474902,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 113891649,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137223079.31,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 138215033,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 166593720,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 170469856.74,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Bonchari",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-261",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 77918354,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 112094781,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 118825826,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 138215033,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 166593720,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 170509856.74,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache North",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 182982585,
+   "sourceId": "ngcdf-alloc-268",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 73722278,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 105737617,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 112036174,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 145087603,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 175361810,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 179441954.47,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 192613248,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Kitutu Chache South",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 192613248,
+   "sourceId": "ngcdf-alloc-269",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 76941155,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 110614299,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 117244624,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 151960174,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 184129901,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 188414052.19,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 202243910,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Chache",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 202243910,
+   "sourceId": "ngcdf-alloc-267",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 77175000,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 110968581,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 117623008,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137088879.31,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 145087603,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 175361810,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 179441954.47,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 192613248,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "Nyaribari Masaba",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 192613248,
+   "sourceId": "ngcdf-alloc-266",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2013/14",
+   "fyLabelAsPublished": "2013/2014",
+   "amountKsh": 83063905,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2013/2014 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2014/15",
+   "fyLabelAsPublished": "2014/2015",
+   "amountKsh": 119890426,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2014/2015 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2015/16",
+   "fyLabelAsPublished": "2015/2016",
+   "amountKsh": 127151820,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2015/2016 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2016/17",
+   "fyLabelAsPublished": "2016/2017",
+   "amountKsh": 81896551.72,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2016/2017 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2017/18",
+   "fyLabelAsPublished": "2017/2018",
+   "amountKsh": 98189655.17,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2017/2018 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2018/19",
+   "fyLabelAsPublished": "2018/2019",
+   "amountKsh": 109040875.5,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2018/2019 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2019/20",
+   "fyLabelAsPublished": "2019/2020",
+   "amountKsh": 137367724.14,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2019/2020 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2020/21",
+   "fyLabelAsPublished": "2020/2021",
+   "amountKsh": 137209879.31,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2020/2021 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2021/22",
+   "fyLabelAsPublished": "2021/2022",
+   "amountKsh": 137088879,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2021/2022 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2022/23",
+   "fyLabelAsPublished": "2022/2023",
+   "amountKsh": 151960174,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2022/2023 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2023/24",
+   "fyLabelAsPublished": "2023/2024",
+   "amountKsh": 184129901,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2023/2024 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2024/25",
+   "fyLabelAsPublished": "2024/2025",
+   "amountKsh": 188476052.19,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2024/2025 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2025/26",
+   "fyLabelAsPublished": "2025/2026",
+   "amountKsh": 202243910,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2025/2026 (Allocations table, ngcdf.go.ke/allocations/)"
+  },
+  {
+   "constituency": "South Mugirango",
+   "fy": "2026/27",
+   "fyLabelAsPublished": "2026/2027",
+   "amountKsh": 202243910,
+   "sourceId": "ngcdf-alloc-262",
+   "page": "API row FY 2026/2027 (Allocations table, ngcdf.go.ke/allocations/)"
+  }
+ ]
+}
