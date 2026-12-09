@@ -1,0 +1,73 @@
+key,prompt_id,batch,part,seq,prompt_en,prompt_sw,domain,bank_version,tam,root_class,object_prefix,cell_id
+1-1,guz-cel-000001,1,1,1,We usually throw the stone.,,speaking cells,2026120902,Habitual,toneless root,no,TAM-01-throw
+1-2,guz-cel-000002,1,1,2,We usually cook the food.,,speaking cells,2026120902,Habitual,H root,no,TAM-01-cook
+1-3,guz-cel-000003,1,1,3,We usually catch the fish.,,speaking cells,2026120902,Habitual,long vowel CVVC root,no,TAM-01-catch
+1-4,guz-cel-000004,1,1,4,We are throwing the stone right now.,,speaking cells,2026120902,Present,toneless root,no,TAM-02-throw
+1-5,guz-cel-000005,1,1,5,We are cooking the food right now.,,speaking cells,2026120902,Present,H root,no,TAM-02-cook
+1-6,guz-cel-000006,1,1,6,We are catching the fish right now.,,speaking cells,2026120902,Present,long vowel CVVC root,no,TAM-02-catch
+1-7,guz-cel-000007,1,1,7,We are throwing the stone at this moment.,,speaking cells,2026120902,Progressive,toneless root,no,TAM-03-throw
+1-8,guz-cel-000008,1,1,8,We are cooking the food at this moment.,,speaking cells,2026120902,Progressive,H root,no,TAM-03-cook
+1-9,guz-cel-000009,1,1,9,We are catching the fish at this moment.,,speaking cells,2026120902,Progressive,long vowel CVVC root,no,TAM-03-catch
+1-10,guz-cel-000010,1,1,10,We have thrown the stone.,,speaking cells,2026120902,Perfect,toneless root,no,TAM-04-throw
+1-11,guz-cel-000011,1,2,1,We have cooked the food.,,speaking cells,2026120902,Perfect,H root,no,TAM-04-cook
+1-12,guz-cel-000012,1,2,2,We have caught the fish.,,speaking cells,2026120902,Perfect,long vowel CVVC root,no,TAM-04-catch
+1-13,guz-cel-000013,1,2,3,We threw the stone today.,,speaking cells,2026120902,Past1,toneless root,no,TAM-05-throw
+1-14,guz-cel-000014,1,2,4,We cooked the food today.,,speaking cells,2026120902,Past1,H root,no,TAM-05-cook
+1-15,guz-cel-000015,1,2,5,We caught the fish today.,,speaking cells,2026120902,Past1,long vowel CVVC root,no,TAM-05-catch
+1-16,guz-cel-000016,1,2,6,We threw the stone yesterday.,,speaking cells,2026120902,Past2,toneless root,no,TAM-06-throw
+1-17,guz-cel-000017,1,2,7,We cooked the food yesterday.,,speaking cells,2026120902,Past2,H root,no,TAM-06-cook
+1-18,guz-cel-000018,1,2,8,We caught the fish yesterday.,,speaking cells,2026120902,Past2,long vowel CVVC root,no,TAM-06-catch
+1-19,guz-cel-000019,1,2,9,We threw the stone a few days ago.,,speaking cells,2026120902,Past3,toneless root,no,TAM-07-throw
+1-20,guz-cel-000020,1,2,10,We cooked the food a few days ago.,,speaking cells,2026120902,Past3,H root,no,TAM-07-cook
+1-21,guz-cel-000021,1,3,1,We caught the fish a few days ago.,,speaking cells,2026120902,Past3,long vowel CVVC root,no,TAM-07-catch
+1-22,guz-cel-000022,1,3,2,We threw the stone a long time ago.,,speaking cells,2026120902,Past4,toneless root,no,TAM-08-throw
+1-23,guz-cel-000023,1,3,3,We cooked the food a long time ago.,,speaking cells,2026120902,Past4,H root,no,TAM-08-cook
+1-24,guz-cel-000024,1,3,4,We caught the fish a long time ago.,,speaking cells,2026120902,Past4,long vowel CVVC root,no,TAM-08-catch
+1-25,guz-cel-000025,1,3,5,"We throw the stone, as people always do.",,speaking cells,2026120902,Generic,toneless root,no,TAM-09-throw
+1-26,guz-cel-000026,1,3,6,"We cook the food, as people always do.",,speaking cells,2026120902,Generic,H root,no,TAM-09-cook
+1-27,guz-cel-000027,1,3,7,"We catch the fish, as people always do.",,speaking cells,2026120902,Generic,long vowel CVVC root,no,TAM-09-catch
+1-28,guz-cel-000028,1,3,8,It has been a while since we threw the stone.,,speaking cells,2026120902,Perfect 'since',toneless root,no,TAM-10-throw
+1-29,guz-cel-000029,1,3,9,It has been a while since we cooked the food.,,speaking cells,2026120902,Perfect 'since',H root,no,TAM-10-cook
+1-30,guz-cel-000030,1,3,10,It has been a while since we caught the fish.,,speaking cells,2026120902,Perfect 'since',long vowel CVVC root,no,TAM-10-catch
+2-1,guz-cel-000031,2,1,1,The stone has been thrown by us.,,speaking cells,2026120902,Perfect Inverse,toneless root,no,TAM-11-throw
+2-2,guz-cel-000032,2,1,2,The food has been cooked by us.,,speaking cells,2026120902,Perfect Inverse,H root,no,TAM-11-cook
+2-3,guz-cel-000033,2,1,3,The fish has been caught by us.,,speaking cells,2026120902,Perfect Inverse,long vowel CVVC root,no,TAM-11-catch
+2-4,guz-cel-000034,2,1,4,The stone was thrown by us today or yesterday.,,speaking cells,2026120902,Past12 Inverse,toneless root,no,TAM-12-throw
+2-5,guz-cel-000035,2,1,5,The food was cooked by us today or yesterday.,,speaking cells,2026120902,Past12 Inverse,H root,no,TAM-12-cook
+2-6,guz-cel-000036,2,1,6,The fish was caught by us today or yesterday.,,speaking cells,2026120902,Past12 Inverse,long vowel CVVC root,no,TAM-12-catch
+2-7,guz-cel-000037,2,1,7,The stone was thrown by us a few days ago or longer.,,speaking cells,2026120902,Past234 Inverse,toneless root,no,TAM-13-throw
+2-8,guz-cel-000038,2,1,8,The food was cooked by us a few days ago or longer.,,speaking cells,2026120902,Past234 Inverse,H root,no,TAM-13-cook
+2-9,guz-cel-000039,2,1,9,The fish was caught by us a few days ago or longer.,,speaking cells,2026120902,Past234 Inverse,long vowel CVVC root,no,TAM-13-catch
+2-10,guz-cel-000040,2,1,10,We will be throwing the stone tomorrow.,,speaking cells,2026120902,Future1=Prog,toneless root,no,TAM-14-throw
+2-11,guz-cel-000041,2,2,1,We will be cooking the food tomorrow.,,speaking cells,2026120902,Future1=Prog,H root,no,TAM-14-cook
+2-12,guz-cel-000042,2,2,2,We will be catching the fish tomorrow.,,speaking cells,2026120902,Future1=Prog,long vowel CVVC root,no,TAM-14-catch
+2-13,guz-cel-000043,2,2,3,We will throw the stone later.,,speaking cells,2026120902,Future234,toneless root,no,TAM-15-throw
+2-14,guz-cel-000044,2,2,4,We will cook the food later.,,speaking cells,2026120902,Future234,H root,no,TAM-15-cook
+2-15,guz-cel-000045,2,2,5,We will catch the fish later.,,speaking cells,2026120902,Future234,long vowel CVVC root,no,TAM-15-catch
+2-16,guz-cel-000046,2,2,6,Tell the group: Throw the stone!,,speaking cells,2026120902,Imperative,toneless root,no,TAM-16-throw
+2-17,guz-cel-000047,2,2,7,Tell the group: Cook the food!,,speaking cells,2026120902,Imperative,H root,no,TAM-16-cook
+2-18,guz-cel-000048,2,2,8,Tell the group: Catch the fish!,,speaking cells,2026120902,Imperative,long vowel CVVC root,no,TAM-16-catch
+2-19,guz-cel-000049,2,2,9,Tell the group: Throw it!,,speaking cells,2026120902,Imperative +Object prefix,toneless root,yes,TAM-17-throw
+2-20,guz-cel-000050,2,2,10,Tell the group: Cook it!,,speaking cells,2026120902,Imperative +Object prefix,H root,yes,TAM-17-cook
+2-21,guz-cel-000051,2,3,1,Tell the group: Catch it!,,speaking cells,2026120902,Imperative +Object prefix,long vowel CVVC root,yes,TAM-17-catch
+2-22,guz-cel-000052,2,3,2,Let us throw the stone.,,speaking cells,2026120902,Subjunctive,toneless root,no,TAM-18-throw
+2-23,guz-cel-000053,2,3,3,Let us cook the food.,,speaking cells,2026120902,Subjunctive,H root,no,TAM-18-cook
+2-24,guz-cel-000054,2,3,4,Let us catch the fish.,,speaking cells,2026120902,Subjunctive,long vowel CVVC root,no,TAM-18-catch
+2-25,guz-cel-000055,2,3,5,Let us throw it.,,speaking cells,2026120902,Subjunctive +Object prefix,toneless root,yes,TAM-19-throw
+2-26,guz-cel-000056,2,3,6,Let us cook it.,,speaking cells,2026120902,Subjunctive +Object prefix,H root,yes,TAM-19-cook
+2-27,guz-cel-000057,2,3,7,Let us catch it.,,speaking cells,2026120902,Subjunctive +Object prefix,long vowel CVVC root,yes,TAM-19-catch
+2-28,guz-cel-000058,2,3,8,We should throw the stone.,,speaking cells,2026120902,Should,toneless root,no,TAM-20-throw
+2-29,guz-cel-000059,2,3,9,We should cook the food.,,speaking cells,2026120902,Should,H root,no,TAM-20-cook
+2-30,guz-cel-000060,2,3,10,We should catch the fish.,,speaking cells,2026120902,Should,long vowel CVVC root,no,TAM-20-catch
+3-1,guz-cel-000061,3,1,1,We threw the stone and then we went home.,,speaking cells,2026120902,Past23 consecutive,toneless root,no,TAM-21-throw
+3-2,guz-cel-000062,3,1,2,We cooked the food and then we went home.,,speaking cells,2026120902,Past23 consecutive,H root,no,TAM-21-cook
+3-3,guz-cel-000063,3,1,3,We caught the fish and then we went home.,,speaking cells,2026120902,Past23 consecutive,long vowel CVVC root,no,TAM-21-catch
+3-4,guz-cel-000064,3,1,4,We might be throwing the stone now.,,speaking cells,2026120902,Dubitative present,toneless root,no,TAM-22-throw
+3-5,guz-cel-000065,3,1,5,We might be cooking the food now.,,speaking cells,2026120902,Dubitative present,H root,no,TAM-22-cook
+3-6,guz-cel-000066,3,1,6,We might be catching the fish now.,,speaking cells,2026120902,Dubitative present,long vowel CVVC root,no,TAM-22-catch
+3-7,guz-cel-000067,3,1,7,We might have thrown the stone.,,speaking cells,2026120902,Dubitative perfect,toneless root,no,TAM-23-throw
+3-8,guz-cel-000068,3,1,8,We might have cooked the food.,,speaking cells,2026120902,Dubitative perfect,H root,no,TAM-23-cook
+3-9,guz-cel-000069,3,1,9,We might have caught the fish.,,speaking cells,2026120902,Dubitative perfect,long vowel CVVC root,no,TAM-23-catch
+3-10,guz-cel-000070,3,1,10,To throw the stone is our task.,,speaking cells,2026120902,Infinitive,toneless root,no,TAM-24-throw
+3-11,guz-cel-000071,3,2,1,To cook the food is our task.,,speaking cells,2026120902,Infinitive,H root,no,TAM-24-cook
+3-12,guz-cel-000072,3,2,2,To catch the fish is our task.,,speaking cells,2026120902,Infinitive,long vowel CVVC root,no,TAM-24-catch

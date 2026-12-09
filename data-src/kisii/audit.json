@@ -1,0 +1,155 @@
+{
+ "checked": "2026-12-09",
+ "note": "Auditor-General findings for Kisii County. Kept to the County Executive report for FY2023/24, the latest year found. Other Kisii entities (County Assembly, Municipality, Revenue Fund) and NG-CDF audit reports are not yet captured.",
+ "sources": [
+  {
+   "id": "aud-kisii-ce-2024",
+   "title": "Report of the Auditor-General on County Executive of Kisii for the Year Ended 30 June, 2024",
+   "publisher": "Office of the Auditor-General (Kenya)",
+   "url": "https://libraryir.parliament.go.ke/bitstreams/64ab3a58-8268-499e-a501-139648ce31cb/download",
+   "sha256": "f83a5c03e27b884d460a1eef548bd1017d7f29e42e578715bf6f631cb461c95d",
+   "pages": 123,
+   "date": "2024-06-30 year end (report tabled December 2025)",
+   "kind": "official",
+   "note": "Page numbers below are PDF page numbers. The text layer of this scan is poor in places; the figures were checked against the page text, and the one flagged figure must be checked against the printed page."
+  }
+ ],
+ "opinions": [
+  {
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "opinion": "qualified",
+   "page": 33,
+   "sourceId": "aud-kisii-ce-2024"
+  }
+ ],
+ "findings": [
+  {
+   "id": "exec-kisii-2324-01",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Total payments: accuracy and completeness could not be confirmed",
+   "amountKsh": 8439680442,
+   "summary": "Total payments of Kshs.8,439,680,442 could not be confirmed as accurate because of the year-end cut-off and voided-transaction matters below. The opinion is qualified on these matters.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 34,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-02",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Voided transactions after Controller of Budget approval",
+   "amountKsh": 232358841,
+   "summary": "604 transactions amounting to Kshs.232,358,841 were voided during 2023/24, although the Controller of Budget had approved them. Management did not explain why they were voided after approval.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 34,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-03",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Payments recorded after the year end",
+   "amountKsh": 574699954,
+   "summary": "Payments of about Kshs.574.7 million are recorded in IFMIS as made between 1 and 15 July 2024. Management said they cleared commitments made before 30 June and were authorised by the National Treasury.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 34,
+   "statusLater": null,
+   "note": "The scanned figure reads \"574,699,9545\"; the printed figure may have an extra digit. Check the printed page before quoting the amount."
+  },
+  {
+   "id": "exec-kisii-2324-04",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Unsupported printing, advertisement and information expenditure",
+   "amountKsh": 4595248,
+   "summary": "Of Kshs.19,265,187 spent on printing, advertisement and information services, Kshs.4,595,248 had no payment vouchers or supporting documents for audit.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 35,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-05",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Unsupported utilities, supplies and services expenditure",
+   "amountKsh": 6000000,
+   "summary": "Of Kshs.66,907,001 spent on utilities, supplies and services, Kshs.6,000,000 had no payment vouchers or supporting documents for audit.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 35,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-06",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Unsupported communication, supplies and services expenditure",
+   "amountKsh": 607284,
+   "summary": "Of Kshs.8,105,118 spent on communication, supplies and services, Kshs.607,284 had no payment vouchers or supporting documents for audit.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 35,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-07",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Legal fees and a construction-contract payment without supporting documents",
+   "amountKsh": 29135024,
+   "summary": "Kshs.29,135,024 was spent on legal fees for court cases against the County Executive. Two payments totalling Kshs.15,000,000 were made to a construction company under a 2007 contract case, and the supporting case files and advisory were not provided for audit.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 35,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-08",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Pending accounts payable not settled",
+   "amountKsh": 2178167188,
+   "summary": "Pending bills carried forward at 30 June 2024 were Kshs.2,178,167,188 (brought forward Kshs.1,190,913,975; added Kshs.1,030,891,518; paid Kshs.43,638,305). No schedule supporting the balances was provided for audit, and the bills were not settled, contrary to Regulation 41(2) of the PFM (County Governments) Regulations, 2015. This matter does not modify the opinion.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 36,
+   "statusLater": null
+  },
+  {
+   "id": "exec-kisii-2324-09",
+   "entity": "County Executive",
+   "fy": "2023/24",
+   "section": "basis",
+   "title": "Under-funding against the budget (emphasis of matter)",
+   "amountKsh": 3588181135,
+   "summary": "Final receipts budget of Kshs.11,872,739,910 against actual receipts of Kshs.8,284,558,775: under-funding of Kshs.3,588,181,135 (30% of the budget). This matter does not modify the opinion.",
+   "ward": null,
+   "project": null,
+   "sourceId": "aud-kisii-ce-2024",
+   "page": 36,
+   "statusLater": null
+  }
+ ]
+}

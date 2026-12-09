@@ -18,6 +18,7 @@ Owner roles: Owner (the founder), Editor (content and language), Engineer (whoev
 | [refocus/PLAN.md](refocus/PLAN.md) | The approved plan to refocus on the map and the money (decision #110). | Owner | current |
 | [strategy/GM_PLAN.md](strategy/GM_PLAN.md) | The general manager's plan. | Owner | draft |
 | [OPERATIONS.md](OPERATIONS.md) | Editorial operations guide. | Editor | current |
+| [RUNBOOK.md](RUNBOOK.md) | Team runbook: the review queue, field visits, coordinate review, consent withdrawal, Kobo form changes and releases (decision #167). | Engineer | current |
 | [BUILD_STATUS.md](BUILD_STATUS.md) | Handoff for ND-01 project-status aggregation written 25 Oct 2026; says a correction was uncommitted at the time. | Engineer | stale |
 | [RELIABILITY_REVAMP_REGISTER.md](RELIABILITY_REVAMP_REGISTER.md) | Register of the reliability revamp items (ND-01 onward) and their state. | Engineer | current |
 | [PROJECT_DATE_AUDIT.md](PROJECT_DATE_AUDIT.md) | Audit of project progress observation dates. | Data lead | current |

@@ -241,6 +241,8 @@ const MONEY_MEASURES = {
   osrTarget: 'own_source_revenue_target',
   osr: 'own_source_revenue',
   eqShare: 'equitable_share',
+  eqAllocated: 'equitable_share_allocated',
+  eqReceived: 'equitable_share_received',
   pending: 'pending_bills',
 };
 export const MEASURE_TO_MONEY_KEY = Object.fromEntries(Object.entries(MONEY_MEASURES).map(([k, v]) => [v, k]));

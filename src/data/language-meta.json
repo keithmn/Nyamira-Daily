@@ -10,16 +10,66 @@
     "tpiType": "Tonal (two level tones: high and low, with downstep)"
   },
   "nounClasses": [
-    { "class": "1/2", "prefix": "omo- / aba-", "example": "omotemi / abatemi", "meaning": "chief / chiefs" },
-    { "class": "3/4", "prefix": "omo- / emi-", "example": "omote / emete", "meaning": "tree / trees" },
-    { "class": "5/6", "prefix": "eri- / ama-", "example": "erigena / amagena", "meaning": "stone / stones" },
-    { "class": "7/8", "prefix": "eke- / ebi-", "example": "ekemo / ebimo", "meaning": "thing / things" },
-    { "class": "9/10", "prefix": "e(n)- / chi(n)-", "example": "enyumba / chinyumba", "meaning": "house / houses" },
-    { "class": "11", "prefix": "oro-", "example": "orogendo", "meaning": "journey" },
-    { "class": "12/13", "prefix": "aka- / otu-", "example": "akana / otuana", "meaning": "small child / small children" },
-    { "class": "14", "prefix": "obo-", "example": "oboke", "meaning": "smallness" },
-    { "class": "15", "prefix": "oko-", "example": "okogenda", "meaning": "to go (infinitive)" },
-    { "class": "16", "prefix": "aha-", "example": "ahanto", "meaning": "place (at)" }
+    {
+      "class": "1/2",
+      "prefix": "omo- / aba-",
+      "example": "omotemi / abatemi",
+      "meaning": "chief / chiefs"
+    },
+    {
+      "class": "3/4",
+      "prefix": "omo- / emi-",
+      "example": "omote / emete",
+      "meaning": "tree / trees"
+    },
+    {
+      "class": "5/6",
+      "prefix": "eri- / ama-",
+      "example": "erigena / amagena",
+      "meaning": "stone / stones"
+    },
+    {
+      "class": "7/8",
+      "prefix": "eke- / ebi-",
+      "example": "ekemo / ebimo",
+      "meaning": "thing / things"
+    },
+    {
+      "class": "9/10",
+      "prefix": "e(n)- / chi(n)-",
+      "example": "enyumba / chinyumba",
+      "meaning": "house / houses"
+    },
+    {
+      "class": "11",
+      "prefix": "oro-",
+      "example": "orogendo",
+      "meaning": "journey"
+    },
+    {
+      "class": "12/13",
+      "prefix": "aka- / otu-",
+      "example": "akana / otuana",
+      "meaning": "small child / small children"
+    },
+    {
+      "class": "14",
+      "prefix": "obo-",
+      "example": "oboke",
+      "meaning": "smallness"
+    },
+    {
+      "class": "15",
+      "prefix": "oko-",
+      "example": "okogenda",
+      "meaning": "to go (infinitive)"
+    },
+    {
+      "class": "16",
+      "prefix": "aha-",
+      "example": "ahanto",
+      "meaning": "place (at)"
+    }
   ],
   "sources": [
     {
@@ -43,5 +93,10 @@
       "note": "Noun class system, tone, phoneme inventory"
     }
   ],
-  "note": "This metadata summarises published linguistic descriptions. Noun class examples and prefixes may vary by dialect and source; each entry in the language dataset records its own source and reviewer."
+  "note": "This metadata summarises published linguistic descriptions. Noun class examples and prefixes may vary by dialect and source; each entry in the language dataset records its own source and reviewer.",
+  "workingOrthography": {
+    "status": "working standard, pending linguist sign-off",
+    "basis": "Hyman & Nyamwaro (2023), Table/examples transcription: ɔ and ɛ for the open vowels; acute (´) for high tone; unmarked low tone",
+    "note": "Used so reviewers record one spelling. Not yet agreed by the linguists; mark any entry that uses it as \"to confirm\"."
+  }
 }

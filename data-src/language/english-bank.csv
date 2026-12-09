@@ -1,0 +1,204 @@
+domain,english
+greetings,hello
+greetings,good morning
+greetings,how are you
+greetings,thank you
+greetings,goodbye
+greetings,welcome
+family,mother
+family,father
+family,child
+family,grandmother
+family,grandfather
+family,brother
+family,sister
+family,husband
+family,wife
+family,family
+body,head
+body,eye
+body,ear
+body,mouth
+body,hand
+body,foot
+body,heart
+body,stomach
+body,blood
+food,water
+food,milk
+food,maize
+food,beans
+food,porridge
+food,meat
+food,fish
+food,bread
+food,salt
+food,sugar
+food,tea
+food,banana
+food,sweet potato
+food,cooking oil
+nature,sun
+nature,moon
+nature,rain
+nature,wind
+nature,river
+nature,mountain
+nature,forest
+nature,stone
+nature,tree
+nature,grass
+nature,soil
+nature,hill
+plants,tea bush
+plants,coffee
+plants,maize plant
+plants,medicinal plant
+plants,flower
+plants,leaf
+plants,root
+animals,cow
+animals,goat
+animals,sheep
+animals,chicken
+animals,dog
+animals,cat
+animals,bird
+animals,snake
+animals,bee
+home,house
+home,door
+home,window
+home,kitchen
+home,fire
+home,bed
+home,cup
+home,pot
+home,firewood
+numbers,one
+numbers,two
+numbers,three
+numbers,ten
+numbers,hundred
+numbers,thousand
+time,today
+time,tomorrow
+time,yesterday
+time,morning
+time,night
+time,week
+time,month
+time,year
+weather,hot
+weather,cold
+weather,cloud
+weather,drought
+colours,red
+colours,white
+colours,black
+colours,green
+actions,to walk
+actions,to eat
+actions,to drink
+actions,to sleep
+actions,to work
+actions,to sing
+actions,to dance
+actions,to speak
+actions,to listen
+actions,to see
+actions,to give
+actions,to come
+actions,to go
+actions,to build
+actions,to plant
+actions,to harvest
+actions,to cook
+actions,to read
+actions,to write
+feelings,happy
+feelings,sad
+feelings,angry
+feelings,afraid
+feelings,sick
+feelings,tired
+people,person
+people,friend
+people,neighbour
+people,child of school age
+people,old person
+people,woman
+people,man
+people,young man
+people,young woman
+places,village
+places,town
+places,market
+places,church
+places,school
+places,hospital
+places,road
+places,bridge
+places,shop
+places,office
+people work,farmer
+people work,teacher
+people work,nurse
+people work,doctor
+people work,trader
+people work,leader
+health,medicine
+health,clinic
+health,fever
+health,cough
+health,pain
+health,pregnant
+health,baby
+health,vaccine
+school,school
+school,pupil
+school,book
+school,pen
+school,class
+school,exam
+farming,farm
+farming,field
+farming,seed
+farming,fertiliser
+farming,harvest
+farming,cattle
+farming,milk cow
+market,price
+market,buy
+market,sell
+market,money
+market,cost
+market,customer
+government,county
+government,ward
+government,election
+government,law
+government,budget
+government,road
+government,water
+government,clinic
+transport,bus
+transport,motorcycle
+transport,car
+transport,path
+questions,who
+questions,what
+questions,where
+questions,when
+questions,why
+questions,how
+social,meeting
+social,wedding
+social,funeral
+social,song
+social,story
+social,proverb
+social,elder
+social,clan
+social,gift
+social,dance

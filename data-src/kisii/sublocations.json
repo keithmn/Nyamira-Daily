@@ -1,0 +1,3440 @@
+{
+ "checked": "2026-12-09",
+ "source": {
+  "title": "2019 Kenya Population and Housing Census, Volume II, Table 2.4 (Kisii block)",
+  "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-2-Distribution-of-Population-by-Socio-Economic-Characteristics.pdf"
+ },
+ "verification": "Leaf rows of the Kisii block (rows with no deeper row beneath them). The same rule gives 109 rows for Nyamira against 113 in src/data/sublocations.json, so the list is incomplete or includes extra rows; check each against the PDF.",
+ "rows": [
+  {
+   "name": "AMAKARA",
+   "values": [
+    "9,708",
+    "4,645",
+    "5,062",
+    "2,125",
+    "2,125",
+    "-",
+    "14.2",
+    "683"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOIGE",
+   "values": [
+    "3,743",
+    "1,788",
+    "1,955",
+    "874",
+    "874",
+    "-",
+    "3.5",
+    "1,066"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOTABORI",
+   "values": [
+    "6,503",
+    "3,040",
+    "3,463",
+    "1,484",
+    "1,484",
+    "-",
+    "8.4",
+    "773"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIAGWARE",
+   "values": [
+    "4,349",
+    "2,093",
+    "2,256",
+    "971",
+    "971",
+    "-",
+    "5.6",
+    "779"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MONIANKU",
+   "values": [
+    "5,472",
+    "2,651",
+    "2,821",
+    "1,264",
+    "1,264",
+    "-",
+    "3.6",
+    "1,520"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMONDO",
+   "values": [
+    "10,334",
+    "4,868",
+    "5,464",
+    "2,395",
+    "2,395",
+    "-",
+    "11.1",
+    "929"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOSAGA",
+   "values": [
+    "1,535",
+    "733",
+    "802",
+    "316",
+    "316",
+    "-",
+    "1.9",
+    "799"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MUMA",
+   "values": [
+    "7,349",
+    "3,571",
+    "3,778",
+    "1,561",
+    "1,561",
+    "-",
+    "10.3",
+    "713"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYARAMBA",
+   "values": [
+    "7,651",
+    "3,639",
+    "4,012",
+    "1,733",
+    "1,733",
+    "-",
+    "9.6",
+    "801"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RUORA",
+   "values": [
+    "2,888",
+    "1,384",
+    "1,504",
+    "599",
+    "599",
+    "-",
+    "4.0",
+    "715"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SARE",
+   "values": [
+    "2,731",
+    "1,327",
+    "1,404",
+    "582",
+    "582",
+    "-",
+    "5.0",
+    "549"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EBURI",
+   "values": [
+    "4,321",
+    "2,112",
+    "2,209",
+    "927",
+    "927",
+    "-",
+    "6.8",
+    "637"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYATARO",
+   "values": [
+    "6,963",
+    "3,332",
+    "3,631",
+    "1,521",
+    "1,521",
+    "-",
+    "10.9",
+    "642"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABERA",
+   "values": [
+    "10,240",
+    "4,954",
+    "5,286",
+    "2,258",
+    "2,258",
+    "-",
+    "13.6",
+    "754"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOOCHI",
+   "values": [
+    "8,170",
+    "3,879",
+    "4,291",
+    "1,948",
+    "1,924",
+    "24",
+    "8.2",
+    "995"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MANGERE",
+   "values": [
+    "9,196",
+    "4,313",
+    "4,883",
+    "2,376",
+    "2,376",
+    "-",
+    "4.8",
+    "1,912"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BUYONGE",
+   "values": [
+    "3,098",
+    "1,446",
+    "1,652",
+    "716",
+    "716",
+    "-",
+    "3.7",
+    "829"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KANYIMBO",
+   "values": [
+    "8,067",
+    "3,804",
+    "4,263",
+    "1,904",
+    "1,904",
+    "-",
+    "7.6",
+    "1,059"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEBERE",
+   "values": [
+    "3,841",
+    "1,786",
+    "2,055",
+    "920",
+    "920",
+    "-",
+    "3.7",
+    "1,044"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MATONGO",
+   "values": [
+    "3,852",
+    "1,850",
+    "2,002",
+    "868",
+    "868",
+    "-",
+    "3.8",
+    "1,003"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GAKERO",
+   "values": [
+    "4,933",
+    "2,313",
+    "2,620",
+    "1,187",
+    "1,187",
+    "-",
+    "6.4",
+    "770"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MISESI",
+   "values": [
+    "9,041",
+    "4,228",
+    "4,812",
+    "2,229",
+    "2,229",
+    "-",
+    "9.6",
+    "945"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KERAGIA",
+   "values": [
+    "6,867",
+    "3,267",
+    "3,600",
+    "1,538",
+    "1,538",
+    "-",
+    "6.5",
+    "1,059"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANSAKIA",
+   "values": [
+    "7,007",
+    "3,400",
+    "3,607",
+    "1,558",
+    "1,558",
+    "-",
+    "4.2",
+    "1,671"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KINENI",
+   "values": [
+    "6,746",
+    "3,186",
+    "3,560",
+    "1,528",
+    "1,528",
+    "-",
+    "9.8",
+    "688"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAISERO",
+   "values": [
+    "12,922",
+    "6,159",
+    "6,763",
+    "2,885",
+    "2,873",
+    "12",
+    "13.8",
+    "939"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMONYAMA",
+   "values": [
+    "7,040",
+    "3,309",
+    "3,731",
+    "1,597",
+    "1,597",
+    "-",
+    "9.3",
+    "758"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NDURU",
+   "values": [
+    "3,473",
+    "1,687",
+    "1,786",
+    "830",
+    "830",
+    "-",
+    "3.5",
+    "989"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IKORO",
+   "values": [
+    "6,420",
+    "3,040",
+    "3,379",
+    "1,462",
+    "1,462",
+    "-",
+    "7.9",
+    "814"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAKORERE",
+   "values": [
+    "4,166",
+    "2,020",
+    "2,146",
+    "877",
+    "877",
+    "-",
+    "4.6",
+    "913"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOIKANGA",
+   "values": [
+    "2,410",
+    "1,138",
+    "1,272",
+    "567",
+    "567",
+    "-",
+    "3.3",
+    "721"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EMESA",
+   "values": [
+    "4,508",
+    "2,147",
+    "2,361",
+    "1,034",
+    "1,034",
+    "-",
+    "5.9",
+    "761"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGENKE",
+   "values": [
+    "3,853",
+    "1,835",
+    "2,017",
+    "837",
+    "837",
+    "-",
+    "6.3",
+    "613"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOGETENGA",
+   "values": [
+    "11,874",
+    "5,668",
+    "6,206",
+    "2,862",
+    "2,849",
+    "13",
+    "15.3",
+    "774"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANSORE",
+   "values": [
+    "5,229",
+    "2,487",
+    "2,741",
+    "1,247",
+    "1,247",
+    "-",
+    "6.3",
+    "830"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IRINGA",
+   "values": [
+    "3,965",
+    "1,975",
+    "1,990",
+    "859",
+    "859",
+    "-",
+    "3.5",
+    "1,139"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYATIKE",
+   "values": [
+    "5,501",
+    "2,686",
+    "2,815",
+    "1,344",
+    "1,344",
+    "-",
+    "6.1",
+    "895"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMBURE",
+   "values": [
+    "7,295",
+    "3,394",
+    "3,901",
+    "1,795",
+    "1,711",
+    "84",
+    "5.2",
+    "1,409"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONYAGWANDA",
+   "values": [
+    "6,439",
+    "3,124",
+    "3,315",
+    "1,523",
+    "1,523",
+    "-",
+    "6.7",
+    "968"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOKIMAI",
+   "values": [
+    "4,935",
+    "2,386",
+    "2,549",
+    "1,263",
+    "1,263",
+    "-",
+    "4.6",
+    "1,072"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMWARE/BOTABORI",
+   "values": [
+    "6,515",
+    "3,126",
+    "3,389",
+    "1,635",
+    "1,627",
+    "8",
+    "6.7",
+    "971"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOSOTI",
+   "values": [
+    "5,659",
+    "2,632",
+    "3,027",
+    "1,283",
+    "1,283",
+    "-",
+    "6.4",
+    "881"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABIOTO",
+   "values": [
+    "2,724",
+    "1,278",
+    "1,446",
+    "592",
+    "592",
+    "-",
+    "3.7",
+    "728"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOGAMBI",
+   "values": [
+    "4,636",
+    "2,232",
+    "2,403",
+    "1,052",
+    "1,052",
+    "-",
+    "5.4",
+    "859"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ONSEKA",
+   "values": [
+    "6,090",
+    "2,938",
+    "3,152",
+    "1,364",
+    "1,364",
+    "-",
+    "7.5",
+    "810"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOKIMONGE",
+   "values": [
+    "6,922",
+    "3,344",
+    "3,578",
+    "1,626",
+    "1,622",
+    "4",
+    "9.9",
+    "698"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIRU",
+   "values": [
+    "4,726",
+    "2,282",
+    "2,444",
+    "1,077",
+    "1,077",
+    "-",
+    "6.3",
+    "748"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KENYENYA",
+   "values": [
+    "8,310",
+    "4,012",
+    "4,297",
+    "2,106",
+    "2,106",
+    "-",
+    "6.3",
+    "1,326"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KERONGORORI",
+   "values": [
+    "7,394",
+    "3,523",
+    "3,871",
+    "1,678",
+    "1,678",
+    "-",
+    "8.7",
+    "850"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABITUNWA",
+   "values": [
+    "4,494",
+    "2,142",
+    "2,352",
+    "1,006",
+    "1,006",
+    "-",
+    "5.7",
+    "782"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIONKINOO",
+   "values": [
+    "4,083",
+    "1,962",
+    "2,121",
+    "972",
+    "972",
+    "-",
+    "5.4",
+    "762"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MAGENA",
+   "values": [
+    "9,462",
+    "4,503",
+    "4,959",
+    "2,439",
+    "2,439",
+    "-",
+    "6.1",
+    "1,545"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOGONGA",
+   "values": [
+    "8,711",
+    "4,184",
+    "4,527",
+    "2,127",
+    "2,127",
+    "-",
+    "6.9",
+    "1,258"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EMESA",
+   "values": [
+    "4,539",
+    "2,154",
+    "2,385",
+    "1,105",
+    "1,105",
+    "-",
+    "4.7",
+    "959"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMESOCHO",
+   "values": [
+    "4,514",
+    "2,126",
+    "2,388",
+    "1,047",
+    "1,047",
+    "-",
+    "4.2",
+    "1,068"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIANGO",
+   "values": [
+    "3,865",
+    "1,850",
+    "2,015",
+    "877",
+    "877",
+    "-",
+    "5.9",
+    "653"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IGORERA",
+   "values": [
+    "5,384",
+    "2,637",
+    "2,747",
+    "1,256",
+    "1,256",
+    "-",
+    "5.7",
+    "947"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ICHUNI",
+   "values": [
+    "4,223",
+    "2,049",
+    "2,174",
+    "950",
+    "950",
+    "-",
+    "4.3",
+    "981"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RITEMBU",
+   "values": [
+    "2,861",
+    "1,374",
+    "1,487",
+    "677",
+    "677",
+    "-",
+    "2.7",
+    "1,061"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IGWERA",
+   "values": [
+    "2,828",
+    "1,304",
+    "1,524",
+    "659",
+    "659",
+    "-",
+    "3.2",
+    "885"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MAGENCHE",
+   "values": [
+    "5,341",
+    "2,528",
+    "2,812",
+    "1,270",
+    "1,270",
+    "-",
+    "6.3",
+    "848"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGENKE",
+   "values": [
+    "3,805",
+    "1,820",
+    "1,985",
+    "836",
+    "836",
+    "-",
+    "3.5",
+    "1,095"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EBEREGE",
+   "values": [
+    "2,183",
+    "1,011",
+    "1,172",
+    "520",
+    "520",
+    "-",
+    "2.1",
+    "1,027"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOKUBO",
+   "values": [
+    "9,954",
+    "4,638",
+    "5,316",
+    "2,422",
+    "2,422",
+    "-",
+    "10.4",
+    "953"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIABUGESI",
+   "values": [
+    "2,527",
+    "1,232",
+    "1,295",
+    "558",
+    "558",
+    "-",
+    "3.6",
+    "695"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMECHEO",
+   "values": [
+    "6,505",
+    "3,104",
+    "3,401",
+    "1,490",
+    "1,490",
+    "-",
+    "6.5",
+    "993"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOBARACHO",
+   "values": [
+    "3,641",
+    "1,766",
+    "1,875",
+    "889",
+    "889",
+    "-",
+    "2.3",
+    "1,586"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KISII TOWN",
+   "values": [
+    "13,422",
+    "6,839",
+    "6,583",
+    "3,953",
+    "3,917",
+    "36",
+    "3.3",
+    "4,011"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BIOMBE",
+   "values": [
+    "5,678",
+    "2,672",
+    "3,006",
+    "1,457",
+    "1,457",
+    "-",
+    "5.6",
+    "1,023"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BIRONGO",
+   "values": [
+    "1,836",
+    "890",
+    "946",
+    "450",
+    "450",
+    "-",
+    "2.2",
+    "825"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMWAGI",
+   "values": [
+    "3,534",
+    "1,625",
+    "1,909",
+    "852",
+    "852",
+    "-",
+    "2.4",
+    "1,496"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "CHIRICHIRO",
+   "values": [
+    "1,349",
+    "643",
+    "706",
+    "325",
+    "325",
+    "-",
+    "1.7",
+    "803"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KABOSI",
+   "values": [
+    "3,123",
+    "1,451",
+    "1,672",
+    "790",
+    "790",
+    "-",
+    "5.5",
+    "567"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIEMENYINGA",
+   "values": [
+    "2,109",
+    "999",
+    "1,110",
+    "537",
+    "537",
+    "-",
+    "2.3",
+    "904"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIRWA",
+   "values": [
+    "3,566",
+    "1,756",
+    "1,810",
+    "854",
+    "854",
+    "-",
+    "4.8",
+    "739"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMECHEO",
+   "values": [
+    "3,171",
+    "1,499",
+    "1,672",
+    "760",
+    "760",
+    "-",
+    "5.3",
+    "593"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GESERE",
+   "values": [
+    "2,094",
+    "1,027",
+    "1,067",
+    "466",
+    "466",
+    "-",
+    "3.2",
+    "658"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KERERA",
+   "values": [
+    "2,465",
+    "1,138",
+    "1,327",
+    "594",
+    "594",
+    "-",
+    "3.6",
+    "692"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMAGWA",
+   "values": [
+    "2,053",
+    "997",
+    "1,056",
+    "496",
+    "496",
+    "-",
+    "2.1",
+    "963"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIANGABI",
+   "values": [
+    "2,094",
+    "1,009",
+    "1,085",
+    "485",
+    "485",
+    "-",
+    "2.6",
+    "820"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMWARE",
+   "values": [
+    "5,098",
+    "2,472",
+    "2,626",
+    "1,181",
+    "1,181",
+    "-",
+    "5.2",
+    "988"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIONDONGA",
+   "values": [
+    "6,522",
+    "3,055",
+    "3,467",
+    "1,712",
+    "1,712",
+    "-",
+    "6.4",
+    "1,011"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IRONDI",
+   "values": [
+    "3,751",
+    "1,799",
+    "1,952",
+    "876",
+    "876",
+    "-",
+    "4.2",
+    "891"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABIOSI",
+   "values": [
+    "3,775",
+    "1,826",
+    "1,949",
+    "857",
+    "857",
+    "-",
+    "5.2",
+    "721"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "TARACHA",
+   "values": [
+    "6,151",
+    "2,983",
+    "3,168",
+    "1,447",
+    "1,447",
+    "-",
+    "8.3",
+    "738"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMAGE",
+   "values": [
+    "3,307",
+    "1,730",
+    "1,576",
+    "1,213",
+    "1,213",
+    "-",
+    "1.1",
+    "3,009"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIONGANYO",
+   "values": [
+    "14,787",
+    "7,559",
+    "7,227",
+    "4,762",
+    "4,550",
+    "212",
+    "4.9",
+    "2,990"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANCHWA/NYANSANCHA",
+   "values": [
+    "4,574",
+    "2,227",
+    "2,347",
+    "1,054",
+    "1,054",
+    "-",
+    "3.1",
+    "1,457"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEGATI",
+   "values": [
+    "4,012",
+    "1,956",
+    "2,056",
+    "1,015",
+    "1,015",
+    "-",
+    "2.5",
+    "1,615"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMEMISO",
+   "values": [
+    "4,340",
+    "2,077",
+    "2,263",
+    "1,006",
+    "1,006",
+    "-",
+    "3.5",
+    "1,256"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYOSIA",
+   "values": [
+    "4,281",
+    "2,053",
+    "2,228",
+    "1,074",
+    "1,064",
+    "10",
+    "5.0",
+    "858"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIANYAMWAMU",
+   "values": [
+    "2,756",
+    "1,349",
+    "1,406",
+    "683",
+    "683",
+    "-",
+    "3.0",
+    "906"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGUTA",
+   "values": [
+    "4,079",
+    "1,967",
+    "2,112",
+    "1,020",
+    "1,020",
+    "-",
+    "5.2",
+    "780"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MASONGO",
+   "values": [
+    "4,995",
+    "2,501",
+    "2,494",
+    "1,219",
+    "1,219",
+    "-",
+    "4.5",
+    "1,114"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OTAMBA",
+   "values": [
+    "3,566",
+    "1,725",
+    "1,841",
+    "840",
+    "840",
+    "-",
+    "3.4",
+    "1,048"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BORONYI",
+   "values": [
+    "6,721",
+    "3,177",
+    "3,544",
+    "1,635",
+    "1,635",
+    "-",
+    "5.7",
+    "1,171"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MATUNWA",
+   "values": [
+    "3,527",
+    "1,723",
+    "1,804",
+    "865",
+    "865",
+    "-",
+    "5.1",
+    "689"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANGURU",
+   "values": [
+    "2,436",
+    "1,206",
+    "1,230",
+    "568",
+    "566",
+    "2",
+    "2.3",
+    "1,056"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIABAMANYI",
+   "values": [
+    "5,009",
+    "2,445",
+    "2,564",
+    "1,134",
+    "1,134",
+    "-",
+    "5.2",
+    "965"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIAMABUNDU",
+   "values": [
+    "11,626",
+    "5,613",
+    "6,013",
+    "3,719",
+    "3,705",
+    "14",
+    "1.7",
+    "6,916"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAURA",
+   "values": [
+    "11,458",
+    "5,576",
+    "5,882",
+    "3,523",
+    "3,523",
+    "-",
+    "3.2",
+    "3,546"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOGIAKUMU",
+   "values": [
+    "11,385",
+    "5,519",
+    "5,866",
+    "2,609",
+    "2,609",
+    "-",
+    "7.6",
+    "1,498"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMWANDA",
+   "values": [
+    "13,511",
+    "6,559",
+    "6,952",
+    "3,410",
+    "3,326",
+    "84",
+    "7.5",
+    "1,792"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONYANDO",
+   "values": [
+    "9,461",
+    "4,580",
+    "4,878",
+    "2,191",
+    "2,191",
+    "-",
+    "7.0",
+    "1,360"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOROKO",
+   "values": [
+    "8,370",
+    "4,018",
+    "4,352",
+    "1,943",
+    "1,943",
+    "-",
+    "6.7",
+    "1,253"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEBOYE",
+   "values": [
+    "9,422",
+    "4,461",
+    "4,961",
+    "2,080",
+    "2,065",
+    "15",
+    "14.0",
+    "673"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMARIBA",
+   "values": [
+    "6,376",
+    "2,970",
+    "3,406",
+    "1,404",
+    "1,404",
+    "-",
+    "7.4",
+    "867"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMAKOMBI",
+   "values": [
+    "8,303",
+    "3,916",
+    "4,387",
+    "1,981",
+    "1,979",
+    "2",
+    "5.4",
+    "1,528"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMWANCHA",
+   "values": [
+    "3,996",
+    "1,940",
+    "2,056",
+    "916",
+    "916",
+    "-",
+    "2.2",
+    "1,782"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONYANCHAIRE",
+   "values": [
+    "9,366",
+    "4,478",
+    "4,888",
+    "2,410",
+    "2,410",
+    "-",
+    "6.0",
+    "1,574"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONYAORO",
+   "values": [
+    "6,951",
+    "3,313",
+    "3,638",
+    "1,747",
+    "1,747",
+    "-",
+    "4.6",
+    "1,495"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOKEIRE",
+   "values": [
+    "8,098",
+    "3,755",
+    "4,343",
+    "1,929",
+    "1,929",
+    "-",
+    "8.3",
+    "972"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOMOKORA",
+   "values": [
+    "15,813",
+    "7,497",
+    "8,315",
+    "3,663",
+    "3,663",
+    "-",
+    "18.6",
+    "850"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMWARI",
+   "values": [
+    "11,824",
+    "5,657",
+    "6,167",
+    "2,615",
+    "2,594",
+    "21",
+    "15.9",
+    "744"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOGITAA",
+   "values": [
+    "12,258",
+    "5,851",
+    "6,406",
+    "2,798",
+    "2,798",
+    "-",
+    "17.0",
+    "720"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MWAMOSIOMA",
+   "values": [
+    "37,338",
+    "18,346",
+    "18,989",
+    "11,832",
+    "11,797",
+    "35",
+    "9.1",
+    "4,109"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "TOWNSHIP",
+   "values": [
+    "21,218",
+    "10,326",
+    "10,891",
+    "6,808",
+    "6,808",
+    "-",
+    "3.5",
+    "6,006"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MATIEKO",
+   "values": [
+    "9,537",
+    "4,523",
+    "5,014",
+    "2,245",
+    "2,245",
+    "-",
+    "11.1",
+    "858"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SANTA",
+   "values": [
+    "5,291",
+    "2,480",
+    "2,811",
+    "1,258",
+    "1,258",
+    "-",
+    "5.4",
+    "976"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BIGEGE",
+   "values": [
+    "7,317",
+    "3,515",
+    "3,802",
+    "1,752",
+    "1,749",
+    "3",
+    "6.5",
+    "1,120"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RAGANGA",
+   "values": [
+    "7,523",
+    "3,589",
+    "3,934",
+    "1,721",
+    "1,721",
+    "-",
+    "9.5",
+    "792"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONYAGATANYI",
+   "values": [
+    "9,788",
+    "4,722",
+    "5,065",
+    "2,391",
+    "2,391",
+    "-",
+    "7.7",
+    "1,269"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IRANDA",
+   "values": [
+    "12,629",
+    "6,150",
+    "6,478",
+    "3,012",
+    "3,012",
+    "-",
+    "9.5",
+    "1,336"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MWAMANWA",
+   "values": [
+    "10,242",
+    "4,923",
+    "5,319",
+    "2,397",
+    "2,397",
+    "-",
+    "9.9",
+    "1,034"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MWAMOSIOMA",
+   "values": [
+    "12,192",
+    "5,906",
+    "6,286",
+    "2,831",
+    "2,831",
+    "-",
+    "8.8",
+    "1,381"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GESONI",
+   "values": [
+    "8,948",
+    "4,358",
+    "4,590",
+    "2,177",
+    "2,177",
+    "-",
+    "6.7",
+    "1,335"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOGUSI",
+   "values": [
+    "7,006",
+    "3,335",
+    "3,671",
+    "1,625",
+    "1,625",
+    "-",
+    "7.0",
+    "1,005"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIETEBA",
+   "values": [
+    "2,871",
+    "1,338",
+    "1,533",
+    "667",
+    "667",
+    "-",
+    "2.8",
+    "1,014"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGISAI",
+   "values": [
+    "2,275",
+    "1,097",
+    "1,178",
+    "555",
+    "555",
+    "-",
+    "2.7",
+    "846"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NGOKORO",
+   "values": [
+    "6,096",
+    "2,789",
+    "3,307",
+    "1,524",
+    "1,524",
+    "-",
+    "5.2",
+    "1,183"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAKOORA",
+   "values": [
+    "3,988",
+    "1,895",
+    "2,093",
+    "954",
+    "954",
+    "-",
+    "4.5",
+    "889"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "METEMBE",
+   "values": [
+    "5,798",
+    "2,812",
+    "2,986",
+    "1,375",
+    "1,375",
+    "-",
+    "6.4",
+    "901"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OMOENGA",
+   "values": [
+    "4,796",
+    "2,221",
+    "2,575",
+    "1,127",
+    "1,127",
+    "-",
+    "5.1",
+    "934"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ENGOTO GOTI",
+   "values": [
+    "2,162",
+    "1,009",
+    "1,153",
+    "498",
+    "498",
+    "-",
+    "2.4",
+    "915"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIONGANYO",
+   "values": [
+    "2,649",
+    "1,224",
+    "1,425",
+    "698",
+    "698",
+    "-",
+    "3.2",
+    "827"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIOMOONCHA",
+   "values": [
+    "3,408",
+    "1,614",
+    "1,794",
+    "839",
+    "839",
+    "-",
+    "4.5",
+    "761"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIKENYE",
+   "values": [
+    "3,101",
+    "1,458",
+    "1,643",
+    "757",
+    "757",
+    "-",
+    "4.3",
+    "726"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IGEMO",
+   "values": [
+    "5,046",
+    "2,387",
+    "2,659",
+    "1,264",
+    "1,264",
+    "-",
+    "3.6",
+    "1,392"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MBANDA",
+   "values": [
+    "6,027",
+    "2,811",
+    "3,216",
+    "1,556",
+    "1,556",
+    "-",
+    "6.7",
+    "904"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MEGOGO",
+   "values": [
+    "2,987",
+    "1,443",
+    "1,544",
+    "693",
+    "693",
+    "-",
+    "3.3",
+    "917"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ONYWERE",
+   "values": [
+    "3,510",
+    "1,691",
+    "1,819",
+    "815",
+    "815",
+    "-",
+    "3.9",
+    "895"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BORABU",
+   "values": [
+    "3,092",
+    "1,405",
+    "1,687",
+    "698",
+    "698",
+    "-",
+    "4.0",
+    "764"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMAGE",
+   "values": [
+    "2,710",
+    "1,323",
+    "1,387",
+    "619",
+    "619",
+    "-",
+    "2.9",
+    "940"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MASAKWE",
+   "values": [
+    "2,813",
+    "1,366",
+    "1,447",
+    "679",
+    "679",
+    "-",
+    "3.8",
+    "731"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAKEIRI",
+   "values": [
+    "4,152",
+    "1,995",
+    "2,157",
+    "1,077",
+    "1,026",
+    "51",
+    "4.4",
+    "942"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIOMA",
+   "values": [
+    "6,239",
+    "2,906",
+    "3,331",
+    "1,555",
+    "1,555",
+    "-",
+    "7.8",
+    "799"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SIKONGE",
+   "values": [
+    "4,178",
+    "1,957",
+    "2,221",
+    "995",
+    "995",
+    "-",
+    "5.6",
+    "740"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABWOROBA",
+   "values": [
+    "3,435",
+    "1,624",
+    "1,811",
+    "846",
+    "846",
+    "-",
+    "4.6",
+    "750"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SENSI",
+   "values": [
+    "2,553",
+    "1,209",
+    "1,344",
+    "635",
+    "635",
+    "-",
+    "3.5",
+    "720"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GAMBA",
+   "values": [
+    "1,760",
+    "833",
+    "927",
+    "430",
+    "430",
+    "-",
+    "3.2",
+    "549"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IKURUMA",
+   "values": [
+    "2,906",
+    "1,379",
+    "1,527",
+    "711",
+    "711",
+    "-",
+    "3.7",
+    "795"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KENYORO",
+   "values": [
+    "3,396",
+    "1,598",
+    "1,798",
+    "806",
+    "804",
+    "2",
+    "4.5",
+    "747"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MEGOGO",
+   "values": [
+    "4,140",
+    "1,953",
+    "2,187",
+    "950",
+    "950",
+    "-",
+    "4.3",
+    "971"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GESANGERO",
+   "values": [
+    "4,940",
+    "2,379",
+    "2,561",
+    "1,212",
+    "1,212",
+    "-",
+    "7.5",
+    "658"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANKANDA",
+   "values": [
+    "3,680",
+    "1,749",
+    "1,931",
+    "925",
+    "925",
+    "-",
+    "5.8",
+    "634"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MATONGO",
+   "values": [
+    "4,293",
+    "1,926",
+    "2,367",
+    "1,069",
+    "1,069",
+    "-",
+    "5.3",
+    "805"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MONYERERO",
+   "values": [
+    "3,609",
+    "1,642",
+    "1,967",
+    "879",
+    "879",
+    "-",
+    "4.4",
+    "825"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "CHIBWOBI",
+   "values": [
+    "739",
+    "360",
+    "379",
+    "185",
+    "185",
+    "-",
+    "1.6",
+    "455"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETACHO",
+   "values": [
+    "1,694",
+    "813",
+    "881",
+    "427",
+    "427",
+    "-",
+    "1.9",
+    "882"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OMOBERA",
+   "values": [
+    "991",
+    "475",
+    "516",
+    "215",
+    "215",
+    "-",
+    "1.4",
+    "719"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETERI",
+   "values": [
+    "1,970",
+    "907",
+    "1,063",
+    "458",
+    "458",
+    "-",
+    "2.0",
+    "1,009"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MESABISA",
+   "values": [
+    "1,898",
+    "915",
+    "983",
+    "429",
+    "429",
+    "-",
+    "2.2",
+    "844"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMESOCHO",
+   "values": [
+    "3,336",
+    "1,562",
+    "1,774",
+    "757",
+    "757",
+    "-",
+    "4.7",
+    "716"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RAGANGA",
+   "values": [
+    "833",
+    "392",
+    "441",
+    "190",
+    "190",
+    "-",
+    "0.9",
+    "920"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETARE",
+   "values": [
+    "1,558",
+    "731",
+    "827",
+    "390",
+    "390",
+    "-",
+    "2.5",
+    "633"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IKENYE",
+   "values": [
+    "2,110",
+    "992",
+    "1,118",
+    "511",
+    "511",
+    "-",
+    "2.2",
+    "954"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIOMITI",
+   "values": [
+    "1,094",
+    "510",
+    "584",
+    "264",
+    "264",
+    "-",
+    "0.8",
+    "1,359"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ICHUNI",
+   "values": [
+    "6,822",
+    "3,304",
+    "3,517",
+    "1,751",
+    "1,728",
+    "23",
+    "4.3",
+    "1,593"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GIENSEMBE",
+   "values": [
+    "3,831",
+    "1,837",
+    "1,994",
+    "923",
+    "923",
+    "-",
+    "5.1",
+    "754"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "AMABUKO",
+   "values": [
+    "5,052",
+    "2,378",
+    "2,674",
+    "1,325",
+    "1,325",
+    "-",
+    "4.1",
+    "1,232"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BOGECHE",
+   "values": [
+    "2,184",
+    "1,022",
+    "1,162",
+    "492",
+    "492",
+    "-",
+    "2.5",
+    "890"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GESABAKWA",
+   "values": [
+    "5,005",
+    "2,395",
+    "2,610",
+    "1,224",
+    "1,224",
+    "-",
+    "6.3",
+    "792"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANKONONI",
+   "values": [
+    "5,630",
+    "2,697",
+    "2,931",
+    "1,336",
+    "1,336",
+    "-",
+    "11.1",
+    "508"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EMEROKA",
+   "values": [
+    "2,024",
+    "947",
+    "1,077",
+    "490",
+    "490",
+    "-",
+    "3.3",
+    "610"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOBAMBA",
+   "values": [
+    "3,241",
+    "1,523",
+    "1,718",
+    "782",
+    "782",
+    "-",
+    "4.0",
+    "803"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IBACHO",
+   "values": [
+    "2,667",
+    "1,268",
+    "1,399",
+    "698",
+    "698",
+    "-",
+    "3.3",
+    "805"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAKUMBATI",
+   "values": [
+    "6,091",
+    "2,939",
+    "3,152",
+    "1,495",
+    "1,495",
+    "-",
+    "8.5",
+    "714"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "CHIRONGE",
+   "values": [
+    "2,342",
+    "1,093",
+    "1,249",
+    "547",
+    "547",
+    "-",
+    "3.2",
+    "734"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MASABO",
+   "values": [
+    "2,512",
+    "1,177",
+    "1,335",
+    "623",
+    "623",
+    "-",
+    "3.9",
+    "639"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOCHENGO",
+   "values": [
+    "1,936",
+    "964",
+    "972",
+    "445",
+    "445",
+    "-",
+    "2.5",
+    "784"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOGWEKO",
+   "values": [
+    "2,279",
+    "1,078",
+    "1,201",
+    "542",
+    "542",
+    "-",
+    "3.8",
+    "595"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETARE",
+   "values": [
+    "2,700",
+    "1,248",
+    "1,452",
+    "696",
+    "696",
+    "-",
+    "2.6",
+    "1,033"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEGOGI",
+   "values": [
+    "2,525",
+    "1,233",
+    "1,292",
+    "648",
+    "648",
+    "-",
+    "2.5",
+    "1,001"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GEKONGE",
+   "values": [
+    "1,640",
+    "755",
+    "885",
+    "374",
+    "374",
+    "-",
+    "1.9",
+    "842"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIABIGUTU",
+   "values": [
+    "2,168",
+    "1,051",
+    "1,117",
+    "492",
+    "492",
+    "-",
+    "3.8",
+    "575"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SIRIROKWE",
+   "values": [
+    "1,413",
+    "687",
+    "726",
+    "329",
+    "329",
+    "-",
+    "2.2",
+    "632"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ENGORWA",
+   "values": [
+    "3,285",
+    "1,543",
+    "1,742",
+    "738",
+    "738",
+    "-",
+    "4.9",
+    "670"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IBANCHORE",
+   "values": [
+    "4,021",
+    "1,897",
+    "2,124",
+    "955",
+    "955",
+    "-",
+    "3.8",
+    "1,072"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEREMA",
+   "values": [
+    "2,714",
+    "1,262",
+    "1,452",
+    "604",
+    "604",
+    "-",
+    "3.8",
+    "720"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANGINDA",
+   "values": [
+    "1,865",
+    "862",
+    "1,003",
+    "476",
+    "476",
+    "-",
+    "2.3",
+    "828"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIURI",
+   "values": [
+    "2,183",
+    "1,020",
+    "1,163",
+    "509",
+    "509",
+    "-",
+    "3.4",
+    "635"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BONGONTA",
+   "values": [
+    "4,453",
+    "2,137",
+    "2,316",
+    "994",
+    "994",
+    "-",
+    "6.4",
+    "700"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYASIKE",
+   "values": [
+    "1,701",
+    "799",
+    "902",
+    "394",
+    "394",
+    "-",
+    "2.1",
+    "824"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SOSERA",
+   "values": [
+    "4,501",
+    "2,181",
+    "2,320",
+    "1,037",
+    "1,037",
+    "-",
+    "6.5",
+    "698"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "METEMBE",
+   "values": [
+    "3,464",
+    "1,620",
+    "1,844",
+    "819",
+    "819",
+    "-",
+    "5.1",
+    "674"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIAMICHOKI",
+   "values": [
+    "2,100",
+    "973",
+    "1,127",
+    "486",
+    "486",
+    "-",
+    "4.0",
+    "531"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SUGUTA",
+   "values": [
+    "2,613",
+    "1,242",
+    "1,371",
+    "582",
+    "582",
+    "-",
+    "5.0",
+    "528"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EBACHWA",
+   "values": [
+    "1,532",
+    "753",
+    "779",
+    "343",
+    "343",
+    "-",
+    "2.4",
+    "627"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EKWARE",
+   "values": [
+    "1,434",
+    "669",
+    "765",
+    "322",
+    "322",
+    "-",
+    "2.2",
+    "643"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GOTINYANGO",
+   "values": [
+    "1,642",
+    "782",
+    "860",
+    "367",
+    "367",
+    "-",
+    "1.8",
+    "900"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOREREMI",
+   "values": [
+    "2,045",
+    "994",
+    "1,051",
+    "472",
+    "472",
+    "-",
+    "3.0",
+    "672"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMASIBI",
+   "values": [
+    "2,544",
+    "1,217",
+    "1,325",
+    "610",
+    "610",
+    "-",
+    "2.9",
+    "868"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANTURAGO",
+   "values": [
+    "2,014",
+    "939",
+    "1,075",
+    "486",
+    "483",
+    "3",
+    "2.5",
+    "813"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYACHOGOCHOGO",
+   "values": [
+    "4,367",
+    "2,068",
+    "2,299",
+    "1,063",
+    "1,063",
+    "-",
+    "6.5",
+    "671"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANGUSU",
+   "values": [
+    "8,081",
+    "3,764",
+    "4,317",
+    "1,997",
+    "1,997",
+    "-",
+    "7.9",
+    "1,028"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYANTIRA",
+   "values": [
+    "6,228",
+    "3,001",
+    "3,227",
+    "1,516",
+    "1,516",
+    "-",
+    "7.2",
+    "860"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIONTWEKA",
+   "values": [
+    "2,631",
+    "1,226",
+    "1,405",
+    "612",
+    "612",
+    "-",
+    "3.3",
+    "805"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETAI",
+   "values": [
+    "3,746",
+    "1,736",
+    "2,009",
+    "872",
+    "872",
+    "-",
+    "4.0",
+    "947"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RITUMBE",
+   "values": [
+    "4,654",
+    "2,255",
+    "2,399",
+    "1,090",
+    "1,043",
+    "47",
+    "4.1",
+    "1,126"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ROGONGO",
+   "values": [
+    "5,129",
+    "2,431",
+    "2,698",
+    "1,175",
+    "1,175",
+    "-",
+    "6.0",
+    "849"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GIONSERI",
+   "values": [
+    "4,272",
+    "1,967",
+    "2,305",
+    "980",
+    "980",
+    "-",
+    "7.4",
+    "577"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MOSORA",
+   "values": [
+    "2,208",
+    "1,102",
+    "1,106",
+    "477",
+    "477",
+    "-",
+    "3.7",
+    "600"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYABISIA",
+   "values": [
+    "2,767",
+    "1,297",
+    "1,470",
+    "635",
+    "635",
+    "-",
+    "3.7",
+    "756"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYACHENGE",
+   "values": [
+    "2,642",
+    "1,240",
+    "1,402",
+    "613",
+    "613",
+    "-",
+    "3.8",
+    "701"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OMOSARIA",
+   "values": [
+    "4,020",
+    "1,899",
+    "2,121",
+    "905",
+    "905",
+    "-",
+    "4.6",
+    "871"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OROGARE",
+   "values": [
+    "3,498",
+    "1,658",
+    "1,840",
+    "899",
+    "890",
+    "9",
+    "4.5",
+    "772"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIOBEGI",
+   "values": [
+    "2,632",
+    "1,235",
+    "1,397",
+    "629",
+    "629",
+    "-",
+    "3.2",
+    "832"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MASISI/IGOMA",
+   "values": [
+    "6,389",
+    "3,044",
+    "3,345",
+    "1,572",
+    "1,565",
+    "7",
+    "5.9",
+    "1,087"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "OMOKONGE",
+   "values": [
+    "5,009",
+    "2,366",
+    "2,643",
+    "1,098",
+    "1,098",
+    "-",
+    "6.1",
+    "822"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "TURWA",
+   "values": [
+    "5,980",
+    "2,818",
+    "3,162",
+    "1,351",
+    "1,351",
+    "-",
+    "7.1",
+    "839"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIOSUGO",
+   "values": [
+    "5,805",
+    "2,722",
+    "3,083",
+    "1,401",
+    "1,376",
+    "25",
+    "7.9",
+    "736"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "SUGUBO",
+   "values": [
+    "4,268",
+    "2,071",
+    "2,196",
+    "1,048",
+    "1,048",
+    "-",
+    "3.8",
+    "1,137"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "EBIOSI",
+   "values": [
+    "3,020",
+    "1,441",
+    "1,579",
+    "694",
+    "679",
+    "15",
+    "3.7",
+    "814"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEERA",
+   "values": [
+    "4,754",
+    "2,259",
+    "2,495",
+    "1,149",
+    "1,149",
+    "-",
+    "7.3",
+    "649"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "BORANGI",
+   "values": [
+    "2,943",
+    "1,398",
+    "1,545",
+    "686",
+    "676",
+    "10",
+    "4.3",
+    "686"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ISENA",
+   "values": [
+    "6,320",
+    "2,965",
+    "3,355",
+    "1,490",
+    "1,490",
+    "-",
+    "8.9",
+    "712"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIOMORO",
+   "values": [
+    "4,852",
+    "2,325",
+    "2,527",
+    "1,050",
+    "1,043",
+    "7",
+    "6.4",
+    "754"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KEGOCHI",
+   "values": [
+    "6,976",
+    "3,352",
+    "3,624",
+    "1,669",
+    "1,669",
+    "-",
+    "9.6",
+    "728"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "MAJIMAZURI",
+   "values": [
+    "4,797",
+    "2,279",
+    "2,517",
+    "1,104",
+    "1,104",
+    "-",
+    "6.6",
+    "723"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYOERA",
+   "values": [
+    "5,403",
+    "2,574",
+    "2,829",
+    "1,247",
+    "1,238",
+    "9",
+    "5.4",
+    "1,001"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "ETORA",
+   "values": [
+    "7,576",
+    "3,622",
+    "3,954",
+    "1,761",
+    "1,761",
+    "-",
+    "8.4",
+    "897"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGANCHA",
+   "values": [
+    "4,568",
+    "2,097",
+    "2,471",
+    "1,052",
+    "1,052",
+    "-",
+    "6.0",
+    "757"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GIASAIGA",
+   "values": [
+    "4,949",
+    "2,345",
+    "2,604",
+    "1,135",
+    "1,135",
+    "-",
+    "6.0",
+    "822"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAKEGOGI",
+   "values": [
+    "4,929",
+    "2,368",
+    "2,560",
+    "1,212",
+    "1,212",
+    "-",
+    "3.3",
+    "1,472"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GESURE",
+   "values": [
+    "4,459",
+    "2,125",
+    "2,334",
+    "1,004",
+    "1,004",
+    "-",
+    "5.0",
+    "901"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "GETENGA",
+   "values": [
+    "5,178",
+    "2,458",
+    "2,720",
+    "1,154",
+    "1,154",
+    "-",
+    "5.9",
+    "873"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAGIKI",
+   "values": [
+    "1,837",
+    "889",
+    "948",
+    "471",
+    "471",
+    "-",
+    "1.8",
+    "997"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIGO",
+   "values": [
+    "3,818",
+    "1,840",
+    "1,978",
+    "978",
+    "978",
+    "-",
+    "4.7",
+    "818"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RUSINGA",
+   "values": [
+    "3,957",
+    "1,869",
+    "2,088",
+    "878",
+    "878",
+    "-",
+    "5.3",
+    "741"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "IGARE",
+   "values": [
+    "4,156",
+    "1,988",
+    "2,168",
+    "964",
+    "964",
+    "-",
+    "5.3",
+    "784"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KENYERERE",
+   "values": [
+    "4,343",
+    "2,107",
+    "2,235",
+    "999",
+    "986",
+    "13",
+    "6.1",
+    "715"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RISE",
+   "values": [
+    "4,302",
+    "1,999",
+    "2,303",
+    "973",
+    "973",
+    "-",
+    "5.6",
+    "767"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "KIONGONGI",
+   "values": [
+    "6,108",
+    "2,898",
+    "3,209",
+    "1,498",
+    "1,498",
+    "-",
+    "6.7",
+    "908"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "NYAMAGWA",
+   "values": [
+    "3,009",
+    "1,411",
+    "1,598",
+    "696",
+    "696",
+    "-",
+    "4.2",
+    "717"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  },
+  {
+   "name": "RIOBARA",
+   "values": [
+    "3,808",
+    "1,813",
+    "1,994",
+    "883",
+    "883",
+    "-",
+    "4.6",
+    "833"
+   ],
+   "status": "extracted from Volume II Table 2.4 leaf row; check against printed page"
+  }
+ ]
+}

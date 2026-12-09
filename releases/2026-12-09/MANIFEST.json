@@ -1,0 +1,37 @@
+{
+ "release": "2026-12-09",
+ "files": [
+  {
+   "file": "contracts.csv",
+   "sha256": "5447fcddcefad528047fa4521ab315852a9646ab58916be998051c531e888de1"
+  },
+  {
+   "file": "facilities-v1.csv",
+   "sha256": "ee6332132356c78373c4caef3fb08a56356ae2b750efb0e160180da98eef9549"
+  },
+  {
+   "file": "facilities-v2.csv",
+   "sha256": "a3fb0aeca6b5ca55144dda33707a41b8c277762d164878c376d26a67c47dcd34"
+  },
+  {
+   "file": "money-v1.csv",
+   "sha256": "21a8e5d363ecfedcbe78f32fa093181bcf01f520d3712ffc96192b8cb5835d3a"
+  },
+  {
+   "file": "places-v1.csv",
+   "sha256": "c7a1ad57b487ccf0b1955c3d489b3210ec86b03d4c55d9cf10a6a8d2b8ca21b7"
+  },
+  {
+   "file": "projects-v1.csv",
+   "sha256": "9027ce98d7329f836289a6c357b4c005170da7788efefcf554c656702b438a7b"
+  },
+  {
+   "file": "projects-v2.csv",
+   "sha256": "afe940cf944721dba70c8307c9cb883154fcaf8b12558db0d5b129d33d28c56a"
+  },
+  {
+   "file": "gaps.json",
+   "sha256": "23a6135fc667255ebddb8f485cc2d15c9c1c7aa0ec3e02a6d1973980675e8aad"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "generated": "2026-12-09",
+ "facilities": {
+  "total": 537,
+  "withoutCoordinates": 337,
+  "unverified": 537,
+  "neverVisited": 537,
+  "byCounty": {
+   "nyamira": 178,
+   "kisii": 159
+  }
+ },
+ "wards": {
+  "total": 65,
+  "withoutMap": 0,
+  "withoutMca": 0
+ },
+ "money": {
+  "nyamiraLatestYear": "2025/26",
+  "kisiiLatestYear": "2025/26"
+ },
+ "visits": {
+  "places": 0
+ },
+ "language": {
+  "reviewFiles": 1
+ }
+}

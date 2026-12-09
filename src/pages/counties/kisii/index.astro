@@ -7,6 +7,8 @@ import EvidenceLabel from '../../../components/EvidenceLabel.astro';
 import register from '../../../data/ward-register.json';
 import compare from '../../../data/compare.json';
 import history from '../../../data/counties/kisii/money.json';
+import health from '../../../data/counties/kisii/health.json';
+import ngcdf from '../../../data/counties/kisii/ngcdf.json';
 import { countyBySlug } from '../../../county.js';
 import { ksh, num } from '../../../lib/fmt.js';
 import MapHero from '../../../components/map/MapHero.astro';
@@ -25,6 +27,17 @@ const groups = register.constituencies
   .map((c) => ({ ...c, wards: register.wards.filter((w) => w.county === 'kisii' && w.constituency === c.name) }));
 const anchor = (s) => s.toLowerCase().split(' ').join('-');
 const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, label: 'Kisii County' }];
+// Health (KDHS 2022 fact sheet): headline indicators, then every printed indicator. A null value is not printed.
+const hs = health.sources[0];
+const hItem = (id) => health.items.find((i) => i.id === id);
+const healthHead = ['mch-skilled-birth', 'mch-vaccination', 'nut-stunted'].map(hItem).filter((i) => i && i.value != null);
+const healthRows = health.items.filter((i) => i.value != null);
+// NG-CDF: national money, shown apart from county money and never added to it. Latest year every constituency reports.
+const ngYears = [...new Set(ngcdf.allocations.map((a) => a.fy))].sort();
+const ngConst = [...new Set(ngcdf.allocations.map((a) => a.constituency))];
+const ngFy = ngYears.filter((fy) => ngConst.every((c) => ngcdf.allocations.some((a) => a.fy === fy && a.constituency === c))).at(-1);
+const ngRows = ngcdf.allocations.filter((a) => a.fy === ngFy).sort((a, b) => a.constituency.localeCompare(b.constituency));
+const ngSrc = ngcdf.sources[0];
 ---
 <Base chain={countyCrumbs.slice(0, -1)} title="About Kisii County" description="Kisii County in figures: its 45 wards and 9 constituencies, registered voters, population, and Kisii County's budget and spending, each with its source.">
   <PageHead crumbs={countyCrumbs} title="About Kisii County" lead={`${kisii.countyName} in figures: its wards, its voters, its people and its money, with a source for each.`} />
@@ -74,6 +87,40 @@ const countyCrumbs = [{ href: '/counties/', label: 'Counties' }, { href: null, l
       <p class="small muted">Figures are as printed in each year's Controller of Budget report, so some are rounded. The FY2013/14 parts add up to 4.70bn against a printed total of 4.8bn; both are kept as printed.</p>
       <p class="source"><EvidenceLabel kind="official" /> Source: Controller of Budget, County Governments Budget Implementation Review Reports, FY2013/14 to FY2025/26 (one per year).</p>
       <p><a href="/counties/kisii/money/">Kisii County's money since 2013, in charts and tables</a> · <a href="/counties/nyamira/money/#compare">See how Kisii and Nyamira compare with their neighbours</a></p>
+    </section>
+
+    <section class="stack" aria-labelledby="health">
+      <h2 id="health">Health in Kisii County</h2>
+      <div class="tiles">
+        {healthHead.map((i) => <div class="tile"><b>{i.value}{i.unit === '%' ? '%' : ` ${i.unit}`}</b><span>{i.label.replace(/ \(%\)$/, '')}</span></div>)}
+      </div>
+      <details>
+        <summary>All {healthRows.length} indicators in the fact sheet</summary>
+        <div class="table-box">
+          <table class="cards">
+            <thead><tr><th>Indicator</th><th>Kisii</th></tr></thead>
+            <tbody>
+              {healthRows.map((i) => <tr><td data-label="Indicator">{i.label}</td><td data-label="Kisii">{i.value}{i.unit === '%' ? '%' : ` ${i.unit}`}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="small muted">Survey estimates for the whole county, not counts of people. Indicators the fact sheet does not print are left out, not shown as zero.</p>
+      <p class="source"><EvidenceLabel kind="official" /> Source: <a href={hs.url} rel="noopener">{hs.publisher}, {hs.title}</a>, page 1.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="ngcdf">
+      <h2 id="ngcdf">NG-CDF allocations, {ngFy}</h2>
+      <p>The National Government Constituencies Development Fund is national money, paid to each constituency. It is shown apart from Kisii County's own money and is never added to it.</p>
+      <div class="table-box">
+        <table class="cards">
+          <thead><tr><th>Constituency</th><th>Allocation</th></tr></thead>
+          <tbody>
+            {ngRows.map((a) => <tr><td data-label="Constituency">{a.constituency}</td><td data-label="Allocation">{ksh(a.amountKsh)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="source"><EvidenceLabel kind="official" /> Source: National Government Constituencies Development Fund Board, allocation data for each constituency{ngSrc?.date ? `, read on ${ngSrc.date}` : ''}.</p>
     </section>
 
     <section class="stack" aria-labelledby="wards">

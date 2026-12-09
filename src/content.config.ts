@@ -11,6 +11,11 @@ const publication = { draft: z.boolean().default(false), publishAt: z.coerce.dat
 const md = (dir: string) => glob({ pattern: '**/*.md', base: `./src/content/${dir}` });
 
 // 1.6 Number of the week
+// Place link (decision #169): the id of a place in the place spine (src/lib/places.js), where an entry was recorded
+// or what it is about. Never on the nature-gated collections (plants, medicine, agriculture, livestock, ecology),
+// which are never mapped. scripts/content/place-links.test.js checks every id exists.
+const placeLink = { placeId: z.string().optional() };
+
 const numbers = defineCollection({ loader: md('numbers'), schema: z.object({
   week: z.coerce.date(), figure: z.string(), sentence: z.string(), explanation: z.string(),
   evidenceLabel: evidence, sources: z.array(source).min(1), radioScript: z.string(), swSummary: z.string().optional(), ...publication,
@@ -36,7 +41,7 @@ const people = defineCollection({ loader: md('people'), schema: z.object({
   photo: photo.optional(), consentOn: z.coerce.date(), swSummary: z.string().optional(), ...publication,
 }) });
 const heritage = defineCollection({ loader: md('heritage'), schema: z.object({
-  title: z.string(), place: z.string().optional(), ward: z.string().optional(),
+  title: z.string(), place: z.string().optional(), ward: z.string().optional(), ...placeLink,
   story: z.string(), sources: z.array(source).min(1), photos: z.array(photo).default([]),
   contributor: z.string().optional(), swSummary: z.string().optional(), ...publication,
 }) });
@@ -90,6 +95,7 @@ const archive = defineCollection({ loader: md('archive'), schema: z.object({
 // An entry its contributor has withdrawn is never published or exported.
 const language = defineCollection({ loader: md('language'), schema: z.object({
   term: z.string(),
+  ...placeLink,
   category: z.enum(['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'phrase', 'greeting', 'proverb', 'sentence', 'grammar', 'riddle', 'praise-name', 'kinship', 'taboo', 'song-lyric']),
   nounClass: z.string().optional(),
   translationEn: z.string(),
@@ -230,7 +236,7 @@ const songs = defineCollection({ loader: md('songs'), schema: z.object({
   instruments: z.array(z.string()).default([]),
   dance: z.string().optional(),
   performers: z.string().optional(),
-  ...knowledgeConsent, ...publication,
+  ...knowledgeConsent, ...placeLink, ...publication,
 }).refine(consentRefine, consentMsg) });
 
 // 2.6 Traditions — ceremonies, rites, customs, and social practices
@@ -245,7 +251,7 @@ const traditions = defineCollection({ loader: md('traditions'), schema: z.object
   songsPerformed: z.array(z.string()).default([]),
   foodPrepared: z.array(z.string()).default([]),
   stillPracticed: z.boolean().default(false),
-  ...knowledgeConsent, ...publication,
+  ...knowledgeConsent, ...placeLink, ...publication,
 }).refine(consentRefine, consentMsg) });
 
 // 2.7 Ecology — animals, birds, insects, fish with Ekegusii names and cultural significance
@@ -270,7 +276,7 @@ const material = defineCollection({ loader: md('material'), schema: z.object({
   method: z.string().optional(),
   use: z.string().optional(),
   stillMade: z.boolean().default(false),
-  ...knowledgeConsent, ...publication,
+  ...knowledgeConsent, ...placeLink, ...publication,
 }).refine(consentRefine, consentMsg) });
 
 // 2.9 Food and drink — dishes, preparations, preservation, brewing
@@ -282,7 +288,7 @@ const food = defineCollection({ loader: md('food'), schema: z.object({
   occasion: z.string().optional(),
   season: z.string().optional(),
   nutritional: z.string().optional(),
-  ...knowledgeConsent, ...publication,
+  ...knowledgeConsent, ...placeLink, ...publication,
 }).refine(consentRefine, consentMsg) });
 
 // 2.10 Oral history — migration, clan history, place names, cosmology
@@ -293,7 +299,7 @@ const oralHistory = defineCollection({ loader: md('oral-history'), schema: z.obj
   place: z.string().optional(),
   clan: z.string().optional(),
   translationEn: z.string().optional(),
-  ...knowledgeConsent, ...publication,
+  ...knowledgeConsent, ...placeLink, ...publication,
 }).refine(consentRefine, consentMsg) });
 
 export const collections = {

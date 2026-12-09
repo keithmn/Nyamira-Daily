@@ -168,3 +168,9 @@ Each decision is its own short record in [`docs/decisions/`](decisions/), named 
 | 161 | Parity pages: Kisii money, offices for both counties, Kisii Health and Schools, hubs | [161](decisions/161-parity-pages-kisii-money-offices-for-both-counties.md) |
 | 162 | County parity on general pages | [162](decisions/162-county-parity-on-general-pages.md) |
 | 163 | Text-share consent becomes layered (v2); v1 retired | [163](decisions/163-text-share-consent-becomes-layered-v2-v1-retired.md) |
+| 164 | Ekegusii fieldwork forms through the Kobo API, the language review queue and the source... | [164](decisions/164-ekegusii-fieldwork-forms-through-the-kobo-api-the.md) |
+| 165 | Hyman & Nyamwaro (2023) as a published-source training layer | [165](decisions/165-hyman-nyamwaro-2023-as-a-published-source-training.md) |
+| 166 | Speaking-prompt cells and the free-sentences tense and tone fields | [166](decisions/166-speaking-prompt-cells-and-the-free-sentences-tense.md) |
+| 167 | Sustaining the work: review queue, consent withdrawal, visit sync, gap report, place sp... | [167](decisions/167-sustaining-the-work-review-queue-consent-withdrawa.md) |
+| 168 | Approved coordinates are applied by a reviewed step | [168](decisions/168-approved-coordinates-are-applied-by-a-reviewed-ste.md) |
+| 169 | Coordinate review, place links, place profiles and the full verb table | [169](decisions/169-coordinate-review-place-links-place-profiles-and-t.md) |

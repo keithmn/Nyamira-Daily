@@ -57,7 +57,16 @@
     "geo:mapping-kit": "node scripts/geo/ward-mapping-kit.mjs",
     "geo:export-osm": "node scripts/geo/export-osm.mjs",
     "knowledge:sync": "node scripts/knowledge/sync-kobo.mjs",
-    "knowledge:export": "node scripts/knowledge/export-training.mjs"
+    "knowledge:export": "node scripts/knowledge/export-training.mjs",
+    "review:list": "node scripts/review/queue.mjs list",
+    "review:add": "node scripts/review/queue.mjs add",
+    "review:decide": "node scripts/review/queue.mjs decide",
+    "consent:withdraw": "node scripts/consent/withdraw.mjs",
+    "visits:sync": "node scripts/fieldwork/visit-sync.mjs",
+    "gaps": "node scripts/check/gaps.mjs",
+    "places:spine": "node scripts/places/spine.mjs",
+    "release:snapshot": "node scripts/release/snapshot.mjs",
+    "kobo:counts": "node scripts/monitor/kobo-counts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

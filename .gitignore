@@ -40,3 +40,6 @@ dist-db-export/
 review/*
 !review/README.md
 !review/.gitkeep
+
+# Kisii source PDFs: checksums in data-src/kisii/*.md, files kept outside Git (decision #27)
+data-src/kisii/audit-source/

@@ -1,0 +1,184 @@
+{
+ "note": "Prefix templates for the main clause affirmative column of Table A.1 (Hyman & Nyamwaro 2023, p.528). Transcribed from the paper text, which is an OCR-level rendering of the table: check every template against the printed table before use. SP = subject prefix, OP = object prefix, R = root, FV = final vowel (a, e, ɛ), ń = focus prefix, á = affirmative tense prefix. All four columns are encoded (main and relative clause, affirmative and negative). Empty cells are null: the paper has no relative form for imperatives, subjunctives, Should, Past23 consecutive or the infinitive.",
+ "source": "SRC-016",
+ "page": 528,
+ "checked": false,
+ "templates": [
+  {
+   "tam": "Habitual",
+   "main_clause_affirmative_template": "SP-R-a",
+   "relative_affirmative_template": "SP-á-ko-R-a",
+   "main_negative_template": "ti-SP-:-ko-R-a",
+   "relative_negative_template": "SP-tá-ko-R-a"
+  },
+  {
+   "tam": "Present",
+   "main_clause_affirmative_template": "SP-:-ko-R-a",
+   "relative_affirmative_template": "SP-á-ko-R-a",
+   "main_negative_template": "ti-SP-rí-ko-R-a",
+   "relative_negative_template": "SP-a-táá-ko-R-a"
+  },
+  {
+   "tam": "Progressive",
+   "main_clause_affirmative_template": "ń-ko-R-a SP-ré",
+   "relative_affirmative_template": "SP-á-ko-R-a",
+   "main_negative_template": "ti-SP-rí-ko-R-a",
+   "relative_negative_template": "SP-tá-rí-ko-R-a"
+  },
+  {
+   "tam": "Perfect",
+   "main_clause_affirmative_template": "SP-a-R-ire",
+   "relative_affirmative_template": "SP-a-R-ire",
+   "main_negative_template": "ti-SP-ráa-R-a",
+   "relative_negative_template": "SP-tá-ráa-R-a"
+  },
+  {
+   "tam": "Past1",
+   "main_clause_affirmative_template": "SP-á-R-a",
+   "relative_affirmative_template": "SP-á-R-a",
+   "main_negative_template": "ti-SP-R-etí",
+   "relative_negative_template": "SP-tá-á-R-a"
+  },
+  {
+   "tam": "Past2",
+   "main_clause_affirmative_template": "SP-á-R-ete",
+   "relative_affirmative_template": "SP-á-R-ete",
+   "main_negative_template": "ti-SP-á-R-ete",
+   "relative_negative_template": "SP-tá-á-R-ete"
+  },
+  {
+   "tam": "Past3",
+   "main_clause_affirmative_template": "ń-SP-a-R-a",
+   "relative_affirmative_template": "SP-a-R-a",
+   "main_negative_template": "ti-SP-a-R-ete",
+   "relative_negative_template": "SP-tá-a-R-a"
+  },
+  {
+   "tam": "Past4",
+   "main_clause_affirmative_template": "ń-SP-a-R-ete",
+   "relative_affirmative_template": "SP-a-R-ete",
+   "main_negative_template": "ti-SP-a-R-ete",
+   "relative_negative_template": "SP-tá-a-R-ete"
+  },
+  {
+   "tam": "Generic",
+   "main_clause_affirmative_template": "ń-SP-R-ete",
+   "relative_affirmative_template": "SP-R-ete",
+   "main_negative_template": "ti-SP-R-etí",
+   "relative_negative_template": "SP-tá-R-etí"
+  },
+  {
+   "tam": "Perfect 'since'",
+   "main_clause_affirmative_template": "SP-á-ka-R-ete",
+   "relative_affirmative_template": null,
+   "main_negative_template": "SP-táá-ka-R-ete",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Perfect Inverse",
+   "main_clause_affirmative_template": "SP-R-ire",
+   "relative_affirmative_template": "SP-R-ire",
+   "main_negative_template": "ti-SP-R-iri",
+   "relative_negative_template": "SP-tá-R-iri"
+  },
+  {
+   "tam": "Past12 Inverse",
+   "main_clause_affirmative_template": "SP-á-R-ire",
+   "relative_affirmative_template": "SP-á-R-ire",
+   "main_negative_template": "ti-SP-á-R-ire",
+   "relative_negative_template": "SP-tá-á-R-ire"
+  },
+  {
+   "tam": "Past234 Inverse",
+   "main_clause_affirmative_template": "SP-a-R-ire",
+   "relative_affirmative_template": "SP-a-R-ire",
+   "main_negative_template": "ti-SP-a-R-ire",
+   "relative_negative_template": "SP-tá-a-R-ire"
+  },
+  {
+   "tam": "Future1=Prog",
+   "main_clause_affirmative_template": "ń-ko-R-a SP-ré",
+   "relative_affirmative_template": "SP-á-ko-R-a",
+   "main_negative_template": "ti-SP-rí-ko-R-a",
+   "relative_negative_template": "SP-tá-rí-ko-R-a"
+  },
+  {
+   "tam": "Future234",
+   "main_clause_affirmative_template": "ń-SP-ché SP-R-ɛ́",
+   "relative_affirmative_template": "SP-:-ko-cha ko-R",
+   "main_negative_template": "ti-SP-ko-cha ko-R",
+   "relative_negative_template": "SP-tá-rí-ko-cha ko-R-a"
+  },
+  {
+   "tam": "Imperative",
+   "main_clause_affirmative_template": "R-a",
+   "relative_affirmative_template": null,
+   "main_negative_template": "tó-o-R-a",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Imperative +Object prefix",
+   "main_clause_affirmative_template": "OP-R-ɛ",
+   "relative_affirmative_template": null,
+   "main_negative_template": "tó-o-OP-R-a",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Subjunctive",
+   "main_clause_affirmative_template": "SP-R-ɛ",
+   "relative_affirmative_template": null,
+   "main_negative_template": "ti-SP-:-R-a",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Subjunctive +Object prefix",
+   "main_clause_affirmative_template": "SP-OP-R-ɛ",
+   "relative_affirmative_template": null,
+   "main_negative_template": "ti-SP-OP-R-ɛ",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Should",
+   "main_clause_affirmative_template": "SP-á-R-a",
+   "relative_affirmative_template": null,
+   "main_negative_template": "ti-SP-:-R-a",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Past23 consecutive",
+   "main_clause_affirmative_template": "SP-ka-R-a",
+   "relative_affirmative_template": null,
+   "main_negative_template": "ti-SP-R-etí",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  },
+  {
+   "tam": "Dubitative present",
+   "main_clause_affirmative_template": "ń-SP-R-e",
+   "relative_affirmative_template": "SP-ráa-R-e",
+   "main_negative_template": "ń-SP-:-kó-R-a",
+   "relative_negative_template": "SP-tá-a-R-e"
+  },
+  {
+   "tam": "Dubitative perfect",
+   "main_clause_affirmative_template": "ń-SP-ka-R-ete",
+   "relative_affirmative_template": "SP-ka-R-ete",
+   "main_negative_template": "n-SP-ka-R-etí",
+   "relative_negative_template": "SP-tá-ka-R-eti"
+  },
+  {
+   "tam": "Infinitive",
+   "main_clause_affirmative_template": "ko-R-a",
+   "relative_affirmative_template": null,
+   "main_negative_template": "ko-tá-R-a",
+   "relative_negative_template": null,
+   "column_note": "Row has fewer than four cells; the column each sits in was read from the table image, not the text. Check against the printed table."
+  }
+ ]
+}
