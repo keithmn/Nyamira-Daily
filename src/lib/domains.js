@@ -65,7 +65,7 @@ export const dataFileDomains = {
   // 1 language
   'language-meta': 'language', 'living/progress': 'language', dictionary: 'language',
   // 2 people and culture
-  'people-tree': 'people-culture',
+  'people-tree': 'people-culture', 'place-profiles': 'people-culture',
   // 4 governance and public services
   'ward-register': 'governance', wards: 'governance', facilities: 'governance', 'facility-observations': 'governance',
   health: 'governance', schools: 'governance', roads: 'governance', 'road-conditions': 'governance',

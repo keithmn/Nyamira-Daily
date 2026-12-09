@@ -16,6 +16,7 @@ const reviewedObservations = validateFacilityObservations(observationRecords, [.
 
 import PlaceSummary from '../PlaceSummary.astro';
 import PlaceHero from './PlaceHero.astro';
+import PlaceProfile from './PlaceProfile.astro';
 import { heroOf } from '../../lib/place-photos.js';
 import { placeById } from '../../lib/places.js';
 // A facility's page (decision #110): rendered by src/pages/counties/places/[id].astro for its place id.
@@ -124,6 +125,8 @@ const facilityHistory = observationsForFacility(reviewedObservations, facility.i
         </table>
       </div>
     </details>
+
+    <PlaceProfile id={facility.id.toLowerCase()} />
 
     <p class="small"><a href={wardServiceUrl}>Back to listed services in {ward.name} Ward</a></p>
   </div>

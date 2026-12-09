@@ -1,0 +1,28 @@
+---
+// Place profile sections (decision #142). Shows reviewed items with their source, date and evidence label; a section
+// without items says so plainly, never shows an estimate.
+import EvidenceLabel from '../EvidenceLabel.astro';
+import { profileFor } from '../../lib/place-profiles.js';
+interface Props { id: string }
+const sections = profileFor(Astro.props.id);
+const filled = sections.filter((s) => s.items.length).length;
+---
+<section class="stack" aria-labelledby="place-profile-heading">
+  <h2 id="place-profile-heading">About this place</h2>
+  {filled === 0 && <p class="muted">No history, people or community information has been collected and checked for this place yet. <a href="/about/contact/">Tell us what you know</a>, with a source.</p>}
+  {sections.map((s) => (
+    <details open={s.items.length > 0}>
+      <summary>{s.title}{s.items.length ? ` (${s.items.length})` : ': not yet collected'}</summary>
+      {s.items.length > 0 && (
+        <ul class="stack">
+          {s.items.map((it) => (
+            <li>
+              <p>{it.text}</p>
+              <p class="source"><EvidenceLabel kind={it.evidence} /> Source: {it.sourceUrl ? <a href={it.sourceUrl} rel="noopener">{it.source}</a> : it.source}, {it.date}.</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
+  ))}
+</section>

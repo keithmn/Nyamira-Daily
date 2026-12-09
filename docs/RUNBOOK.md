@@ -27,6 +27,12 @@ person decides, and the decision is recorded.
 3. Run `npm run visits:sync`. The visit becomes a dated event and joins the review queue.
 4. A reviewer decides it: `npm run review:decide -- place-visit:<id> accepted <initials> "<note>"`.
 
+## Reviewing facility coordinates
+
+1. `node scripts/geo/review-coordinates.mjs sheet` writes `data-src/geo-candidates/review-sheet.md` with a map link for each candidate.
+2. Check each pin sits on the facility. Approve: `node scripts/geo/review-coordinates.mjs approve <id> --as <your id>` (add `--force` for one outside its ward). Reject: `... reject <id> --as <your id> "<reason>"`.
+3. `node scripts/geo/apply-coordinates.mjs` (dry run), then `--apply`.
+
 ## Reviewing a decision
 
 - `npm run review:list` shows every open item by kind.

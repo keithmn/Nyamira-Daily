@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const APPLY = process.argv.includes('--apply');
 const cands = JSON.parse(readFileSync(root + 'data-src/geo-candidates/facility-coordinates.json', 'utf8')).records;
-const approved = cands.filter((r) => r.approved === true && r.candidate && r.inWardBoundary);
+const approved = cands.filter((r) => r.approved === true && r.candidate && (r.inWardBoundary || r.approvedOutsideWard === true));
 const files = { nyamira: root + 'src/data/facilities.json', kisii: root + 'src/data/counties/kisii/facilities.json' };
 const sets = Object.fromEntries(Object.entries(files).map(([k, f]) => [k, JSON.parse(readFileSync(f, 'utf8'))]));
 let n = 0;
