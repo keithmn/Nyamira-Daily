@@ -22,13 +22,16 @@ test('the loader reads the four Kisii files, and each has the same top-level key
   }
 });
 
-test('empty Kisii files are valid: no Kisii ward lines, NG-CDF, contracts or audit rows, and Nyamira rows are unchanged', () => {
+test('Kisii files load as Kisii rows only: NG-CDF allocations are Kisii and national, other Kisii tables are still empty', () => {
   const { tables } = buildRows(readSiteData());
   const fromKisii = (r) => String(r.origin_file).startsWith('src/data/counties/kisii/') && !/money|facilities|census/.test(r.origin_file);
-  for (const t of ['budget_line', 'ngcdf_allocation', 'ngcdf_project', 'contract', 'audit_finding', 'audit_opinion']) {
+  for (const t of ['budget_line', 'ngcdf_project', 'contract', 'audit_finding', 'audit_opinion']) {
     assert.equal(tables[t].filter(fromKisii).length, 0, t);
   }
-  assert.ok(tables.ngcdf_allocation.every((r) => r.county_id === 'nyamira'));
+  const kisiiNg = tables.ngcdf_allocation.filter(fromKisii);
+  assert.ok(kisiiNg.length > 0, 'Kisii NG-CDF allocations are loaded');
+  for (const r of kisiiNg) assert.equal(r.county_id, 'kisii', r.id);
+  assert.ok(tables.ngcdf_allocation.filter((r) => !fromKisii(r)).every((r) => r.county_id === 'nyamira'));
 });
 
 function withSyntheticKisii() {
@@ -65,7 +68,7 @@ test('a synthetic reviewed Kisii batch reaches the civic rows as Kisii rows only
   assert.equal(k('budget_line')[0].ward_id, 'bomariba');
   assert.ok(tables.source_document.some((d) => d.id === 'kisii-k-pbb') && tables.source_document.some((d) => d.id === 'ngcdf-kisii-k-ng') && tables.source_document.some((d) => d.id === 'oag-kisii-k-au'));
   // The Nyamira rows are the same as before.
-  assert.equal(tables.ngcdf_allocation.filter((r) => r.county_id === 'nyamira').length, buildRows(readSiteData()).tables.ngcdf_allocation.length);
+  assert.equal(tables.ngcdf_allocation.filter((r) => r.county_id === 'nyamira').length, buildRows(readSiteData()).tables.ngcdf_allocation.filter((r) => r.county_id === 'nyamira').length);
 });
 
 test('the Kisii ward lines export back exactly as the site file reads them', () => {
@@ -94,9 +97,9 @@ test('episode sheet for Kisii produces rows from the synthetic batch, labels NG-
   assert.ok(!both.rows.some((r) => /total of/i.test(r.label)), 'no cross-county totals');
 });
 
-test('with empty Kisii files the Kisii NG-CDF sheet says Not yet collected', () => {
+test('the Kisii NG-CDF sheet has rows, each labelled national money, and never Nyamira rows', () => {
   const { tables } = buildRows(readSiteData());
   const r = buildEpisodeSheet(tables, { topic: 'ngcdf', county: 'kisii' }, { siteData: readSiteData() });
-  assert.equal(r.rows.length, 0);
-  assert.ok(r.checks.some((c) => /NO DATA Kisii/.test(c) && /Not yet collected/.test(c)));
+  assert.ok(r.rows.length > 0);
+  for (const x of r.rows) assert.match(x.label, /National money \(NG-CDF\), not county money/, x.id);
 });

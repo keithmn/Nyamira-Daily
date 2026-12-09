@@ -1,0 +1,244 @@
+{
+ "checked": "2026-12-09",
+ "sources": [
+  {
+   "id": "KDHS-2022-FS-KISII",
+   "title": "2022 Kenya DHS Factsheet - Kisii",
+   "publisher": "KNBS and ICF",
+   "url": "https://www.knbs.or.ke/wp-content/uploads/2023/08/Kenya-Demographic-and-Health-Survey-2022-Factsheet-Kisii.pdf",
+   "sha256": "8dda4736125ff94ddec96f001942b07d109d79b39ea29d30cff8210a696e9546",
+   "pageNote": "Fact sheet page 1 (Kisii column; Kenya column where printed)."
+  }
+ ],
+ "items": [
+  {
+   "id": "hh-water-basic",
+   "label": "Household population with at least basic drinking water (%)",
+   "value": 44,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "hh-sanitation-basic",
+   "label": "Household population with at least basic sanitation (%)",
+   "value": 29,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "hh-clean-fuel",
+   "label": "Household population relying on clean fuels for cooking, heating and lighting (%)",
+   "value": 10,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "fp-tfr",
+   "label": "Total fertility rate (children per woman)",
+   "value": 3,
+   "kenya": null,
+   "unit": "children",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "fp-teen-pregnancy",
+   "label": "Teenage pregnancy, age 15-19 who have ever been pregnant (%)",
+   "value": 14,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "fp-modern-use",
+   "label": "Use of modern family planning, married women 15-49 (%)",
+   "value": 64,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "fp-unmet-need",
+   "label": "Unmet need for family planning, married women 15-49 (%)",
+   "value": 15,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-skilled-birth",
+   "label": "Births delivered by a skilled provider (%)",
+   "value": 94,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-anc4",
+   "label": "Women 15-49 with a live birth and 4+ antenatal visits (%)",
+   "value": 63,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-vaccination",
+   "label": "Children 12-23 months fully vaccinated, basic antigens (%)",
+   "value": 90,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-neonatal",
+   "label": "Neonatal mortality (deaths per 1,000 live births)",
+   "value": 21,
+   "kenya": null,
+   "unit": "per 1,000",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-infant",
+   "label": "Infant mortality (deaths per 1,000 live births)",
+   "value": 24,
+   "kenya": null,
+   "unit": "per 1,000",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "mch-under5",
+   "label": "Under-5 mortality (deaths per 1,000 live births)",
+   "value": 40,
+   "kenya": null,
+   "unit": "per 1,000",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "nut-stunted",
+   "label": "Children under 5 stunted (%)",
+   "value": 16,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "nut-wasted",
+   "label": "Children under 5 wasted (%)",
+   "value": 3,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "nut-underweight",
+   "label": "Children under 5 underweight (%)",
+   "value": 8,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "nut-overweight",
+   "label": "Children under 5 overweight (%)",
+   "value": 6,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "malaria-itn-access",
+   "label": "Household population with access to an insecticide-treated net (%)",
+   "value": 79,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "malaria-itn-use",
+   "label": "Household population who slept under an ITN the night before the survey (%)",
+   "value": 71,
+   "kenya": 43,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "gbv-physical-ever",
+   "label": "Women 15-49 ever experienced physical violence since age 15 (%)",
+   "value": 36,
+   "kenya": 34,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "gbv-physical-12m",
+   "label": "Women 15-49 experienced physical violence in the last 12 months (%)",
+   "value": 20,
+   "kenya": 16,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "gbv-sexual-ever",
+   "label": "Women 15-49 ever experienced sexual violence (%)",
+   "value": 16,
+   "kenya": 13,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "gbv-sexual-12m",
+   "label": "Women 15-49 experienced sexual violence in the last 12 months (%)",
+   "value": 10,
+   "kenya": 7,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1"
+  },
+  {
+   "id": "malaria-sp-ipt",
+   "label": "Women 15-49 with 3+ doses of SP/Fansidar in pregnancy (%)",
+   "value": null,
+   "kenya": null,
+   "unit": "%",
+   "source": "KDHS-2022-FS-KISII",
+   "page": "fact sheet p.1",
+   "reason": "The sheet prints a figure (11) against a note that Kisii does not implement this programme; the figure is not used until the column is confirmed."
+  },
+  {
+   "id": "opd-visits",
+   "label": "Outpatient (OPD) visits",
+   "value": null,
+   "reason": "Not in any public document we have checked (KHIS login only), as for Nyamira."
+  },
+  {
+   "id": "facility-level-coverage",
+   "label": "Facility-level immunisation, ANC or delivery figures",
+   "value": null,
+   "reason": "Not published by county in the sources checked."
+  }
+ ]
+}

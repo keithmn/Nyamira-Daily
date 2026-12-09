@@ -34,7 +34,7 @@ export const VERIFICATION_LABEL = {
 const MEASURE_LABEL = {
   total_budget: 'Total budget', total_expenditure: 'Total spending', development_expenditure: 'Development spending',
   recurrent_expenditure: 'Recurrent spending', own_source_revenue_target: 'Own-source revenue target', own_source_revenue: 'Own-source revenue raised',
-  equitable_share: 'Equitable share', pending_bills: 'Pending bills', compensation: 'Compensation of employees', operations: 'Operations and maintenance',
+  equitable_share: 'Equitable share', equitable_share_allocated: 'Equitable share allocated', equitable_share_received: 'Equitable share received', pending_bills: 'Pending bills', compensation: 'Compensation of employees', operations: 'Operations and maintenance',
   recurrent: 'Recurrent budget', development: 'Development budget', total: 'Total budget', budgeted: 'Budgeted', spent: 'Spent', contract: 'Contract sum',
 };
 

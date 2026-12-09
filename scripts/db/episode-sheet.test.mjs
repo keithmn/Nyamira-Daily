@@ -101,8 +101,8 @@ test('NG-CDF rows are labelled national money; Kisii NG-CDF says it is not colle
   assert.match(c.rows.find((x) => x.id === 'contract:C-test').label, /^National money \(NG-CDF\)/);
   assert.ok(c.rows.filter((x) => x.id.startsWith('contract:')).every((x) => /^(County money|National money)/.test(x.label)));
   const kisii = buildEpisodeSheet(base, { topic: 'ngcdf', constituency: 'Bonchari' });
-  assert.equal(kisii.rows.length, 0);
-  assert.ok(kisii.checks.some((x) => /NO DATA Kisii.*not been collected yet/.test(x)));
+  assert.ok(kisii.rows.length > 0);
+  for (const x of kisii.rows) assert.match(x.label, /National money \(NG-CDF\), not county money/, x.id);
   assert.match(sourcesMarkdown(r), /national money, shown apart from county money/);
 });
 
