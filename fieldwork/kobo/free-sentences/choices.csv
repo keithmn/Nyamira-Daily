@@ -25,3 +25,35 @@ register,talking_to_children,As when talking to children
 confidence,sure,Sure
 confidence,fairly_sure,Fairly sure
 confidence,not_sure,Not sure
+
+tam,tam_01,"Habitual"
+tam,tam_02,"Present"
+tam,tam_03,"Progressive"
+tam,tam_04,"Perfect"
+tam,tam_05,"Past1 (today)"
+tam,tam_06,"Past2 (yesterday)"
+tam,tam_07,"Past3 (a few days ago)"
+tam,tam_08,"Past4 (long ago)"
+tam,tam_09,"Generic (a general truth)"
+tam,tam_10,"Perfect 'since'"
+tam,tam_11,"Perfect inverse"
+tam,tam_12,"Past12 inverse"
+tam,tam_13,"Past234 inverse"
+tam,tam_14,"Future1 / progressive"
+tam,tam_15,"Future234"
+tam,tam_16,"Imperative"
+tam,tam_17,"Imperative with object"
+tam,tam_18,"Subjunctive"
+tam,tam_19,"Subjunctive with object"
+tam,tam_20,"Should"
+tam,tam_21,"Past23 consecutive"
+tam,tam_22,"Dubitative present"
+tam,tam_23,"Dubitative perfect"
+tam,tam_24,"Infinitive"
+tam,tam_25,"Not sure"
+polarity,affirmative,Affirmative
+polarity,negative,Negative
+polarity,unsure,Not sure
+clause,main,Main clause
+clause,relative,Relative clause (who / which ...)
+clause,unsure,Not sure

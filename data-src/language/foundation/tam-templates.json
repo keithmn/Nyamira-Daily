@@ -1,0 +1,104 @@
+{
+ "note": "Prefix templates for the main clause affirmative column of Table A.1 (Hyman & Nyamwaro 2023, p.528). Transcribed from the paper text, which is an OCR-level rendering of the table: check every template against the printed table before use. SP = subject prefix, OP = object prefix, R = root, FV = final vowel (a, e, ɛ), ń = focus prefix, á = affirmative tense prefix. Not all cells are filled in the paper; the relative and negative columns are not yet encoded.",
+ "source": "SRC-016",
+ "page": 528,
+ "checked": false,
+ "templates": [
+  {
+   "tam": "Habitual",
+   "main_clause_affirmative_template": "SP-R-a"
+  },
+  {
+   "tam": "Present",
+   "main_clause_affirmative_template": "SP-:-ko-R-a"
+  },
+  {
+   "tam": "Progressive",
+   "main_clause_affirmative_template": "ń-ko-R-a SP-ré"
+  },
+  {
+   "tam": "Perfect",
+   "main_clause_affirmative_template": "SP-a-R-ire"
+  },
+  {
+   "tam": "Past1",
+   "main_clause_affirmative_template": "SP-á-R-a"
+  },
+  {
+   "tam": "Past2",
+   "main_clause_affirmative_template": "SP-á-R-ete"
+  },
+  {
+   "tam": "Past3",
+   "main_clause_affirmative_template": "ń-SP-a-R-a"
+  },
+  {
+   "tam": "Past4",
+   "main_clause_affirmative_template": "ń-SP-a-R-ete"
+  },
+  {
+   "tam": "Generic",
+   "main_clause_affirmative_template": "ń-SP-R-ete"
+  },
+  {
+   "tam": "Perfect 'since'",
+   "main_clause_affirmative_template": "SP-á-ka-R-ete"
+  },
+  {
+   "tam": "Perfect Inverse",
+   "main_clause_affirmative_template": "SP-R-ire"
+  },
+  {
+   "tam": "Past12 Inverse",
+   "main_clause_affirmative_template": "SP-á-R-ire"
+  },
+  {
+   "tam": "Past234 Inverse",
+   "main_clause_affirmative_template": "SP-a-R-ire"
+  },
+  {
+   "tam": "Future1=Prog",
+   "main_clause_affirmative_template": "ń-ko-R-a SP-ré"
+  },
+  {
+   "tam": "Future234",
+   "main_clause_affirmative_template": "ń-SP-ché SP-R-ɛ́"
+  },
+  {
+   "tam": "Imperative",
+   "main_clause_affirmative_template": "R-a"
+  },
+  {
+   "tam": "Imperative +Object prefix",
+   "main_clause_affirmative_template": "OP-R-ɛ"
+  },
+  {
+   "tam": "Subjunctive",
+   "main_clause_affirmative_template": "SP-R-ɛ"
+  },
+  {
+   "tam": "Subjunctive +Object prefix",
+   "main_clause_affirmative_template": "SP-OP-R-ɛ"
+  },
+  {
+   "tam": "Should",
+   "main_clause_affirmative_template": "SP-á-R-a"
+  },
+  {
+   "tam": "Past23 consecutive",
+   "main_clause_affirmative_template": "SP-ka-R-a"
+  },
+  {
+   "tam": "Dubitative present",
+   "main_clause_affirmative_template": "ń-SP-R-e"
+  },
+  {
+   "tam": "Dubitative perfect",
+   "main_clause_affirmative_template": "ń-SP-ka-R-ete"
+  },
+  {
+   "tam": "Infinitive",
+   "main_clause_affirmative_template": "ko-R-a"
+  }
+ ]
+}
