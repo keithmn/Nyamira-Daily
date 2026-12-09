@@ -1,4 +1,4 @@
-// Upload built XLSForms to KoboToolbox as new assets and deploy them (decision #137).
+// Upload built XLSForms to KoboToolbox as new assets and deploy them (decision #164).
 // Dry run by default: lists what would be created. Pass --deploy to create and deploy.
 //   node scripts/fieldwork/deploy-forms.mjs free-sentences translate-prompt text-share
 //   node scripts/fieldwork/deploy-forms.mjs free-sentences --deploy

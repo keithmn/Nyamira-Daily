@@ -1,4 +1,4 @@
-// Update an existing KoboToolbox form from its CSV source and redeploy it (decision #139).
+// Update an existing KoboToolbox form from its CSV source and redeploy it (decision #166).
 // Refuses if the form already has submissions, so field data is never changed under a live form.
 //   node scripts/fieldwork/update-form.mjs free-sentences            # check only
 //   node scripts/fieldwork/update-form.mjs free-sentences --deploy   # update and redeploy

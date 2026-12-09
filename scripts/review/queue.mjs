@@ -1,4 +1,4 @@
-// One review queue for everything that needs a person's decision (decision #140).
+// One review queue for everything that needs a person's decision (decision #167).
 // Items come from three places: speaker submissions pulled into data-src/language/review/, field visits added to
 // data-src/review/items.json, and anything added by hand with `add`. Nothing here publishes; a decision only records
 // who decided and when. Items never carry names, phone numbers or photos.

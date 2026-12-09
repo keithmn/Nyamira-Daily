@@ -1,4 +1,4 @@
-// Apply reviewed coordinates to facility records (decision #141). Only candidates a reviewer has marked
+// Apply reviewed coordinates to facility records (decision #168). Only candidates a reviewer has marked
 // "approved": true in data-src/geo-candidates/facility-coordinates.json are written, and each write records who
 // approved it and the source. Nothing is applied automatically.
 //   node scripts/geo/apply-coordinates.mjs            dry run: lists what would change

@@ -1,4 +1,4 @@
-// Review candidate facility coordinates (decision #142). Lists each candidate with a map link and records the
+// Review candidate facility coordinates (decision #169). Lists each candidate with a map link and records the
 // reviewer's decision in data-src/geo-candidates/facility-coordinates.json. Approving does not change the facility
 // files: scripts/geo/apply-coordinates.mjs writes approved, in-ward candidates afterwards.
 //   node scripts/geo/review-coordinates.mjs                       list candidates waiting for a decision

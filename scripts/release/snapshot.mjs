@@ -1,4 +1,4 @@
-// Versioned snapshot of the public open-data files (decision #140). Copies public/files and the data-src gap report
+// Versioned snapshot of the public open-data files (decision #167). Copies public/files and the data-src gap report
 // into releases/<date>/ with a sha256 manifest, so a published number can always be cited by release.
 //   node scripts/release/snapshot.mjs
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from 'node:fs';

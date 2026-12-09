@@ -1,4 +1,4 @@
-// Pull Ekegusii submissions from KoboToolbox into a review queue (decision #137). Nothing here publishes anything:
+// Pull Ekegusii submissions from KoboToolbox into a review queue (decision #164). Nothing here publishes anything:
 // the queue is data-src/language/review/<form>.json, and entries reach the site only after a fluent reviewer and a
 // linguist approve them in the content collection (docs/LANGUAGE_ENTRIES.md).
 //   node scripts/language/sync-kobo.mjs                 # every form with a KOBO_<FORM> id in .env.local

@@ -1,4 +1,4 @@
-// Apply a withdrawal of consent everywhere in the repository (decision #140).
+// Apply a withdrawal of consent everywhere in the repository (decision #167).
 // A contributor is identified only by their contributor code (GU-xxxx). The script removes that code's submissions
 // from the language review files and marks matching language content withdrawn, then writes one log line with the
 // code, the date and the counts. It never writes a name, phone number or the withdrawn text.

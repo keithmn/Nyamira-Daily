@@ -1,0 +1,7 @@
+# Decision 127: Seven folds: fewer pages, grouped by what the reader is looking for
+
+**Decision.** **Seven folds: fewer pages, grouped by what the reader is looking for** (16 Nov 2026, owner approved all seven). (1) The county's own pages (About Nyamira County, How it is governed, Who holds each seat, Glossary) move from About to **Places**, in a group called "The county". (2) Places gains a "By sector" group: Health, Education, Farming. (3) **Roads** is a part of the county map page (`/map/#roads`), no longer its own page. (4) Watch becomes **Stories**: one list of videos, explainers and numbers of the week, with a search box and type filters; the separate explainers list is gone (each explainer keeps its page). (5) The budget calendar is a part of Budget 2025/26 (`#key-dates`) and the fees list is a part of Where it comes from (`#fees`). (6) Contact is **Tell us** (`/about/contact/`): four choices (a place you have seen, a clinic visit, a story or record for the archive, a tip or correction) and then the message form. (7) **Rules and legal** (`/about/rules/`) is one page: how we work, evidence labels, corrections, right of reply, terms, privacy. The folded content lives in `src/components/folded/`. Every old address redirects (`redirects.json`); a redirect cannot carry a `#part` from an old link. About now has one group: Tell us, Careers, Partner with us, Rules and legal.
+
+**Why.** One place for each kind of question, and less to explain in the menus.
+
+[Back to the decisions index](../DECISIONS.md)

@@ -1,0 +1,7 @@
+# Decision 106: How the county registry reads Nyamira's documents
+
+**Decision.** **How the county registry reads Nyamira's documents** (4 Nov 2026, Claude Code, for the owner to review; applies #105). Vote codes follow Tables 9, 11 and 12 of the Programme Based Budget, which give Keroka Municipality 5280 and the Disability Board 5282; Table 17, which `budget-sectors.json` followed, swaps them. Programmes are numbered in printed order, because Table 9's codes repeat and some carry another vote's ending; each row records whether its programme came from a printed code or from the layout, and the 22 layout rows wait for a person. Programme totals are not stored: only printed rows are figures, and pages add them up. The FY2025/26 budget stays at the estimates stage, because its columns say "Printed Estimates" and the scanned copy's cover letter cites s.135 (supplementary budgets). `money.json`'s equitable share is filed year by year as allocated or received, as each report's wording says. History figures found on their page in the stored report record the check and keep the label `official`.
+
+**Why.** The documents disagree with themselves in places, and each choice follows the reading that the most tables, or the document's own arithmetic, support. A figure that mixes two measures, or a stage the document does not state, would mislead readers.
+
+[Back to the decisions index](../DECISIONS.md)

@@ -1,4 +1,4 @@
-// Create KoboToolbox forms directly from their definitions (decision #137), instead of uploading .xlsx files.
+// Create KoboToolbox forms directly from their definitions (decision #164), instead of uploading .xlsx files.
 // The definition is the same rows build-forms.mjs writes into the spreadsheet, so the two cannot disagree.
 //   node scripts/fieldwork/create-forms.mjs free-sentences                 # create a draft and check it
 //   node scripts/fieldwork/create-forms.mjs free-sentences --deploy        # also deploy it

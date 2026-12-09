@@ -11,7 +11,7 @@ const publication = { draft: z.boolean().default(false), publishAt: z.coerce.dat
 const md = (dir: string) => glob({ pattern: '**/*.md', base: `./src/content/${dir}` });
 
 // 1.6 Number of the week
-// Place link (decision #142): the id of a place in the place spine (src/lib/places.js), where an entry was recorded
+// Place link (decision #169): the id of a place in the place spine (src/lib/places.js), where an entry was recorded
 // or what it is about. Never on the nature-gated collections (plants, medicine, agriculture, livestock, ecology),
 // which are never mapped. scripts/content/place-links.test.js checks every id exists.
 const placeLink = { placeId: z.string().optional() };

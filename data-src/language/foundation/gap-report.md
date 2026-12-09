@@ -46,7 +46,7 @@ A prompt is a **cell**: root × TAM × clause × polarity × object prefix.
    candidate, not a standard).
 5. Recruit speakers from a second dialect area, and record the dialect for every entry.
 
-## Status after the fix pass (9 Dec 2026, decision #139)
+## Status after the fix pass (9 Dec 2026, decision #166)
 
 | # | Gap | Status |
 |---|---|---|

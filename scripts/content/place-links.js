@@ -1,4 +1,4 @@
-// Read the placeId of every content entry that may link to a place (decision #142). Shared by the test and the spine.
+// Read the placeId of every content entry that may link to a place (decision #169). Shared by the test and the spine.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

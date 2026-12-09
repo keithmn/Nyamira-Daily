@@ -1,4 +1,4 @@
-// Turn the English word bank into the prompts.csv the translate-prompt form reads (decision #137).
+// Turn the English word bank into the prompts.csv the translate-prompt form reads (decision #164).
 // Batches of 30 prompts, three parts of 10 (the form's batch and part numbers). Swahili is left blank until a
 // Kenyan Swahili editor fills it: the form then shows the English alone, never a machine translation.
 //   node scripts/language/build-prompts.mjs            writes data-src/language/prompts.csv

@@ -1,4 +1,4 @@
-// The place spine (decision #140): one record per place with its ward, county, coordinate status, visits and linked
+// The place spine (decision #167): one record per place with its ward, county, coordinate status, visits and linked
 // entries. Language and knowledge entries link to the same place id when they are added.
 //   node scripts/places/spine.mjs         writes data-src/places/spine.json
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';

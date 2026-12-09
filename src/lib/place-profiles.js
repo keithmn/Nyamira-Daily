@@ -1,4 +1,4 @@
-// Place profiles (decision #142): reviewed sections about a place, read from src/data/place-profiles.json.
+// Place profiles (decision #169): reviewed sections about a place, read from src/data/place-profiles.json.
 import data from '../data/place-profiles.json' with { type: 'json' };
 
 export const SECTIONS = [

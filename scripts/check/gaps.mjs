@@ -1,4 +1,4 @@
-// Gap report (decision #140): what is missing or unverified, by place and dataset, in one generated file.
+// Gap report (decision #167): what is missing or unverified, by place and dataset, in one generated file.
 //   node scripts/check/gaps.mjs         writes data-src/gaps.json and prints a summary
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

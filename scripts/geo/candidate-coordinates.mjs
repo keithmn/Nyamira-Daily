@@ -1,4 +1,4 @@
-// Candidate coordinates for facilities that have none (decision #137). Searches OpenStreetMap's free geocoder
+// Candidate coordinates for facilities that have none (decision #164). Searches OpenStreetMap's free geocoder
 // (Nominatim) by name, ward and county, and keeps a result only as a CANDIDATE for review. It never writes
 // src/data: a reviewer applies candidates to facilities.json after checking each one.
 //   node scripts/geo/candidate-coordinates.mjs            writes data-src/geo-candidates/facility-coordinates.json

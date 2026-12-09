@@ -1,4 +1,4 @@
-// Build speaking-prompt cells from the paper's TAM list (decision #139). A cell is one TAM × one verb, shown to a
+// Build speaking-prompt cells from the paper's TAM list (decision #166). A cell is one TAM × one verb, shown to a
 // speaker as a full English sentence, so the speaker must give a finite Ekegusii form, not an infinitive.
 // Inputs: data-src/language/published/hyman-nyamwaro-2023.json (the 24 TAMs, Table A.1) and the English frames here.
 // Outputs: data-src/language/foundation/cells.json (for review) and data-src/language/prompts.csv (for the form).

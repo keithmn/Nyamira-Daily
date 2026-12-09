@@ -1,4 +1,4 @@
-// Submission counts for every Kobo form in .env.local (decision #140). Prints counts only; no submission content.
+// Submission counts for every Kobo form in .env.local (decision #167). Prints counts only; no submission content.
 //   node scripts/monitor/kobo-counts.mjs
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

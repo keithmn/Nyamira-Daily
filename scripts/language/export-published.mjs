@@ -1,5 +1,5 @@
 // Export the published-source Ekegusii records (Hyman & Nyamwaro 2023, CC BY 4.0) for the AI training framework
-// (decision #138). These are NOT speaker data: they carry no consent flags, because the paper is openly licensed,
+// (decision #165). These are NOT speaker data: they carry no consent flags, because the paper is openly licensed,
 // and every line keeps its citation, page and licence. Speaker-consented entries are exported only by
 // scripts/knowledge/export-training.mjs and never mixed into this output.
 //   node scripts/language/export-published.mjs     writes dist-training/published/

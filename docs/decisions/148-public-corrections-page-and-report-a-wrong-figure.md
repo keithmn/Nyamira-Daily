@@ -1,0 +1,5 @@
+# Decision 148: Public Corrections page and "Report a wrong figure"
+
+**Decision.** **Public Corrections page and "Report a wrong figure"** (29 Nov 2026; build item 9). (1) `/about/corrections/` (About, Trust group; Trust layer in the domain registry; in search) lists every entry in `src/data/corrections.json` (newest first: what it is now, what was wrong, date, page, source), says how corrections are handled, links right of reply, and states no fixed fix time has been set (the docs name no reviewer or cadence). Empty state: "No corrections published yet". Short Kiswahili summary, marked for native-speaker review. (2) `PageTools` (foot of every page with tools, except `/about/` and `/review/`) adds "Report a wrong figure" linking to `/about/corrections/?page=<path>#report`; the page shows the contact form with the "correction" topic preselected and a small script puts the page address into the message. The existing correction intake form (`/about/rules/#corrections`, disabled by default) and all form validation and submission are unchanged.
+
+[Back to the decisions index](../DECISIONS.md)

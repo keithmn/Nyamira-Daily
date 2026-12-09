@@ -1,4 +1,4 @@
-// Turn place-visit submissions into dated events on each place (decision #140). A visit never overwrites a facility
+// Turn place-visit submissions into dated events on each place (decision #167). A visit never overwrites a facility
 // record: it is appended to data-src/living/visits/<place-id>.json, and goes to the review queue for a decision.
 // Kept: the date, the visit's status, condition, services, staff count, water, power, opening hours, accessibility and
 // the GPS point. Dropped: names, contact details, notes, photos and anything else.

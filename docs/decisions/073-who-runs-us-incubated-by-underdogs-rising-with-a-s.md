@@ -1,0 +1,7 @@
+# Decision 73: Who runs us: incubated by Underdogs Rising, with a spin-out commitment
+
+**Decision.** **Who runs us: incubated by Underdogs Rising, with a spin-out commitment** (31 Oct 2026, owner). Gusii Daily is built and published by Underdogs Rising Group Limited (URG), which supplies the developers and data journalists; it will move into its own non-profit (a company limited by guarantee, then a registered PBO) once impact is shown, with the name, trademarks, domains, data and code transferred. Until then it is never called a non-profit, NGO, charity or PBO (PBO Regulations 2026: no group may "operate as" a PBO unless registered). Wording everywhere: "non-partisan, editorially independent, built and published by Underdogs Rising Group Limited" (footer, About, ward sheet, docs); "bipartisan" (#68) is replaced, as it means two parties agreeing. New trust pages: `/who-runs-us/` (publisher, firewall, recusal, spin-out, funders table from `src/data/funders.json`), `/privacy/`, `/terms/` (data CC BY 4.0), `/right-of-reply/`; linked from the footer and the About menu. Publisher and spin-out details live in `src/county.js`. Legal wording awaits the lawyer's review; the registered company name must be checked against the certificate.
+
+**Why.** Readers, funders and the Media Council can see who is behind the site and what keeps it independent, and nothing on the site claims a status it does not have.
+
+[Back to the decisions index](../DECISIONS.md)

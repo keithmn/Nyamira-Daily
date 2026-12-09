@@ -1,0 +1,7 @@
+# Decision 117: Watch: one list of videos, each tied to its places and figures
+
+**Decision.** **Watch: one list of videos, each tied to its places and figures** (16 Nov 2026, Claude Code; phase R6 of #110). Videos come from the Google Sheet's videos tab through `npm run living:sync` into `src/data/living/videos.json`: our ID, title, YouTube ID, date, the places it covers and `links` to the site pages with its figures (each an address and a label; the sync refuses an unknown place or a link off the site). Each video has a page, `/watch/<id>/`: the video, loaded from YouTube's privacy-enhanced player only when tapped; the places it visited with their status and condition now; what was recorded on the day (living events whose `video` is this YouTube ID); and the figures behind it. The Watch hub lists videos first, then the explainers and the number of the week. Place pages list the videos made there, and a visit in a place's history links to its video page. The episodes, news, fact-check, stories, people, heritage and knowledge collections are removed, with their eight unpublished example drafts; the explainers and the number of the week stay as they are. The consent rules for cultural knowledge (decision #65) go with the Ekegusii initiative, off this site.
+
+**Why.** A video and its data are one thing: every video points to the record, and every place points to its videos.
+
+[Back to the decisions index](../DECISIONS.md)
