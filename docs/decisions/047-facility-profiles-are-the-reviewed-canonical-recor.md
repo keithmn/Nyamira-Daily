@@ -1,0 +1,7 @@
+# Decision 47: Facility profiles are the reviewed canonical record
+
+**Decision.** **Facility profiles are the reviewed canonical record** (26 Oct 2026, owner-approved). Preserve the existing 247 facility IDs and create a profile for each current facility entry across listed categories; other datasets reference the permanent ID. Profile submissions may come from residents and designated field reporters, but editors review changes before publication. Public attribution shows source category and date, not personal names by default. Type-specific capabilities use reported available / reported unavailable / unknown, each with a date and source; unknown is never treated as no. Retain a dated public history of reviewed changes and observations. Label each source and verification state, and disclose that the county-wide inventory is incomplete. The separate 63-row unverified places list is not a second profile set; link its rows only after identity review. Facility and project photos require a date, photographer/source and identity match; no verified photo means show “No verified photo yet,” never stock imagery. Do not publish identifiable people without consent; incidental people may appear as context. Public readers continue to receive static builds; the review database holds pending submissions.
+
+**Why.** A shared, stable record makes cross-dataset references traceable while preserving uncertainty, source history and editorial review.
+
+[Back to the decisions index](../DECISIONS.md)

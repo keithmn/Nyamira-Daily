@@ -1,0 +1,7 @@
+# Decision 54: Facility reports: one capability per report; editors write the public record
+
+**Decision.** **Facility reports: one capability per report; editors write the public record** (29 Oct 2026). The form on each profile is off unless the build sets `PUBLIC_FACILITY_INTAKE_ENABLED`, a Turnstile key and the retention period; the API also needs `FACILITY_INTAKE_ENABLED`, separate from the corrections switch. A report gives one capability in the reporter's words, a status with no preselection and a "not sure" option, the date seen, and a self-declared source category (resident or field reporter). No names or contact details. On acceptance the editor sets every public field, including scope and a public source reference; reader reports may only carry `unverified` or `verified`. Facility reports have their own tables and limiter (10 per IP per hour, against 3 for corrections, because one visit can cover several services). After retention, pending and rejected reports are deleted; accepted ones lose the reporter's words and link but keep the reviewed fields. `scripts/import-facility-observations.js` adds the export to `facility-observations.json`, stamping `publishedAt`, copying public fields only and refusing changed duplicates.
+
+**Why.** Reader reports are a different kind of evidence from official or audit sources, and the reviewed public history has to outlive the inbox's retention period without keeping what reporters wrote.
+
+[Back to the decisions index](../DECISIONS.md)

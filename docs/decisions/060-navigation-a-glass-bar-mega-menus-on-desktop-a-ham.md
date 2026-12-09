@@ -1,0 +1,7 @@
+# Decision 60: Navigation: a glass bar, mega menus on desktop, a hamburger sheet on phones, and a seco...
+
+**Decision.** **Navigation: a glass bar, mega menus on desktop, a hamburger sheet on phones, and a secondary tab bar** (29 Oct 2026, owner-approved). Sections in this order: Today, Wards, Data, Community, Government, Take part, Learn. Map and Roads sit under Wards; Myth or fact and Explainers under Learn; People and places under Community. From 1180px the sections sit in one row with no bullets; each opens a mega menu with an intro block in the section's colour and the section's pages as cards with an icon and a one-line description (`icon` and `desc` in `src/nav.js`). Below 1180px a hamburger opens a full-screen sheet with a search box and every section as a coloured card that expands to its pages. Every page inside a section gets a secondary bar of that section's pages as tabs, the current one filled in the section colour (sticky on desktop). A page under a listed page counts as inside it (a road under Roads). The header is sticky glass; its blur sits on a layer behind it so the fixed sheet is not trapped inside the header. Without JavaScript the sections are plain links and the hamburger still opens. Below 375px the symbol logo is used so the ward picker fits.
+
+**Why.** The old bar took three rows on phones, ran off screen and opened plain text lists. The owner asked for separate phone and web versions and a striking look.
+
+[Back to the decisions index](../DECISIONS.md)

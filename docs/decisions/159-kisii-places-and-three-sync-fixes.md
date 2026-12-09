@@ -1,0 +1,5 @@
+# Decision 159: Kisii places and three sync fixes
+
+**Decision.** **Kisii places and three sync fixes** (29 Nov 2026; found while preparing the field pilot). (1) Every Kisii facility whose ward resolves through the register is a place with a `kis-` id and a page under `/counties/places/`; `places` stays Nyamira's so no Kisii count enters a Nyamira figure; `allPlaces` serves ids, events, photos, forms, search. (2) A "Not on the list" visit keeps its status, condition, services, profile fields and photo references on the `new-places.json` record (`held`), and the file is merged per channel so reading one form never drops the other's records. (3) The sync stores a pseudonymous reviewer code (`rv-` plus a salted hash from `REVIEWER_SALT`, or a code from the `REVIEWER_MAP` file outside the repo), never the Kobo username; it stops if neither is set. (4) Un-approving marks the pending photo record `rejected`; an approved one is never overwritten, the sync warns.
+
+[Back to the decisions index](../DECISIONS.md)

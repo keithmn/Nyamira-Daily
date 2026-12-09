@@ -1,0 +1,5 @@
+# Decision 132: Rebrand to Gusii Daily; Gusii language and culture lead the site
+
+**Decision.** **Rebrand to Gusii Daily; Gusii language and culture lead the site** (27 Nov 2026, owner). The Abagusii live across Nyamira and Kisii counties, and the language and cultural database is now the main mission, so "Nyamira Daily" became **Gusii Daily** (domain `gusiidaily.org`, replacing `nyamiradaily.org`). "Nyamira" stays wherever it names the county. The section is called **Gusii**, not "Ekegusii"; "Ekegusii" names the language only. The nav runs Gusii (at `/community/`), Places, Money, Stories, About, and the home page leads with the language dataset and knowledge base; civic data follows. Public framing is the database, not "building an AI". No URLs changed. Later phases: a `county` field on civic records with `/nyamira/` and `/kisii/` addresses, then Kisii County data. Cloudflare project and D1 database names are unchanged (they name existing resources).
+
+[Back to the decisions index](../DECISIONS.md)

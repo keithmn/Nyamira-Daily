@@ -1,0 +1,7 @@
+# Decision 71: Project tracker
+
+**Decision.** **Project tracker** (30 Oct 2026, owner: track every commissioned project, county and national, with contractor, period and amounts). `/tracker/` with five sets kept apart (County Government, County Assembly, national roads, NG-CDF, other national), a page per record (`/tracker/c/<id>/`), a page per contractor and a contractor index, filters (search, year, ward, constituency; everything shows without JavaScript), a "Contracts" toggle on each ward page, `/api/contracts.json` and `/files/contracts.csv`. Data: `data-src/contracts/` (researched 30 Oct 2026 from the Public Procurement Information Portal, KeNHA award lists, NG-CDF constituency proposals and implementation reports, Auditor-General reports and LVSWWDA), built by `scripts/build-contracts.py` into `src/data/contracts.json`. Rules: every field exactly as printed, null when not printed; the financial year is taken from the source, otherwise from the award date (July–June); "contract period ended" comes only from the contract's dates and never means finished or unfinished; progress only as reported, with its date; companies only (records naming a private person show no name; never directors, IDs or phone numbers); terminations and audit findings in the source's own words.
+
+**Why.** Readers can follow public money to a named contract and its paper trail, while county and national money stay separate and nothing is inferred.
+
+[Back to the decisions index](../DECISIONS.md)
