@@ -25,6 +25,8 @@
     "preview:phone": "node scripts/preview-phone.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:dist": "node scripts/check-dist-size.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
     "check:national": "node scripts/national/check-national.mjs",
     "check:national:all": "npm run check:national && npm test && npm run test:national:site && npm audit",
     "release:national": "node scripts/national/release.mjs",
